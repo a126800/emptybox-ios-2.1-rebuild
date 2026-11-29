@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-11-29T20:36:18.311Z",
+  "executed_at": "2026-11-29T22:57:53.352Z",
   "cases": [
     {
       "name": "webkit:first-launch",
@@ -23,14 +23,14 @@
         {
           "id": "zuo",
           "result": {
-            "text": "……你猜。",
+            "text": "你问这个干嘛。",
             "emotion": "neutral"
           }
         },
         {
           "id": "lin",
           "result": {
-            "text": "……为什么这么问。",
+            "text": "……让我想想。",
             "emotion": "neutral"
           }
         }
@@ -220,9 +220,9 @@
           "scrollY": 0,
           "viewportTop": 0,
           "sprite": {
-            "x": 21.453125,
+            "x": 23.546875,
             "y": 107.53125,
-            "width": 371.09375,
+            "width": 366.890625,
             "height": 788.46875,
             "bottom": 896
           },
@@ -256,9 +256,9 @@
           "scrollY": 0,
           "viewportTop": 0,
           "sprite": {
-            "x": 21.453125,
+            "x": 23.546875,
             "y": 107.53125,
-            "width": 371.09375,
+            "width": 366.890625,
             "height": 788.46875,
             "bottom": 896
           },
@@ -292,9 +292,9 @@
           "scrollY": 0,
           "viewportTop": 0,
           "sprite": {
-            "x": 21.453125,
+            "x": 23.546875,
             "y": 107.53125,
-            "width": 371.09375,
+            "width": 366.890625,
             "height": 788.46875,
             "bottom": 896
           },
@@ -457,14 +457,14 @@
         {
           "id": "load",
           "result": {
-            "text": "……你希望我怎么答。",
+            "text": "……你问这个，是想听我说什么？",
             "emotion": "neutral"
           }
         },
         {
           "id": "zuo",
           "result": {
-            "text": "你问这个干嘛。",
+            "text": "问得好，我也不知道。",
             "emotion": "neutral"
           }
         },
@@ -661,9 +661,9 @@
           "scrollY": 0,
           "viewportTop": 0,
           "sprite": {
-            "x": 21.453125,
+            "x": 23.546875,
             "y": 107.53125,
-            "width": 371.09375,
+            "width": 366.890625,
             "height": 788.46875,
             "bottom": 896
           },
@@ -697,9 +697,9 @@
           "scrollY": 0,
           "viewportTop": 0,
           "sprite": {
-            "x": 21.453125,
+            "x": 23.546875,
             "y": 107.53125,
-            "width": 371.09375,
+            "width": 366.890625,
             "height": 788.46875,
             "bottom": 896
           },
@@ -733,9 +733,9 @@
           "scrollY": 0,
           "viewportTop": 0,
           "sprite": {
-            "x": 21.453125,
+            "x": 23.546875,
             "y": 107.53125,
-            "width": 371.09375,
+            "width": 366.890625,
             "height": 788.46875,
             "bottom": 896
           },

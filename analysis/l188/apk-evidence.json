@@ -1,0 +1,2426 @@
+{
+  "apk_sha256": "0491d2afeaf1212d09098dfea3b89ae20bb70b90db197569df0350e97b08078c",
+  "apk_bytes": 58417774,
+  "entries": 70,
+  "framework": "Android WebView + embedded HTML/CSS/JavaScript; LPhone JavascriptInterface; no framework bundle found",
+  "confidence": "STATIC ONLY; browser execution reported separately",
+  "manifest": [
+    {
+      "tag": "manifest",
+      "attributes": {
+        "versionCode": 27,
+        "versionName": "1.8.8",
+        "compileSdkVersion": 34,
+        "compileSdkVersionCodename": "14",
+        "package": "com.lbox.chat.share",
+        "platformBuildVersionCode": 34,
+        "platformBuildVersionName": 14
+      }
+    },
+    {
+      "tag": "uses-sdk",
+      "attributes": {
+        "minSdkVersion": 24,
+        "targetSdkVersion": 34
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.INTERNET"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.PACKAGE_USAGE_STATS"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.POST_NOTIFICATIONS"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.FOREGROUND_SERVICE"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.RECORD_AUDIO"
+      }
+    },
+    {
+      "tag": "queries",
+      "attributes": {}
+    },
+    {
+      "tag": "intent",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "android.speech.RecognitionService"
+      }
+    },
+    {
+      "tag": "intent",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "android.speech.action.RECOGNIZE_SPEECH"
+      }
+    },
+    {
+      "tag": "application",
+      "attributes": {
+        "theme": 16973833,
+        "label": "Load",
+        "icon": 2130968576,
+        "allowBackup": false,
+        "supportsRtl": true,
+        "usesCleartextTraffic": true
+      }
+    },
+    {
+      "tag": "activity",
+      "attributes": {
+        "name": ".MainActivity",
+        "exported": true,
+        "launchMode": 2,
+        "configChanges": 3488,
+        "windowSoftInputMode": 16
+      }
+    },
+    {
+      "tag": "intent-filter",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "android.intent.action.MAIN"
+      }
+    },
+    {
+      "tag": "category",
+      "attributes": {
+        "name": "android.intent.category.LAUNCHER"
+      }
+    },
+    {
+      "tag": "service",
+      "attributes": {
+        "name": ".ProactiveService",
+        "exported": false,
+        "foregroundServiceType": 1
+      }
+    },
+    {
+      "tag": "receiver",
+      "attributes": {
+        "name": ".LoadWidget",
+        "exported": true
+      }
+    },
+    {
+      "tag": "intent-filter",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "android.appwidget.action.APPWIDGET_UPDATE"
+      }
+    },
+    {
+      "tag": "meta-data",
+      "attributes": {
+        "name": "android.appwidget.provider",
+        "resource": 2131099648
+      }
+    },
+    {
+      "tag": "service",
+      "attributes": {
+        "label": "Load 的通知读取",
+        "name": ".NotiService",
+        "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+        "exported": true
+      }
+    },
+    {
+      "tag": "intent-filter",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "android.service.notification.NotificationListenerService"
+      }
+    },
+    {
+      "tag": "service",
+      "attributes": {
+        "label": "Load 的软件限制",
+        "name": ".LockService",
+        "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+        "exported": true
+      }
+    },
+    {
+      "tag": "intent-filter",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "android.accessibilityservice.AccessibilityService"
+      }
+    },
+    {
+      "tag": "meta-data",
+      "attributes": {
+        "name": "android.accessibilityservice",
+        "resource": 2131099649
+      }
+    },
+    {
+      "tag": "activity",
+      "attributes": {
+        "theme": 16973834,
+        "name": ".LockActivity",
+        "exported": false,
+        "excludeFromRecents": true,
+        "launchMode": 2
+      }
+    }
+  ],
+  "dex_classes": [
+    "Lcom/lbox/chat/share/LoadWidget;",
+    "Lcom/lbox/chat/share/LockActivity$1;",
+    "Lcom/lbox/chat/share/LockActivity$2;",
+    "Lcom/lbox/chat/share/LockActivity;",
+    "Lcom/lbox/chat/share/LockService;",
+    "Lcom/lbox/chat/share/MainActivity$1;",
+    "Lcom/lbox/chat/share/MainActivity$2;",
+    "Lcom/lbox/chat/share/MainActivity$3;",
+    "Lcom/lbox/chat/share/MainActivity$4;",
+    "Lcom/lbox/chat/share/MainActivity$5$1;",
+    "Lcom/lbox/chat/share/MainActivity$5;",
+    "Lcom/lbox/chat/share/MainActivity$6;",
+    "Lcom/lbox/chat/share/MainActivity$7;",
+    "Lcom/lbox/chat/share/MainActivity$8;",
+    "Lcom/lbox/chat/share/MainActivity$9;",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$1;",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$2;",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$3;",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$4;",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$5;",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;",
+    "Lcom/lbox/chat/share/MainActivity;",
+    "Lcom/lbox/chat/share/NotiService;",
+    "Lcom/lbox/chat/share/ProactiveService$1;",
+    "Lcom/lbox/chat/share/ProactiveService;",
+    "Lcom/lbox/chat/share/R$drawable;",
+    "Lcom/lbox/chat/share/R$id;",
+    "Lcom/lbox/chat/share/R$layout;",
+    "Lcom/lbox/chat/share/R$mipmap;",
+    "Lcom/lbox/chat/share/R$string;",
+    "Lcom/lbox/chat/share/R$xml;",
+    "Lcom/lbox/chat/share/R;",
+    "Lcom/lbox/chat/share/Store;"
+  ],
+  "dex_methods": [
+    "Landroid/accessibilityservice/AccessibilityService;-><init>",
+    "Landroid/accessibilityservice/AccessibilityService;->onDestroy",
+    "Landroid/accessibilityservice/AccessibilityService;->onServiceConnected",
+    "Landroid/app/Activity;-><init>",
+    "Landroid/app/Activity;->onActivityResult",
+    "Landroid/app/Activity;->onCreate",
+    "Landroid/app/Activity;->onDestroy",
+    "Landroid/app/Activity;->onRequestPermissionsResult",
+    "Landroid/app/AppOpsManager;->checkOpNoThrow",
+    "Landroid/app/Notification$BigTextStyle;-><init>",
+    "Landroid/app/Notification$BigTextStyle;->bigText",
+    "Landroid/app/Notification$Builder;-><init>",
+    "Landroid/app/Notification$Builder;-><init>",
+    "Landroid/app/Notification$Builder;->build",
+    "Landroid/app/Notification$Builder;->setAutoCancel",
+    "Landroid/app/Notification$Builder;->setContentIntent",
+    "Landroid/app/Notification$Builder;->setContentText",
+    "Landroid/app/Notification$Builder;->setContentTitle",
+    "Landroid/app/Notification$Builder;->setOngoing",
+    "Landroid/app/Notification$Builder;->setSmallIcon",
+    "Landroid/app/Notification$Builder;->setStyle",
+    "Landroid/app/NotificationChannel;-><init>",
+    "Landroid/app/NotificationChannel;->setDescription",
+    "Landroid/app/NotificationManager;->createNotificationChannel",
+    "Landroid/app/NotificationManager;->notify",
+    "Landroid/app/PendingIntent;->getActivity",
+    "Landroid/app/Service;-><init>",
+    "Landroid/app/Service;->onCreate",
+    "Landroid/app/Service;->onDestroy",
+    "Landroid/app/usage/UsageEvents$Event;-><init>",
+    "Landroid/app/usage/UsageEvents$Event;->getEventType",
+    "Landroid/app/usage/UsageEvents$Event;->getPackageName",
+    "Landroid/app/usage/UsageEvents$Event;->getTimeStamp",
+    "Landroid/app/usage/UsageEvents;->getNextEvent",
+    "Landroid/app/usage/UsageEvents;->hasNextEvent",
+    "Landroid/app/usage/UsageStatsManager;->queryEvents",
+    "Landroid/appwidget/AppWidgetManager;->getAppWidgetIds",
+    "Landroid/appwidget/AppWidgetManager;->getInstance",
+    "Landroid/appwidget/AppWidgetManager;->updateAppWidget",
+    "Landroid/appwidget/AppWidgetProvider;-><init>",
+    "Landroid/content/ComponentName;-><init>",
+    "Landroid/content/ContentResolver;->insert",
+    "Landroid/content/ContentResolver;->openOutputStream",
+    "Landroid/content/ContentValues;-><init>",
+    "Landroid/content/ContentValues;->put",
+    "Landroid/content/Context;->getApplicationContext",
+    "Landroid/content/Context;->getPackageName",
+    "Landroid/content/Context;->getSharedPreferences",
+    "Landroid/content/Context;->getSystemService",
+    "Landroid/content/Context;->startActivity",
+    "Landroid/content/Intent;-><init>",
+    "Landroid/content/Intent;-><init>",
+    "Landroid/content/Intent;-><init>",
+    "Landroid/content/Intent;->addCategory",
+    "Landroid/content/Intent;->addFlags",
+    "Landroid/content/Intent;->createChooser",
+    "Landroid/content/Intent;->getBooleanExtra",
+    "Landroid/content/Intent;->getData",
+    "Landroid/content/Intent;->getStringArrayListExtra",
+    "Landroid/content/Intent;->putExtra",
+    "Landroid/content/Intent;->putExtra",
+    "Landroid/content/Intent;->putExtra",
+    "Landroid/content/Intent;->setType",
+    "Landroid/content/SharedPreferences$Editor;->apply",
+    "Landroid/content/SharedPreferences$Editor;->putBoolean",
+    "Landroid/content/SharedPreferences$Editor;->putInt",
+    "Landroid/content/SharedPreferences$Editor;->putLong",
+    "Landroid/content/SharedPreferences$Editor;->putString",
+    "Landroid/content/SharedPreferences;->edit",
+    "Landroid/content/SharedPreferences;->getBoolean",
+    "Landroid/content/SharedPreferences;->getInt",
+    "Landroid/content/SharedPreferences;->getLong",
+    "Landroid/content/SharedPreferences;->getString",
+    "Landroid/content/pm/PackageManager;->getApplicationInfo",
+    "Landroid/content/pm/PackageManager;->getApplicationLabel",
+    "Landroid/content/pm/PackageManager;->queryIntentActivities",
+    "Landroid/content/pm/ResolveInfo;->loadLabel",
+    "Landroid/content/res/AssetManager;->open",
+    "Landroid/content/res/Resources;->getDisplayMetrics",
+    "Landroid/graphics/Bitmap;->compress",
+    "Landroid/graphics/Bitmap;->copyPixelsFromBuffer",
+    "Landroid/graphics/Bitmap;->createBitmap",
+    "Landroid/graphics/Bitmap;->createBitmap",
+    "Landroid/graphics/Bitmap;->recycle",
+    "Landroid/hardware/display/VirtualDisplay;->release",
+    "Landroid/media/Image$Plane;->getBuffer",
+    "Landroid/media/Image$Plane;->getPixelStride",
+    "Landroid/media/Image$Plane;->getRowStride",
+    "Landroid/media/Image;->close",
+    "Landroid/media/Image;->getHeight",
+    "Landroid/media/Image;->getPlanes",
+    "Landroid/media/ImageReader;->acquireLatestImage",
+    "Landroid/media/ImageReader;->close",
+    "Landroid/media/ImageReader;->getSurface",
+    "Landroid/media/ImageReader;->newInstance",
+    "Landroid/media/projection/MediaProjection;->createVirtualDisplay",
+    "Landroid/media/projection/MediaProjection;->stop",
+    "Landroid/media/projection/MediaProjectionManager;->createScreenCaptureIntent",
+    "Landroid/media/projection/MediaProjectionManager;->getMediaProjection",
+    "Landroid/os/Bundle;->getCharSequence",
+    "Landroid/os/Bundle;->getStringArrayList",
+    "Landroid/os/Handler;-><init>",
+    "Landroid/os/Handler;->postDelayed",
+    "Landroid/os/Handler;->removeCallbacks",
+    "Landroid/os/Handler;->removeCallbacksAndMessages",
+    "Landroid/os/HandlerThread;-><init>",
+    "Landroid/os/HandlerThread;->getLooper",
+    "Landroid/os/HandlerThread;->quitSafely",
+    "Landroid/os/HandlerThread;->start",
+    "Landroid/os/Looper;->getMainLooper",
+    "Landroid/os/Process;->myUid",
+    "Landroid/provider/Settings$Secure;->getString",
+    "Landroid/service/notification/NotificationListenerService;-><init>",
+    "Landroid/service/notification/StatusBarNotification;->getNotification",
+    "Landroid/service/notification/StatusBarNotification;->getPackageName",
+    "Landroid/speech/SpeechRecognizer;->cancel",
+    "Landroid/speech/SpeechRecognizer;->createSpeechRecognizer",
+    "Landroid/speech/SpeechRecognizer;->destroy",
+    "Landroid/speech/SpeechRecognizer;->isRecognitionAvailable",
+    "Landroid/speech/SpeechRecognizer;->setRecognitionListener",
+    "Landroid/speech/SpeechRecognizer;->startListening",
+    "Landroid/speech/SpeechRecognizer;->stopListening",
+    "Landroid/speech/tts/TextToSpeech;-><init>",
+    "Landroid/speech/tts/TextToSpeech;->setLanguage",
+    "Landroid/speech/tts/TextToSpeech;->setPitch",
+    "Landroid/speech/tts/TextToSpeech;->setSpeechRate",
+    "Landroid/speech/tts/TextToSpeech;->shutdown",
+    "Landroid/speech/tts/TextToSpeech;->speak",
+    "Landroid/speech/tts/TextToSpeech;->stop",
+    "Landroid/util/Base64;->encodeToString",
+    "Landroid/view/Window;->addFlags",
+    "Landroid/view/accessibility/AccessibilityEvent;->getEventType",
+    "Landroid/view/accessibility/AccessibilityEvent;->getPackageName",
+    "Landroid/webkit/ValueCallback;->onReceiveValue",
+    "Landroid/webkit/WebChromeClient$FileChooserParams;->createIntent",
+    "Landroid/webkit/WebChromeClient;-><init>",
+    "Landroid/webkit/WebSettings;->setAllowFileAccess",
+    "Landroid/webkit/WebSettings;->setDatabaseEnabled",
+    "Landroid/webkit/WebSettings;->setDomStorageEnabled",
+    "Landroid/webkit/WebSettings;->setJavaScriptEnabled",
+    "Landroid/webkit/WebSettings;->setLoadWithOverviewMode",
+    "Landroid/webkit/WebSettings;->setMediaPlaybackRequiresUserGesture",
+    "Landroid/webkit/WebSettings;->setUseWideViewPort",
+    "Landroid/webkit/WebView;-><init>",
+    "Landroid/webkit/WebView;->addJavascriptInterface",
+    "Landroid/webkit/WebView;->evaluateJavascript",
+    "Landroid/webkit/WebView;->getSettings",
+    "Landroid/webkit/WebView;->loadUrl",
+    "Landroid/webkit/WebView;->postDelayed",
+    "Landroid/webkit/WebView;->setWebChromeClient",
+    "Landroid/webkit/WebView;->setWebViewClient",
+    "Landroid/webkit/WebViewClient;-><init>",
+    "Landroid/widget/Button;-><init>",
+    "Landroid/widget/Button;->setAllCaps",
+    "Landroid/widget/Button;->setOnClickListener",
+    "Landroid/widget/Button;->setPadding",
+    "Landroid/widget/Button;->setText",
+    "Landroid/widget/Button;->setTextSize",
+    "Landroid/widget/LinearLayout$LayoutParams;-><init>",
+    "Landroid/widget/LinearLayout;-><init>",
+    "Landroid/widget/LinearLayout;->addView",
+    "Landroid/widget/LinearLayout;->addView",
+    "Landroid/widget/LinearLayout;->setBackgroundColor",
+    "Landroid/widget/LinearLayout;->setGravity",
+    "Landroid/widget/LinearLayout;->setOrientation",
+    "Landroid/widget/LinearLayout;->setPadding",
+    "Landroid/widget/RemoteViews;-><init>",
+    "Landroid/widget/RemoteViews;->setTextViewText",
+    "Landroid/widget/ScrollView;-><init>",
+    "Landroid/widget/ScrollView;->addView",
+    "Landroid/widget/TextView;-><init>",
+    "Landroid/widget/TextView;->setBackgroundColor",
+    "Landroid/widget/TextView;->setGravity",
+    "Landroid/widget/TextView;->setPadding",
+    "Landroid/widget/TextView;->setText",
+    "Landroid/widget/TextView;->setTextColor",
+    "Landroid/widget/TextView;->setTextIsSelectable",
+    "Landroid/widget/TextView;->setTextSize",
+    "Lcom/lbox/chat/share/LoadWidget;-><init>",
+    "Lcom/lbox/chat/share/LoadWidget;->onUpdate",
+    "Lcom/lbox/chat/share/LoadWidget;->refresh",
+    "Lcom/lbox/chat/share/LockActivity$1;-><init>",
+    "Lcom/lbox/chat/share/LockActivity$1;->onClick",
+    "Lcom/lbox/chat/share/LockActivity$2;-><init>",
+    "Lcom/lbox/chat/share/LockActivity$2;->run",
+    "Lcom/lbox/chat/share/LockActivity;-><clinit>",
+    "Lcom/lbox/chat/share/LockActivity;-><init>",
+    "Lcom/lbox/chat/share/LockActivity;->access$000",
+    "Lcom/lbox/chat/share/LockActivity;->closeIfOpen",
+    "Lcom/lbox/chat/share/LockActivity;->finish",
+    "Lcom/lbox/chat/share/LockActivity;->getIntent",
+    "Lcom/lbox/chat/share/LockActivity;->getSharedPreferences",
+    "Lcom/lbox/chat/share/LockActivity;->getWindow",
+    "Lcom/lbox/chat/share/LockActivity;->isOpen",
+    "Lcom/lbox/chat/share/LockActivity;->onBackPressed",
+    "Lcom/lbox/chat/share/LockActivity;->onCreate",
+    "Lcom/lbox/chat/share/LockActivity;->onDestroy",
+    "Lcom/lbox/chat/share/LockActivity;->setContentView",
+    "Lcom/lbox/chat/share/LockService;-><init>",
+    "Lcom/lbox/chat/share/LockService;->appCtx",
+    "Lcom/lbox/chat/share/LockService;->arm",
+    "Lcom/lbox/chat/share/LockService;->blocked",
+    "Lcom/lbox/chat/share/LockService;->checkNow",
+    "Lcom/lbox/chat/share/LockService;->getApplicationContext",
+    "Lcom/lbox/chat/share/LockService;->getPackageName",
+    "Lcom/lbox/chat/share/LockService;->onAccessibilityEvent",
+    "Lcom/lbox/chat/share/LockService;->onDestroy",
+    "Lcom/lbox/chat/share/LockService;->onInterrupt",
+    "Lcom/lbox/chat/share/LockService;->onServiceConnected",
+    "Lcom/lbox/chat/share/LockService;->openBlock",
+    "Lcom/lbox/chat/share/MainActivity$1;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$1;->uncaughtException",
+    "Lcom/lbox/chat/share/MainActivity$2;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$2;->onShowFileChooser",
+    "Lcom/lbox/chat/share/MainActivity$3;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$3;->run",
+    "Lcom/lbox/chat/share/MainActivity$4;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$4;->onInit",
+    "Lcom/lbox/chat/share/MainActivity$5$1;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$5$1;->run",
+    "Lcom/lbox/chat/share/MainActivity$5;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$5;->run",
+    "Lcom/lbox/chat/share/MainActivity$6;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$6;->run",
+    "Lcom/lbox/chat/share/MainActivity$7;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$7;->onBeginningOfSpeech",
+    "Lcom/lbox/chat/share/MainActivity$7;->onBufferReceived",
+    "Lcom/lbox/chat/share/MainActivity$7;->onEndOfSpeech",
+    "Lcom/lbox/chat/share/MainActivity$7;->onError",
+    "Lcom/lbox/chat/share/MainActivity$7;->onEvent",
+    "Lcom/lbox/chat/share/MainActivity$7;->onPartialResults",
+    "Lcom/lbox/chat/share/MainActivity$7;->onReadyForSpeech",
+    "Lcom/lbox/chat/share/MainActivity$7;->onResults",
+    "Lcom/lbox/chat/share/MainActivity$7;->onRmsChanged",
+    "Lcom/lbox/chat/share/MainActivity$8;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$8;->run",
+    "Lcom/lbox/chat/share/MainActivity$9;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$9;->run",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$1;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$1;->run",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$2;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$2;->run",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$3;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$3;->run",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$4;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$4;->run",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$5;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$Bridge$5;->run",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;-><init>",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->backup",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->getInfo",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->listApps",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->listen",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->lockNow",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->openAccess",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->openNotificationSettings",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->openUsageSettings",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->saveHistory",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->saveKey",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->saveText",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->screenFrame",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->screenOn",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->setLastLine",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->setLockCfg",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->setSendCfg",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->speak",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->startScreen",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->stopListen",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->stopScreen",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->stopSpeak",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->takePending",
+    "Lcom/lbox/chat/share/MainActivity$Bridge;->unlock",
+    "Lcom/lbox/chat/share/MainActivity;-><init>",
+    "Lcom/lbox/chat/share/MainActivity;->access$002",
+    "Lcom/lbox/chat/share/MainActivity;->access$100",
+    "Lcom/lbox/chat/share/MainActivity;->access$1000",
+    "Lcom/lbox/chat/share/MainActivity;->access$1002",
+    "Lcom/lbox/chat/share/MainActivity;->access$1100",
+    "Lcom/lbox/chat/share/MainActivity;->access$1200",
+    "Lcom/lbox/chat/share/MainActivity;->access$1300",
+    "Lcom/lbox/chat/share/MainActivity;->access$1400",
+    "Lcom/lbox/chat/share/MainActivity;->access$1500",
+    "Lcom/lbox/chat/share/MainActivity;->access$1600",
+    "Lcom/lbox/chat/share/MainActivity;->access$1700",
+    "Lcom/lbox/chat/share/MainActivity;->access$1800",
+    "Lcom/lbox/chat/share/MainActivity;->access$1900",
+    "Lcom/lbox/chat/share/MainActivity;->access$200",
+    "Lcom/lbox/chat/share/MainActivity;->access$2000",
+    "Lcom/lbox/chat/share/MainActivity;->access$300",
+    "Lcom/lbox/chat/share/MainActivity;->access$400",
+    "Lcom/lbox/chat/share/MainActivity;->access$502",
+    "Lcom/lbox/chat/share/MainActivity;->access$600",
+    "Lcom/lbox/chat/share/MainActivity;->access$700",
+    "Lcom/lbox/chat/share/MainActivity;->access$800",
+    "Lcom/lbox/chat/share/MainActivity;->access$900",
+    "Lcom/lbox/chat/share/MainActivity;->askScreen",
+    "Lcom/lbox/chat/share/MainActivity;->asrMode",
+    "Lcom/lbox/chat/share/MainActivity;->asrPending",
+    "Lcom/lbox/chat/share/MainActivity;->asrSystemMode",
+    "Lcom/lbox/chat/share/MainActivity;->beginCapture",
+    "Lcom/lbox/chat/share/MainActivity;->boot",
+    "Lcom/lbox/chat/share/MainActivity;->checkSelfPermission",
+    "Lcom/lbox/chat/share/MainActivity;->destroySr",
+    "Lcom/lbox/chat/share/MainActivity;->getApplicationContext",
+    "Lcom/lbox/chat/share/MainActivity;->getAssets",
+    "Lcom/lbox/chat/share/MainActivity;->getContentResolver",
+    "Lcom/lbox/chat/share/MainActivity;->getExternalFilesDir",
+    "Lcom/lbox/chat/share/MainActivity;->getMainLooper",
+    "Lcom/lbox/chat/share/MainActivity;->getPackageManager",
+    "Lcom/lbox/chat/share/MainActivity;->getPackageName",
+    "Lcom/lbox/chat/share/MainActivity;->getResources",
+    "Lcom/lbox/chat/share/MainActivity;->getSharedPreferences",
+    "Lcom/lbox/chat/share/MainActivity;->getSystemService",
+    "Lcom/lbox/chat/share/MainActivity;->handle",
+    "Lcom/lbox/chat/share/MainActivity;->installCrashGuard",
+    "Lcom/lbox/chat/share/MainActivity;->labelOf",
+    "Lcom/lbox/chat/share/MainActivity;->lsp",
+    "Lcom/lbox/chat/share/MainActivity;->makeSr",
+    "Lcom/lbox/chat/share/MainActivity;->notiGranted",
+    "Lcom/lbox/chat/share/MainActivity;->notisJson",
+    "Lcom/lbox/chat/share/MainActivity;->onActivityResult",
+    "Lcom/lbox/chat/share/MainActivity;->onCreate",
+    "Lcom/lbox/chat/share/MainActivity;->onDestroy",
+    "Lcom/lbox/chat/share/MainActivity;->onRequestPermissionsResult",
+    "Lcom/lbox/chat/share/MainActivity;->readAsset",
+    "Lcom/lbox/chat/share/MainActivity;->readLine",
+    "Lcom/lbox/chat/share/MainActivity;->recentApps",
+    "Lcom/lbox/chat/share/MainActivity;->requestPermissions",
+    "Lcom/lbox/chat/share/MainActivity;->runOnUiThread",
+    "Lcom/lbox/chat/share/MainActivity;->setContentView",
+    "Lcom/lbox/chat/share/MainActivity;->showCrash",
+    "Lcom/lbox/chat/share/MainActivity;->startActivity",
+    "Lcom/lbox/chat/share/MainActivity;->startActivityForResult",
+    "Lcom/lbox/chat/share/MainActivity;->startListen",
+    "Lcom/lbox/chat/share/MainActivity;->startServer",
+    "Lcom/lbox/chat/share/MainActivity;->startService",
+    "Lcom/lbox/chat/share/MainActivity;->stopCapture",
+    "Lcom/lbox/chat/share/MainActivity;->stopListen",
+    "Lcom/lbox/chat/share/MainActivity;->systemSpeech",
+    "Lcom/lbox/chat/share/MainActivity;->toJs",
+    "Lcom/lbox/chat/share/MainActivity;->uih",
+    "Lcom/lbox/chat/share/MainActivity;->usageGranted",
+    "Lcom/lbox/chat/share/NotiService;-><init>",
+    "Lcom/lbox/chat/share/NotiService;->appLabel",
+    "Lcom/lbox/chat/share/NotiService;->getPackageManager",
+    "Lcom/lbox/chat/share/NotiService;->looksSensitive",
+    "Lcom/lbox/chat/share/NotiService;->onNotificationPosted",
+    "Lcom/lbox/chat/share/ProactiveService$1;-><init>",
+    "Lcom/lbox/chat/share/ProactiveService$1;->run",
+    "Lcom/lbox/chat/share/ProactiveService;-><init>",
+    "Lcom/lbox/chat/share/ProactiveService;->access$000",
+    "Lcom/lbox/chat/share/ProactiveService;->access$100",
+    "Lcom/lbox/chat/share/ProactiveService;->ask",
+    "Lcom/lbox/chat/share/ProactiveService;->asset",
+    "Lcom/lbox/chat/share/ProactiveService;->createChannel",
+    "Lcom/lbox/chat/share/ProactiveService;->getAssets",
+    "Lcom/lbox/chat/share/ProactiveService;->getSharedPreferences",
+    "Lcom/lbox/chat/share/ProactiveService;->getSystemService",
+    "Lcom/lbox/chat/share/ProactiveService;->maybeSpeak",
+    "Lcom/lbox/chat/share/ProactiveService;->notifyMsg",
+    "Lcom/lbox/chat/share/ProactiveService;->onBind",
+    "Lcom/lbox/chat/share/ProactiveService;->onCreate",
+    "Lcom/lbox/chat/share/ProactiveService;->onDestroy",
+    "Lcom/lbox/chat/share/ProactiveService;->onStartCommand",
+    "Lcom/lbox/chat/share/ProactiveService;->ongoing",
+    "Lcom/lbox/chat/share/ProactiveService;->openApp",
+    "Lcom/lbox/chat/share/ProactiveService;->startForeground",
+    "Lcom/lbox/chat/share/ProactiveService;->strip",
+    "Lcom/lbox/chat/share/ProactiveService;->sys",
+    "Lcom/lbox/chat/share/R$drawable;-><init>",
+    "Lcom/lbox/chat/share/R$id;-><init>",
+    "Lcom/lbox/chat/share/R$layout;-><init>",
+    "Lcom/lbox/chat/share/R$mipmap;-><init>",
+    "Lcom/lbox/chat/share/R$string;-><init>",
+    "Lcom/lbox/chat/share/R$xml;-><init>",
+    "Lcom/lbox/chat/share/R;-><init>",
+    "Lcom/lbox/chat/share/Store;-><clinit>",
+    "Lcom/lbox/chat/share/Store;-><init>",
+    "Lcom/lbox/chat/share/Store;->add",
+    "Ljava/io/BufferedInputStream;-><init>",
+    "Ljava/io/BufferedReader;-><init>",
+    "Ljava/io/BufferedReader;->close",
+    "Ljava/io/BufferedReader;->readLine",
+    "Ljava/io/ByteArrayOutputStream;-><init>",
+    "Ljava/io/ByteArrayOutputStream;->close",
+    "Ljava/io/ByteArrayOutputStream;->toByteArray",
+    "Ljava/io/ByteArrayOutputStream;->write",
+    "Ljava/io/File;-><init>",
+    "Ljava/io/File;->mkdirs",
+    "Ljava/io/FileWriter;-><init>",
+    "Ljava/io/FileWriter;->close",
+    "Ljava/io/FileWriter;->flush",
+    "Ljava/io/FileWriter;->write",
+    "Ljava/io/InputStream;->close",
+    "Ljava/io/InputStream;->read",
+    "Ljava/io/InputStream;->read",
+    "Ljava/io/InputStreamReader;-><init>",
+    "Ljava/io/OutputStream;->close",
+    "Ljava/io/OutputStream;->flush",
+    "Ljava/io/OutputStream;->write",
+    "Ljava/io/PrintWriter;-><init>",
+    "Ljava/io/StringWriter;-><init>",
+    "Ljava/io/StringWriter;->toString",
+    "Ljava/lang/CharSequence;->toString",
+    "Ljava/lang/Integer;->parseInt",
+    "Ljava/lang/Math;->max",
+    "Ljava/lang/Math;->min",
+    "Ljava/lang/Math;->min",
+    "Ljava/lang/Object;-><init>",
+    "Ljava/lang/String;->contains",
+    "Ljava/lang/String;->equals",
+    "Ljava/lang/String;->getBytes",
+    "Ljava/lang/String;->getBytes",
+    "Ljava/lang/String;->indexOf",
+    "Ljava/lang/String;->isEmpty",
+    "Ljava/lang/String;->length",
+    "Ljava/lang/String;->replace",
+    "Ljava/lang/String;->replaceAll",
+    "Ljava/lang/String;->split",
+    "Ljava/lang/String;->startsWith",
+    "Ljava/lang/String;->substring",
+    "Ljava/lang/String;->substring",
+    "Ljava/lang/String;->toLowerCase",
+    "Ljava/lang/String;->toUpperCase",
+    "Ljava/lang/String;->trim",
+    "Ljava/lang/String;->valueOf",
+    "Ljava/lang/String;->valueOf",
+    "Ljava/lang/String;->valueOf",
+    "Ljava/lang/StringBuilder;-><init>",
+    "Ljava/lang/StringBuilder;->append",
+    "Ljava/lang/StringBuilder;->append",
+    "Ljava/lang/StringBuilder;->append",
+    "Ljava/lang/StringBuilder;->append",
+    "Ljava/lang/StringBuilder;->length",
+    "Ljava/lang/StringBuilder;->toString",
+    "Ljava/lang/System;->arraycopy",
+    "Ljava/lang/System;->currentTimeMillis",
+    "Ljava/lang/System;->lineSeparator",
+    "Ljava/lang/Thread$UncaughtExceptionHandler;->uncaughtException",
+    "Ljava/lang/Thread;-><init>",
+    "Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler",
+    "Ljava/lang/Thread;->interrupt",
+    "Ljava/lang/Thread;->setDaemon",
+    "Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler",
+    "Ljava/lang/Thread;->sleep",
+    "Ljava/lang/Thread;->start",
+    "Ljava/lang/Throwable;->printStackTrace",
+    "Ljava/net/HttpURLConnection;->getInputStream",
+    "Ljava/net/HttpURLConnection;->getOutputStream",
+    "Ljava/net/HttpURLConnection;->getResponseCode",
+    "Ljava/net/HttpURLConnection;->setConnectTimeout",
+    "Ljava/net/HttpURLConnection;->setDoOutput",
+    "Ljava/net/HttpURLConnection;->setReadTimeout",
+    "Ljava/net/HttpURLConnection;->setRequestMethod",
+    "Ljava/net/HttpURLConnection;->setRequestProperty",
+    "Ljava/net/InetAddress;->getByName",
+    "Ljava/net/ServerSocket;-><init>",
+    "Ljava/net/ServerSocket;->accept",
+    "Ljava/net/ServerSocket;->close",
+    "Ljava/net/ServerSocket;->getLocalPort",
+    "Ljava/net/ServerSocket;->isClosed",
+    "Ljava/net/Socket;->close",
+    "Ljava/net/Socket;->getInputStream",
+    "Ljava/net/Socket;->getOutputStream",
+    "Ljava/net/URL;-><init>",
+    "Ljava/net/URL;->openConnection",
+    "Ljava/text/SimpleDateFormat;-><init>",
+    "Ljava/text/SimpleDateFormat;->format",
+    "Ljava/util/ArrayList;-><init>",
+    "Ljava/util/ArrayList;->add",
+    "Ljava/util/ArrayList;->get",
+    "Ljava/util/ArrayList;->isEmpty",
+    "Ljava/util/ArrayList;->remove",
+    "Ljava/util/ArrayList;->size",
+    "Ljava/util/Date;-><init>",
+    "Ljava/util/Date;->toString",
+    "Ljava/util/Iterator;->hasNext",
+    "Ljava/util/Iterator;->next",
+    "Ljava/util/LinkedHashSet;-><init>",
+    "Ljava/util/List;->add",
+    "Ljava/util/List;->get",
+    "Ljava/util/List;->isEmpty",
+    "Ljava/util/List;->iterator",
+    "Ljava/util/List;->size",
+    "Ljava/util/Map$Entry;->getKey",
+    "Ljava/util/Map$Entry;->getValue",
+    "Ljava/util/Random;-><init>",
+    "Ljava/util/Set;->add",
+    "Ljava/util/Set;->iterator",
+    "Ljava/util/TreeMap;-><init>",
+    "Ljava/util/TreeMap;->entrySet",
+    "Ljava/util/TreeMap;->put",
+    "Lorg/json/JSONArray;-><init>",
+    "Lorg/json/JSONArray;-><init>",
+    "Lorg/json/JSONArray;->getJSONArray",
+    "Lorg/json/JSONArray;->getJSONObject",
+    "Lorg/json/JSONArray;->getString",
+    "Lorg/json/JSONArray;->length",
+    "Lorg/json/JSONArray;->put",
+    "Lorg/json/JSONArray;->toString",
+    "Lorg/json/JSONObject;-><init>",
+    "Lorg/json/JSONObject;-><init>",
+    "Lorg/json/JSONObject;->getJSONArray",
+    "Lorg/json/JSONObject;->getJSONObject",
+    "Lorg/json/JSONObject;->getString",
+    "Lorg/json/JSONObject;->optBoolean",
+    "Lorg/json/JSONObject;->optInt",
+    "Lorg/json/JSONObject;->optJSONArray",
+    "Lorg/json/JSONObject;->optString",
+    "Lorg/json/JSONObject;->put",
+    "Lorg/json/JSONObject;->put",
+    "Lorg/json/JSONObject;->put",
+    "Lorg/json/JSONObject;->put",
+    "Lorg/json/JSONObject;->quote",
+    "Lorg/json/JSONObject;->toString"
+  ],
+  "native_libraries": [],
+  "extensions": {
+    ".xml": 4,
+    ".png": 4,
+    ".arsc": 1,
+    ".html": 1,
+    ".mp3": 29,
+    ".jpg": 24,
+    ".json": 1,
+    ".txt": 2,
+    ".dex": 1,
+    ".SF": 1,
+    ".RSA": 1,
+    ".MF": 1
+  },
+  "controls": [
+    {
+      "tag": "i",
+      "id": "clock",
+      "line": 813,
+      "type": null
+    },
+    {
+      "tag": "i",
+      "id": "days",
+      "line": 813,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "callBtn",
+      "line": 815,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "eyeBtn",
+      "line": 818,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "stopBtn",
+      "line": 821,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "bgmBtn",
+      "line": 824,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "cgBtn",
+      "line": 827,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "sound",
+      "line": 830,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "gear",
+      "line": 831,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "exp",
+      "line": 834,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "imp",
+      "line": 835,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "clear",
+      "line": 836,
+      "type": null
+    },
+    {
+      "tag": "img",
+      "id": "face",
+      "line": 838,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "importer",
+      "line": 841,
+      "type": "file"
+    },
+    {
+      "tag": "div",
+      "id": "toast",
+      "line": 842,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "sheet",
+      "line": 844,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "tabExtra",
+      "line": 847,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "tabFull",
+      "line": 848,
+      "type": null
+    },
+    {
+      "tag": "p",
+      "id": "pHint",
+      "line": 850,
+      "type": null
+    },
+    {
+      "tag": "textarea",
+      "id": "pText",
+      "line": 851,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "setOpen",
+      "line": 853,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "exp2",
+      "line": 854,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "imp2",
+      "line": 855,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "clear2",
+      "line": 856,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "pSave",
+      "line": 859,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "pReset",
+      "line": 860,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "pClose",
+      "line": 861,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "chat",
+      "line": 864,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "sheet2",
+      "line": 865,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "keyInput",
+      "line": 867,
+      "type": "password"
+    },
+    {
+      "tag": "button",
+      "id": "keySave",
+      "line": 868,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "ttsChk",
+      "line": 869,
+      "type": "checkbox"
+    },
+    {
+      "tag": "select",
+      "id": "ttsProv",
+      "line": 871,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "boxEleven",
+      "line": 877,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "xiKey",
+      "line": 878,
+      "type": "password"
+    },
+    {
+      "tag": "input",
+      "id": "vId",
+      "line": 879,
+      "type": "text"
+    },
+    {
+      "tag": "div",
+      "id": "boxMini",
+      "line": 881,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "mmKey",
+      "line": 882,
+      "type": "password"
+    },
+    {
+      "tag": "input",
+      "id": "mmModel",
+      "line": 883,
+      "type": "text"
+    },
+    {
+      "tag": "input",
+      "id": "mmVoice",
+      "line": 884,
+      "type": "text"
+    },
+    {
+      "tag": "div",
+      "id": "boxOpenai",
+      "line": 886,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "oaBase",
+      "line": 887,
+      "type": "text"
+    },
+    {
+      "tag": "input",
+      "id": "oaKey",
+      "line": 888,
+      "type": "password"
+    },
+    {
+      "tag": "input",
+      "id": "oaModel",
+      "line": 889,
+      "type": "text"
+    },
+    {
+      "tag": "input",
+      "id": "oaVoice",
+      "line": 890,
+      "type": "text"
+    },
+    {
+      "tag": "button",
+      "id": "xiSave",
+      "line": 892,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "xiTest",
+      "line": 892,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "vStop",
+      "line": 893,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "personaOpen",
+      "line": 897,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "loreOpen",
+      "line": 898,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "seeChk",
+      "line": 901,
+      "type": "checkbox"
+    },
+    {
+      "tag": "input",
+      "id": "bakChk",
+      "line": 902,
+      "type": "checkbox"
+    },
+    {
+      "tag": "input",
+      "id": "pokeChk",
+      "line": 904,
+      "type": "checkbox"
+    },
+    {
+      "tag": "input",
+      "id": "tokRange",
+      "line": 907,
+      "type": "range"
+    },
+    {
+      "tag": "b",
+      "id": "tokVal",
+      "line": 907,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "stOpen",
+      "line": 912,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "stPick",
+      "line": 913,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "avPick",
+      "line": 918,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "avClear",
+      "line": 919,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "visChk",
+      "line": 923,
+      "type": "checkbox"
+    },
+    {
+      "tag": "input",
+      "id": "vModelIn",
+      "line": 924,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "lockChk",
+      "line": 927,
+      "type": "checkbox"
+    },
+    {
+      "tag": "button",
+      "id": "lockOpen",
+      "line": 929,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "lockFree",
+      "line": 930,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "memOpen",
+      "line": 933,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "sendOpen",
+      "line": 934,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "searchBtn",
+      "line": 935,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "letterBtn",
+      "line": 938,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "letterNew",
+      "line": 939,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "exp3",
+      "line": 942,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "imp3",
+      "line": 943,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "clear3",
+      "line": 944,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "set2Close",
+      "line": 946,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "memSheet",
+      "line": 949,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "memInput",
+      "line": 952,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "memAdd",
+      "line": 953,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "memList",
+      "line": 956,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "memClose",
+      "line": 957,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "sendSheet",
+      "line": 960,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "sendChk",
+      "line": 962,
+      "type": "checkbox"
+    },
+    {
+      "tag": "input",
+      "id": "sendQuota",
+      "line": 963,
+      "type": "number"
+    },
+    {
+      "tag": "input",
+      "id": "sendGap",
+      "line": 964,
+      "type": "number"
+    },
+    {
+      "tag": "input",
+      "id": "sendNote",
+      "line": 965,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "biasChips",
+      "line": 966,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "sendSelf",
+      "line": 973,
+      "type": "checkbox"
+    },
+    {
+      "tag": "button",
+      "id": "sendSave",
+      "line": 975,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "sendClose",
+      "line": 975,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "searchSheet",
+      "line": 978,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "searchInput",
+      "line": 980,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "searchList",
+      "line": 981,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "searchClose",
+      "line": 982,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "letterSheet",
+      "line": 985,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "letterBody",
+      "line": 987,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "letterRefresh",
+      "line": 988,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "letterClose",
+      "line": 988,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "bgmSheet",
+      "line": 991,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "bgmList",
+      "line": 993,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "bgmVol",
+      "line": 994,
+      "type": "range"
+    },
+    {
+      "tag": "button",
+      "id": "bgmStop",
+      "line": 995,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "bgmClose",
+      "line": 995,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "cgSheet",
+      "line": 998,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "cgGrid",
+      "line": 1000,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "cgAdd",
+      "line": 1001,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "cgClose",
+      "line": 1001,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "cgFile",
+      "line": 1002,
+      "type": "file"
+    },
+    {
+      "tag": "div",
+      "id": "cgView",
+      "line": 1005,
+      "type": null
+    },
+    {
+      "tag": "img",
+      "id": "cgImg",
+      "line": 1006,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "cgPrev",
+      "line": 1008,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "cgName",
+      "line": 1009,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "cgNext",
+      "line": 1010,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "cgDel",
+      "line": 1011,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "cgQuit",
+      "line": 1012,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "actMenu",
+      "line": 1016,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "perms",
+      "line": 1024,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "permNoti",
+      "line": 1025,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "permUsage",
+      "line": 1026,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "seeAsk",
+      "line": 1029,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "seeYes",
+      "line": 1031,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "seeNo",
+      "line": 1032,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "mirror",
+      "line": 1034,
+      "type": null
+    },
+    {
+      "tag": "img",
+      "id": "mirrorImg",
+      "line": 1035,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "callView",
+      "line": 1039,
+      "type": null
+    },
+    {
+      "tag": "b",
+      "id": "callTime",
+      "line": 1040,
+      "type": null
+    },
+    {
+      "tag": "img",
+      "id": "callFace",
+      "line": 1041,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "callSub",
+      "line": 1042,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "callInputWrap",
+      "line": 1043,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "callInput",
+      "line": 1044,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "callSend2",
+      "line": 1045,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "callTalk",
+      "line": 1048,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "callType",
+      "line": 1049,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "callEnd",
+      "line": 1050,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "chips",
+      "line": 1054,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "photo",
+      "line": 1066,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "pic",
+      "line": 1069,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "input",
+      "line": 1073,
+      "type": "text"
+    },
+    {
+      "tag": "button",
+      "id": "send",
+      "line": 1075,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "picker",
+      "line": 1079,
+      "type": "file"
+    },
+    {
+      "tag": "input",
+      "id": "stFile",
+      "line": 1080,
+      "type": "file"
+    },
+    {
+      "tag": "input",
+      "id": "avFile",
+      "line": 1081,
+      "type": "file"
+    },
+    {
+      "tag": "div",
+      "id": "stSheet",
+      "line": 1083,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "stTag",
+      "line": 1087,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "stAdd",
+      "line": 1088,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "stGrid",
+      "line": 1090,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "stClose",
+      "line": 1091,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "stPickSheet",
+      "line": 1094,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "stPickGrid",
+      "line": 1096,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "stPickClose",
+      "line": 1097,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "lockSheet",
+      "line": 1100,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "lockTxt",
+      "line": 1103,
+      "type": null
+    },
+    {
+      "tag": "input",
+      "id": "lockMin",
+      "line": 1104,
+      "type": "number"
+    },
+    {
+      "tag": "div",
+      "id": "lockList",
+      "line": 1105,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "lockSave",
+      "line": 1106,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "lockClose",
+      "line": 1106,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "loreSheet",
+      "line": 1109,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "loreForm",
+      "line": 1112,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "loreSave",
+      "line": 1113,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "loreClose",
+      "line": 1113,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "welcome",
+      "line": 1116,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "wSkip",
+      "line": 1117,
+      "type": null
+    },
+    {
+      "tag": "p",
+      "id": "wDesc",
+      "line": 1119,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "wForm",
+      "line": 1122,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "wStart",
+      "line": 1123,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "cmask",
+      "line": 1126,
+      "type": null
+    },
+    {
+      "tag": "p",
+      "id": "cmsg",
+      "line": 1128,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "cno",
+      "line": 1129,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "cyes",
+      "line": 1129,
+      "type": null
+    },
+    {
+      "tag": "div",
+      "id": "editMask",
+      "line": 1133,
+      "type": null
+    },
+    {
+      "tag": "textarea",
+      "id": "editArea",
+      "line": 1136,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "editNo",
+      "line": 1137,
+      "type": null
+    },
+    {
+      "tag": "button",
+      "id": "editYes",
+      "line": 1137,
+      "type": null
+    }
+  ],
+  "functions": [
+    {
+      "name": "srcOf",
+      "line": 1176
+    },
+    {
+      "name": "load",
+      "line": 1178
+    },
+    {
+      "name": "save",
+      "line": 1212
+    },
+    {
+      "name": "setMood",
+      "line": 1221
+    },
+    {
+      "name": "hhmm",
+      "line": 1243
+    },
+    {
+      "name": "bubble",
+      "line": 1248
+    },
+    {
+      "name": "separator",
+      "line": 1297
+    },
+    {
+      "name": "renderAll",
+      "line": 1304
+    },
+    {
+      "name": "showTyping",
+      "line": 1315
+    },
+    {
+      "name": "hideTyping",
+      "line": 1322
+    },
+    {
+      "name": "splitMood",
+      "line": 1324
+    },
+    {
+      "name": "parseReply",
+      "line": 1334
+    },
+    {
+      "name": "altMood",
+      "line": 1378
+    },
+    {
+      "name": "guessMood",
+      "line": 1386
+    },
+    {
+      "name": "push",
+      "line": 1399
+    },
+    {
+      "name": "syncNative",
+      "line": 1416
+    },
+    {
+      "name": "pullPending",
+      "line": 1428
+    },
+    {
+      "name": "recallFor",
+      "line": 1469
+    },
+    {
+      "name": "batteryText",
+      "line": 1488
+    },
+    {
+      "name": "dateLine",
+      "line": 1496
+    },
+    {
+      "name": "seeOn",
+      "line": 1509
+    },
+    {
+      "name": "paintSee",
+      "line": 1511
+    },
+    {
+      "name": "startSee",
+      "line": 1516
+    },
+    {
+      "name": "stopSee",
+      "line": 1530
+    },
+    {
+      "name": "askSee",
+      "line": 1540
+    },
+    {
+      "name": "personaText",
+      "line": 1554
+    },
+    {
+      "name": "pCurrent",
+      "line": 1580
+    },
+    {
+      "name": "pStash",
+      "line": 1584
+    },
+    {
+      "name": "pRender",
+      "line": 1588
+    },
+    {
+      "name": "pOpen",
+      "line": 1597
+    },
+    {
+      "name": "apiKey",
+      "line": 1620
+    },
+    {
+      "name": "memoBlock",
+      "line": 1624
+    },
+    {
+      "name": "tokMax",
+      "line": 1635
+    },
+    {
+      "name": "tokTemp",
+      "line": 1636
+    },
+    {
+      "name": "styleBlock",
+      "line": 1638
+    },
+    {
+      "name": "stBlock",
+      "line": 1648
+    },
+    {
+      "name": "lockBlock",
+      "line": 1655
+    },
+    {
+      "name": "screenText",
+      "line": 1661
+    },
+    {
+      "name": "seeShot",
+      "line": 1676
+    },
+    {
+      "name": "apiRaw",
+      "line": 1683
+    },
+    {
+      "name": "callAPI",
+      "line": 1695
+    },
+    {
+      "name": "takeTags",
+      "line": 1774
+    },
+    {
+      "name": "runAct",
+      "line": 1788
+    },
+    {
+      "name": "doSend",
+      "line": 1796
+    },
+    {
+      "name": "send",
+      "line": 1849
+    },
+    {
+      "name": "periodName",
+      "line": 1857
+    },
+    {
+      "name": "pickGreeting",
+      "line": 1880
+    },
+    {
+      "name": "maybeGreet",
+      "line": 1887
+    },
+    {
+      "name": "compressImage",
+      "line": 1933
+    },
+    {
+      "name": "sendImage",
+      "line": 1960
+    },
+    {
+      "name": "toast",
+      "line": 1999
+    },
+    {
+      "name": "stampName",
+      "line": 2006
+    },
+    {
+      "name": "exportLog",
+      "line": 2012
+    },
+    {
+      "name": "keyOf",
+      "line": 2035
+    },
+    {
+      "name": "importPack",
+      "line": 2037
+    },
+    {
+      "name": "soundIcon",
+      "line": 2088
+    },
+    {
+      "name": "ttsReady",
+      "line": 2103
+    },
+    {
+      "name": "provName",
+      "line": 2110
+    },
+    {
+      "name": "setStopUI",
+      "line": 2117
+    },
+    {
+      "name": "sysSpeak",
+      "line": 2121
+    },
+    {
+      "name": "hardStop",
+      "line": 2132
+    },
+    {
+      "name": "elSpeakOnce",
+      "line": 2142
+    },
+    {
+      "name": "voiceLoop",
+      "line": 2170
+    },
+    {
+      "name": "mmSpeakOnce",
+      "line": 2194
+    },
+    {
+      "name": "oaSpeakOnce",
+      "line": 2224
+    },
+    {
+      "name": "blobToUrl",
+      "line": 2244
+    },
+    {
+      "name": "speakOnce",
+      "line": 2255
+    },
+    {
+      "name": "speak",
+      "line": 2262
+    },
+    {
+      "name": "renderBgm",
+      "line": 2326
+    },
+    {
+      "name": "bgmSrc",
+      "line": 2353
+    },
+    {
+      "name": "playBgm",
+      "line": 2355
+    },
+    {
+      "name": "pauseBgm",
+      "line": 2367
+    },
+    {
+      "name": "cgSrc",
+      "line": 2422
+    },
+    {
+      "name": "cgAll",
+      "line": 2424
+    },
+    {
+      "name": "renderCg",
+      "line": 2431
+    },
+    {
+      "name": "showCg",
+      "line": 2448
+    },
+    {
+      "name": "openCg",
+      "line": 2458
+    },
+    {
+      "name": "shrinkCg",
+      "line": 2470
+    },
+    {
+      "name": "cgSwipe",
+      "line": 2521
+    },
+    {
+      "name": "pokePart",
+      "line": 2543
+    },
+    {
+      "name": "pokeAt",
+      "line": 2551
+    },
+    {
+      "name": "csub",
+      "line": 2589
+    },
+    {
+      "name": "openCall",
+      "line": 2596
+    },
+    {
+      "name": "closeCall",
+      "line": 2612
+    },
+    {
+      "name": "callSay",
+      "line": 2620
+    },
+    {
+      "name": "callTypeSend",
+      "line": 2704
+    },
+    {
+      "name": "go",
+      "line": 2708
+    },
+    {
+      "name": "callHold",
+      "line": 2717
+    },
+    {
+      "name": "wdClear",
+      "line": 2720
+    },
+    {
+      "name": "up",
+      "line": 2721
+    },
+    {
+      "name": "openSet2",
+      "line": 2748
+    },
+    {
+      "name": "closeSet",
+      "line": 2774
+    },
+    {
+      "name": "syncTok",
+      "line": 2818
+    },
+    {
+      "name": "pushLockCfg",
+      "line": 2838
+    },
+    {
+      "name": "shrinkTo",
+      "line": 2848
+    },
+    {
+      "name": "renderStickers",
+      "line": 2871
+    },
+    {
+      "name": "openStPick",
+      "line": 2929
+    },
+    {
+      "name": "fillSend",
+      "line": 3030
+    },
+    {
+      "name": "saveSend",
+      "line": 3053
+    },
+    {
+      "name": "renderMem",
+      "line": 3086
+    },
+    {
+      "name": "addMem",
+      "line": 3123
+    },
+    {
+      "name": "histClean",
+      "line": 3164
+    },
+    {
+      "name": "backupPack",
+      "line": 3169
+    },
+    {
+      "name": "ymd",
+      "line": 3176
+    },
+    {
+      "name": "backupNow",
+      "line": 3181
+    },
+    {
+      "name": "todayKey",
+      "line": 3193
+    },
+    {
+      "name": "dailySummary",
+      "line": 3198
+    },
+    {
+      "name": "showLetter",
+      "line": 3227
+    },
+    {
+      "name": "makeLetter",
+      "line": 3231
+    },
+    {
+      "name": "renderSearch",
+      "line": 3265
+    },
+    {
+      "name": "closeAct",
+      "line": 3304
+    },
+    {
+      "name": "endPress",
+      "line": 3333
+    },
+    {
+      "name": "regenerate",
+      "line": 3380
+    },
+    {
+      "name": "dayNo",
+      "line": 3391
+    },
+    {
+      "name": "anniversaryCheck",
+      "line": 3398
+    },
+    {
+      "name": "nativeInfo",
+      "line": 3409
+    },
+    {
+      "name": "nativeBlock",
+      "line": 3414
+    },
+    {
+      "name": "refreshPerms",
+      "line": 3432
+    },
+    {
+      "name": "confirmBox",
+      "line": 3477
+    },
+    {
+      "name": "closeConfirm",
+      "line": 3483
+    },
+    {
+      "name": "openEdit",
+      "line": 3496
+    },
+    {
+      "name": "closeEdit",
+      "line": 3503
+    },
+    {
+      "name": "lprofFill",
+      "line": 3532
+    },
+    {
+      "name": "lprofRead",
+      "line": 3549
+    },
+    {
+      "name": "lprofBlock",
+      "line": 3558
+    },
+    {
+      "name": "loreBlock",
+      "line": 3592
+    },
+    {
+      "name": "maybeWelcome",
+      "line": 3606
+    },
+    {
+      "name": "closeWelcome",
+      "line": 3612
+    },
+    {
+      "name": "getV",
+      "line": 3655
+    },
+    {
+      "name": "paintProv",
+      "line": 3656
+    },
+    {
+      "name": "fillProvUI",
+      "line": 3663
+    },
+    {
+      "name": "saveProvUI",
+      "line": 3671
+    },
+    {
+      "name": "coreInfo",
+      "line": 3713
+    },
+    {
+      "name": "webMode",
+      "line": 3726
+    },
+    {
+      "name": "hide",
+      "line": 3728
+    }
+  ],
+  "network": [
+    {
+      "line": 887,
+      "code": "<input id=\"oaBase\" class=\"setinput\" type=\"text\" placeholder=\"接口地址，比如 https://api.openai.com/v1\" autocomplete=\"off\">"
+    },
+    {
+      "line": 1686,
+      "code": "const res = await fetch((EMBED.base_url || \"\").replace(/\\/$/, \"\") + \"/chat/completions\", {"
+    },
+    {
+      "line": 1688,
+      "code": "headers: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + key },"
+    },
+    {
+      "line": 1689,
+      "code": "body: JSON.stringify({ model: EMBED.model, temperature: temp === undefined ? tokTemp() : temp, max_tokens: max === undefined ? tokMax() : max, messages: messages })"
+    },
+    {
+      "line": 1750,
+      "code": "const res = await fetch(EMBED.base_url.replace(/\\/$/, \"\") + \"/chat/completions\", {"
+    },
+    {
+      "line": 1752,
+      "code": "headers: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + key },"
+    },
+    {
+      "line": 1753,
+      "code": "body: JSON.stringify(body)"
+    },
+    {
+      "line": 1758,
+      "code": "const res = await fetch(\"api/chat\", {"
+    },
+    {
+      "line": 1761,
+      "code": "body: JSON.stringify({"
+    },
+    {
+      "line": 2147,
+      "code": "const url = \"https://api.elevenlabs.io/v1/text-to-speech/\" + encodeURIComponent(vid) + \"?output_format=mp3_44100_128\";"
+    },
+    {
+      "line": 2148,
+      "code": "const res = await fetch(url, {"
+    },
+    {
+      "line": 2151,
+      "code": "body: JSON.stringify({"
+    },
+    {
+      "line": 2200,
+      "code": "const res = await fetch(\"https://api.minimax.cn/v1/t2a_v2\", {"
+    },
+    {
+      "line": 2202,
+      "code": "headers: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + key },"
+    },
+    {
+      "line": 2203,
+      "code": "body: JSON.stringify({"
+    },
+    {
+      "line": 2232,
+      "code": "const res = await fetch(base + \"/audio/speech\", {"
+    },
+    {
+      "line": 2234,
+      "code": "headers: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + key },"
+    },
+    {
+      "line": 2235,
+      "code": "body: JSON.stringify({ model: model, input: text, voice: voice, response_format: \"mp3\" }),"
+    }
+  ],
+  "storage_keys": [
+    "eb_phone_history_v1",
+    "eb_phone_mood_v1",
+    "eb_phone_v2"
+  ],
+  "database_files": [],
+  "font_files": [],
+  "android_execution": "NOT EXECUTED: no attached device",
+  "backend_execution": "NOT EXECUTED: provider credentials not supplied"
+}

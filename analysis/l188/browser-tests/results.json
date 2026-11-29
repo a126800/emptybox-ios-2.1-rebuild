@@ -1,0 +1,218 @@
+{
+  "executedAt": "2026-11-29T22:56:01.765Z",
+  "cases": [
+    {
+      "name": "original-webkit:apk-webpage-boots",
+      "status": "PASS",
+      "detail": "Original APK HTML in desktop WebKit, NOT Android native execution"
+    },
+    {
+      "name": "original-webkit:search-behavior-confirmed",
+      "status": "PASS"
+    },
+    {
+      "name": "original-webkit:persona-editor-confirmed",
+      "status": "PASS"
+    },
+    {
+      "name": "original-webkit:cg-and-music-catalog-confirmed",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:incremental-boot-preserves-existing-state",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:search-hit-jumps-to-original-message",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:search-empty-state",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:long-press-opens-real-message-menu",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:edit-rebases-without-resurrecting-or-losing-concurrent-messages",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:delete-explicit-confirmation-preserves-other-messages",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:regenerate-http-error-keeps-original-response",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:regenerate-success-replaces-only-selected-response",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:persona-profile-lore-and-exact-token-formula-reach-network",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:letters-empty-network-save-and-reload",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:letter-without-key-keeps-saved-letter-and-shows-error",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:sticker-upload-ai-tag-and-user-send",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:resource-catalog-all-53-hashes-available",
+      "status": "PASS",
+      "detail": {
+        "files": 53,
+        "reused": 13
+      }
+    },
+    {
+      "name": "webkit:cg-gallery-renders-and-custom-import-preserves-old-cg",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:all-29-l-tracks-present-and-real-audio-decodes",
+      "status": "PASS",
+      "detail": {
+        "duration": 222.3803333
+      }
+    },
+    {
+      "name": "webkit:system-tts-and-asr-use-existing-native-bridge",
+      "status": "PASS",
+      "detail": "Native permission and audio outputs are fixtures, not real device"
+    },
+    {
+      "name": "webkit:backup-removes-credentials-without-removing-lore-keywords",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:backup-share-and-daily-private-file-bridge",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:android-backup-merges-chat-and-memory-without-overwriting-root",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:malformed-backup-rejected-atomically",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:existing-three-character-navigation-and-shared-state-survive",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:no-uncaught-errors",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:incremental-boot-preserves-existing-state",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:search-hit-jumps-to-original-message",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:search-empty-state",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:long-press-opens-real-message-menu",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:edit-rebases-without-resurrecting-or-losing-concurrent-messages",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:delete-explicit-confirmation-preserves-other-messages",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:regenerate-http-error-keeps-original-response",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:regenerate-success-replaces-only-selected-response",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:persona-profile-lore-and-exact-token-formula-reach-network",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:letters-empty-network-save-and-reload",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:letter-without-key-keeps-saved-letter-and-shows-error",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:sticker-upload-ai-tag-and-user-send",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:resource-catalog-all-53-hashes-available",
+      "status": "PASS",
+      "detail": {
+        "files": 53,
+        "reused": 13
+      }
+    },
+    {
+      "name": "chromium:cg-gallery-renders-and-custom-import-preserves-old-cg",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:all-29-l-tracks-present-and-real-audio-decodes",
+      "status": "PASS",
+      "detail": {
+        "duration": 222.315805
+      }
+    },
+    {
+      "name": "chromium:system-tts-and-asr-use-existing-native-bridge",
+      "status": "PASS",
+      "detail": "Native permission and audio outputs are fixtures, not real device"
+    },
+    {
+      "name": "chromium:backup-removes-credentials-without-removing-lore-keywords",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:backup-share-and-daily-private-file-bridge",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:android-backup-merges-chat-and-memory-without-overwriting-root",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:malformed-backup-rejected-atomically",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:existing-three-character-navigation-and-shared-state-survive",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:no-uncaught-errors",
+      "status": "PASS"
+    }
+  ],
+  "nativeResponses": "EXPLICIT FIXTURES",
+  "androidNative": "NOT EXECUTED",
+  "iphoneIOS16_6": "NOT EXECUTED",
+  "realProvider": "NOT EXECUTED"
+}

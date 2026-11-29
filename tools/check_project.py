@@ -27,7 +27,12 @@ def main():
     assert 'await window.NativeHttp.post' in (web/'js/ai.js').read_text(encoding='utf-8')
     assert len([p for p in web.rglob('*.webp') if 'Companion' not in p.relative_to(web).parts])==320
     assert len(list((web/'Companion').rglob('*.webp')))==209
-    assert len(list((web/'Companion').rglob('*.mp3')))==30
+    assert len(list((web/'Companion/bgm').glob('*.mp3')))==30
+    l188=json.loads((web/'Companion/L188/catalog.json').read_text(encoding='utf-8'))
+    for item in l188:
+        p=web/'Companion'/item['ios_path']
+        assert p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==item['sha256'],str(p)
+    assert len(l188)==53
     assert (root/'EmptyBox/Resources/companion-adapter.js').exists()
     assert not re.search('阿白了个白白白|Lily19960831|douyin|btn-guard|guard-status',index)
     bridge=(root/'EmptyBox/Resources/ios-bridge.js').read_text(encoding='utf-8')

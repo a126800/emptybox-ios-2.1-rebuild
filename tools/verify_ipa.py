@@ -27,6 +27,13 @@ def verify(path):
         images=sum(n.endswith('.webp') for n in z.namelist()); assert images==529
         assert sum(n.endswith('.webp') and '/Companion/' not in n for n in z.namelist())==320
         assert 'Payload/EmptyBox.app/companion-adapter.js' in z.namelist()
+        assert 'Payload/EmptyBox.app/Web/Companion/l188-features.js' in z.namelist()
+        catalog=json.loads(z.read('Payload/EmptyBox.app/Web/Companion/L188/catalog.json'))
+        for item in catalog:
+            data=z.read('Payload/EmptyBox.app/Web/Companion/'+item['ios_path'])
+            assert hashlib.sha256(data).hexdigest()==item['sha256'],item['ios_path']
+        assert len(catalog)==53
+        assert info.get('NSSpeechRecognitionUsageDescription')
     return {'ipa':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'architecture':'arm64','platform':'iOS device','minimum_ios':minimum,'bundle_id':info['CFBundleIdentifier'],'webp_images':images,'signature_load_command':signature,'trollstore_device_install':'NOT TESTED','iphone11_ios16_6_runtime':'NOT TESTED'}
 
 if __name__=='__main__':

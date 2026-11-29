@@ -1,0 +1,373 @@
+[
+  {
+    "path": "assets/bgm/beautiful.mp3",
+    "bytes": 2668608,
+    "sha256": "9ef61c980ba079c713ba2d4a45627de24a9546b9448b2e72065b22616079e4b9",
+    "ios_path": "L188/beautiful.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/bjy06.mp3",
+    "bytes": 1345478,
+    "sha256": "f92a87e0bebf829c74ef3f31a48e5c0ef2c5e4c0032ca23d9460faaf126b9a9c",
+    "ios_path": "bgm/12_bjy06.mp3",
+    "reused": true
+  },
+  {
+    "path": "assets/bgm/club.mp3",
+    "bytes": 2741020,
+    "sha256": "22c0b0c907ad118d087f646043c5065fffd9fecf70d98ce65857a109f0d1d45b",
+    "ios_path": "bgm/10_club.mp3",
+    "reused": true
+  },
+  {
+    "path": "assets/bgm/daily.mp3",
+    "bytes": 1809702,
+    "sha256": "707b801534e40cf85c2f4b4691f36d47a25f0bea2673a76985eadb0042f9ae62",
+    "ios_path": "bgm/13_daily.mp3",
+    "reused": true
+  },
+  {
+    "path": "assets/bgm/elf.mp3",
+    "bytes": 1754895,
+    "sha256": "2a11d6f50ac80ff748c8b12bfba46f9f1cf69118094d75a3c61055f65a244a33",
+    "ios_path": "L188/elf.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/emptybox.mp3",
+    "bytes": 989089,
+    "sha256": "c913daa6310ed818f69291c95be81ca0b45829c1a718c0b2823b0c5958862a46",
+    "ios_path": "bgm/14_emptybox.mp3",
+    "reused": true
+  },
+  {
+    "path": "assets/bgm/fantasy.mp3",
+    "bytes": 2680884,
+    "sha256": "1380ae18146009b94cfb35f60a7cfd865ec301f913b7f669853473eac000e9d6",
+    "ios_path": "L188/fantasy.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/forever.mp3",
+    "bytes": 904105,
+    "sha256": "9daf5b7432180ee654554ea422e5d3468e40b3d38d5833fab278e72afb141ba2",
+    "ios_path": "bgm/15_forever.mp3",
+    "reused": true
+  },
+  {
+    "path": "assets/bgm/handsome.mp3",
+    "bytes": 1703563,
+    "sha256": "794ae343f405670641179b9e7a91236ed172fcc42d8dad17ffa66c93d59e3fb5",
+    "ios_path": "bgm/16_handsome.mp3",
+    "reused": true
+  },
+  {
+    "path": "assets/bgm/infer.mp3",
+    "bytes": 1654272,
+    "sha256": "c27e56cf501035048642aa353bb78ff8feaa12adaf7dee688be0933327a1e9bf",
+    "ios_path": "L188/infer.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/islove.mp3",
+    "bytes": 2354199,
+    "sha256": "406ad5b7694fa1b6198e1e8efecc725f42ab1fce4fa0d8a3feb8b4e1572eacdf",
+    "ios_path": "bgm/17_islove.mp3",
+    "reused": true
+  },
+  {
+    "path": "assets/bgm/kb.mp3",
+    "bytes": 1204225,
+    "sha256": "81d58c35a3a7cba6665a655459181cb0a37680374fb86f6b3fbeac1fb8914b09",
+    "ios_path": "bgm/18_kb.mp3",
+    "reused": true
+  },
+  {
+    "path": "assets/bgm/lclove.mp3",
+    "bytes": 1688753,
+    "sha256": "e114f7d9bc0de9d9135e02e426853c32062c117311a8ba57a4815cc17b2a1705",
+    "ios_path": "L188/lclove.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/lclove1.mp3",
+    "bytes": 2314388,
+    "sha256": "484555575c0f8b3898f1fb381f1d58ca9a0a5880fea2014013bae0ccf464c889",
+    "ios_path": "bgm/20_lclove1.mp3",
+    "reused": true
+  },
+  {
+    "path": "assets/bgm/load.mp3",
+    "bytes": 2204613,
+    "sha256": "55e63898e85e709d5bf7822b4cf5587e170cb0556b11c19f49ef35c7d2241837",
+    "ios_path": "bgm/21_load.mp3",
+    "reused": true
+  },
+  {
+    "path": "assets/bgm/loadsad.mp3",
+    "bytes": 1719473,
+    "sha256": "3eb6d4b493545ddec0d565bc32652db24a274599ad9a2b58e9c108c34197bb2c",
+    "ios_path": "L188/loadsad.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/memory.mp3",
+    "bytes": 2197174,
+    "sha256": "3ca980fea8cf5bc489946ecf738a2fc446941af64018b46dc5bf7c69b43a31e8",
+    "ios_path": "bgm/22_memory.mp3",
+    "reused": true
+  },
+  {
+    "path": "assets/bgm/nogood.mp3",
+    "bytes": 1781553,
+    "sha256": "42da8c9dca786222c3c08d90a62d36d60e6257207fd3cb03a1d1cb37b3f6e5a9",
+    "ios_path": "L188/nogood.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/nogood1.mp3",
+    "bytes": 1781956,
+    "sha256": "0c395d6608bf5ed04a71a6388dfd05cfcf590408e6c88efd767a804337cf9d2b",
+    "ios_path": "bgm/24_nogood1.mp3",
+    "reused": true
+  },
+  {
+    "path": "assets/bgm/question.mp3",
+    "bytes": 1786242,
+    "sha256": "24a539a9011ddb3a4318e47a102e3c177e4133f183bb6222d6396b84d6de3889",
+    "ios_path": "L188/question.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/romantic.mp3",
+    "bytes": 2317063,
+    "sha256": "419886d3eff79c43ad3c5f2e8a6500d71d405c5d053b0af8905b1adb7e6e959b",
+    "ios_path": "L188/romantic.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/sad.mp3",
+    "bytes": 1422304,
+    "sha256": "3817a39652ace19e04e122dfaae31b1560a12b40f0e20b7229ff42cf335a409b",
+    "ios_path": "L188/sad.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/schoolday.mp3",
+    "bytes": 2259267,
+    "sha256": "bc2a11fb8770280e5a21dd366bc6fe0c33c224679ebb0d77120c6e9e05e07d91",
+    "ios_path": "L188/schoolday.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/theend.mp3",
+    "bytes": 752997,
+    "sha256": "f10086264360cd32da8bb347fd8a39b0a92cf8d6af20a3c4748d2559cf564862",
+    "ios_path": "L188/theend.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/uneasy.mp3",
+    "bytes": 2651390,
+    "sha256": "b4680da5db75c5fd4b7396a4478d639d0e187be14f755b4743d5fcda267f1ba5",
+    "ios_path": "L188/uneasy.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/warm.mp3",
+    "bytes": 1746745,
+    "sha256": "4bd67b77223f08b8817f595e5d3060b85d907f7afc81d640d98ba0cf0e5f27cb",
+    "ios_path": "L188/warm.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/zjlove.mp3",
+    "bytes": 2149190,
+    "sha256": "3c18462682ff9c0e8c882b84e87340368bdc73faa4e5d3df696f9579219d39dc",
+    "ios_path": "bgm/28_zjlove.mp3",
+    "reused": true
+  },
+  {
+    "path": "assets/bgm/zjm.mp3",
+    "bytes": 2634127,
+    "sha256": "4417876e2bef410dc7d1b1ad3812b7b054ad9ab37ecd2aaa9c0d6a78f5e27bab",
+    "ios_path": "L188/zjm.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/bgm/zjm2.mp3",
+    "bytes": 2634127,
+    "sha256": "a2c9733ac74bfb617b0d118cdbbb0df368eeaa92668dad174cc49fcbe40eaf95",
+    "ios_path": "L188/zjm2.mp3",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cg_bb.jpg",
+    "bytes": 75965,
+    "sha256": "fb3f64d9a91a0228d295d95490de31fa121fcd896ddadc754ebfe9f45d7d68d2",
+    "ios_path": "L188/cg_bb.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cg_bb2.jpg",
+    "bytes": 75937,
+    "sha256": "9bff45ad7be02d188b643a41d7f1659d4104b1b75193d619b794f16e5176dab9",
+    "ios_path": "L188/cg_bb2.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cg_hand.jpg",
+    "bytes": 32745,
+    "sha256": "32fcff705623f13d172745d958556792a960b7791b5c421ceaa3e97031dd678c",
+    "ios_path": "L188/cg_hand.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cg_load_1.jpg",
+    "bytes": 130524,
+    "sha256": "fe1685a3b9e3c9ad7e2ed533ce544a7e0274230e8489232ee5facf699fbb583f",
+    "ios_path": "L188/cg_load_1.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cg_load_2.jpg",
+    "bytes": 131046,
+    "sha256": "bd45e094d2fe76e739d540b65273e2ab573c81529a8465019a462a53b2050005",
+    "ios_path": "L188/cg_load_2.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cg_load_3.jpg",
+    "bytes": 129148,
+    "sha256": "958deeea384f3ba914c8afae90a3415ab8f233d572ade6e31176050568926191",
+    "ios_path": "L188/cg_load_3.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cg_load_4.jpg",
+    "bytes": 129274,
+    "sha256": "8ebff9452b51b15103d36522d06c8f527981f44b846cbcaf710ddffd3267ef53",
+    "ios_path": "L188/cg_load_4.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cg_load_b.jpg",
+    "bytes": 101174,
+    "sha256": "530170113a4aa1489f1ccf2b00e434ba7c0bcc24ad4fa4718f0331c66ea498a5",
+    "ios_path": "L188/cg_load_b.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cg_load_bl.jpg",
+    "bytes": 58041,
+    "sha256": "778b895416ac31b0140d36dff3d8f7ed77f8d071918c95732e43e82595075426",
+    "ios_path": "L188/cg_load_bl.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cg_m.jpg",
+    "bytes": 67183,
+    "sha256": "6876655a0b51f26e14a97a23f8512df8e00776b8712eed72c0d187c040046b5b",
+    "ios_path": "L188/cg_m.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cg_m2.jpg",
+    "bytes": 67168,
+    "sha256": "ff0698e055ededcef526dffa297cc9d88c978f748720acb32c4246eb06c76148",
+    "ios_path": "L188/cg_m2.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cg_nb.jpg",
+    "bytes": 39146,
+    "sha256": "708df1fdb5e3ed0c262e24e039a985256e949a8406e63d4a6e65352ab0077dfa",
+    "ios_path": "L188/cg_nb.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cg_nb2.jpg",
+    "bytes": 39207,
+    "sha256": "acb4ae021884d1fd9c8bfec3522defa841bd59d2dd40e6c34bd3311003843d04",
+    "ios_path": "L188/cg_nb2.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cgload_sj.jpg",
+    "bytes": 74914,
+    "sha256": "5b960f063b89e073f78686c255a092523a6a83ab0d8e60ab112a581d8a2101ef",
+    "ios_path": "L188/cgload_sj.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/cgload_sj1.jpg",
+    "bytes": 73562,
+    "sha256": "d1cb37c815d1eaf9a90632e4e144d17f7e9a537d396a2923a53eb8808850e8c4",
+    "ios_path": "L188/cgload_sj1.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/load_cg1.jpg",
+    "bytes": 75782,
+    "sha256": "406c123097757e3703d622edfd13b3d2c8012906c25d59f8519bb35201688701",
+    "ios_path": "L188/load_cg1.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/load_cg1_.jpg",
+    "bytes": 53046,
+    "sha256": "5ca0c62b37b738d0da3eff6dc64eaffedaeb28cedb6ba0e81d46331ab117ba0b",
+    "ios_path": "L188/load_cg1_.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/load_cg2.jpg",
+    "bytes": 102390,
+    "sha256": "d7e007c7326a6279c7f7038974cb6ec34c7cc344fd3237818358fe25705660fd",
+    "ios_path": "L188/load_cg2.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/load_cg2_.jpg",
+    "bytes": 102506,
+    "sha256": "d44fa9b4299131e191ba6de2ddad93a1f4c8a5ac6949b4ee36f2ef8a234a49ee",
+    "ios_path": "L188/load_cg2_.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/load_cg3.jpg",
+    "bytes": 82373,
+    "sha256": "d5b09658dfe51ee59523b3be123f6ad903238617a6f06cce859ae74e41f1ee83",
+    "ios_path": "L188/load_cg3.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/load_cg3_.jpg",
+    "bytes": 82400,
+    "sha256": "9488a0601e170a1df0953c6e6748f31425676d786429d2d8cd9723f997a627af",
+    "ios_path": "L188/load_cg3_.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/loadcry.jpg",
+    "bytes": 69114,
+    "sha256": "672b156970f4194b73f8f020ee2474500eb2d227251a72c0436b2f2825a80437",
+    "ios_path": "L188/loadcry.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/loadcry2.jpg",
+    "bytes": 69243,
+    "sha256": "b7f49dbbc5d5fca55f13ed67b2927e16a87c4c6f86399a182eaefb9c1bcb6b09",
+    "ios_path": "L188/loadcry2.jpg",
+    "reused": false
+  },
+  {
+    "path": "assets/cg/loadend.jpg",
+    "bytes": 73562,
+    "sha256": "d1cb37c815d1eaf9a90632e4e144d17f7e9a537d396a2923a53eb8808850e8c4",
+    "ios_path": "L188/loadend.jpg",
+    "reused": false
+  }
+]

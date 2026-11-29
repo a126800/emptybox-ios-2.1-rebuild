@@ -16,6 +16,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private let seedSession=UUID().uuidString
     private var onCompanionClose: (([String:Any]?) -> Void)?
     private let recording = RecordingService()
+    private let recognition = SpeechRecognitionService()
     private lazy var media:MediaPlaybackService={
         let service=MediaPlaybackService()
         service.control={[weak self]action in self?.javascript(function:"window.__iosMediaControl",value:action)}
@@ -198,7 +199,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             }
         case "companion.close":
             guard companionRoute != nil else{reply(id,error:"当前不是扩展页面");return}
-            recording.cancel();media.clear();UIApplication.shared.isIdleTimerDisabled=false
+            recording.cancel();recognition.cancel();media.clear();UIApplication.shared.isIdleTimerDisabled=false
             let state=args["state"] as? [String:Any];reply(id,result:true)
             dismiss(animated:true){self.onCompanionClose?(state)}
         case "notifications.status": NotificationService.authorization{allowed in self.reply(id,result:allowed)}
@@ -212,6 +213,30 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         case "record.start": recording.start{ok,error in self.reply(id,result:ok,error:error)}
         case "record.stop": do{reply(id,result:try recording.stop())}catch{reply(id,error:error.localizedDescription)}
         case "record.cancel": recording.cancel();reply(id,result:true)
+        case "speech.transcribe":
+            guard let data=Data(base64Encoded:args["data"] as? String ?? ""),data.count>44,data.count<5_000_000 else{reply(id,error:"录音为空或超过识别大小限制");return}
+            recognition.transcribe(data){text,error in self.reply(id,result:text,error:error)}
+        case "backup.save", "document.share":
+            guard let text=args["text"] as? String,text.utf8.count<30_000_000 else{reply(id,error:"备份为空或超过30MB");return}
+            let proposed=args["name"] as? String ?? "EmptyBox.json"
+            guard proposed == (proposed as NSString).lastPathComponent,proposed.hasSuffix(".json"),!proposed.contains("..") else{reply(id,error:"备份文件名无效");return}
+            do{
+                let backup=action == "backup.save"
+                let base=backup ? FileManager.default.urls(for:.documentDirectory,in:.userDomainMask)[0].appendingPathComponent("Backups",isDirectory:true):FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
+                try FileManager.default.createDirectory(at:base,withIntermediateDirectories:true)
+                let file=base.appendingPathComponent(proposed)
+                try Data(text.utf8).write(to:file,options:[.atomic,.completeFileProtectionUntilFirstUserAuthentication])
+                if backup{reply(id,result:["saved":true,"name":proposed])}
+                else{
+                    let share=UIActivityViewController(activityItems:[file],applicationActivities:nil)
+                    share.popoverPresentationController?.sourceView=view
+                    share.completionWithItemsHandler={_,completed,_,error in
+                        try? FileManager.default.removeItem(at:base)
+                        self.reply(id,result:["shared":completed],error:error?.localizedDescription)
+                    }
+                    present(share,animated:true)
+                }
+            }catch{reply(id,error:error.localizedDescription)}
         case "media.state":do{try media.update(args);reply(id,result:true)}catch{reply(id,error:error.localizedDescription)}
         case "media.import":
             guard let data=Data(base64Encoded:args["data"] as? String ?? ""),data.count<=120_000_000 else{reply(id,error:"音频数据为空或超过120MB");return}

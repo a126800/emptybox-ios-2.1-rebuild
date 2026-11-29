@@ -73,6 +73,16 @@
   };
   window.IOSCompanion={
     request,readCanonical:read,flush:()=>write(read()),
+    updateCanonical(change){const root=read();change(root);write(root);return root;},
+    mutateMessage(character,original,replacement){
+      const root=read(),cid=IDS[character]||character,list=root.chats?.[cid]||[];
+      const signature=m=>JSON.stringify([m.role==='assistant'?'char':m.role,m.ts,m.text,m.speaker||'']);
+      const i=list.findIndex(m=>signature(m)===signature(original));
+      if(i<0)throw new Error('消息已变化，请刷新后重试');
+      if(replacement===null)list.splice(i,1);
+      else list[i]={...replacement,role:replacement.role==='assistant'?'char':replacement.role};
+      write(root);return get('eb_chats_v1')[character];
+    },
     clearChat(character){const root=read();root.chats ||= {};root.chats[IDS[character]||character]=[];write(root);},
     async close(){await request('companion.close',{state:read()});},
     async recordStart(){return request('record.start');},

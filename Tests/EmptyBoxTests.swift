@@ -4,6 +4,37 @@ import UIKit
 @testable import EmptyBox
 
 final class EmptyBoxTests: XCTestCase {
+    func testL188ResourcesAndSpeechPermissionAreBundled() throws {
+        let root=try XCTUnwrap(Bundle.main.resourceURL?.appendingPathComponent("Web/Companion"))
+        let catalog=try JSONSerialization.jsonObject(with:Data(contentsOf:root.appendingPathComponent("L188/catalog.json"))) as? [[String:Any]]
+        XCTAssertEqual(catalog?.count,53)
+        for item in catalog ?? []{
+            let path=try XCTUnwrap(item["ios_path"] as? String)
+            XCTAssertTrue(FileManager.default.fileExists(atPath:root.appendingPathComponent(path).path))
+        }
+        XCTAssertTrue(FileManager.default.fileExists(atPath:root.appendingPathComponent("l188-features.js").path))
+        XCTAssertNotNil(Bundle.main.object(forInfoDictionaryKey:"NSSpeechRecognitionUsageDescription"))
+    }
+
+    @MainActor func testL188MutationAndBackupInRealWKWebView() throws {
+        let seed:[String:Any]=["settings":["key":"fixture-private","profile":["names":["load":"测试"],"onboarded":true],"companionProfile":["proactive":false,"proactiveCalls":false,"sleepReminder":false]],"chats":["load":[["role":"user","text":"修改前","ts":1000]],"zuo":[["role":"user","text":"保留左见","ts":2000]]],"day":["index":17]]
+        let controller=WebViewController(companionRoute:"chat-load",seed:seed);controller.loadViewIfNeeded()
+        let done=expectation(description:"L188 incremental mutation runs in native WKWebView")
+        DispatchQueue.main.asyncAfter(deadline:.now()+6){
+            let script="""
+            (()=>{const F=CompanionFeatures,original=F.state.chats.load[0];F.state.chats.load=IOSCompanion.mutateMessage('load',original,{...original,text:'修改后'});F.saveChats();F.renderMessages();const root=IOSCompanion.readCanonical();return {tools:!!document.getElementById('l188Tools'),old:root.chats.load.some(m=>m.text==='修改前'),edited:root.chats.load.some(m=>m.text==='修改后'),other:root.chats.zuo[0].text,day:root.day.index,redacted:!JSON.stringify(L188Features.backupPack()).includes('fixture-private'),errors:window.__companionErrors||[]};})()
+            """
+            controller.webView.evaluateJavaScript(script){value,error in
+                XCTAssertNil(error);let r=value as? [String:Any]
+                XCTAssertEqual(r?["tools"] as? Bool,true);XCTAssertEqual(r?["old"] as? Bool,false)
+                XCTAssertEqual(r?["edited"] as? Bool,true);XCTAssertEqual(r?["other"] as? String,"保留左见")
+                XCTAssertEqual(r?["day"] as? Int,17);XCTAssertEqual(r?["redacted"] as? Bool,true)
+                XCTAssertEqual((r?["errors"] as? [String])?.count,0);done.fulfill()
+            }
+        }
+        wait(for:[done],timeout:25)
+    }
+
     func testBundledOriginalAssets() throws {
         let root = try XCTUnwrap(Bundle.main.resourceURL?.appendingPathComponent("Web"))
         XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("index.html").path))

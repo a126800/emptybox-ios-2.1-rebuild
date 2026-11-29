@@ -725,11 +725,12 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     toast("Load 把你带走了。");
   }
 
-  async function askAI(character) {
+  async function askAI(character, historyOverride) {
     const profile = state.profile;
-    if (!profile.apiKey) return window.CompanionLocalReply ? window.CompanionLocalReply(character,(state.chats[character]||[]).at(-1)?.text||"") : "[emotion:normal]……我在听。";
-    const history = state.chats[character] || [];
+    const history = historyOverride || state.chats[character] || [];
+    if (!profile.apiKey) return window.CompanionLocalReply ? window.CompanionLocalReply(character,history.at(-1)?.text||"") : "[emotion:normal]……我在听。";
     let system = systemPrompt(character) + scenePrompt(character) + REACTION_RULES;
+    if(window.L188Features)system=window.L188Features.context(character,system,history);
     if (BETA) {
       system += NARRATION_RULE;
       const mem = state.memory[character] && state.memory[character].text;
@@ -774,10 +775,10 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
         "Authorization": "Bearer " + profile.apiKey,
       },
       body: JSON.stringify({
-        model: hasImage ? "deepseek-flash" : profile.model,
+        model: hasImage ? (window.L188Features?.config(character).visionModel || "deepseek-flash") : profile.model,
         messages,
-        temperature: 0.85,
-        max_tokens: 650,
+        temperature: window.L188Features?.parameters(character).temperature ?? 0.85,
+        max_tokens: window.L188Features?.parameters(character).max_tokens ?? 650,
       }),
     });
     if (!res.ok) {
@@ -1064,6 +1065,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   async function speakReply(character, text) {
+    try{if(await window.L188Features?.speak(character,text))return;}catch(error){toast(error.message);return;}
     if (!state.voiceOn || !state.profile.minimaxKey) return;
     const run = ++state.voiceRun;
     const segs = segmentsOf(text, character)
@@ -2332,7 +2334,11 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     const box = $("messages");
     box.innerHTML = "";
     const history = state.chats[state.current] || [];
-    for (const m of history) box.appendChild(messageEl(m.role, m.text, state.current, m.image, m.speaker));
+    for (const [index,m] of history.entries()) {
+      const row=messageEl(m.role, m.text, state.current, m.image, m.speaker);
+      row.dataset.messageIndex=index;box.appendChild(row);
+    }
+    window.L188Features?.decorateMessages();
     box.scrollTop = box.scrollHeight;
   }
 
@@ -2411,6 +2417,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
       history.push({ role: "assistant", text: reply, ts: Date.now() });
       saveChats();
       await animateAssistant(reply);
+      renderMessages();
       speakReply(character, reply);
       maybeUpdateMemory(character);
       if (/记住|我叫|我的名字|我喜欢|我不喜欢|答应|约定|生日|讨厌/.test(userText)) {
@@ -2599,6 +2606,11 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   async function transcribeVoice(blob) {
+    if(window.L188Features?.config(state.current).systemASR){
+      const bytes=new Uint8Array(await blob.arrayBuffer());let data='';
+      for(let i=0;i<bytes.length;i+=32768)data+=String.fromCharCode(...bytes.subarray(i,i+32768));
+      return IOSCompanion.request('speech.transcribe',{data:btoa(data)});
+    }
     const profile = state.profile;
     if (!profile.apiKey) throw new Error("没有 DeepSeek Key。");
     const fd = new FormData();
@@ -4283,7 +4295,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
 
   window.CompanionFeatures={state,showTab,openChat,openGroup,saveProfile,dateStart,dateSend,publishMoment,groupSend,
     resume:()=>importBackgroundPending(),snapshot:()=>({state,dateState,moments,groupChat}),
-    testConnection,askAI,ttsFetch,transcribeVoice};
+    testConnection,askAI,ttsFetch,transcribeVoice,renderMessages,saveChats,systemPrompt,endpoint,plainDialogue,toast,send,compressImage,stopVoice,playUrl};
   boot();
   setTimeout(async()=>{
     await bootTabs();

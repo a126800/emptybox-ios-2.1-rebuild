@@ -1,6 +1,24 @@
 import XCTest
 
 final class KeyboardUITests: XCTestCase {
+    func testIncrementalToolsOpenAndReturnWithoutReplacingOriginal() throws {
+        let app=XCUIApplication();app.terminate();app.launchArguments=["--ui-test-character","load"];app.launch()
+        let back=app.webViews.buttons["返回"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout:25));back.tap()
+        let entry=app.webViews.buttons["陪伴功能"].firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout:10));entry.tap()
+        let tools=app.webViews.buttons["聊天工具"].firstMatch
+        XCTAssertTrue(tools.waitForExistence(timeout:25))
+        for _ in 0..<3{if tools.isHittable{break};app.swipeUp()}
+        tools.tap()
+        let persona=app.webViews.buttons["人格与档案"].firstMatch
+        XCTAssertTrue(persona.waitForExistence(timeout:5));persona.tap()
+        XCTAssertTrue(app.webViews.buttons["保存"].firstMatch.waitForExistence(timeout:5))
+        screenshot("l188-native-tools-persona")
+        app.webViews.buttons["关闭聊天工具"].firstMatch.tap()
+        app.webViews.buttons["‹ 返回日常"].firstMatch.tap()
+        XCTAssertTrue(entry.waitForExistence(timeout:10));app.terminate()
+    }
     override func setUpWithError() throws { continueAfterFailure = false }
 
     func testLoadKeyboardKeepsCharacterOnScreen() throws { try checkCharacter("load", name: "Load") }
