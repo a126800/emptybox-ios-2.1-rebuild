@@ -12,8 +12,15 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private var didLoadPage = false
     private let companionRoute: String?
     private var seedState: [String:Any]?
+    private let seedSession=UUID().uuidString
     private var onCompanionClose: (([String:Any]?) -> Void)?
     private let recording = RecordingService()
+    private lazy var media:MediaPlaybackService={
+        let service=MediaPlaybackService()
+        service.control={[weak self]action in self?.javascript(function:"window.__iosMediaControl",value:action)}
+        service.progress={[weak self]state in self?.javascript(function:"window.__iosNativeAudio",value:state)}
+        return service
+    }()
     private var landscapeAllowed = false
     private var statusHidden = false
     init(companionRoute: String? = nil, seed: [String:Any]? = nil, onClose: (([String:Any]?) -> Void)? = nil) {
@@ -40,6 +47,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         let config = WKWebViewConfiguration()
         config.websiteDataStore = keyboardTestCharacter == nil ? .default() : .nonPersistent()
         config.mediaTypesRequiringUserActionForPlayback = []
+        config.allowsInlineMediaPlayback = true
         let controller = WKUserContentController()
         controller.add(self, name: "emptybox")
         if keyboardTestCharacter != nil {
@@ -52,7 +60,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         config.userContentController = controller
         if companionRoute != nil {
             if let seed=seedState,let data=try? JSONSerialization.data(withJSONObject:seed),let json=String(data:data,encoding:.utf8){
-                controller.addUserScript(WKUserScript(source:"window.__legacySeed="+json+";",injectionTime:.atDocumentStart,forMainFrameOnly:true))
+                controller.addUserScript(WKUserScript(source:"window.__legacySeed="+json+";window.__legacySeedSession='"+seedSession+"';",injectionTime:.atDocumentStart,forMainFrameOnly:true))
             }
             if let url=Bundle.main.url(forResource:"companion-adapter",withExtension:"js"),let source=try? String(contentsOf:url,encoding:.utf8){
                 controller.addUserScript(WKUserScript(source:source,injectionTime:.atDocumentStart,forMainFrameOnly:false))
@@ -179,7 +187,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             }
         case "companion.close":
             guard companionRoute != nil else{reply(id,error:"当前不是扩展页面");return}
-            recording.cancel();UIApplication.shared.isIdleTimerDisabled=false
+            recording.cancel();media.clear();UIApplication.shared.isIdleTimerDisabled=false
             let state=args["state"] as? [String:Any];reply(id,result:true)
             dismiss(animated:true){self.onCompanionClose?(state)}
         case "notifications.status": NotificationService.authorization{allowed in self.reply(id,result:allowed)}
@@ -193,6 +201,11 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         case "record.start": recording.start{ok,error in self.reply(id,result:ok,error:error)}
         case "record.stop": do{reply(id,result:try recording.stop())}catch{reply(id,error:error.localizedDescription)}
         case "record.cancel": recording.cancel();reply(id,result:true)
+        case "media.state":do{try media.update(args);reply(id,result:true)}catch{reply(id,error:error.localizedDescription)}
+        case "media.import":
+            guard let data=Data(base64Encoded:args["data"] as? String ?? ""),data.count<=120_000_000 else{reply(id,error:"音频数据为空或超过120MB");return}
+            do{reply(id,result:try media.loadMusic(data))}catch{reply(id,error:error.localizedDescription)}
+        case "media.command":do{try media.command(args);reply(id,result:true)}catch{reply(id,error:error.localizedDescription)}
         case "audio.speaker":
             do{try AVAudioSession.sharedInstance().overrideOutputAudioPort((args["enabled"] as? Bool ?? true) ? .speaker : .none);reply(id,result:true)}catch{reply(id,error:error.localizedDescription)}
         case "idle": UIApplication.shared.isIdleTimerDisabled=args["active"] as? Bool ?? false;reply(id,result:true)

@@ -10,7 +10,11 @@
   const CANONICAL = 'emptybox.daily.v3';
   const IDS = {load:'load',zj:'zuo',lc:'lin'};
   const read = () => { try{return JSON.parse(rawGet.call(localStorage,CANONICAL)||'{}');}catch(_){return {};} };
-  if (window.__legacySeed) rawSet.call(localStorage,CANONICAL,JSON.stringify(window.__legacySeed));
+  const session=window.__legacySeedSession||'browser-session';
+  if (window.__legacySeed&&rawGet.call(sessionStorage,'emptybox.seed.session')!==session){
+    rawSet.call(localStorage,CANONICAL,JSON.stringify(window.__legacySeed));
+    rawSet.call(sessionStorage,'emptybox.seed.session',session);
+  }
   function write(data) { rawSet.call(localStorage,CANONICAL,JSON.stringify(data)); }
   function mapped(key) { return key.startsWith('eb_') || key.startsWith('emptybox_sleep'); }
   function get(key) {
@@ -43,7 +47,7 @@
     }else root.companion[key]=value;
     write(root);
   }
-  Storage.prototype.getItem=function(key){if(this===localStorage&&mapped(String(key)))return JSON.stringify(get(String(key)));return rawGet.call(this,key);};
+  Storage.prototype.getItem=function(key){if(this===localStorage&&mapped(String(key))){const value=get(String(key));return value==null?null:JSON.stringify(value);}return rawGet.call(this,key);};
   Storage.prototype.setItem=function(key,value){if(this===localStorage&&mapped(String(key))){set(String(key),JSON.parse(value));return;}return rawSet.call(this,key,value);};
   Storage.prototype.removeItem=function(key){if(this===localStorage&&mapped(String(key))){set(String(key),null);return;}return rawRemove.call(this,key);};
 
@@ -69,6 +73,15 @@
     async recordStop(){const result=await request('record.stop');return new Blob([Uint8Array.from(atob(result.data),c=>c.charCodeAt(0))],{type:'audio/wav'});},
     async recordCancel(){return request('record.cancel');},
     async idle(active){return request('idle',{active:!!active});}
+  };
+  let nativeAudio=null;
+  window.__iosNativeAudio=state=>{
+    const frame=document.getElementById('listenFrame');
+    if(frame?.contentWindow){frame.contentWindow.postMessage({type:'ios-audio-state',state},'*');return;}
+    if(!nativeAudio)return;
+    const wasPaused=nativeAudio.state.paused;Object.assign(nativeAudio.state,state);
+    if(wasPaused!==state.paused)nativeAudio.element.dispatchEvent(new Event(state.paused?'pause':'play'));
+    nativeAudio.element.dispatchEvent(new Event(state.event||'timeupdate'));
   };
   window.CompanionLocalReply=async(character,text)=>{
     const result=await request('local.reply',{character,text});
@@ -99,11 +112,49 @@
   document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))request('keyboard.focus',{focused:true}).catch(()=>{});});
   document.addEventListener('focusout',e=>{if(e.target.matches('input,textarea'))request('keyboard.focus',{focused:false}).catch(()=>{});});
   document.addEventListener('DOMContentLoaded',()=>{
+    const importedAudio=document.getElementById('audio');
+    if(importedAudio&&location.pathname.endsWith('/listen.html')){
+      const state={duration:0,elapsed:0,paused:true,loop:false};nativeAudio={element:importedAudio,state};
+      for(const key of ['duration','paused','ended','readyState'])Object.defineProperty(importedAudio,key,{configurable:true,get:()=>key==='ended'?false:key==='readyState'?(state.duration?4:0):state[key]});
+      Object.defineProperty(importedAudio,'currentTime',{configurable:true,get:()=>state.elapsed,set:value=>request('media.command',{command:'seek',time:Number(value)||0}).catch(()=>{})});
+      Object.defineProperty(importedAudio,'loop',{configurable:true,get:()=>state.loop,set:value=>{state.loop=!!value;request('media.command',{command:'loop',enabled:!!value}).catch(()=>{});}});
+      importedAudio.play=async()=>{await request('media.command',{command:'play'});state.paused=false;importedAudio.dispatchEvent(new Event('play'));};
+      importedAudio.pause=()=>{state.paused=true;request('media.command',{command:'pause'}).catch(()=>{});importedAudio.dispatchEvent(new Event('pause'));};
+      IOSCompanion.loadAudio=async bytes=>{
+        const result=await request('media.import',{data:base64(bytes)});state.duration=result.duration;state.elapsed=0;state.paused=true;
+        importedAudio.dispatchEvent(new Event('loadedmetadata'));return result;
+      };
+    }
     if(window.top===window){
       const close=document.createElement('button');close.id='ios-return-daily';close.className='ios-return-daily';close.textContent='‹ 返回日常';
       close.onclick=()=>IOSCompanion.close().catch(e=>alert(e.message));document.body.prepend(close);
     }
     if(!fullHeight)__iosKeyboard({layoutHeight:window.innerHeight,height:0});
+    let lastMedia=0;
+    document.querySelectorAll('audio').forEach(audio=>{
+      const report=()=>{
+        if(Date.now()-lastMedia<900&&!audio.paused)return;lastMedia=Date.now();
+        const title=document.getElementById('songTitle')?.textContent||document.getElementById('musicNow')?.textContent||'空盒子音乐';
+        request('media.state',{title,character:document.getElementById('whoName')?.textContent||document.getElementById('chatName')?.textContent||'',playing:!audio.paused,elapsed:audio.currentTime||0,duration:Number.isFinite(audio.duration)?audio.duration:0}).catch(()=>{});
+      };
+      for(const event of ['play','pause','timeupdate','loadedmetadata'])audio.addEventListener(event,report);
+    });
+    if(document.getElementById('room')&&location.pathname.includes('sleep')){
+      document.getElementById('enter')?.addEventListener('click',()=>IOSCompanion.idle(true).catch(()=>{}));
+      document.getElementById('exit')?.addEventListener('click',()=>IOSCompanion.idle(false).catch(()=>{}));
+    }
   });
+  window.__iosMediaControl=action=>{
+    const frame=document.getElementById('listenFrame');
+    if(frame?.contentWindow){frame.contentWindow.postMessage({type:'ios-media',action},'*');return;}
+    const audio=document.querySelector('audio');if(!audio)return;
+    if(action==='pause')audio.pause();
+    else if(action==='play')audio.play().catch(()=>{});
+    else if(action==='toggle')audio.paused?audio.play().catch(()=>{}):audio.pause();
+    else if(action==='next')document.getElementById('next')?.click();
+    else if(action==='previous')document.getElementById('prev')?.click();
+  };
+  window.addEventListener('message',event=>{if(event.source===window.parent&&event.data?.type==='ios-media')window.__iosMediaControl(event.data.action);});
+  window.addEventListener('message',event=>{if(event.source===window.parent&&event.data?.type==='ios-audio-state')window.__iosNativeAudio(event.data.state);});
   window.addEventListener('pagehide',()=>IOSCompanion.idle(false).catch(()=>{}));
 })();

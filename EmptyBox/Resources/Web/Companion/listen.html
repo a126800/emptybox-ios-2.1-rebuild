@@ -100,7 +100,6 @@
   @media (min-width:700px){.visual{min-height:270px}.vinyl{width:240px;height:240px}.vinyl img{width:134px;height:134px}}
 </style>
 <link rel="stylesheet" href="ios-companion.css">
-<script src="../../companion-adapter.js"></script>
 </head>
 <body>
 <div class="bg"><img id="bgImg" src="full/load_normal.webp" alt=""></div>
@@ -289,7 +288,7 @@
     if (!db) db = await openDB();
     for (const file of files) {
       if (!file.type.startsWith("audio/")) continue;
-      const item = { id: String(Date.now()) + "_" + Math.random().toString(36).slice(2), name: file.name.replace(/\.[^.]+$/, ""), type: file.type, blob: file, ts: Date.now() };
+      const item = { id: String(Date.now()) + "_" + Math.random().toString(36).slice(2), name: file.name.replace(/\.[^.]+$/, ""), type: file.type, blob: await file.arrayBuffer(), ts: Date.now() };
       await new Promise((resolve, reject) => {
         const tx = db.transaction(STORE, "readwrite");
         tx.objectStore(STORE).put(item);
@@ -381,7 +380,7 @@
     if (coverUrl) { try { URL.revokeObjectURL(coverUrl); } catch (e) {} coverUrl = ""; }
     const track = tracks[current];
     if (track && track.cover) {
-      coverUrl = URL.createObjectURL(track.cover);
+      coverUrl = typeof track.cover === "string" ? track.cover : URL.createObjectURL(track.cover);
       $("cover").src = coverUrl;
     } else {
       $("cover").src = CHARACTERS[char].img;
@@ -410,16 +409,12 @@
     });
   }
 
-  function playTrack(index) {
+  async function playTrack(index) {
     if (!tracks[index]) return;
     if (currentUrl) { try { URL.revokeObjectURL(currentUrl); } catch (e) {} }
     current = index;
-    currentUrl = URL.createObjectURL(tracks[index].blob);
-    audio.src = currentUrl;
-    lastPos = 0;
-    $("songTitle").textContent = tracks[index].name || "未命名";
-    $("songMeta").textContent = "本地音频 · " + CHARACTERS[char].name + " 正在听";
-    updateCover();
+    try {await IOSCompanion.loadAudio(new Uint8Array(tracks[index].blob));}
+    catch(error){setBubble('播放失败：'+error.message);return;}
     audio.play().catch(() => {});
     renderTracks();
     postState(true);
@@ -510,9 +505,10 @@
       sendListenChat();
     }
   });
-  $("fileInput").addEventListener("change", (e) => {
-    addFiles(Array.from(e.target.files || []));
-    e.target.value = "";
+  $("fileInput").addEventListener("change", async (e) => {
+    try {await addFiles(Array.from(e.target.files || []));}
+    catch(error){setBubble("导入失败："+(error.message||"存储空间或文件不可用"));}
+    finally{e.target.value="";}
   });
   $("coverBtn").addEventListener("click", () => {
     if (current < 0) {
@@ -526,7 +522,7 @@
     e.target.value = "";
     if (!file || current < 0) return;
     if (!file.type.startsWith("image/")) return;
-    tracks[current].cover = file;
+    tracks[current].cover = await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error("封面读取失败"));r.readAsDataURL(file);});
     if (!db) db = await openDB();
     await new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, "readwrite");

@@ -9,7 +9,8 @@ final class EmptyBoxTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("index.html").path))
         XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("js/engine.js").path))
         let files = try FileManager.default.subpathsOfDirectory(atPath: root.path)
-        XCTAssertEqual(files.filter { $0.hasSuffix(".webp") }.count, 320)
+        XCTAssertEqual(files.filter { $0.hasSuffix(".webp") && !$0.hasPrefix("Companion/") }.count, 320)
+        XCTAssertEqual(files.filter { $0.hasSuffix(".webp") && $0.hasPrefix("Companion/") }.count, 209)
         XCTAssertNotNil(Bundle.main.url(forResource: "ios-bridge", withExtension: "js"))
     }
 
@@ -39,6 +40,16 @@ final class EmptyBoxTests: XCTestCase {
             if case .success = result { XCTFail("Invalid protocol accepted") }; done.fulfill()
         }
         wait(for: [done], timeout: 2)
+    }
+
+    @MainActor func testImportedMusicDecodedByNativePlayer() throws {
+        let url=try XCTUnwrap(Bundle.main.resourceURL?.appendingPathComponent("Web/Companion/bgm/01_infer.mp3"))
+        let bytes=try Data(contentsOf:url)
+        let media=MediaPlaybackService()
+        let result=try media.loadMusic(bytes)
+        XCTAssertGreaterThan(result["duration"] as? Double ?? 0,10)
+        XCTAssertEqual(result["bytes"] as? Int,bytes.count)
+        media.clear()
     }
 
     @MainActor func testCompanionBootsWithoutReplacingLegacyStorage() throws {

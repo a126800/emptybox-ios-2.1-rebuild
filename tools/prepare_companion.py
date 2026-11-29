@@ -103,8 +103,34 @@ def main():
     save(p/'app.js',s)
     for file in p.glob('*.html'):
         text=file.read_text(encoding='utf-8-sig')
+        if file.name=='listen.html':
+            text=text.replace('  function playTrack(index) {','  async function playTrack(index) {')
+            text=text.replace('type: file.type, blob: file, ts: Date.now()','type: file.type, blob: await file.arrayBuffer(), ts: Date.now()')
+            text=text.replace('URL.createObjectURL(tracks[index].blob)','URL.createObjectURL(tracks[index].blob instanceof Blob ? tracks[index].blob : new Blob([tracks[index].blob], {type:tracks[index].type||"audio/mpeg"}))')
+            old='''  $("fileInput").addEventListener("change", (e) => {
+    addFiles(Array.from(e.target.files || []));
+    e.target.value = "";
+  });'''
+            new='''  $("fileInput").addEventListener("change", async (e) => {
+    try {await addFiles(Array.from(e.target.files || []));}
+    catch(error){setBubble("导入失败："+(error.message||"存储空间或文件不可用"));}
+    finally{e.target.value="";}
+  });'''
+            text=text.replace(old,new)
+            text=text.replace('tracks[current].cover = file;','tracks[current].cover = await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error("封面读取失败"));r.readAsDataURL(file);});')
+            text=text.replace('coverUrl = URL.createObjectURL(track.cover);','coverUrl = typeof track.cover === "string" ? track.cover : URL.createObjectURL(track.cover);')
+            # Data URLs avoid WebKit's Blob media-loader edge case; original bytes stay in IndexedDB.
+            text=text.replace('currentUrl = URL.createObjectURL(tracks[index].blob instanceof Blob ? tracks[index].blob : new Blob([tracks[index].blob], {type:tracks[index].type||"audio/mpeg"}));','''const bytes=new Uint8Array(tracks[index].blob);
+    let binary='';for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));
+    currentUrl='data:'+(tracks[index].type||'audio/mpeg')+';base64,'+btoa(binary);''')
+            start=text.find('    const bytes=new Uint8Array(tracks[index].blob);');end=text.find('    audio.volume',start)
+            if end<0:end=text.find('    audio.play()',start)
+            if start>=0 and end>start:
+                text=text[:start]+'''    try {await IOSCompanion.loadAudio(new Uint8Array(tracks[index].blob));}
+    catch(error){setBubble('播放失败：'+error.message);return;}
+''' +text[end:]
         if 'ios-companion.css' not in text:text=text.replace('</head>','<link rel="stylesheet" href="ios-companion.css">\n</head>')
-        if 'companion-adapter.js' not in text:text=text.replace('</head>','<script src="../../companion-adapter.js"></script>\n</head>')
+        text=text.replace('<script src="../../companion-adapter.js"></script>\n','')
         if file.name=='index.html':
             text=text.replace('id="f-key" type="password" placeholder="sk-..."','id="f-key" type="password" placeholder="可选，留空使用本地模式"')
             text=text.replace('DeepSeek API Key <span class="req">必填</span>','DeepSeek API Key（可选）')

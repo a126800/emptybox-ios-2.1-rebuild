@@ -9,27 +9,27 @@
     {
       "path": "EmptyBox/Resources/Web/Companion/index.html",
       "original_sha256": "4b2441deb9bed555f83dda26185f162e983eb290da60c6612392f97ace9f4b1d",
-      "ios_sha256": "bf164e1c273ecac9e76cee56096eb95ba4929b1374b3a72357194704ac3e310a"
+      "ios_sha256": "70d693c746b36b02eea1dcfc9eddf2f3475386344ff33c7caafcfda913b5361a"
     },
     {
       "path": "EmptyBox/Resources/Web/Companion/listen.html",
       "original_sha256": "25da0a4ae02488adf51f7e9003bcb9df14e7a13e13bbc072cc263977d3af62a9",
-      "ios_sha256": "6452173d2c80a20806143885c8ba8bbe67ab15049da0adb59ef697f81bb4deb7"
+      "ios_sha256": "c1bd73e56c97553a4650f4d86c9677e85c02072d5947090ec0eb699ef979faca"
     },
     {
       "path": "EmptyBox/Resources/Web/Companion/sleep-lite-standalone.html",
       "original_sha256": "1f4e5e28f0e620fbbf88c9d9ade9f03f1d23f39892b0dd354b7eee6a18278475",
-      "ios_sha256": "c961bfa547a35ead56dd3be7295a99ef49e42139a7103da4b9f223429a845c13"
+      "ios_sha256": "a7c959c133d4e1ed4cc10b10c28b8c006635d312f48794a5773b5d1c2a92df85"
     },
     {
       "path": "EmptyBox/Resources/Web/Companion/sleep-lite.html",
       "original_sha256": "24bcbb1a8455b784eab7455279cd2276eea2d8df2e0315b539ee76141cf6712e",
-      "ios_sha256": "4f459539de968e6570e0e288558bc46b46714c139bf3ca5dbbdb2b0075f12388"
+      "ios_sha256": "c5404101495559487ebc5ededf74175d9da0e7fef703ac7b0fc72b3ea7ba046f"
     },
     {
       "path": "EmptyBox/Resources/Web/Companion/sleep.html",
       "original_sha256": "bdde7f69f061a1f14f46fdd2cb0a99cedc0edd86d3c50ccbf2481b7a7a6ff0c7",
-      "ios_sha256": "9b9727201192a6095ba856ef345d796164d674aeec966191fdaaf302e221b0d8"
+      "ios_sha256": "432e4e8c3667cd0a053baed4202cfa0a83026c5d7fcba54b8585f7c841b95984"
     }
   ],
   "data": "canonical emptybox.daily.v3 with companion extras; no API keys logged"

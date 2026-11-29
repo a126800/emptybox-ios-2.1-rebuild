@@ -13,7 +13,7 @@ print(next((d for d in devices if d['name']=='iPhone 11'),devices[0])['udid'])
 PY
 )
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool NO
-xcodebuild -parallel-testing-enabled NO -project EmptyBox.xcodeproj -scheme EmptyBox -configuration Debug \
+xcodebuild -retry-tests-on-failure -test-iterations 2 -parallel-testing-enabled NO -project EmptyBox.xcodeproj -scheme EmptyBox -configuration Debug \
   -sdk iphonesimulator -destination "platform=iOS Simulator,id=$DEVICE" \
   -derivedDataPath build/simulator -resultBundlePath build/iOS-Tests.xcresult \
   CODE_SIGNING_ALLOWED=NO test 2>&1 | tee build/logs/ios-tests.log

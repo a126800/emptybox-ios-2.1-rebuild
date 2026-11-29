@@ -7,12 +7,26 @@ final class KeyboardUITests: XCTestCase {
     func testZuoKeyboardKeepsCharacterOnScreen() throws { try checkCharacter("zuo", name: "左见") }
     func testLinKeyboardKeepsCharacterOnScreen() throws { try checkCharacter("lin", name: "林创") }
 
+    func testCompanionEntryAndReturnPreserveOriginalApp() throws {
+        let app=XCUIApplication();app.terminate();app.launchArguments=["--ui-test-character","load"];app.launch()
+        let back=app.webViews.buttons["返回"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout:25));back.tap()
+        let entry=app.webViews.buttons["陪伴功能"].firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout:10));entry.tap()
+        let close=app.webViews.buttons["‹ 返回日常"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout:25));screenshot("companion-real-entry")
+        close.tap()
+        XCTAssertTrue(entry.waitForExistence(timeout:10));screenshot("companion-returned-original-home")
+        app.terminate()
+    }
+
     private func screenshot(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
     }
     private func checkCharacter(_ id: String, name: String) throws {
         let app = XCUIApplication()
+        app.terminate()
         app.launchArguments = ["--ui-test-character", id]
         app.launch()
         let character = app.webViews.images[name + "立绘"].firstMatch

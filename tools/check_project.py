@@ -17,6 +17,7 @@ def main():
         if not ref.startswith(('http:','https:','#','data:')): assert (web/ref.split('?')[0]).is_file(), ref
     scripts=sorted(web.rglob('*.js'))+[root/'EmptyBox/Resources/ios-bridge.js']
     scripts.append(root/'EmptyBox/Resources/companion-adapter.js')
+    scripts.append(root/'EmptyBox/Resources/companion-adapter.js')
     for file in scripts:
         r=subprocess.run(['node','--check',str(file)],capture_output=True,text=True); assert r.returncode==0,r.stderr
     info=plistlib.loads((root/'EmptyBox/Info.plist').read_bytes())

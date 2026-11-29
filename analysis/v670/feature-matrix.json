@@ -1,0 +1,462 @@
+[
+  {
+    "id": "F01",
+    "feature": "原日常三人聊天、CG、日程",
+    "android_evidence": "assets/www/js/app.js (previous APK)",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/js/app.js",
+    "current_status": "已完整实现",
+    "handling": "保留原入口、原引擎和原存档，未推倒重写",
+    "acceptance": "legacy 32-case regression",
+    "executed_tests": []
+  },
+  {
+    "id": "F02",
+    "feature": "新版主页与标签导航",
+    "android_evidence": "index.html #screen-home #tabbar",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/index.html",
+    "current_status": "已实现，但存在差异",
+    "handling": "以增量陪伴入口接入旧主页，保留旧版界面",
+    "acceptance": "boot-shared-state",
+    "executed_tests": [
+      {
+        "name": "webkit:boot-shared-state",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:boot-shared-state",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "F03",
+    "feature": "新版三角色对话及全屏小窗",
+    "android_evidence": "app.js openChat/applySpriteMode",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/app.js",
+    "current_status": "已实现，但存在差异",
+    "handling": "复用 APK 视觉，复用既有 Swift 网络和离线引擎，非独立会话存储",
+    "acceptance": "three-enhanced-chats-offline",
+    "executed_tests": [
+      {
+        "name": "webkit:three-enhanced-chats-offline",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:three-enhanced-chats-offline",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "F04",
+    "feature": "账号、登录、注册、退出",
+    "android_evidence": "未发现独立账号接口，profile 为 localStorage",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/companion-adapter.js",
+    "current_status": "证据不足，待确认",
+    "handling": "保留本地资料和 Key 配置，不编造远程账号服务",
+    "acceptance": "static no independent login endpoint",
+    "executed_tests": []
+  },
+  {
+    "id": "F05",
+    "feature": "名字生日喜好及 Key 设置",
+    "android_evidence": "app.js normalizeProfile/saveProfile",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/app.js",
+    "current_status": "已实现，但存在差异",
+    "handling": "共享现有 base/key/model，新资料作为同一存档扩展字段，Key 可选以保留离线能力",
+    "acceptance": "profile-and-settings",
+    "executed_tests": []
+  },
+  {
+    "id": "F06",
+    "feature": "头像与角色头像",
+    "android_evidence": "index.html f-avatar/f-avatar-load/zj/lc",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/app.js",
+    "current_status": "部分实现",
+    "handling": "保留压缩图片/选取器流程，真机权限仍待验收",
+    "acceptance": "avatar-upload",
+    "executed_tests": []
+  },
+  {
+    "id": "F07",
+    "feature": "场景、换装、聊天背景",
+    "android_evidence": "app.js getLook/setLook/applyChatBg",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/app.js",
+    "current_status": "已实现，但存在差异",
+    "handling": "复用原资源，独立视觉状态存入 canonical.companion 不覆盖旧场景",
+    "acceptance": "outfits-background-and-memory",
+    "executed_tests": [
+      {
+        "name": "webkit:outfits-background-and-memory",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:outfits-background-and-memory",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "F08",
+    "feature": "30首背景音乐",
+    "android_evidence": "app.js BGM_TRACKS/playBgm; bgm/*.mp3",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/bgm",
+    "current_status": "已实现，但存在差异",
+    "handling": "原音频无损复用，iOS AudioSession 和锁屏控制增量桥接",
+    "acceptance": "30-real-bgm-tracks",
+    "executed_tests": [
+      {
+        "name": "webkit:30-real-bgm-tracks",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:30-real-bgm-tracks",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "F09",
+    "feature": "三角色约会、地点和随机事件",
+    "android_evidence": "app.js dateStart/dateSend/dateGenerateEvent",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/app.js",
+    "current_status": "已实现，但存在差异",
+    "handling": "复用原完整选择链路，本地模式与远程接口区分",
+    "acceptance": "dates-all-three-and-return",
+    "executed_tests": [
+      {
+        "name": "webkit:dates-all-three-and-return",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:dates-all-three-and-return",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "F10",
+    "feature": "朋友圈发表、点赞、评论、回复",
+    "android_evidence": "app.js publishMoment/renderMoments/momentAI",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/app.js",
+    "current_status": "已实现，但存在差异",
+    "handling": "原业务逻辑与本地数据复用，远程 AI 无 Key 时使用明确本地原语料",
+    "acceptance": "moments-publish-like-comment-persist",
+    "executed_tests": [
+      {
+        "name": "webkit:moments-publish-like-comment-persist",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:moments-publish-like-comment-persist",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "F11",
+    "feature": "朋友圈配图、封面和图片描述",
+    "android_evidence": "app.js compressImage/momentCaption",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/app.js",
+    "current_status": "部分实现",
+    "handling": "本地图片流程可运行，MiniMax VLM 真实账号未提供",
+    "acceptance": "image-and-cover-upload",
+    "executed_tests": []
+  },
+  {
+    "id": "F12",
+    "feature": "三人群、定向消息、角色插话",
+    "android_evidence": "app.js groupAI/groupFallback/groupSend",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/app.js",
+    "current_status": "已实现，但存在差异",
+    "handling": "复用角色顺序和记录格式，增加无 Key 原本地逻辑入口",
+    "acceptance": "group-targeting-offline",
+    "executed_tests": [
+      {
+        "name": "webkit:group-targeting-offline",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:group-targeting-offline",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "F13",
+    "feature": "长期记忆编辑和自动摘要",
+    "android_evidence": "app.js saveMemoryPanel/updateMemory",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/companion-adapter.js",
+    "current_status": "部分实现",
+    "handling": "与原 memories 双向映射，自动摘要真实接口待 Key 验证",
+    "acceptance": "canonical-round-trip-preserves-legacy",
+    "executed_tests": [
+      {
+        "name": "webkit:canonical-round-trip-preserves-legacy",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:canonical-round-trip-preserves-legacy",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "F14",
+    "feature": "API 请求、401、超时及恢复",
+    "android_evidence": "app.js askAI/testConnection/endpoint; MiniMax paths",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/HTTPClient.swift",
+    "current_status": "部分实现",
+    "handling": "复用同一 URLSession 层，新增通用方法及二进制 multipart 处理，夹具与生产分离",
+    "acceptance": "network-protocol-and-401-fixtures",
+    "executed_tests": [
+      {
+        "name": "webkit:network-protocol-and-401-fixtures",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:network-protocol-and-401-fixtures",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "F15",
+    "feature": "图片聊天与多模态请求",
+    "android_evidence": "app.js handleChatImage/askAI",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/app.js",
+    "current_status": "部分实现",
+    "handling": "复用原 image_url 负载，模型能力和用户权限不做成功承诺",
+    "acceptance": "image-message-payload",
+    "executed_tests": []
+  },
+  {
+    "id": "F16",
+    "feature": "日语翻译、MiniMax配音和重播",
+    "android_evidence": "app.js translateLines/ttsFetch/speakReply",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/app.js",
+    "current_status": "部分实现",
+    "handling": "真实接口、音色、hex 音频解码和错误路径保留，缺用户 Key",
+    "acceptance": "tts-response-fixture",
+    "executed_tests": []
+  },
+  {
+    "id": "F17",
+    "feature": "语音输入与ASR",
+    "android_evidence": "app.js toggleRecording/transcribeVoice",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/RecordingService.swift",
+    "current_status": "部分实现",
+    "handling": "本机用户授权录音 WAV，原 multipart ASR 调用，真实识别服务待验证",
+    "acceptance": "record-denied-recovery-fixture",
+    "executed_tests": [
+      {
+        "name": "webkit:record-denied-recovery-fixture",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:record-denied-recovery-fixture",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "F18",
+    "feature": "角色通话、接听、挂断、静音、免提",
+    "android_evidence": "app.js startCall/callProcessVoice",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/RecordingService.swift + WebViewController.swift",
+    "current_status": "部分实现",
+    "handling": "角色 AI 语音对话并非电话网通话，接通原生录音和音频路由，真机待测",
+    "acceptance": "call-permission-denial",
+    "executed_tests": []
+  },
+  {
+    "id": "F19",
+    "feature": "角色主动消息与来电",
+    "android_evidence": "app.js maybeProactive/maybeProactiveCall",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/app.js",
+    "current_status": "部分实现",
+    "handling": "页面内逻辑保留，iOS 后台唤醒与 Android 不等价",
+    "acceptance": "static+fixture only",
+    "executed_tests": []
+  },
+  {
+    "id": "F20",
+    "feature": "后台消息、待收队列",
+    "android_evidence": "background.js emptyboxSave/Read/Tick",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/ProactiveService.swift",
+    "current_status": "已实现，但存在差异",
+    "handling": "沿用已有唯一 BGAppRefreshTask，正确映射角色，不承诺每15分钟或高频常驻",
+    "acceptance": "background-protocol-fixture",
+    "executed_tests": []
+  },
+  {
+    "id": "F21",
+    "feature": "生日跨年通知、点击返回",
+    "android_evidence": "app.js scheduleSpecialNotifications/checkSpecialDays",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/NotificationService.swift",
+    "current_status": "部分实现",
+    "handling": "UNUserNotificationCenter 真通知模型与权限错误，不伪造送达",
+    "acceptance": "notification-permission-fixture",
+    "executed_tests": []
+  },
+  {
+    "id": "F22",
+    "feature": "睡眠时钟、会话和累计计时",
+    "android_evidence": "sleep.html / sleep-lite.html",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/sleep.html",
+    "current_status": "已实现，但存在差异",
+    "handling": "复用计时与切人逻辑，原生防锁屏、横屏请求；锁屏累计最终需真机",
+    "acceptance": "sleep-timer-and-switch-persist",
+    "executed_tests": [
+      {
+        "name": "webkit:sleep-timer-and-switch-persist",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:sleep-timer-and-switch-persist",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "F23",
+    "feature": "睡眠壁纸、横屏和轻量入口",
+    "android_evidence": "sleep.html lockLandscape; sleep-lite toggleLandscape",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/sleep*.html",
+    "current_status": "部分实现",
+    "handling": "复用备用布局，iOS 旋转锁定不能承诺强制旋转",
+    "acceptance": "sleep-landscape-and-wallpaper",
+    "executed_tests": []
+  },
+  {
+    "id": "F24",
+    "feature": "一起听歌导入、IndexedDB、播放列表",
+    "android_evidence": "listen.html addFiles/deleteTrack/playTrack",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/listen.html",
+    "current_status": "部分实现",
+    "handling": "保存音频字节，兼容 WebKit，原播放/暂停/顺序/循环/封面/删除链路",
+    "acceptance": "listen-import-indexeddb-playback",
+    "executed_tests": []
+  },
+  {
+    "id": "F25",
+    "feature": "音乐迷你播放器、一起听时长和聊天",
+    "android_evidence": "app.js applyListenState; listen.html postState",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/Web/Companion/listen.html",
+    "current_status": "部分实现",
+    "handling": "保留 iframe 的业务消息协议，待真机后台验证",
+    "acceptance": "listen-mini-controls",
+    "executed_tests": []
+  },
+  {
+    "id": "F26",
+    "feature": "锁屏控制与后台音乐",
+    "android_evidence": "Android ListenForegroundService",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/MediaPlaybackService.swift",
+    "current_status": "部分实现",
+    "handling": "接 AudioSession / NowPlaying / RemoteCommand，iOS 后台持续播放真机待测",
+    "acceptance": "media-state-fixture",
+    "executed_tests": []
+  },
+  {
+    "id": "F27",
+    "feature": "全机使用统计与应用列表",
+    "android_evidence": "MainActivity AndroidLock.getUsageToday/listApps",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "不接入",
+    "current_status": "已实现，但存在差异",
+    "handling": "保留前轮用户要求，不添加统计权限或伪造数据，界面不显示可授权假入口",
+    "acceptance": "excluded-system-capabilities",
+    "executed_tests": []
+  },
+  {
+    "id": "F28",
+    "feature": "锁机、悬浮窗、无障碍守护",
+    "android_evidence": "LockAccessibilityService/LockOverlayActivity",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "不接入",
+    "current_status": "已实现，但存在差异",
+    "handling": "用户前轮明确要求删除，不能因新版 APK 再启用",
+    "acceptance": "guardian remains disabled",
+    "executed_tests": []
+  },
+  {
+    "id": "F29",
+    "feature": "作者宣传与抖音跳转",
+    "android_evidence": "previous APK index.html",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "旧主页及扩展页",
+    "current_status": "已完整实现",
+    "handling": "继续保留用户要求的去宣传状态，不引入新跳转",
+    "acceptance": "legacy removal regression",
+    "executed_tests": []
+  },
+  {
+    "id": "F30",
+    "feature": "旧记录、旧CG、偏好和API设置迁移",
+    "android_evidence": "existing iOS emptybox.daily.v3",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "EmptyBox/Resources/companion-adapter.js",
+    "current_status": "已实现，但存在差异",
+    "handling": "同一 canonical 数据；仅新增 companion 字段，不以页面名判断已有",
+    "acceptance": "canonical-round-trip-preserves-legacy",
+    "executed_tests": [
+      {
+        "name": "webkit:canonical-round-trip-preserves-legacy",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:canonical-round-trip-preserves-legacy",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "F31",
+    "feature": "搜索筛选排序分页刷新下载分享",
+    "android_evidence": "所有 HTML IDs 与 app.js 函数清单",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "见证据",
+    "current_status": "证据不足，待确认",
+    "handling": "除音乐本地列表与朋友圈时间排序外未发现通用搜索/分页/账号下载模块，不凭空造页面",
+    "acceptance": "static inventory",
+    "executed_tests": []
+  },
+  {
+    "id": "F32",
+    "feature": "三人物键盘与返回行为",
+    "android_evidence": "previous device screenshot + latest APK input layouts",
+    "android_confidence": "静态发现；未运行 Android APK",
+    "ios_location": "WebViewController + ios.css + ios-companion.css",
+    "current_status": "已实现，但存在差异",
+    "handling": "保留旧键盘修复，新增页用同一原生键盘尺寸，实机第三方输入法待验收",
+    "acceptance": "three legacy keyboard UI tests + companion layout",
+    "executed_tests": []
+  }
+]
