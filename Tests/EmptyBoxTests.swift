@@ -6,7 +6,7 @@ import UIKit
 final class EmptyBoxTests: XCTestCase {
     @MainActor func testL188FileURLGalleryLoadsWithoutFetch() throws {
         let seed:[String:Any]=["settings":["key":"","profile":["names":["load":"测试"],"onboarded":true],"companionProfile":["proactive":false,"proactiveCalls":false,"sleepReminder":false]],"chats":["load":[]]]
-        let controller=WebViewController(companionRoute:"chat-load",seed:seed);controller.loadViewIfNeeded()
+        let controller=WebViewController(companionRoute:"chat-load",seed:seed,usesEphemeralStore:true);controller.loadViewIfNeeded()
         let done=expectation(description:"Bundled catalog, preset and CG work from file URL")
         DispatchQueue.main.asyncAfter(deadline:.now()+6){
             controller.webView.evaluateJavaScript("L188Features.menu();document.getElementById('l188Gallery').click();true"){_,error in
@@ -39,7 +39,7 @@ final class EmptyBoxTests: XCTestCase {
 
     @MainActor func testL188MutationAndBackupInRealWKWebView() throws {
         let seed:[String:Any]=["settings":["key":"fixture-private","profile":["names":["load":"测试"],"onboarded":true],"companionProfile":["proactive":false,"proactiveCalls":false,"sleepReminder":false]],"chats":["load":[["role":"user","text":"修改前","ts":1000]],"zuo":[["role":"user","text":"保留左见","ts":2000]]],"day":["index":17]]
-        let controller=WebViewController(companionRoute:"chat-load",seed:seed);controller.loadViewIfNeeded()
+        let controller=WebViewController(companionRoute:"chat-load",seed:seed,usesEphemeralStore:true);controller.loadViewIfNeeded()
         let done=expectation(description:"L188 incremental mutation runs in native WKWebView")
         DispatchQueue.main.asyncAfter(deadline:.now()+6){
             let script="""
@@ -106,7 +106,7 @@ final class EmptyBoxTests: XCTestCase {
 
     @MainActor func testCompanionBootsWithoutReplacingLegacyStorage() throws {
         let seed:[String:Any]=["settings":["key":"","base":"https://api.deepseek.com/v1","model":"deepseek-chat","profile":["names":["load":"原存档名字"],"onboarded":true]],"chats":["zuo":[["role":"user","text":"原聊天保留","ts":1000]]],"memories":["lin":[["t":"原记忆保留","ts":1000]]]]
-        let controller=WebViewController(companionRoute:"date",seed:seed)
+        let controller=WebViewController(companionRoute:"date",seed:seed,usesEphemeralStore:true)
         controller.loadViewIfNeeded()
         let done=expectation(description:"Companion boots in existing WKWebView host")
         DispatchQueue.main.asyncAfter(deadline:.now()+6){

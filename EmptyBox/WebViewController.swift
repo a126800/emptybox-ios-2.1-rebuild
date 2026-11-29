@@ -12,6 +12,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private var didLoadPage = false
     private var pendingNotification:[AnyHashable:Any]?
     private let companionRoute: String?
+    private let usesEphemeralStore: Bool
     private var seedState: [String:Any]?
     private let seedSession=UUID().uuidString
     private var onCompanionClose: (([String:Any]?) -> Void)?
@@ -25,8 +26,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     }()
     private var landscapeAllowed = false
     private var statusHidden = false
-    init(companionRoute: String? = nil, seed: [String:Any]? = nil, onClose: (([String:Any]?) -> Void)? = nil) {
-        self.companionRoute=companionRoute;self.seedState=seed;self.onCompanionClose=onClose
+    init(companionRoute: String? = nil, seed: [String:Any]? = nil, usesEphemeralStore:Bool = false, onClose: (([String:Any]?) -> Void)? = nil) {
+        self.companionRoute=companionRoute;self.seedState=seed;self.usesEphemeralStore=usesEphemeralStore;self.onCompanionClose=onClose
         super.init(nibName:nil,bundle:nil)
     }
     required init?(coder:NSCoder){fatalError("Use programmatic initialization")}
@@ -47,7 +48,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         view.backgroundColor = UIColor(red: 11/255, green: 9/255, blue: 18/255, alpha: 1)
         speech.delegate = self
         let config = WKWebViewConfiguration()
-        config.websiteDataStore = keyboardTestCharacter == nil ? .default() : .nonPersistent()
+        config.websiteDataStore = keyboardTestCharacter == nil && !usesEphemeralStore ? .default() : .nonPersistent()
         config.mediaTypesRequiringUserActionForPlayback = []
         config.allowsInlineMediaPlayback = true
         let controller = WKUserContentController()
@@ -70,6 +71,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         }
 
         webView = WKWebView(frame: .zero, configuration: config)
+        webView.accessibilityIdentifier = companionRoute == nil ? "emptybox.daily.web" : "emptybox.companion.web"
         webView.navigationDelegate = self; webView.uiDelegate = self
         webView.isOpaque = false; webView.backgroundColor = view.backgroundColor
         webView.scrollView.contentInsetAdjustmentBehavior = .never

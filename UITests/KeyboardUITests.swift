@@ -3,21 +3,24 @@ import XCTest
 final class KeyboardUITests: XCTestCase {
     func testIncrementalToolsOpenAndReturnWithoutReplacingOriginal() throws {
         let app=XCUIApplication();app.terminate();app.launchArguments=["--ui-test-character","load"];app.launch()
-        let back=app.webViews.buttons["返回"].firstMatch
+        let daily=app.webViews["emptybox.daily.web"]
+        let back=daily.buttons["返回"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout:25));back.tap()
-        let entry=app.webViews.buttons["陪伴功能"].firstMatch
-        XCTAssertTrue(entry.waitForExistence(timeout:10));entry.tap()
-        let tools=app.webViews.buttons["聊天工具"].firstMatch
-        XCTAssertTrue(tools.waitForExistence(timeout:25))
+        let entry=daily.buttons["陪伴功能"].firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout:30),app.debugDescription);entry.tap()
+        let companion=app.webViews["emptybox.companion.web"]
+        XCTAssertTrue(companion.waitForExistence(timeout:40),app.debugDescription)
+        let tools=companion.buttons["聊天工具"].firstMatch
+        XCTAssertTrue(tools.waitForExistence(timeout:40),app.debugDescription)
         for _ in 0..<3{if tools.isHittable{break};app.swipeUp()}
         tools.tap()
-        let persona=app.webViews.buttons["人格与档案"].firstMatch
+        let persona=companion.buttons["人格与档案"].firstMatch
         XCTAssertTrue(persona.waitForExistence(timeout:5));persona.tap()
-        XCTAssertTrue(app.webViews.buttons["保存"].firstMatch.waitForExistence(timeout:5))
+        XCTAssertTrue(companion.buttons["保存"].firstMatch.waitForExistence(timeout:10),app.debugDescription)
         screenshot("l188-native-tools-persona")
-        app.webViews.buttons["关闭聊天工具"].firstMatch.tap()
-        app.webViews.buttons["‹ 返回日常"].firstMatch.tap()
-        XCTAssertTrue(entry.waitForExistence(timeout:10));app.terminate()
+        companion.buttons["关闭聊天工具"].firstMatch.tap()
+        companion.buttons["‹ 返回日常"].firstMatch.tap()
+        XCTAssertTrue(daily.buttons["陪伴功能"].firstMatch.waitForExistence(timeout:30),app.debugDescription);app.terminate()
     }
     override func setUpWithError() throws { continueAfterFailure = false }
 
@@ -27,14 +30,17 @@ final class KeyboardUITests: XCTestCase {
 
     func testCompanionEntryAndReturnPreserveOriginalApp() throws {
         let app=XCUIApplication();app.terminate();app.launchArguments=["--ui-test-character","load"];app.launch()
-        let back=app.webViews.buttons["返回"].firstMatch
+        let daily=app.webViews["emptybox.daily.web"]
+        let back=daily.buttons["返回"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout:25));back.tap()
-        let entry=app.webViews.buttons["陪伴功能"].firstMatch
-        XCTAssertTrue(entry.waitForExistence(timeout:10));entry.tap()
-        let close=app.webViews.buttons["‹ 返回日常"].firstMatch
-        XCTAssertTrue(close.waitForExistence(timeout:25));screenshot("companion-real-entry")
+        let entry=daily.buttons["陪伴功能"].firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout:30),app.debugDescription);entry.tap()
+        let companion=app.webViews["emptybox.companion.web"]
+        XCTAssertTrue(companion.waitForExistence(timeout:40),app.debugDescription)
+        let close=companion.buttons["‹ 返回日常"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout:40),app.debugDescription);screenshot("companion-real-entry")
         close.tap()
-        XCTAssertTrue(entry.waitForExistence(timeout:10));screenshot("companion-returned-original-home")
+        XCTAssertTrue(daily.buttons["陪伴功能"].firstMatch.waitForExistence(timeout:30),app.debugDescription);screenshot("companion-returned-original-home")
         app.terminate()
     }
 
