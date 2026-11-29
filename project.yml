@@ -32,11 +32,11 @@ targets:
         INFOPLIST_FILE: EmptyBox/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         PRODUCT_NAME: EmptyBox
-        MARKETING_VERSION: '2.1.0'
-        CURRENT_PROJECT_VERSION: '1'
+        MARKETING_VERSION: '2.1.1'
+        CURRENT_PROJECT_VERSION: '3'
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     scheme:
-      testTargets: [EmptyBoxTests]
+      testTargets: [EmptyBoxTests, EmptyBoxUITests]
   EmptyBoxTests:
     type: bundle.unit-test
     platform: iOS
@@ -46,4 +46,15 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.lily.emptybox.ios21.tests
+        GENERATE_INFOPLIST_FILE: YES
+  EmptyBoxUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: EmptyBox
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lily.emptybox.ios21.uitests
+        TEST_TARGET_NAME: EmptyBox
         GENERATE_INFOPLIST_FILE: YES

@@ -858,7 +858,7 @@
       showAbsent(c, chosen, actual);
       return;
     }
-    if (charId === 'load') guardNoteChat();
+
     currentOutfit = outfitForPlace(charId, currentPlaceId);
     Store.visit(charId);
     el.chat.dataset.char = charId;
@@ -1276,7 +1276,7 @@
     setInputVisible(false);
     addMsg('user', text);
     Store.push(cid, { role: 'user', text, ts: Date.now() });
-    if (cid === 'load') guardNoteChat();
+
     localRemember(cid, text);
     bumpAnger(cid === 'load' ? -5 : 3);
     syncContext();
@@ -1492,7 +1492,7 @@
     updatePermStatus();
     refreshPermStatuses();
     renderMemList();
-    guardRefresh();
+
     renderCGCustom();
     renderUsageStatus();
     show(el.settings);
@@ -1677,123 +1677,6 @@
     if (e.target.closest('#btn-perm-notif')) { e.preventDefault(); handleNotifClick(); }
   }, true);
 
-  function guardBridge() {
-    return (window.NativeBridge && window.NativeBridge.guardSetEnabled) ? window.NativeBridge : null;
-  }
-
-  function guardDiagText() {
-    if (window.IOSBridge) { window.IOSBridge.renderStatus(); return; }
-    const nb = guardBridge();
-    const st = document.getElementById('guard-status');
-    if (!nb || !nb.guardDiag) return;
-    let d = {};
-    try { d = JSON.parse(nb.guardDiag()); } catch (e) { return; }
-    if (!st) return;
-    const idle = d.idle < 0 ? '还没开始计时' : (d.idle + ' 秒前说过话');
-    st.textContent = '状态：' + (d.enabled ? '守护开' : '守护关') +
-      ' · 服务' + (d.service ? '运行中' : '未运行') +
-      ' · 悬浮窗' + (d.canDraw ? '有' : '无') +
-      ' · 使用情况' + (d.usage ? '有' : '无') +
-      ' · ' + idle +
-      (d.locked ? ' · 已锁定' : '');
-  }
-
-  setInterval(function () {
-    const sc = document.getElementById('screen-settings');
-    if (sc && sc.classList.contains('active')) guardDiagText();
-  }, 2000);
-
-  function guardRefresh() {
-    if (window.IOSBridge) { window.IOSBridge.renderStatus(); return; }
-    const st = document.getElementById('guard-status');
-    const btn = document.getElementById('btn-guard-toggle');
-    const nb = guardBridge();
-    if (!nb) {
-      if (st) st.textContent = '状态：浏览器环境，Android App 里才生效';
-      if (btn) btn.textContent = '守护：不可用';
-      return;
-    }
-    let on = false, can = false;
-    try { on = !!nb.guardEnabled(); can = !!nb.guardCanDraw(); } catch (e) {}
-    if (btn) btn.textContent = '守护：' + (on ? '开（不可关闭）' : '开');
-    guardDiagText();
-  }
-
-  function guardToggle() {
-    const nb = guardBridge();
-    if (!nb) { toast('需要在 Android App 里使用'); return; }
-    try {
-      const on = !!nb.guardEnabled();
-      if (on) { toast('守护已开启，这个版本不能关；去和他说一句话就能解开'); return; }
-      nb.guardSetEnabled(true);
-      if (nb.guardCanDraw && !nb.guardCanDraw()) {
-        toast('已开启，但还缺「显示在其他应用上层」权限，正在打开设置');
-        nb.guardRequestOverlay && nb.guardRequestOverlay();
-      } else {
-        toast('守护已开启：1 分钟不理他会锁住手机');
-      }
-      guardRefresh();
-    } catch (e) {
-      toast('设置失败：' + (e && e.message ? e.message : e));
-    }
-  }
-
-  function guardNoteChat() {
-    try {
-      const nb = guardBridge();
-      if (nb && nb.guardNoteChat) nb.guardNoteChat();
-    } catch (e) {}
-  }
-
-  function openDouyin() {
-    const id = 'Lily19960831';
-    const webUrl = 'https://www.douyin.com/search/' + id;
-    const appScheme = 'snssdk1128://search?keyword=' + encodeURIComponent(id);
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id);
-      else if (window.NativeBridge && window.NativeBridge.copyText) window.NativeBridge.copyText(id);
-    } catch (e) {}
-    toast('已复制抖音号：' + id);
-    try {
-      if (window.NativeBridge && window.NativeBridge.openUrl) {
-        window.NativeBridge.openUrl(appScheme);
-        return;
-      }
-    } catch (e) {}
-    try { window.open(webUrl, '_blank'); } catch (e) { window.location.href = webUrl; }
-  }
-
-  document.addEventListener('click', function (e) {
-    if (!e.target || !e.target.closest) return;
-    if (e.target.closest('#douyin-link')) {
-      e.preventDefault();
-      openDouyin();
-      return;
-    }
-    if (e.target.closest('#btn-guard-toggle')) { e.preventDefault(); guardToggle(); return; }
-    if (e.target.closest('#btn-guard-perm')) {
-      e.preventDefault();
-      const nb = guardBridge();
-      if (nb && nb.guardRequestOverlay) nb.guardRequestOverlay();
-      else toast('需要在 Android App 里使用');
-      setTimeout(guardRefresh, 1200);
-      return;
-    }
-    if (e.target.closest('#btn-guard-force')) {
-      e.preventDefault();
-      const nb = guardBridge();
-      if (nb && nb.guardForceLock) { nb.guardForceLock(); toast('已进入锁定，去别的应用试试'); }
-      else toast('需要在 Android App 里使用');
-      return;
-    }
-    if (e.target.closest('#btn-guard-test')) {
-      e.preventDefault();
-      const nb = guardBridge();
-      if (nb && nb.guardTest) { nb.guardTest(); }
-      else toast('需要在 Android App 里使用');
-    }
-  }, true);
-
   function manualPermHelp() {
     el.modalTitle.textContent = '手动开启使用情况权限';
     el.modalBody.innerHTML =
@@ -1913,25 +1796,7 @@
     el.lineView.addEventListener('click', advance);
     document.querySelector('#screen-chat .stage').addEventListener('click', advance);
 
-    /* 键盘弹出时锁住立绘尺寸，避免被压缩 */
-    function lockSpriteSize() {
-      try {
-        let h = window.__spriteBaseH || el.sprite.getBoundingClientRect().height;
-        if (h > 80) {
-          el.sprite.style.height = h + 'px';
-          el.sprite.style.maxHeight = h + 'px';
-        }
-      } catch (e) {}
-    }
-    function unlockSpriteSize() {
-      el.sprite.style.height = '';
-      el.sprite.style.maxHeight = '';
-    }
-    if (el.input) {
-      el.input.addEventListener('focus', () => { lockSpriteSize(); setInputVisible(true); });
-      el.input.addEventListener('blur', () => { setTimeout(unlockSpriteSize, 120); });
-    }
-
+    // iOS keyboard geometry is handled by ios-bridge.js.
     el.composer.addEventListener('submit', (e) => {
       e.preventDefault();
       const v = el.input.value;

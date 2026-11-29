@@ -24,6 +24,13 @@ def main():
     assert info['BGTaskSchedulerPermittedIdentifiers']==['com.lily.emptybox.ios21.refresh']
     assert 'await window.NativeHttp.post' in (web/'js/ai.js').read_text(encoding='utf-8')
     assert len(list(web.rglob('*.webp')))==320
+    assert not re.search('阿白了个白白白|Lily19960831|douyin|btn-guard|guard-status',index)
+    bridge=(root/'EmptyBox/Resources/ios-bridge.js').read_text(encoding='utf-8')
+    app=(web/'js/app.js').read_text(encoding='utf-8')
+    assert 'guardForceLock' not in bridge and 'showGuard' not in bridge
+    assert 'guardNoteChat' not in app and 'openDouyin' not in app
+    assert 'visualViewport.height' not in bridge
+    assert 'LSApplicationQueriesSchemes' not in info
     for file in root.rglob('*'):
         if not file.is_file() or any(p in file.parts for p in ['.git','build','dist','node_modules']): continue
         if file.suffix in ['.js','.swift','.java','.json','.html','.md','.yml']:

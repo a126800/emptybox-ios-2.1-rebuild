@@ -12,7 +12,10 @@ if not devices: raise SystemExit('No available iPhone simulator')
 print(next((d for d in devices if d['name']=='iPhone 11'),devices[0])['udid'])
 PY
 )
-xcodebuild -project EmptyBox.xcodeproj -scheme EmptyBox -configuration Debug \
+defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool NO
+xcrun simctl boot "$DEVICE" 2>/dev/null || true
+xcrun simctl bootstatus "$DEVICE" -b
+xcodebuild -parallel-testing-enabled NO -project EmptyBox.xcodeproj -scheme EmptyBox -configuration Debug \
   -sdk iphonesimulator -destination "platform=iOS Simulator,id=$DEVICE" \
   -derivedDataPath build/simulator -resultBundlePath build/iOS-Tests.xcresult \
   CODE_SIGNING_ALLOWED=NO test 2>&1 | tee build/logs/ios-tests.log

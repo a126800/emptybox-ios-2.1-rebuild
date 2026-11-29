@@ -1,11 +1,11 @@
 {
-  "error": "The expression evaluated to a falsy value:\n\n  assert.ok(await page.evaluate(()=>Object.values(Store.state.chats).some(c=>c.some(m=>m.role==='user'&&m.text==='今天过得怎么样？'))))\n",
+  "error": "The expression evaluated to a falsy value:\n\n  assert.ok(r.input.y>=50)\n",
   "errors": [],
   "state": {
     "active": [
       "screen-chat"
     ],
     "error": "",
-    "toast": "本地模式"
+    "toast": "已加入 1 张"
   }
 }

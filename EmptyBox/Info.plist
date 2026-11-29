@@ -19,7 +19,6 @@
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
 <key>NSCameraUsageDescription</key><string>仅当你选择拍照添加自定义 CG 时使用相机。</string>
 <key>NSPhotoLibraryUsageDescription</key><string>仅用于你主动选择自定义 CG 图片。</string>
-<key>LSApplicationQueriesSchemes</key><array><string>snssdk1128</string></array>
 <key>UIBackgroundModes</key><array><string>fetch</string></array>
 <key>BGTaskSchedulerPermittedIdentifiers</key><array><string>com.lily.emptybox.ios21.refresh</string></array>
 </dict></plist>

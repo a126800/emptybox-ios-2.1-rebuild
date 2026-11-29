@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-11-29T18:25:17.870Z",
+  "executed_at": "2026-11-29T19:02:16.463Z",
   "cases": [
     {
       "name": "webkit:first-launch",
@@ -23,14 +23,14 @@
         {
           "id": "zuo",
           "result": {
-            "text": "怎么，想套我话？",
+            "text": "你问这个干嘛。",
             "emotion": "neutral"
           }
         },
         {
           "id": "lin",
           "result": {
-            "text": "……你觉得呢。",
+            "text": "……为什么这么问。",
             "emotion": "neutral"
           }
         }
@@ -76,14 +76,6 @@
           "total": 0,
           "reason": "not-implemented-on-ios"
         },
-        "diag": {
-          "enabled": true,
-          "locked": false,
-          "canDraw": false,
-          "usage": false,
-          "service": false,
-          "idle": 16
-        },
         "called": true
       }
     },
@@ -92,8 +84,358 @@
       "status": "PASS"
     },
     {
-      "name": "webkit:dismissible-in-app-guard",
+      "name": "webkit:guardian-completely-removed",
+      "status": "PASS",
+      "detail": {
+        "controls": 0,
+        "api": "undefined"
+      }
+    },
+    {
+      "name": "webkit:author-and-promotion-removed",
       "status": "PASS"
+    },
+    {
+      "name": "webkit:load-keyboard-layout",
+      "status": "PASS",
+      "detail": [
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 216,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 53.78125,
+            "y": 107.53125,
+            "width": 306.4375,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 630,
+            "width": 248,
+            "height": 40,
+            "bottom": 670
+          },
+          "sheet": {
+            "x": 0,
+            "y": 504,
+            "width": 414,
+            "height": 176,
+            "bottom": 680
+          },
+          "font": 16
+        },
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 346,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 53.78125,
+            "y": 107.53125,
+            "width": 306.4375,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 500,
+            "width": 248,
+            "height": 40,
+            "bottom": 540
+          },
+          "sheet": {
+            "x": 0,
+            "y": 374,
+            "width": 414,
+            "height": 176,
+            "bottom": 550
+          },
+          "font": 16
+        },
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 430,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 53.78125,
+            "y": 107.53125,
+            "width": 306.4375,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 416,
+            "width": 248,
+            "height": 40,
+            "bottom": 456
+          },
+          "sheet": {
+            "x": 0,
+            "y": 290,
+            "width": 414,
+            "height": 176,
+            "bottom": 466
+          },
+          "font": 16
+        }
+      ]
+    },
+    {
+      "name": "webkit:zuo-keyboard-layout",
+      "status": "PASS",
+      "detail": [
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 216,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 21.453125,
+            "y": 107.53125,
+            "width": 371.09375,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 630,
+            "width": 248,
+            "height": 40,
+            "bottom": 670
+          },
+          "sheet": {
+            "x": 0,
+            "y": 504,
+            "width": 414,
+            "height": 176,
+            "bottom": 680
+          },
+          "font": 16
+        },
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 346,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 21.453125,
+            "y": 107.53125,
+            "width": 371.09375,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 500,
+            "width": 248,
+            "height": 40,
+            "bottom": 540
+          },
+          "sheet": {
+            "x": 0,
+            "y": 374,
+            "width": 414,
+            "height": 176,
+            "bottom": 550
+          },
+          "font": 16
+        },
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 430,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 21.453125,
+            "y": 107.53125,
+            "width": 371.09375,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 416,
+            "width": 248,
+            "height": 40,
+            "bottom": 456
+          },
+          "sheet": {
+            "x": 0,
+            "y": 290,
+            "width": 414,
+            "height": 176,
+            "bottom": 466
+          },
+          "font": 16
+        }
+      ]
+    },
+    {
+      "name": "webkit:lin-keyboard-layout",
+      "status": "PASS",
+      "detail": [
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 216,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 3.84375,
+            "y": 107.53125,
+            "width": 406.3125,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 630,
+            "width": 248,
+            "height": 40,
+            "bottom": 670
+          },
+          "sheet": {
+            "x": 0,
+            "y": 504,
+            "width": 414,
+            "height": 176,
+            "bottom": 680
+          },
+          "font": 16
+        },
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 346,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 3.84375,
+            "y": 107.53125,
+            "width": 406.3125,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 500,
+            "width": 248,
+            "height": 40,
+            "bottom": 540
+          },
+          "sheet": {
+            "x": 0,
+            "y": 374,
+            "width": 414,
+            "height": 176,
+            "bottom": 550
+          },
+          "font": 16
+        },
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 430,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 3.84375,
+            "y": 107.53125,
+            "width": 406.3125,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 416,
+            "width": 248,
+            "height": 40,
+            "bottom": 456
+          },
+          "sheet": {
+            "x": 0,
+            "y": 290,
+            "width": 414,
+            "height": 176,
+            "bottom": 466
+          },
+          "font": 16
+        }
+      ]
     },
     {
       "name": "webkit:no-javascript-errors",
@@ -115,7 +457,7 @@
         {
           "id": "load",
           "result": {
-            "text": "嗯。你先告诉我，你怎么想。",
+            "text": "……你希望我怎么答。",
             "emotion": "neutral"
           }
         },
@@ -129,7 +471,7 @@
         {
           "id": "lin",
           "result": {
-            "text": "……你觉得呢。",
+            "text": "我不知道。",
             "emotion": "neutral"
           }
         }
@@ -175,14 +517,6 @@
           "total": 0,
           "reason": "not-implemented-on-ios"
         },
-        "diag": {
-          "enabled": true,
-          "locked": false,
-          "canDraw": false,
-          "usage": false,
-          "service": false,
-          "idle": 8
-        },
         "called": true
       }
     },
@@ -191,8 +525,358 @@
       "status": "PASS"
     },
     {
-      "name": "chromium:dismissible-in-app-guard",
+      "name": "chromium:guardian-completely-removed",
+      "status": "PASS",
+      "detail": {
+        "controls": 0,
+        "api": "undefined"
+      }
+    },
+    {
+      "name": "chromium:author-and-promotion-removed",
       "status": "PASS"
+    },
+    {
+      "name": "chromium:load-keyboard-layout",
+      "status": "PASS",
+      "detail": [
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 216,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 53.78125,
+            "y": 107.53125,
+            "width": 306.4375,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 630,
+            "width": 248,
+            "height": 40,
+            "bottom": 670
+          },
+          "sheet": {
+            "x": 0,
+            "y": 504,
+            "width": 414,
+            "height": 176,
+            "bottom": 680
+          },
+          "font": 16
+        },
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 346,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 53.78125,
+            "y": 107.53125,
+            "width": 306.4375,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 500,
+            "width": 248,
+            "height": 40,
+            "bottom": 540
+          },
+          "sheet": {
+            "x": 0,
+            "y": 374,
+            "width": 414,
+            "height": 176,
+            "bottom": 550
+          },
+          "font": 16
+        },
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 430,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 53.78125,
+            "y": 107.53125,
+            "width": 306.4375,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 416,
+            "width": 248,
+            "height": 40,
+            "bottom": 456
+          },
+          "sheet": {
+            "x": 0,
+            "y": 290,
+            "width": 414,
+            "height": 176,
+            "bottom": 466
+          },
+          "font": 16
+        }
+      ]
+    },
+    {
+      "name": "chromium:zuo-keyboard-layout",
+      "status": "PASS",
+      "detail": [
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 216,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 21.453125,
+            "y": 107.53125,
+            "width": 371.09375,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 630,
+            "width": 248,
+            "height": 40,
+            "bottom": 670
+          },
+          "sheet": {
+            "x": 0,
+            "y": 504,
+            "width": 414,
+            "height": 176,
+            "bottom": 680
+          },
+          "font": 16
+        },
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 346,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 21.453125,
+            "y": 107.53125,
+            "width": 371.09375,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 500,
+            "width": 248,
+            "height": 40,
+            "bottom": 540
+          },
+          "sheet": {
+            "x": 0,
+            "y": 374,
+            "width": 414,
+            "height": 176,
+            "bottom": 550
+          },
+          "font": 16
+        },
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 430,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 21.453125,
+            "y": 107.53125,
+            "width": 371.09375,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 416,
+            "width": 248,
+            "height": 40,
+            "bottom": 456
+          },
+          "sheet": {
+            "x": 0,
+            "y": 290,
+            "width": 414,
+            "height": 176,
+            "bottom": 466
+          },
+          "font": 16
+        }
+      ]
+    },
+    {
+      "name": "chromium:lin-keyboard-layout",
+      "status": "PASS",
+      "detail": [
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 216,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 3.84375,
+            "y": 107.53125,
+            "width": 406.3125,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 630,
+            "width": 248,
+            "height": 40,
+            "bottom": 670
+          },
+          "sheet": {
+            "x": 0,
+            "y": 504,
+            "width": 414,
+            "height": 176,
+            "bottom": 680
+          },
+          "font": 16
+        },
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 346,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 3.84375,
+            "y": 107.53125,
+            "width": 406.3125,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 500,
+            "width": 248,
+            "height": 40,
+            "bottom": 540
+          },
+          "sheet": {
+            "x": 0,
+            "y": 374,
+            "width": 414,
+            "height": 176,
+            "bottom": 550
+          },
+          "font": 16
+        },
+        {
+          "layoutHeight": 896,
+          "keyboardHeight": 430,
+          "chatFocused": true,
+          "scrollY": 0,
+          "viewportTop": 0,
+          "sprite": {
+            "x": 3.84375,
+            "y": 107.53125,
+            "width": 406.3125,
+            "height": 788.46875,
+            "bottom": 896
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "width": 414,
+            "height": 896,
+            "bottom": 896
+          },
+          "input": {
+            "x": 60,
+            "y": 416,
+            "width": 248,
+            "height": 40,
+            "bottom": 456
+          },
+          "sheet": {
+            "x": 0,
+            "y": 290,
+            "width": 414,
+            "height": 176,
+            "bottom": 466
+          },
+          "font": 16
+        }
+      ]
     },
     {
       "name": "chromium:no-javascript-errors",

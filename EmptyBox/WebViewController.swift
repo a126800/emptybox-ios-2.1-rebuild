@@ -2,13 +2,20 @@ import UIKit
 import WebKit
 import AVFoundation
 
-final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, AVSpeechSynthesizerDelegate {
+final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, AVSpeechSynthesizerDelegate, UIScrollViewDelegate {
     private(set) var webView: WKWebView!
     private let speech = AVSpeechSynthesizer()
     private var audio: AVAudioPlayer?
     private var audioTask: URLSessionDataTask?
     private var voiceGeneration = 0
     private var didLoadPage = false
+    private var chatInputFocused = false
+    private var keyboardScreenFrame = CGRect.zero
+    private var keyboardTestCharacter: String? {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "--ui-test-character"), args.indices.contains(i + 1), ["load", "zuo", "lin"].contains(args[i + 1]) else { return nil }
+        return args[i + 1]
+    }
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
 
     override func viewDidLoad() {
@@ -16,10 +23,14 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         view.backgroundColor = UIColor(red: 11/255, green: 9/255, blue: 18/255, alpha: 1)
         speech.delegate = self
         let config = WKWebViewConfiguration()
-        config.websiteDataStore = .default()
+        config.websiteDataStore = keyboardTestCharacter == nil ? .default() : .nonPersistent()
         config.mediaTypesRequiringUserActionForPlayback = []
         let controller = WKUserContentController()
         controller.add(self, name: "emptybox")
+        if keyboardTestCharacter != nil {
+            let testSetup = "window.__EMPTYBOX_UI_TEST__=true;window.__LEGACY_MODE__=true;window.__LEGACY_PROFILE__={onboarded:true,names:{load:'测试',zuo:'测试',lin:'测试'},prefs:[],ai:false,route:'囚禁线'};"
+            controller.addUserScript(WKUserScript(source: testSetup, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         if let url = Bundle.main.url(forResource: "ios-bridge", withExtension: "js"), let source = try? String(contentsOf: url, encoding: .utf8) {
             controller.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
@@ -29,11 +40,14 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         webView.isOpaque = false; webView.backgroundColor = view.backgroundColor
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.scrollView.bounces = false
+        webView.scrollView.delegate = self
         webView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(webView)
         NSLayoutConstraint.activate([webView.topAnchor.constraint(equalTo: view.topAnchor), webView.bottomAnchor.constraint(equalTo: view.bottomAnchor), webView.leadingAnchor.constraint(equalTo: view.leadingAnchor), webView.trailingAnchor.constraint(equalTo: view.trailingAnchor)])
         NotificationCenter.default.addObserver(self, selector: #selector(resumed), name: UIApplication.didBecomeActiveNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(backgrounded), name: UIApplication.willResignActiveNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardChanged(_:)), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardHidden(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
         loadPage()
     }
 
@@ -41,12 +55,41 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         guard let root = Bundle.main.resourceURL?.appendingPathComponent("Web", isDirectory: true), FileManager.default.fileExists(atPath: root.appendingPathComponent("index.html").path) else {
             showError("安装包中缺少 Web/index.html"); return
         }
-        webView.loadFileURL(root.appendingPathComponent("index.html"), allowingReadAccessTo: root)
+        var page = URLComponents(url: root.appendingPathComponent("index.html"), resolvingAgainstBaseURL: false)!
+        if let cid = keyboardTestCharacter { page.fragment = "shot=" + cid }
+        webView.loadFileURL(page.url!, allowingReadAccessTo: root)
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         didLoadPage = true
+        publishKeyboardGeometry()
         resumed()
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        if didLoadPage { publishKeyboardGeometry() }
+    }
+    @objc private func keyboardChanged(_ notification: Notification) {
+        keyboardScreenFrame = (notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue ?? .zero
+        publishKeyboardGeometry()
+    }
+    @objc private func keyboardHidden(_ notification: Notification) {
+        keyboardScreenFrame = .zero
+        publishKeyboardGeometry()
+        webView?.scrollView.setContentOffset(.zero, animated: false)
+    }
+    private func publishKeyboardGeometry() {
+        guard didLoadPage, webView != nil else { return }
+        let frame = view.convert(keyboardScreenFrame, from: nil)
+        let overlap = keyboardScreenFrame.isEmpty ? CGFloat.zero : view.bounds.intersection(frame).height
+        javascript(function: "window.__iosKeyboard", value: ["layoutHeight": view.bounds.height, "layoutWidth": view.bounds.width, "height": overlap.isFinite ? max(0, overlap) : 0])
+    }
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        // Prevent automatic root-page panning; nested HTML panels remain scrollable.
+        if chatInputFocused && (abs(scrollView.contentOffset.y) > 0.5 || abs(scrollView.contentOffset.x) > 0.5) {
+            scrollView.setContentOffset(.zero, animated: false)
+        }
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { didLoadPage = false; loadPage() }
@@ -98,6 +141,11 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         case "context": ProactiveService.shared.sync(args["json"] as? String ?? "{}"); reply(id, result: true)
         case "proactive": ProactiveService.shared.setEnabled(args["enabled"] as? Bool ?? true); reply(id, result: true)
         case "clipboard": UIPasteboard.general.string = args["text"] as? String ?? ""; reply(id, result: true)
+        case "keyboard.focus":
+            chatInputFocused = args["focused"] as? Bool ?? false
+            webView.scrollView.setContentOffset(.zero, animated: false)
+            publishKeyboardGeometry()
+            reply(id, result: true)
         case "open": openURL(args["url"] as? String ?? "", id: id)
         case "speak": speak(args); reply(id, result: true)
         case "stop": stopVoice(); reply(id, result: true)
@@ -109,11 +157,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     }
 
     private func openURL(_ raw: String, id: String) {
-        guard let url = URL(string: raw), ["http", "https", "snssdk1128"].contains(url.scheme?.lowercased() ?? "") else { reply(id, error: "链接格式不支持"); return }
+        guard let url = URL(string: raw), ["http", "https"].contains(url.scheme?.lowercased() ?? "") else { reply(id, error: "链接格式不支持"); return }
         UIApplication.shared.open(url, options: [:]) { opened in
-            if !opened, url.scheme == "snssdk1128", let parts = URLComponents(url: url, resolvingAgainstBaseURL: false), let keyword = parts.queryItems?.first(where: { $0.name == "keyword" })?.value, let fallback = URL(string: "https://www.douyin.com/search/" + (keyword.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? "")) {
-                UIApplication.shared.open(fallback)
-            }
             self.reply(id, result: opened)
         }
     }

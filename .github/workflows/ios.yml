@@ -38,4 +38,4 @@ jobs:
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
             --title "EmptyBox iOS build $GITHUB_RUN_NUMBER" \
-            --notes "Native ARM64, minimum iOS 16.0. Built and WKWebView-tested by Actions. Ad-hoc signed for TrollStore. Physical iPhone 11 / iOS 16.6 installation not tested. Cross-app guardian and system-wide usage statistics not equivalent; see analysis/RECONSTRUCTION.md."
+            --notes "Native ARM64, minimum iOS 16.0. Built and WKWebView-tested by Actions. Ad-hoc signed for TrollStore. Physical iPhone 11 / iOS 16.6 installation not tested. Version 2.1.1 removes promotional attribution and the guardian feature, and fixes keyboard layout for all three characters. Physical iOS 16.6 third-party keyboard acceptance remains pending."

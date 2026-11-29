@@ -3,8 +3,9 @@
   'use strict';
   if (window.IOSBridge) return;
   const pending = new Map(); let serial = 0;
-  const state = { notifications: false, messages: [], lastChat: Date.now(), guard: true };
-  let backgroundAt = 0, lastSpoken = '';
+  const state = { notifications: false, messages: [] };
+  let lastSpoken = '';
+  let layoutHeight = 0, keyboardHeight = 0, chatFocused = false;
   function request(action, args = {}) {
     return new Promise((resolve, reject) => {
       const native = window.webkit?.messageHandlers?.emptybox;
@@ -40,14 +41,9 @@
     if (usage) usage.textContent = '使用情况：iOS 未实现全机应用统计，不会生成虚假数据';
     const notif = document.getElementById('notif-status');
     if (notif) notif.textContent = '通知权限：' + (state.notifications ? '已开启' : '未开启');
-    const guard = document.getElementById('guard-status');
-    if (guard) guard.textContent = '状态：仅 App 内守护 · 不阻止其他 App · 无跨应用悬浮窗';
-    const toggle = document.getElementById('btn-guard-toggle');
-    if (toggle) toggle.textContent = '守护：App 内';
-    const permission = document.getElementById('btn-guard-perm');
-    if (permission) permission.textContent = '查看平台差异';
+
   }
-  window.IOSBridge = { request, flush, renderStatus, toast };
+  window.IOSBridge = { request, flush, renderStatus, toast, layoutMetrics };
   window.__iosResume = snapshot => {
     state.notifications = !!snapshot.notifications; state.messages.push(...(snapshot.pending || [])); renderStatus();
     if (document.readyState !== 'loading') document.dispatchEvent(new Event('visibilitychange'));
@@ -62,18 +58,13 @@
     }
   };
   window.NativeBridge = {
-    appVersion: () => '2.1.0-ios', hasNotifications: () => state.notifications,
+    appVersion: () => '2.1.1-ios', hasNotifications: () => state.notifications,
     requestNotifications: () => notify('notifications.request'), testNotification: () => notify('notifications.test'),
     syncContext: json => { notify('context', { json }); flush(); },
     takePendingMessages: () => JSON.stringify(state.messages.splice(0)),
     setProactive: enabled => notify('proactive', { enabled: !!enabled }),
     copyText: text => notify('clipboard', { text }), copyToClipboard: text => notify('clipboard', { text }),
-    openUrl: url => notify('open', { url }), guardSetEnabled: enabled => { state.guard = !!enabled; },
-    guardEnabled: () => state.guard, guardCanDraw: () => false,
-    guardRequestOverlay: () => toast('iOS 版本没有跨应用悬浮窗，守护只在本 App 内生效'),
-    guardNoteChat: () => { state.lastChat = Date.now(); dismissGuard(); },
-    guardForceLock: () => showGuard(), guardTest: () => showGuard(), guardDismiss: () => dismissGuard(),
-    guardDiag: () => JSON.stringify({ enabled: state.guard, locked: !!document.getElementById('ios-guard'), canDraw: false, usage: false, service: false, idle: Math.round((Date.now() - state.lastChat) / 1000) })
+    openUrl: url => notify('open', { url })
   };
   window.NativeUsage = {
     hasUsageAccess: () => false,
@@ -84,41 +75,75 @@
     speak: (text, mode, pitch, rate, voice, key, url) => notify('speak', { text, mode, pitch, rate, voice, key, url }),
     stop: () => notify('stop')
   };
-  function showGuard() {
-    if (document.getElementById('ios-guard')) return;
-    const overlay = document.createElement('div'); overlay.id = 'ios-guard';
-    overlay.innerHTML = '<div class="ios-guard-card"><h2>回来了，就和我说句话</h2><p>这是 App 内的守护，不会阻止你使用其他应用。</p><button class="btn" id="ios-guard-chat">去聊天</button><button class="btn ghost" id="ios-guard-close">先返回</button></div>';
-    document.body.appendChild(overlay);
-    document.getElementById('ios-guard-chat').onclick = () => {
-      dismissGuard();
-      if (document.getElementById('screen-settings')?.classList.contains('active')) document.getElementById('btn-settings-back')?.click();
-      if (window.__openPlace) window.__openPlace('load');
-    };
-    document.getElementById('ios-guard-close').onclick = dismissGuard;
-  }
-  function dismissGuard() { document.getElementById('ios-guard')?.remove(); state.lastChat = Date.now(); }
   document.addEventListener('click', event => {
     const target = event.target.closest && event.target.closest('button'); if (!target) return;
-    if (['btn-perm-usage', 'btn-perm', 'btn-usage', 'btn-guard-toggle', 'btn-guard-perm', 'btn-guard-force', 'btn-guard-test'].includes(target.id)) {
+    if (['btn-perm-usage', 'btn-perm', 'btn-usage'].includes(target.id)) {
       event.preventDefault(); event.stopImmediatePropagation();
-      if (target.id === 'btn-guard-force' || target.id === 'btn-guard-test') showGuard();
-      else if (target.id.startsWith('btn-guard')) toast('iOS 版本仅提供 App 内守护，跨应用锁定未实现');
-      else toast('iOS 全机使用统计未实现，不会显示虚假授权');
-      renderStatus();
+      toast('iOS 全机使用统计未实现'); renderStatus();
     }
     if (target.id === 'btn-proactive') setTimeout(flush, 0);
   }, true);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { backgroundAt = Date.now(); flush(); }
-    else if (backgroundAt && Date.now() - backgroundAt > 2000 && state.guard) { showGuard(); backgroundAt = 0; }
-  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+
+  function layoutMetrics() {
+    const rect = selector => {
+      const node = document.querySelector(selector); if (!node) return null;
+      const r = node.getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width, height:r.height, bottom:r.bottom };
+    };
+    return { layoutHeight, keyboardHeight, chatFocused, scrollY:window.scrollY, viewportTop:window.visualViewport?.offsetTop || 0,
+      sprite:rect('#sprite'), stage:rect('#screen-chat .stage'), input:rect('#input'), sheet:rect('#sheet') };
+  }
+  function applyKeyboardGeometry() {
+    if (!layoutHeight) layoutHeight = Math.max(document.documentElement.clientHeight, window.innerHeight);
+    const root = document.documentElement;
+    root.style.setProperty('--ios-layout-height', layoutHeight + 'px');
+    root.style.setProperty('--ios-keyboard-height', keyboardHeight + 'px');
+    root.style.setProperty('--ios-visible-height', Math.max(0, layoutHeight - keyboardHeight) + 'px');
+    root.classList.toggle('ios-chat-keyboard', chatFocused && keyboardHeight > 1);
+    if (chatFocused) window.scrollTo(0, 0);
+  }
+  window.__iosKeyboard = snapshot => {
+    const height = Number(snapshot.layoutHeight);
+    if (Number.isFinite(height) && height > 0) layoutHeight = height;
+    keyboardHeight = Math.max(0, Math.min(layoutHeight, Number(snapshot.height) || 0));
+    applyKeyboardGeometry();
+  };
+  function setupKeyboard() {
+    applyKeyboardGeometry();
+    const input = document.getElementById('input');
+    input.setAttribute('aria-label', '聊天输入');
+    input.addEventListener('focus', () => {
+      chatFocused = true; applyKeyboardGeometry();
+      notify('keyboard.focus', { focused:true });
+    });
+    input.addEventListener('blur', () => {
+      chatFocused = false; applyKeyboardGeometry();
+      notify('keyboard.focus', { focused:false });
+      window.scrollTo(0, 0);
+    });
+    const done = document.createElement('button');
+    done.id = 'ios-keyboard-done'; done.type = 'button'; done.className = 'icon-btn';
+    done.setAttribute('aria-label', '收起键盘'); done.textContent = '⌄';
+    done.addEventListener('pointerdown', e => e.preventDefault());
+    done.onclick = () => input.blur();
+    document.getElementById('composer').appendChild(done);
+    const line = document.getElementById('line-view');
+    line.setAttribute('role', 'button'); line.setAttribute('aria-label', '继续对话');
+    const name = document.getElementById('chat-name');
+    const updateAlt = () => { document.getElementById('sprite').alt = name.textContent + '立绘'; };
+    new MutationObserver(updateAlt).observe(name, { childList:true,subtree:true,characterData:true }); updateAlt();
+    window.addEventListener('resize', () => {
+      if (!chatFocused && keyboardHeight === 0) {
+        layoutHeight = Math.max(document.documentElement.clientHeight, window.innerHeight); applyKeyboardGeometry();
+      }
+    });
+    if (window.__EMPTYBOX_UI_TEST__) {
+      const style = document.createElement('style');
+      style.textContent = '* { animation:none!important;transition:none!important; }'; document.head.appendChild(style);
+    }
+  }
   document.addEventListener('DOMContentLoaded', () => {
     renderStatus();
-    const guardGroup = document.getElementById('btn-guard-toggle')?.closest('.group');
-    if (guardGroup) {
-      guardGroup.querySelector('h3').textContent = '守护（iOS App 内）';
-      guardGroup.querySelector('.hint').textContent = '只在本 App 内显示守护对话，可以返回或去聊天，不会锁住系统、拦截其他 App 或显示跨应用悬浮窗。';
-    }
     const proactiveGroup = document.getElementById('btn-proactive')?.closest('.group');
     if (proactiveGroup) proactiveGroup.querySelector('.hint').textContent = '9:00–23:00 间由 iOS 后台刷新尝试生成消息，唤醒时间由系统决定，不保证关闭 App 后固定频率触发，每日提醒在 20:00 本地发送。';
     const usageGroup = document.getElementById('btn-perm-usage')?.closest('.mem-item');
@@ -144,9 +169,6 @@
         }
       }, 500);
     }).observe(line, { childList: true, subtree: true, characterData: true });
-    if (window.visualViewport) {
-      const resize = () => { const app = document.getElementById('app'); if (app) app.style.height = window.visualViewport.height + 'px'; };
-      window.visualViewport.addEventListener('resize', resize); resize();
-    }
+    setupKeyboard();
   });
 })();
