@@ -13,9 +13,10 @@ print(next((d for d in devices if d['name']=='iPhone 11'),devices[0])['udid'])
 PY
 )
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool NO
-xcrun simctl boot "$DEVICE" 2>/dev/null || true
-xcrun simctl bootstatus "$DEVICE" -b
 xcodebuild -parallel-testing-enabled NO -project EmptyBox.xcodeproj -scheme EmptyBox -configuration Debug \
   -sdk iphonesimulator -destination "platform=iOS Simulator,id=$DEVICE" \
   -derivedDataPath build/simulator -resultBundlePath build/iOS-Tests.xcresult \
   CODE_SIGNING_ALLOWED=NO test 2>&1 | tee build/logs/ios-tests.log
+if ! xcrun xcresulttool export attachments --path build/iOS-Tests.xcresult --output-path build/logs/keyboard-screenshots > build/logs/attachment-export.log 2>&1; then
+  echo 'Attachment export was unavailable; raw screenshots remain in the xcresult bundle.'
+fi

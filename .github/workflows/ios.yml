@@ -28,6 +28,7 @@ jobs:
           path: |
             dist/*
             build/logs/*
+            build/logs/keyboard-screenshots/**
             build/iOS-Tests.xcresult
           if-no-files-found: warn
       - name: Publish verified build
