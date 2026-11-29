@@ -135,6 +135,8 @@ def main():
 ''' +text[end:]
         if 'ios-companion.css' not in text:text=text.replace('</head>','<link rel="stylesheet" href="ios-companion.css">\n</head>')
         text=text.replace('<script src="../../companion-adapter.js"></script>\n','')
+        if '<script src="ios-adapter.js"></script>' not in text:
+            text=text.replace('</head>','<script src="ios-adapter.js"></script>\n</head>')
         if file.name=='index.html':
             text=text.replace('id="f-key" type="password" placeholder="sk-..."','id="f-key" type="password" placeholder="可选，留空使用本地模式"')
             text=text.replace('DeepSeek API Key <span class="req">必填</span>','DeepSeek API Key（可选）')
@@ -142,6 +144,8 @@ def main():
             # Keep hidden DOM nodes required by the vendor event bindings, but remove excluded controls after boot.
             text=text.replace('<div id="lockSection" hidden>','<div id="lockSection" hidden inert aria-hidden="true">')
         save(file,text)
+    adapter=p/'ios-adapter.js';tmp=adapter.with_name(adapter.name+'.tmp')
+    tmp.write_bytes((root/'EmptyBox/Resources/companion-adapter.js').read_bytes());os.replace(tmp,adapter)
     inventory=json.loads((root/'analysis/v670/asset-inventory.json').read_text(encoding='utf-8'));changes=[];same=0
     for item in inventory:
         if not item['path'].startswith('assets/public/'):continue

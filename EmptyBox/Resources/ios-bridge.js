@@ -44,7 +44,7 @@
 
   }
   window.IOSBridge = { request, flush, renderStatus, toast, layoutMetrics };
-  if (location.pathname.includes('/Companion/')) return;
+  if (window.__IOS_COMPANION_HOST__ || location.pathname.includes('/Companion/')) return;
   window.__iosImportState = imported => {
     try {
       if (!imported || typeof imported !== 'object') return;

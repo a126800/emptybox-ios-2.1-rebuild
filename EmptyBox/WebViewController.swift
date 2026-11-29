@@ -53,6 +53,9 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         config.allowsInlineMediaPlayback = true
         let controller = WKUserContentController()
         controller.add(self, name: "emptybox")
+        if companionRoute != nil {
+            controller.addUserScript(WKUserScript(source:"window.__IOS_COMPANION_HOST__=true;",injectionTime:.atDocumentStart,forMainFrameOnly:true))
+        }
         if keyboardTestCharacter != nil {
             let testSetup = "window.__EMPTYBOX_UI_TEST__=true;window.__LEGACY_MODE__=true;window.__LEGACY_PROFILE__={onboarded:true,names:{load:'测试',zuo:'测试',lin:'测试'},prefs:[],ai:false,route:'囚禁线'};"
             controller.addUserScript(WKUserScript(source: testSetup, injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -65,9 +68,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             if let seed=seedState,let data=try? JSONSerialization.data(withJSONObject:seed),let json=String(data:data,encoding:.utf8){
                 controller.addUserScript(WKUserScript(source:"window.__legacySeed="+json+";window.__legacySeedSession='"+seedSession+"';",injectionTime:.atDocumentStart,forMainFrameOnly:true))
             }
-            if let url=Bundle.main.url(forResource:"companion-adapter",withExtension:"js"),let source=try? String(contentsOf:url,encoding:.utf8){
-                controller.addUserScript(WKUserScript(source:source,injectionTime:.atDocumentStart,forMainFrameOnly:false))
-            }
+            // The adapter is loaded synchronously by the bundled HTML, after
+            // file origin and storage are available, before business scripts.
         }
 
         webView = WKWebView(frame: .zero, configuration: config)

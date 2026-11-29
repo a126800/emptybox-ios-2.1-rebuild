@@ -36,6 +36,7 @@ def main():
     assert json.loads((web/'Companion/L188/catalog.js').read_text(encoding='utf-8').removeprefix('window.L188Catalog=').strip().removesuffix(';'))==l188
     assert (web/'Companion/L188/preset.js').is_file()
     assert (root/'EmptyBox/Resources/companion-adapter.js').exists()
+    assert (root/'EmptyBox/Resources/companion-adapter.js').read_bytes()==(web/'Companion/ios-adapter.js').read_bytes()
     assert not re.search('阿白了个白白白|Lily19960831|douyin|btn-guard|guard-status',index)
     bridge=(root/'EmptyBox/Resources/ios-bridge.js').read_text(encoding='utf-8')
     app=(web/'js/app.js').read_text(encoding='utf-8')
