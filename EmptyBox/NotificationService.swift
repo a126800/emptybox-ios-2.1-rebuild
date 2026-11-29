@@ -55,9 +55,10 @@ enum NotificationService {
         }
     }
 
-    static func postMessage(_ text: String) {
+    static func postMessage(_ text: String, character:String? = nil) {
         let content = UNMutableNotificationContent()
-        content.title = "Load"; content.body = text; content.sound = .default
+        content.title = ["zj":"左见","lc":"林创"][character ?? ""] ?? "Load"; content.body = text; content.sound = .default
+        if let character=character{content.userInfo=["character":character]}
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "emptybox.message." + UUID().uuidString, content: content, trigger: nil))
     }
 }

@@ -27,7 +27,7 @@ ROWS=[
 ('F21','生日跨年通知、点击返回','app.js scheduleSpecialNotifications/checkSpecialDays','EmptyBox/NotificationService.swift','部分实现','UNUserNotificationCenter 真通知模型与权限错误，不伪造送达','notification-permission-fixture'),
 ('F22','睡眠时钟、会话和累计计时','sleep.html / sleep-lite.html',BASE+'sleep.html','已实现，但存在差异','复用计时与切人逻辑，原生防锁屏、横屏请求；锁屏累计最终需真机','sleep-timer-and-switch-persist'),
 ('F23','睡眠壁纸、横屏和轻量入口','sleep.html lockLandscape; sleep-lite toggleLandscape',BASE+'sleep*.html','部分实现','复用备用布局，iOS 旋转锁定不能承诺强制旋转','sleep-landscape-and-wallpaper'),
-('F24','一起听歌导入、IndexedDB、播放列表','listen.html addFiles/deleteTrack/playTrack',BASE+'listen.html','部分实现','保存音频字节，兼容 WebKit，原播放/暂停/顺序/循环/封面/删除链路','listen-import-indexeddb-playback'),
+('F24','一起听歌导入、IndexedDB、播放列表','listen.html addFiles/deleteTrack/playTrack',BASE+'listen.html','部分实现','保存音频字节，兼容 WebKit，原播放/暂停/顺序/循环/封面/删除链路','listen-import-indexeddb-native-playback-fixture'),
 ('F25','音乐迷你播放器、一起听时长和聊天','app.js applyListenState; listen.html postState',BASE+'listen.html','部分实现','保留 iframe 的业务消息协议，待真机后台验证','listen-mini-controls'),
 ('F26','锁屏控制与后台音乐','Android ListenForegroundService','EmptyBox/MediaPlaybackService.swift','部分实现','接 AudioSession / NowPlaying / RemoteCommand，iOS 后台持续播放真机待测','media-state-fixture'),
 ('F27','全机使用统计与应用列表','MainActivity AndroidLock.getUsageToday/listApps','不接入','已实现，但存在差异','保留前轮用户要求，不添加统计权限或伪造数据，界面不显示可授权假入口','excluded-system-capabilities'),

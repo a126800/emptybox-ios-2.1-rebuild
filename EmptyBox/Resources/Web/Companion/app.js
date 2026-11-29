@@ -2567,6 +2567,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   function clearChat() {
     if (!confirm(`清空和 ${CHARACTERS[state.current].name} 的聊天记录？`)) return;
     stopVoice();
+    IOSCompanion.clearChat(state.current);
     state.chats[state.current] = [];
     saveChats();
     const c = CHARACTERS[state.current];
@@ -3736,7 +3737,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     $("dateInput").value = "";
     let reply = "";
     try { reply = await dateAI(isAction ? "（玩家做了：" + value + "）" : value); } catch (e) { reply = ""; }
-    if (!reply) reply = dateFallback();
+    if (!reply) { reply = dateFallback();toast(state.profile.apiKey ? "AI 未连接成功，使用本地剧情" : "本地剧情回复"); }
     datePush("him", reply);
     dateSetMood(reply);
     dateState.busy = false;
@@ -4163,6 +4164,9 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     showGroupTyping("群里正在输入");
     const replies = await groupAI(target);
     const list = replies.length ? replies : groupFallback(target);
+    if(!replies.length)toast(state.profile.apiKey ? "AI 未连接成功，使用本地群聊" : "本地群聊回复");
+    if(!replies.length)toast(state.profile.apiKey ? "AI 未连接成功，使用本地群聊" : "本地群聊回复");
+    if(!replies.length)toast(state.profile.apiKey ? "AI 未连接成功，使用本地群聊" : "本地群聊回复");
     if (target !== "group" && !list.some((item) => item.author === target)) {
       list.unshift(groupFallback(target)[0]);
     }

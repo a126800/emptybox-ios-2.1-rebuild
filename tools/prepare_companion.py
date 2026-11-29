@@ -93,6 +93,10 @@ def main():
         assert marker in s;s=s.replace(marker,replacement)
         save(p/'app.js',s)
     s=s.replace('return window.AndroidLock || null;','return null; // Cross-app guardian explicitly excluded')
+    if 'IOSCompanion.clearChat(state.current)' not in s:
+        s=s.replace('    state.chats[state.current] = [];','    IOSCompanion.clearChat(state.current);\n    state.chats[state.current] = [];')
+    s=s.replace('    if (!reply) reply = dateFallback();','    if (!reply) { reply = dateFallback();toast(state.profile.apiKey ? "AI 未连接成功，使用本地剧情" : "本地剧情回复"); }')
+    s=s.replace('    const list = replies.length ? replies : groupFallback(target);','    const list = replies.length ? replies : groupFallback(target);\n    if(!replies.length)toast(state.profile.apiKey ? "AI 未连接成功，使用本地群聊" : "本地群聊回复");')
     start=s.find('  async function stopRecording() {');end=s.find('  async function toggleRecording()',start)
     if start>=0 and end>start:
         s=s[:start]+'''  async function stopRecording() {
@@ -134,6 +138,7 @@ def main():
         if file.name=='index.html':
             text=text.replace('id="f-key" type="password" placeholder="sk-..."','id="f-key" type="password" placeholder="可选，留空使用本地模式"')
             text=text.replace('DeepSeek API Key <span class="req">必填</span>','DeepSeek API Key（可选）')
+            text=text.replace('Key 只存在这台设备的 localStorage 里，不会上传到任何服务器。请不要在公共设备上保存。','Key 仅保存在设备本机，调用服务时会发送给你配置的服务商。')
             # Keep hidden DOM nodes required by the vendor event bindings, but remove excluded controls after boot.
             text=text.replace('<div id="lockSection" hidden>','<div id="lockSection" hidden inert aria-hidden="true">')
         save(file,text)

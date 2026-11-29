@@ -25,7 +25,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         DispatchQueue.main.async {
-            (self.window?.rootViewController as? WebViewController)?.resumeFromNotification()
+            (self.window?.rootViewController as? WebViewController)?.resumeFromNotification(response.notification.request.content.userInfo)
             completionHandler()
         }
     }

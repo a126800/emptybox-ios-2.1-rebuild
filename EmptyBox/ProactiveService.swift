@@ -133,7 +133,7 @@ final class ProactiveService {
                 }
                 self.defaults.set(Array((history + [line]).suffix(5)), forKey: "emptybox.sent")
             }
-            NotificationService.postMessage(line)
+            NotificationService.postMessage(line,character:isCompanion ? (context["character"] as? String ?? "load") : nil)
             completion(true)
         }
     }

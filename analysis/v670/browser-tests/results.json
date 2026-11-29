@@ -21,7 +21,7 @@
       "name": "webkit:30-real-bgm-tracks",
       "status": "PASS",
       "detail": {
-        "src": "http://127.0.0.1:28707/Companion/bgm/01_infer.mp3",
+        "src": "http://127.0.0.1:31084/Companion/bgm/01_infer.mp3",
         "duration": 137.832
       }
     },
@@ -43,6 +43,29 @@
       "detail": "Fixtures only, not provider verification"
     },
     {
+      "name": "webkit:profile-and-settings",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:avatar-upload",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:image-message-payload",
+      "status": "PASS",
+      "detail": "Real image file, model response fixture only"
+    },
+    {
+      "name": "webkit:call-permission-denial",
+      "status": "PASS",
+      "detail": "Native microphone denial fixture; not a real voice call"
+    },
+    {
+      "name": "webkit:notification-permission-fixture",
+      "status": "PASS",
+      "detail": "Permission denied and scheduling rejected in native protocol fixture"
+    },
+    {
       "name": "webkit:record-denied-recovery-fixture",
       "status": "PASS"
     },
@@ -56,6 +79,10 @@
     },
     {
       "name": "webkit:sleep-timer-and-switch-persist",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:navigation-does-not-reset-shared-data",
       "status": "PASS"
     },
     {
@@ -84,7 +111,7 @@
       "name": "chromium:30-real-bgm-tracks",
       "status": "PASS",
       "detail": {
-        "src": "http://127.0.0.1:28707/Companion/bgm/01_infer.mp3",
+        "src": "http://127.0.0.1:31084/Companion/bgm/01_infer.mp3",
         "duration": 137.784
       }
     },
@@ -106,6 +133,29 @@
       "detail": "Fixtures only, not provider verification"
     },
     {
+      "name": "chromium:profile-and-settings",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:avatar-upload",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:image-message-payload",
+      "status": "PASS",
+      "detail": "Real image file, model response fixture only"
+    },
+    {
+      "name": "chromium:call-permission-denial",
+      "status": "PASS",
+      "detail": "Native microphone denial fixture; not a real voice call"
+    },
+    {
+      "name": "chromium:notification-permission-fixture",
+      "status": "PASS",
+      "detail": "Permission denied and scheduling rejected in native protocol fixture"
+    },
+    {
       "name": "chromium:record-denied-recovery-fixture",
       "status": "PASS"
     },
@@ -122,12 +172,16 @@
       "status": "PASS"
     },
     {
+      "name": "chromium:navigation-does-not-reset-shared-data",
+      "status": "PASS"
+    },
+    {
       "name": "chromium:no-uncaught-errors",
       "status": "PASS",
       "detail": []
     }
   ],
-  "executedAt": "2026-11-29T20:30:50.734Z",
+  "executedAt": "2026-11-29T20:41:28.545Z",
   "native_responses": "FIXTURES ONLY",
   "android_device": "NOT EXECUTED",
   "iphone11_ios16_6": "NOT EXECUTED",

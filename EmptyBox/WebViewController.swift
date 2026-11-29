@@ -10,6 +10,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private var audioTask: URLSessionDataTask?
     private var voiceGeneration = 0
     private var didLoadPage = false
+    private var pendingNotification:[AnyHashable:Any]?
     private let companionRoute: String?
     private var seedState: [String:Any]?
     private let seedSession=UUID().uuidString
@@ -101,6 +102,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         didLoadPage = true
         publishKeyboardGeometry()
         resumed()
+        if let info=pendingNotification{pendingNotification=nil;resumeFromNotification(info)}
     }
 
     override func viewDidLayoutSubviews() {
@@ -147,7 +149,16 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             self.javascript(function: "window.__iosResume", value: snapshot)
         }
     }
-    func resumeFromNotification() { resumed() }
+    func resumeFromNotification(_ info:[AnyHashable:Any]=[:]) {
+        guard didLoadPage else{pendingNotification=info;return}
+        resumed()
+        guard let character=info["character"] as? String,["load","zj","lc"].contains(character) else{return}
+        if let child=presentedViewController as? WebViewController,child.companionRoute != nil{
+            child.webView.evaluateJavaScript("window.CompanionFeatures && window.CompanionFeatures.openChat('"+character+"')",completionHandler:nil)
+        }else if presentedViewController == nil{
+            webView.evaluateJavaScript("IOSBridge.request('companion.open',{route:'chat-"+character+"'}).catch(e=>IOSBridge.toast(e.message))",completionHandler:nil)
+        }
+    }
 
     private func javascript(function: String, value: Any) {
         guard let data = try? JSONSerialization.data(withJSONObject: value, options: [.fragmentsAllowed]), let json = String(data: data, encoding: .utf8) else { return }

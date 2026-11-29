@@ -37,7 +37,12 @@
       if(value.proactive!==undefined)root.settings.proactive=value.proactive;
     }else if(key==='eb_chats_v1'){
       root.chats ||= {};
-      for(const [id,old]of Object.entries(IDS))if(Array.isArray(value[id]))root.chats[old]=value[id].map(m=>({...m,role:m.role==='assistant'?'char':m.role}));
+      for(const [id,old]of Object.entries(IDS))if(Array.isArray(value[id])){
+        const previous=root.chats[old]||[],incoming=value[id].map(m=>({...m,role:m.role==='assistant'?'char':m.role}));
+        const seen=new Map();
+        for(const message of [...previous,...incoming])seen.set([message.role,message.ts,message.text,message.speaker||''].join('|'),message);
+        root.chats[old]=[...seen.values()].sort((a,b)=>(a.ts||0)-(b.ts||0));
+      }
     }else if(key==='eb_memory_v1'){
       root.memories ||= {};
       for(const [id,old]of Object.entries(IDS)){
@@ -68,6 +73,7 @@
   };
   window.IOSCompanion={
     request,readCanonical:read,flush:()=>write(read()),
+    clearChat(character){const root=read();root.chats ||= {};root.chats[IDS[character]||character]=[];write(root);},
     async close(){await request('companion.close',{state:read()});},
     async recordStart(){return request('record.start');},
     async recordStop(){const result=await request('record.stop');return new Blob([Uint8Array.from(atob(result.data),c=>c.charCodeAt(0))],{type:'audio/wav'});},

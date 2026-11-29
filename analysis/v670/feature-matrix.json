@@ -70,7 +70,16 @@
     "current_status": "已实现，但存在差异",
     "handling": "共享现有 base/key/model，新资料作为同一存档扩展字段，Key 可选以保留离线能力",
     "acceptance": "profile-and-settings",
-    "executed_tests": []
+    "executed_tests": [
+      {
+        "name": "webkit:profile-and-settings",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:profile-and-settings",
+        "status": "PASS"
+      }
+    ]
   },
   {
     "id": "F06",
@@ -81,7 +90,16 @@
     "current_status": "部分实现",
     "handling": "保留压缩图片/选取器流程，真机权限仍待验收",
     "acceptance": "avatar-upload",
-    "executed_tests": []
+    "executed_tests": [
+      {
+        "name": "webkit:avatar-upload",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:avatar-upload",
+        "status": "PASS"
+      }
+    ]
   },
   {
     "id": "F07",
@@ -243,7 +261,16 @@
     "current_status": "部分实现",
     "handling": "复用原 image_url 负载，模型能力和用户权限不做成功承诺",
     "acceptance": "image-message-payload",
-    "executed_tests": []
+    "executed_tests": [
+      {
+        "name": "webkit:image-message-payload",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:image-message-payload",
+        "status": "PASS"
+      }
+    ]
   },
   {
     "id": "F16",
@@ -285,7 +312,16 @@
     "current_status": "部分实现",
     "handling": "角色 AI 语音对话并非电话网通话，接通原生录音和音频路由，真机待测",
     "acceptance": "call-permission-denial",
-    "executed_tests": []
+    "executed_tests": [
+      {
+        "name": "webkit:call-permission-denial",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:call-permission-denial",
+        "status": "PASS"
+      }
+    ]
   },
   {
     "id": "F19",
@@ -318,7 +354,16 @@
     "current_status": "部分实现",
     "handling": "UNUserNotificationCenter 真通知模型与权限错误，不伪造送达",
     "acceptance": "notification-permission-fixture",
-    "executed_tests": []
+    "executed_tests": [
+      {
+        "name": "webkit:notification-permission-fixture",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:notification-permission-fixture",
+        "status": "PASS"
+      }
+    ]
   },
   {
     "id": "F22",
@@ -359,8 +404,17 @@
     "ios_location": "EmptyBox/Resources/Web/Companion/listen.html",
     "current_status": "部分实现",
     "handling": "保存音频字节，兼容 WebKit，原播放/暂停/顺序/循环/封面/删除链路",
-    "acceptance": "listen-import-indexeddb-playback",
-    "executed_tests": []
+    "acceptance": "listen-import-indexeddb-native-playback-fixture",
+    "executed_tests": [
+      {
+        "name": "webkit:listen-import-indexeddb-native-playback-fixture",
+        "status": "PASS"
+      },
+      {
+        "name": "chromium:listen-import-indexeddb-native-playback-fixture",
+        "status": "PASS"
+      }
+    ]
   },
   {
     "id": "F25",

@@ -4,12 +4,12 @@
     {
       "path": "EmptyBox/Resources/Web/Companion/app.js",
       "original_sha256": "272c32eec857851f13a060ade1cf0d0e9341a34eae4c9a2698a8cde5cf411d0e",
-      "ios_sha256": "1d91533ab90534b1897152620cb55400c9d64a7218cd207a059e9fd87bd66d69"
+      "ios_sha256": "a5eadc4e230fa1856726d561f3dfd9caab445550badd72dbbaf0eb30bfc6407b"
     },
     {
       "path": "EmptyBox/Resources/Web/Companion/index.html",
       "original_sha256": "4b2441deb9bed555f83dda26185f162e983eb290da60c6612392f97ace9f4b1d",
-      "ios_sha256": "70d693c746b36b02eea1dcfc9eddf2f3475386344ff33c7caafcfda913b5361a"
+      "ios_sha256": "3c4c2301ce4176cd82d427cfc47a410458cd7dd9f98fdb85e6d06fc7af05a695"
     },
     {
       "path": "EmptyBox/Resources/Web/Companion/listen.html",

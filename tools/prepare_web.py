@@ -9,6 +9,7 @@ def write(path, data):
 def main():
     root=Path(__file__).resolve().parents[1]; web=root/'EmptyBox/Resources/Web'
     index=web/'index.html'; data=index.read_text(encoding='utf-8-sig')
+    data=data.replace('版本 2.1.1','版本 2.2.0')
     data=data.replace('<script src="data/legacy.js?v=69"></script>', '<!-- APK referenced missing data/legacy.js; no legacy content invented. -->')
     if 'css/ios.css' not in data: data=data.replace('</head>','<link rel="stylesheet" href="css/ios.css" />\n</head>')
     if 'js/voice.js' not in data: data=data.replace('<script src="js/ai.js?v=69"></script>','<script src="js/ai.js?v=69"></script>\n<script src="js/voice.js?v=69"></script>')

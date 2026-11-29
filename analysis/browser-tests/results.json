@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-11-29T19:02:16.463Z",
+  "executed_at": "2026-11-29T20:36:18.311Z",
   "cases": [
     {
       "name": "webkit:first-launch",
@@ -16,14 +16,14 @@
         {
           "id": "load",
           "result": {
-            "text": "……你问这个，是想听我说什么？",
+            "text": "嗯。你先告诉我，你怎么想。",
             "emotion": "neutral"
           }
         },
         {
           "id": "zuo",
           "result": {
-            "text": "你问这个干嘛。",
+            "text": "……你猜。",
             "emotion": "neutral"
           }
         },
@@ -464,14 +464,14 @@
         {
           "id": "zuo",
           "result": {
-            "text": "……你猜。",
+            "text": "你问这个干嘛。",
             "emotion": "neutral"
           }
         },
         {
           "id": "lin",
           "result": {
-            "text": "我不知道。",
+            "text": "……为什么这么问。",
             "emotion": "neutral"
           }
         }
