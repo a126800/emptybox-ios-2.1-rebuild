@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#07060b">
+<title>Empty Box · 睡眠陪伴 Lite</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#07060b;color:#f2edf8;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+  button{font-family:inherit}
+  #gate{position:absolute;top:0;left:0;width:100%;height:100%;background:#0b0912;padding:24px;box-sizing:border-box;z-index:20}
+  #gate h1{font-size:28px;margin:0 0 8px;color:#d8c7ff}
+  #gate p{font-size:13px;line-height:1.7;color:#b8afc8;margin:0 0 18px}
+  .choices{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .choice{border:1px solid #443a58;background:#171321;color:#f2edf8;border-radius:12px;padding:12px 16px;font-size:15px}
+  .choice.active{border-color:#b9a7ff;background:#2c2140}
+  #enter{width:100%;max-width:420px;border:0;border-radius:14px;background:#b9a7ff;color:#171021;font-size:17px;font-weight:700;padding:15px}
+  .note{font-size:12px;color:#9b93aa;line-height:1.7;margin-top:16px;max-width:420px}
+  .back{display:inline-block;margin-top:16px;color:#9b93aa;font-size:13px;text-decoration:none}
+  #room{position:absolute;top:0;left:0;width:100%;height:100%;background:#0b0912;overflow:hidden;display:none}
+  #bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+  .veil{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(5,4,9,.5)}
+  .top{position:absolute;top:0;left:0;right:0;padding:14px 16px;z-index:3;box-sizing:border-box}
+  .row{display:flex;align-items:flex-start;justify-content:space-between}
+  .who small{display:block;font-size:10px;letter-spacing:.16em;color:#c8bfd6}
+  .who strong{font-size:20px}
+  .clock{font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+  .date{font-size:11px;color:#c8bfd6;margin-top:4px;text-align:right}
+  .btns{margin-top:8px;text-align:right}
+  .btn{border:1px solid #4a405c;background:rgba(8,7,13,.7);color:#f2edf8;border-radius:10px;padding:8px 12px;font-size:12px;margin-left:6px}
+  .timers{position:absolute;left:16px;right:16px;bottom:18px;z-index:3;display:flex;gap:8px}
+  .timer{flex:1;background:rgba(8,7,13,.8);border:1px solid #443a58;border-radius:12px;padding:10px 12px}
+  .timer span{display:block;font-size:10px;color:#c8bfd6;margin-bottom:4px}
+  .timer strong{font-size:22px;font-variant-numeric:tabular-nums}
+  .msg{position:absolute;left:16px;right:16px;bottom:92px;z-index:3;background:rgba(8,7,13,.86);border:1px solid #443a58;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.5;display:none}
+  .msg.show{display:block}
+  .msg b{color:#b9a7ff;margin-right:6px}
+  .hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10;display:none;background:#0b0912;border:1px solid #443a58;border-radius:16px;padding:20px;text-align:center;width:80%;max-width:360px}
+  .hint.show{display:block}
+  .tabs{position:absolute;right:16px;top:104px;z-index:4}
+  .tab{display:block;width:58px;margin-bottom:6px;border:1px solid #4a405c;background:rgba(8,7,13,.7);color:#f2edf8;border-radius:10px;padding:8px;font-size:12px}
+  .tab.active{border-color:#b9a7ff;background:#2c2140}
+  @media (max-height:500px){
+    .clock{font-size:28px}
+    .timer strong{font-size:18px}
+    .msg{bottom:78px;font-size:12px}
+  }
+  @media (orientation:portrait){
+    .clock{font-size:30px}
+    .date{font-size:10px}
+    .timers{flex-direction:column;bottom:14px;gap:6px}
+    .timer{padding:8px 10px}
+    .timer strong{font-size:20px}
+    .msg{bottom:152px;font-size:12px;padding:8px 12px}
+    .tabs{top:96px;right:10px}
+    .tab{width:52px;padding:7px;font-size:11px}
+  }
+  /* Rotate the whole page when the phone's rotation lock is on. */
+  body.sim #gate,body.sim #room{
+    position:fixed;left:0;top:0;width:100vh;height:100vw;
+    transform-origin:top left;transform:translateX(100vw) rotate(90deg);
+  }
+  body.sim #gate{padding:18px;overflow:auto}
+</style>
+<link rel="stylesheet" href="ios-companion.css">
+<script src="../../companion-adapter.js"></script>
+</head>
+<body>
+<div id="gate">
+  <h1>睡眠陪伴</h1>
+  <p>选一个人陪你。进入后会显示真实时间、睡眠计时和全屏背景。</p>
+  <div class="choices" id="choices"></div>
+  <button id="enter">进入睡眠陪伴</button>
+  <button id="landscape" style="margin-top:10px;width:100%;max-width:420px;border:1px solid #443a58;background:#171321;color:#f2edf8;border-radius:12px;padding:11px">横屏模式（系统锁方向时用）</button>
+  <p class="note">建议横屏。计时只保存在这台手机；累计时间会保留。</p>
+  <a class="back" href="index.html">返回主页面</a>
+</div>
+
+<div id="room">
+  <img id="bg" alt="">
+  <div class="veil"></div>
+  <div class="top">
+    <div class="row">
+      <div class="who"><small>SLEEP COMPANION</small><strong id="name">Load</strong></div>
+      <div>
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="date" id="date"></div>
+      </div>
+    </div>
+    <div class="btns"><button class="btn" id="landscape2">横屏</button><button class="btn" id="exit">退出</button></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="msg" id="msg"></div>
+  <div class="timers">
+    <div class="timer"><span>本次睡眠</span><strong id="session">00:00:00</strong></div>
+    <div class="timer"><span>累计睡眠</span><strong id="total">00:00:00</strong></div>
+  </div>
+  <div class="hint" id="hint">请横屏使用<br><small style="color:#c8bfd6">把手机转成横屏，画面会自动适配。</small><br><button class="btn" id="hideHint" style="margin-top:12px">继续</button></div>
+</div>
+
+<script>
+(function(){
+  var CHARS={load:{name:"Load",bg:"sleep/load.jpg",alt:"sleep/load_alt.jpg"},zj:{name:"左见",bg:"sleep/zj.jpg",alt:"sleep/zj_alt.jpg"},lc:{name:"林创",bg:"sleep/lc.jpg",alt:"sleep/lc_alt.jpg"}};
+  var LINES={
+    load:["……你睡着了吗。我在这里。","别怕。灯关着，我也看得见你。","今晚不用一个人。","你呼吸慢下来了。","如果做噩梦，就叫我。","我一直看着时间。你睡多久，我就陪多久。"],
+    zj:["哟，睡着了？","我不吵你。就坐一会儿。","你睡着的时候，比醒着乖。","外面很安静。今晚不会有人来。","……别踢被子。","我弹得轻一点，你继续睡。"],
+    lc:["……晚安。","你睡着之后，画室就只剩窗外的光。","我在这里。不会走。","你的呼吸很轻。","如果醒来找不到我，就叫我的名字。","……我好像，记得这个夜晚。"]
+  };
+  var KEY="eb_sleep_v1";
+  var WALL_KEY="eb_sleep_wallpaper_v1";
+  var wallpapers=(function(){try{return JSON.parse(localStorage.getItem(WALL_KEY))||{};}catch(e){return {};}})();
+  var char="load",start=0,base=0,running=false,timer=null,lastMsg=0,msgTimer=null;
+  function $(id){return document.getElementById(id);}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}
+  function fmt(sec){sec=Math.max(0,Math.floor(sec));var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+  function total(){return base+(running?(Date.now()-start)/1000:0);}
+  function build(){
+    var c=$("choices");c.innerHTML="";
+    Object.keys(CHARS).forEach(function(id){
+      var b=document.createElement("button");b.className="choice"+(id===char?" active":"");b.textContent=CHARS[id].name;
+      b.onclick=function(){if(running)switchChar(id);else{char=id;build();}};c.appendChild(b);
+    });
+    var t=$("tabs");t.innerHTML="";
+    Object.keys(CHARS).forEach(function(id){
+      var b=document.createElement("button");b.className="tab"+(id===char?" active":"");b.textContent=CHARS[id].name;
+      b.onclick=function(){switchChar(id);};t.appendChild(b);
+    });
+    var w=document.createElement("button");w.className="tab";w.textContent="壁纸 "+(wallpapers[char]?"2":"1")+"/2";
+    w.onclick=function(){wallpapers[char]=wallpapers[char]?0:1;try{localStorage.setItem(WALL_KEY,JSON.stringify(wallpapers));}catch(e){}apply();};
+    t.appendChild(w);
+    $("name").textContent=CHARS[char].name;
+  }
+  function apply(){
+    var bg=$("bg");bg.onerror=function(){bg.style.display="none";};bg.onload=function(){bg.style.display="block";};
+    bg.src=wallpapers[char]?CHARS[char].alt:CHARS[char].bg;
+    var all=load();base=Number(all[char]||0);$("total").textContent=fmt(base);build();
+  }
+  function switchChar(id){
+    if(!CHARS[id]||id===char)return;
+    persist();char=id;start=Date.now();lastMsg=Date.now();apply();$("session").textContent="00:00:00";
+  }
+  function tick(){
+    var now=new Date();
+    $("clock").textContent=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2)+":"+("0"+now.getSeconds()).slice(-2);
+    $("date").textContent=now.toLocaleDateString("zh-CN",{month:"2-digit",day:"2-digit",weekday:"short"});
+    if(running){
+      $("session").textContent=fmt((Date.now()-start)/1000);
+      $("total").textContent=fmt(total());
+      if(lastMsg&&Date.now()-lastMsg>120000){lastMsg=Date.now();say();}
+    }
+  }
+  function say(){
+    var pool=LINES[char]||[];if(!pool.length)return;
+    var box=$("msg");box.innerHTML="<b>"+CHARS[char].name+"</b>"+pool[Math.floor(Math.random()*pool.length)];box.className="msg show";
+    clearTimeout(msgTimer);msgTimer=setTimeout(function(){box.className="msg";},12000);
+  }
+  function persist(){if(!running)return;var all=load();all[char]=total();save(all);}
+  function startRoom(){
+    apply();start=Date.now();running=true;lastMsg=Date.now();$("gate").style.display="none";$("room").style.display="block";tick();timer=setInterval(tick,1000);setTimeout(say,2500);
+  }
+  function stop(){
+    persist();running=false;clearInterval(timer);clearTimeout(msgTimer);$("room").style.display="none";$("gate").style.display="block";$("msg").className="msg";
+  }
+  function toggleLandscape(){
+    var on=document.body.classList.toggle("sim");
+    $("landscape").textContent=on?"竖屏模式":"横屏模式（系统锁方向时用）";
+    $("landscape2").textContent=on?"竖屏":"横屏";
+  }
+  $("enter").onclick=startRoom;$("exit").onclick=stop;
+  $("landscape").onclick=toggleLandscape;$("landscape2").onclick=toggleLandscape;
+  $("hideHint").onclick=function(){$("hint").className="hint";};
+  window.addEventListener("beforeunload",persist);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)tick();});
+  build();tick();
+})();
+</script>
+</body>
+</html>

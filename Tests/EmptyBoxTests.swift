@@ -41,6 +41,27 @@ final class EmptyBoxTests: XCTestCase {
         wait(for: [done], timeout: 2)
     }
 
+    @MainActor func testCompanionBootsWithoutReplacingLegacyStorage() throws {
+        let seed:[String:Any]=["settings":["key":"","base":"https://api.deepseek.com/v1","model":"deepseek-chat","profile":["names":["load":"原存档名字"],"onboarded":true]],"chats":["zuo":[["role":"user","text":"原聊天保留","ts":1000]]],"memories":["lin":[["t":"原记忆保留","ts":1000]]]]
+        let controller=WebViewController(companionRoute:"date",seed:seed)
+        controller.loadViewIfNeeded()
+        let done=expectation(description:"Companion boots in existing WKWebView host")
+        DispatchQueue.main.asyncAfter(deadline:.now()+6){
+            controller.webView.evaluateJavaScript("({features:typeof CompanionFeatures,date:document.getElementById('screen-date').hidden,chat:JSON.parse(localStorage.getItem('eb_chats_v1')).zj[0].text,name:JSON.parse(localStorage.getItem('eb_profile_v1')).name,legacy:JSON.parse(localStorage.getItem('emptybox.daily.v3')).chats.zuo[0].text,errors:window.__companionErrors||[]})"){value,error in
+                XCTAssertNil(error)
+                let result=value as? [String:Any]
+                XCTAssertEqual(result?["features"] as? String,"object")
+                XCTAssertEqual(result?["date"] as? Bool,false)
+                XCTAssertEqual(result?["chat"] as? String,"原聊天保留")
+                XCTAssertEqual(result?["legacy"] as? String,"原聊天保留")
+                XCTAssertEqual(result?["name"] as? String,"原存档名字")
+                XCTAssertEqual((result?["errors"] as? [String])?.count,0)
+                done.fulfill()
+            }
+        }
+        wait(for:[done],timeout:25)
+    }
+
     @MainActor func testFirstRunChatAndPersistentMemory() throws {
         // WebKit throttles timers in offscreen views; exercise the visible app window.
         let delegate = try XCTUnwrap(UIApplication.shared.delegate as? AppDelegate)

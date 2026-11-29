@@ -1,6 +1,7 @@
 import UIKit
 import WebKit
 import AVFoundation
+import UserNotifications
 
 final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, AVSpeechSynthesizerDelegate, UIScrollViewDelegate {
     private(set) var webView: WKWebView!
@@ -9,6 +10,20 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private var audioTask: URLSessionDataTask?
     private var voiceGeneration = 0
     private var didLoadPage = false
+    private let companionRoute: String?
+    private var seedState: [String:Any]?
+    private var onCompanionClose: (([String:Any]?) -> Void)?
+    private let recording = RecordingService()
+    private var landscapeAllowed = false
+    private var statusHidden = false
+    init(companionRoute: String? = nil, seed: [String:Any]? = nil, onClose: (([String:Any]?) -> Void)? = nil) {
+        self.companionRoute=companionRoute;self.seedState=seed;self.onCompanionClose=onClose
+        super.init(nibName:nil,bundle:nil)
+    }
+    required init?(coder:NSCoder){fatalError("Use programmatic initialization")}
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { landscapeAllowed ? .allButUpsideDown : .portrait }
+    override var prefersStatusBarHidden: Bool { statusHidden }
+
     private var chatInputFocused = false
     private var keyboardScreenFrame = CGRect.zero
     private var keyboardTestCharacter: String? {
@@ -35,6 +50,15 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             controller.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
         config.userContentController = controller
+        if companionRoute != nil {
+            if let seed=seedState,let data=try? JSONSerialization.data(withJSONObject:seed),let json=String(data:data,encoding:.utf8){
+                controller.addUserScript(WKUserScript(source:"window.__legacySeed="+json+";",injectionTime:.atDocumentStart,forMainFrameOnly:true))
+            }
+            if let url=Bundle.main.url(forResource:"companion-adapter",withExtension:"js"),let source=try? String(contentsOf:url,encoding:.utf8){
+                controller.addUserScript(WKUserScript(source:source,injectionTime:.atDocumentStart,forMainFrameOnly:false))
+            }
+        }
+
         webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = self; webView.uiDelegate = self
         webView.isOpaque = false; webView.backgroundColor = view.backgroundColor
@@ -56,7 +80,12 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             showError("安装包中缺少 Web/index.html"); return
         }
         var page = URLComponents(url: root.appendingPathComponent("index.html"), resolvingAgainstBaseURL: false)!
-        if let cid = keyboardTestCharacter { page.fragment = "shot=" + cid }
+        if let route=companionRoute {
+            page=URLComponents(url:root.appendingPathComponent("Companion/index.html"),resolvingAgainstBaseURL:false)!
+            page.fragment=route
+        }
+        if let cid = keyboardTestCharacter,companionRoute == nil { page.fragment = "shot=" + cid }
+
         webView.loadFileURL(page.url!, allowingReadAccessTo: root)
     }
 
@@ -101,9 +130,10 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         present(alert, animated: true)
     }
 
-    @objc private func backgrounded() { webView?.evaluateJavaScript("window.IOSBridge && window.IOSBridge.flush()") }
+    @objc private func backgrounded() { recording.cancel();webView?.evaluateJavaScript("window.IOSCompanion ? window.IOSCompanion.flush() : (window.IOSBridge && window.IOSBridge.flush())") }
     @objc private func resumed() {
         guard didLoadPage else { return }
+        if companionRoute != nil { webView.evaluateJavaScript("window.CompanionFeatures && window.CompanionFeatures.resume()",completionHandler:nil);return }
         NotificationService.authorization { allowed in
             let snapshot: [String: Any] = ["notifications": allowed, "pending": ProactiveService.shared.takePending()]
             self.javascript(function: "window.__iosResume", value: snapshot)
@@ -124,6 +154,57 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
               let body = message.body as? [String: Any], let id = body["id"] as? String, let action = body["action"] as? String else { return }
         let args = body["args"] as? [String: Any] ?? [:]
         switch action {
+        case "local.reply":
+            guard let parent=presentingViewController as? WebViewController else{reply(id,error:"原有离线引擎不可用，请返回日常后重试");return}
+            let map=["load":"load","zj":"zuo","lc":"lin"]
+            let cid=map[args["character"] as? String ?? "load"] ?? "load"
+            let payload=[cid,args["text"] as? String ?? ""]
+            guard let bytes=try? JSONSerialization.data(withJSONObject:payload),let json=String(data:bytes,encoding:.utf8) else{reply(id,error:"本地消息格式错误");return}
+            parent.webView.evaluateJavaScript("((a)=>Engine.reply(a[0],a[1],{place:'home'}))("+json+")"){value,error in
+                if let error=error{self.reply(id,error:error.localizedDescription)}else{self.reply(id,result:value ?? NSNull())}
+            }
+        case "http.request":
+            HTTPClient.request(url:args["url"] as? String ?? "",method:args["method"] as? String ?? "GET",headers:args["headers"] as? [String:String] ?? [:],body:Data(base64Encoded:args["bodyBase64"] as? String ?? "")){result in
+                switch result{case .success(let value):self.reply(id,result:value);case .failure(let error):self.reply(id,error:error.localizedDescription)}
+            }
+        case "companion.open":
+            guard companionRoute == nil,presentedViewController == nil else{reply(id,error:"扩展页面已经打开");return}
+            webView.evaluateJavaScript("IOSBridge.flush();JSON.parse(localStorage.getItem('emptybox.daily.v3')||'{}')"){value,error in
+                guard error == nil else{self.reply(id,error:error?.localizedDescription);return}
+                let child=WebViewController(companionRoute:args["route"] as? String ?? "home",seed:value as? [String:Any]){state in
+                    UIApplication.shared.isIdleTimerDisabled=false
+                    if let state=state { self.javascript(function:"window.__iosImportState",value:state) }
+                }
+                child.modalPresentationStyle = .fullScreen;self.present(child,animated:true);self.reply(id,result:true)
+            }
+        case "companion.close":
+            guard companionRoute != nil else{reply(id,error:"当前不是扩展页面");return}
+            recording.cancel();UIApplication.shared.isIdleTimerDisabled=false
+            let state=args["state"] as? [String:Any];reply(id,result:true)
+            dismiss(animated:true){self.onCompanionClose?(state)}
+        case "notifications.status": NotificationService.authorization{allowed in self.reply(id,result:allowed)}
+        case "notifications.schedule": NotificationService.schedule(args["notifications"] as? [[String:Any]] ?? []){error in self.reply(id,result:error == nil,error:error)}
+        case "notifications.cancel":
+            let items=args["notifications"] as? [[String:Any]] ?? []
+            UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers:items.compactMap{$0["id"]}.map{"emptybox.special."+String(describing:$0)})
+            reply(id,result:true)
+        case "companion.background": ProactiveService.shared.syncCompanion(args["config"] as? [String:Any] ?? [:]);reply(id,result:true)
+        case "companion.pending": reply(id,result:ProactiveService.shared.takeCompanionPending())
+        case "record.start": recording.start{ok,error in self.reply(id,result:ok,error:error)}
+        case "record.stop": do{reply(id,result:try recording.stop())}catch{reply(id,error:error.localizedDescription)}
+        case "record.cancel": recording.cancel();reply(id,result:true)
+        case "audio.speaker":
+            do{try AVAudioSession.sharedInstance().overrideOutputAudioPort((args["enabled"] as? Bool ?? true) ? .speaker : .none);reply(id,result:true)}catch{reply(id,error:error.localizedDescription)}
+        case "idle": UIApplication.shared.isIdleTimerDisabled=args["active"] as? Bool ?? false;reply(id,result:true)
+        case "statusbar":statusHidden=args["hidden"] as? Bool ?? false;setNeedsStatusBarAppearanceUpdate();reply(id,result:true)
+        case "orientation":
+            landscapeAllowed=args["landscape"] as? Bool ?? false
+            setNeedsUpdateOfSupportedInterfaceOrientations()
+            if let scene=view.window?.windowScene{scene.requestGeometryUpdate(.iOS(interfaceOrientations:landscapeAllowed ? .landscapeRight : .portrait)){error in
+                self.javascript(function:"window.__iosOrientationError",value:error.localizedDescription)
+            }}
+            reply(id,result:true)
+
         case "http":
             HTTPClient.post(url: args["url"] as? String ?? "", headers: args["headers"] as? [String: String] ?? [:], body: args["body"] as? String ?? "{}") { result in
                 switch result {

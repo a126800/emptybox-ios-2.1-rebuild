@@ -18,3 +18,5 @@ input, textarea, select, .composer input { font-size: 16px !important; }
 .ios-chat-keyboard #screen-chat .sheet-note { display: none; }
 .ios-chat-keyboard #screen-chat .chips { flex: 0 0 auto; max-height: 45px; padding: 3px 2px; }
 .ios-chat-keyboard #screen-chat .composer { flex: 0 0 auto; }
+.companion-entries { display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0; }
+.companion-entries .btn { padding:12px 4px;font-size:12px; }

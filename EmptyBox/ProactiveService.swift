@@ -44,6 +44,23 @@ final class ProactiveService {
         if enabled { schedule() } else { BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: Self.identifier) }
     }
 
+    func syncCompanion(_ config:[String:Any]) {
+        let endpoint=config["endpoint"] as? String ?? ""
+        let base=endpoint.hasSuffix("/chat/completions") ? String(endpoint.dropLast(17)) : endpoint
+        let context:[String:Any]=["key":config["apiKey"] as? String ?? "","base":base,"model":config["model"] as? String ?? "deepseek-chat","persona":config["system"] as? String ?? "","user":"你","lastChat":Date().timeIntervalSince1970*1000,"character":config["character"] as? String ?? "load","companion":true]
+        if let data=try? JSONSerialization.data(withJSONObject:context),let raw=String(data:data,encoding:.utf8){sync(raw)}
+        setEnabled(config["enabled"] as? Bool ?? false)
+    }
+
+    func takeCompanionPending()->[[String:Any]] {
+        var result=queue.sync { () -> [[String:Any]] in
+            let values=defaults.array(forKey:"emptybox.companion.pending") as? [[String:Any]] ?? []
+            defaults.set([],forKey:"emptybox.companion.pending");return values
+        }
+        result+=takePending().map{["character":"load","text":$0,"ts":Date().timeIntervalSince1970*1000]}
+        return result
+    }
+
     func register() {
         BGTaskScheduler.shared.register(forTaskWithIdentifier: Self.identifier, using: nil) { task in
             guard let refresh = task as? BGAppRefreshTask else { task.setTaskCompleted(success: false); return }

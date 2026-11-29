@@ -44,6 +44,17 @@
 
   }
   window.IOSBridge = { request, flush, renderStatus, toast, layoutMetrics };
+  if (location.pathname.includes('/Companion/')) return;
+  window.__iosImportState = imported => {
+    try {
+      if (!imported || typeof imported !== 'object') return;
+      const state=Store.state;
+      Object.keys(state).forEach(key=>delete state[key]);Object.assign(state,imported);
+      localStorage.setItem('emptybox.daily.v3',JSON.stringify(state));
+      Store.touch();if(window.__backHandler)window.__backHandler();
+      document.dispatchEvent(new Event('visibilitychange'));
+    }catch(error){toast('同步扩展数据失败：'+error.message);}
+  };
   window.__iosResume = snapshot => {
     state.notifications = !!snapshot.notifications; state.messages.push(...(snapshot.pending || [])); renderStatus();
     if (document.readyState !== 'loading') document.dispatchEvent(new Event('visibilitychange'));
@@ -144,6 +155,15 @@
   }
   document.addEventListener('DOMContentLoaded', () => {
     renderStatus();
+    const home=document.getElementById('screen-home');
+    if(home){
+      const entry=document.createElement('div');entry.className='companion-entries';
+      for(const [route,label]of [['home','陪伴功能'],['date','约会'],['moments','朋友圈'],['group','三人群'],['sleep','睡眠陪伴'],['listen','一起听歌']]){
+        const button=document.createElement('button');button.type='button';button.className='btn';button.textContent=label;
+        button.dataset.companion=route;button.onclick=()=>{flush();notify('companion.open',{route});};entry.appendChild(button);
+      }
+      home.insertBefore(entry,home.querySelector('.home-foot'));
+    }
     const proactiveGroup = document.getElementById('btn-proactive')?.closest('.group');
     if (proactiveGroup) proactiveGroup.querySelector('.hint').textContent = '9:00–23:00 间由 iOS 后台刷新尝试生成消息，唤醒时间由系统决定，不保证关闭 App 后固定频率触发，每日提醒在 20:00 本地发送。';
     const usageGroup = document.getElementById('btn-perm-usage')?.closest('.mem-item');

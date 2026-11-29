@@ -16,6 +16,7 @@ def main():
     for ref in re.findall(r'(?:src|href)="([^"]+)"',index):
         if not ref.startswith(('http:','https:','#','data:')): assert (web/ref.split('?')[0]).is_file(), ref
     scripts=sorted(web.rglob('*.js'))+[root/'EmptyBox/Resources/ios-bridge.js']
+    scripts.append(root/'EmptyBox/Resources/companion-adapter.js')
     for file in scripts:
         r=subprocess.run(['node','--check',str(file)],capture_output=True,text=True); assert r.returncode==0,r.stderr
     info=plistlib.loads((root/'EmptyBox/Info.plist').read_bytes())
@@ -23,7 +24,10 @@ def main():
     assert info['UIRequiredDeviceCapabilities']==['arm64']
     assert info['BGTaskSchedulerPermittedIdentifiers']==['com.lily.emptybox.ios21.refresh']
     assert 'await window.NativeHttp.post' in (web/'js/ai.js').read_text(encoding='utf-8')
-    assert len(list(web.rglob('*.webp')))==320
+    assert len([p for p in web.rglob('*.webp') if 'Companion' not in p.relative_to(web).parts])==320
+    assert len(list((web/'Companion').rglob('*.webp')))==209
+    assert len(list((web/'Companion').rglob('*.mp3')))==30
+    assert (root/'EmptyBox/Resources/companion-adapter.js').exists()
     assert not re.search('阿白了个白白白|Lily19960831|douyin|btn-guard|guard-status',index)
     bridge=(root/'EmptyBox/Resources/ios-bridge.js').read_text(encoding='utf-8')
     app=(web/'js/app.js').read_text(encoding='utf-8')

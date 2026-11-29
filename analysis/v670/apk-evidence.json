@@ -1,0 +1,1457 @@
+{
+  "apk_sha256": "e245be5092bbc6f688e65dfeff317821f1fd66ec652e78a246a8b667c6ca0ccb",
+  "bytes": 87063008,
+  "entries": 724,
+  "manifest": [
+    {
+      "tag": "manifest",
+      "attributes": {
+        "versionCode": 53,
+        "versionName": "6.7",
+        "compileSdkVersion": 36,
+        "compileSdkVersionCodename": "16",
+        "package": "com.emptybox.companion",
+        "platformBuildVersionCode": 36,
+        "platformBuildVersionName": 16
+      }
+    },
+    {
+      "tag": "uses-sdk",
+      "attributes": {
+        "minSdkVersion": 24,
+        "targetSdkVersion": 36
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.INTERNET"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.RECORD_AUDIO"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.POST_NOTIFICATIONS"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.SCHEDULE_EXACT_ALARM"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.SYSTEM_ALERT_WINDOW"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.QUERY_ALL_PACKAGES"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.PACKAGE_USAGE_STATS"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.FOREGROUND_SERVICE"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.WAKE_LOCK"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.ACCESS_NETWORK_STATE"
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+      }
+    },
+    {
+      "tag": "permission",
+      "attributes": {
+        "name": "com.emptybox.companion.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "protectionLevel": 2
+      }
+    },
+    {
+      "tag": "uses-permission",
+      "attributes": {
+        "name": "com.emptybox.companion.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      }
+    },
+    {
+      "tag": "application",
+      "attributes": {
+        "theme": 2131623941,
+        "label": 2131558428,
+        "icon": 2131492864,
+        "debuggable": true,
+        "allowBackup": true,
+        "supportsRtl": true,
+        "extractNativeLibs": false,
+        "roundIcon": 2131492866,
+        "appComponentFactory": "androidx.core.app.CoreComponentFactory"
+      }
+    },
+    {
+      "tag": "activity",
+      "attributes": {
+        "theme": 2131623943,
+        "label": 2131558442,
+        "name": "com.emptybox.companion.MainActivity",
+        "exported": true,
+        "launchMode": 2,
+        "configChanges": 8180
+      }
+    },
+    {
+      "tag": "intent-filter",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "android.intent.action.MAIN"
+      }
+    },
+    {
+      "tag": "category",
+      "attributes": {
+        "name": "android.intent.category.LAUNCHER"
+      }
+    },
+    {
+      "tag": "activity",
+      "attributes": {
+        "theme": 2131623942,
+        "name": "com.emptybox.companion.LockOverlayActivity",
+        "exported": false,
+        "excludeFromRecents": false,
+        "launchMode": 3
+      }
+    },
+    {
+      "tag": "service",
+      "attributes": {
+        "name": "com.emptybox.companion.ListenForegroundService",
+        "exported": false,
+        "foregroundServiceType": 2
+      }
+    },
+    {
+      "tag": "service",
+      "attributes": {
+        "name": "com.emptybox.companion.LockAccessibilityService",
+        "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+        "exported": true
+      }
+    },
+    {
+      "tag": "intent-filter",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "android.accessibilityservice.AccessibilityService"
+      }
+    },
+    {
+      "tag": "meta-data",
+      "attributes": {
+        "name": "android.accessibilityservice",
+        "resource": 2131755008
+      }
+    },
+    {
+      "tag": "provider",
+      "attributes": {
+        "name": "androidx.core.content.FileProvider",
+        "exported": false,
+        "authorities": "com.emptybox.companion.fileprovider",
+        "grantUriPermissions": true
+      }
+    },
+    {
+      "tag": "meta-data",
+      "attributes": {
+        "name": "android.support.FILE_PROVIDER_PATHS",
+        "resource": 2131755010
+      }
+    },
+    {
+      "tag": "receiver",
+      "attributes": {
+        "name": "io.ionic.backgroundrunner.plugin.api.TimedNotificationPublisher"
+      }
+    },
+    {
+      "tag": "receiver",
+      "attributes": {
+        "name": "com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher"
+      }
+    },
+    {
+      "tag": "receiver",
+      "attributes": {
+        "name": "com.capacitorjs.plugins.localnotifications.NotificationDismissReceiver"
+      }
+    },
+    {
+      "tag": "receiver",
+      "attributes": {
+        "name": "com.capacitorjs.plugins.localnotifications.LocalNotificationRestoreReceiver",
+        "exported": false,
+        "directBootAware": true
+      }
+    },
+    {
+      "tag": "intent-filter",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "android.intent.action.LOCKED_BOOT_COMPLETED"
+      }
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "android.intent.action.BOOT_COMPLETED"
+      }
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "android.intent.action.QUICKBOOT_POWERON"
+      }
+    },
+    {
+      "tag": "provider",
+      "attributes": {
+        "name": "com.capacitorjs.plugins.localnotifications.LocalNotificationsAssetProvider",
+        "exported": false,
+        "authorities": "com.emptybox.companion.localnotifications.fileprovider",
+        "grantUriPermissions": true
+      }
+    },
+    {
+      "tag": "meta-data",
+      "attributes": {
+        "name": "android.support.FILE_PROVIDER_PATHS",
+        "resource": 2131755011
+      }
+    },
+    {
+      "tag": "provider",
+      "attributes": {
+        "name": "androidx.startup.InitializationProvider",
+        "exported": false,
+        "authorities": "com.emptybox.companion.androidx-startup"
+      }
+    },
+    {
+      "tag": "meta-data",
+      "attributes": {
+        "name": "androidx.emoji2.text.EmojiCompatInitializer",
+        "value": "androidx.startup"
+      }
+    },
+    {
+      "tag": "meta-data",
+      "attributes": {
+        "name": "androidx.work.WorkManagerInitializer",
+        "value": "androidx.startup"
+      }
+    },
+    {
+      "tag": "meta-data",
+      "attributes": {
+        "name": "androidx.lifecycle.ProcessLifecycleInitializer",
+        "value": "androidx.startup"
+      }
+    },
+    {
+      "tag": "meta-data",
+      "attributes": {
+        "name": "androidx.profileinstaller.ProfileInstallerInitializer",
+        "value": "androidx.startup"
+      }
+    },
+    {
+      "tag": "service",
+      "attributes": {
+        "name": "androidx.work.impl.background.systemjob.SystemJobService",
+        "permission": "android.permission.BIND_JOB_SERVICE",
+        "enabled": 2130968580,
+        "exported": true,
+        "directBootAware": false
+      }
+    },
+    {
+      "tag": "service",
+      "attributes": {
+        "name": "androidx.work.impl.foreground.SystemForegroundService",
+        "enabled": 2130968579,
+        "exported": false,
+        "directBootAware": false
+      }
+    },
+    {
+      "tag": "receiver",
+      "attributes": {
+        "name": "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+        "enabled": true,
+        "exported": false,
+        "directBootAware": false
+      }
+    },
+    {
+      "tag": "receiver",
+      "attributes": {
+        "name": "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+        "enabled": false,
+        "exported": false,
+        "directBootAware": false
+      }
+    },
+    {
+      "tag": "intent-filter",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "android.intent.action.BOOT_COMPLETED"
+      }
+    },
+    {
+      "tag": "receiver",
+      "attributes": {
+        "name": "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+        "permission": "android.permission.DUMP",
+        "enabled": true,
+        "exported": true,
+        "directBootAware": false
+      }
+    },
+    {
+      "tag": "intent-filter",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "androidx.work.diagnostics.REQUEST_DIAGNOSTICS"
+      }
+    },
+    {
+      "tag": "receiver",
+      "attributes": {
+        "name": "androidx.profileinstaller.ProfileInstallReceiver",
+        "permission": "android.permission.DUMP",
+        "enabled": true,
+        "exported": true,
+        "directBootAware": false
+      }
+    },
+    {
+      "tag": "intent-filter",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "androidx.profileinstaller.action.INSTALL_PROFILE"
+      }
+    },
+    {
+      "tag": "intent-filter",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "androidx.profileinstaller.action.SKIP_FILE"
+      }
+    },
+    {
+      "tag": "intent-filter",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "androidx.profileinstaller.action.SAVE_PROFILE"
+      }
+    },
+    {
+      "tag": "intent-filter",
+      "attributes": {}
+    },
+    {
+      "tag": "action",
+      "attributes": {
+        "name": "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+      }
+    },
+    {
+      "tag": "service",
+      "attributes": {
+        "name": "androidx.room.MultiInstanceInvalidationService",
+        "exported": false,
+        "directBootAware": true
+      }
+    }
+  ],
+  "extensions": {
+    ".properties": 1,
+    ".dex": 10,
+    ".so": 8,
+    ".json": 2,
+    ".js": 6,
+    ".txt": 3,
+    "": 1,
+    ".webp": 209,
+    ".mp3": 30,
+    ".png": 194,
+    ".html": 7,
+    ".webmanifest": 1,
+    ".jpg": 6,
+    ".css": 1,
+    ".xml": 191,
+    ".arsc": 1,
+    ".bin": 1,
+    ".version": 42,
+    ".CoroutineExceptionHandler": 1,
+    ".MainDispatcherFactory": 1,
+    ".kotlin_builtins": 8
+  },
+  "native_libraries": [
+    {
+      "path": "lib/arm64-v8a/libJSEngine.so",
+      "elf_class": 2,
+      "machine": 183,
+      "strings": []
+    },
+    {
+      "path": "lib/arm64-v8a/libandroid_js_engine.so",
+      "elf_class": 2,
+      "machine": 183,
+      "strings": [
+        "Java_io_ionic_android_1js_1engine_NativeLib_stringFromJNI",
+        "Java_io_ionic_android_1js_1engine_Runner_initRunner",
+        "Java_io_ionic_android_1js_1engine_Runner_hasPendingJobs",
+        "Java_io_ionic_android_1js_1engine_Runner_executePendingJobs",
+        "Java_io_ionic_android_1js_1engine_Runner_destroyRunner",
+        "Java_io_ionic_android_1js_1engine_Context_createRunnerContext",
+        "Java_io_ionic_android_1js_1engine_Context_destroyRunnerContext",
+        "Java_io_ionic_android_1js_1engine_Context_evaluate",
+        "Java_io_ionic_android_1js_1engine_Context_registerGlobalFunction",
+        "Java_io_ionic_android_1js_1engine_Context_dispatchEvent"
+      ]
+    },
+    {
+      "path": "lib/armeabi-v7a/libJSEngine.so",
+      "elf_class": 1,
+      "machine": 40,
+      "strings": []
+    },
+    {
+      "path": "lib/armeabi-v7a/libandroid_js_engine.so",
+      "elf_class": 1,
+      "machine": 40,
+      "strings": [
+        "Java_io_ionic_android_1js_1engine_NativeLib_stringFromJNI",
+        "Java_io_ionic_android_1js_1engine_Runner_initRunner",
+        "Java_io_ionic_android_1js_1engine_Runner_hasPendingJobs",
+        "Java_io_ionic_android_1js_1engine_Runner_executePendingJobs",
+        "Java_io_ionic_android_1js_1engine_Runner_destroyRunner",
+        "Java_io_ionic_android_1js_1engine_Context_createRunnerContext",
+        "Java_io_ionic_android_1js_1engine_Context_destroyRunnerContext",
+        "Java_io_ionic_android_1js_1engine_Context_evaluate",
+        "Java_io_ionic_android_1js_1engine_Context_registerGlobalFunction",
+        "Java_io_ionic_android_1js_1engine_Context_dispatchEvent"
+      ]
+    },
+    {
+      "path": "lib/x86/libJSEngine.so",
+      "elf_class": 1,
+      "machine": 3,
+      "strings": []
+    },
+    {
+      "path": "lib/x86/libandroid_js_engine.so",
+      "elf_class": 1,
+      "machine": 3,
+      "strings": [
+        "Java_io_ionic_android_1js_1engine_NativeLib_stringFromJNI",
+        "Java_io_ionic_android_1js_1engine_Runner_initRunner",
+        "Java_io_ionic_android_1js_1engine_Runner_hasPendingJobs",
+        "Java_io_ionic_android_1js_1engine_Runner_executePendingJobs",
+        "Java_io_ionic_android_1js_1engine_Runner_destroyRunner",
+        "Java_io_ionic_android_1js_1engine_Context_createRunnerContext",
+        "Java_io_ionic_android_1js_1engine_Context_destroyRunnerContext",
+        "Java_io_ionic_android_1js_1engine_Context_evaluate",
+        "Java_io_ionic_android_1js_1engine_Context_registerGlobalFunction",
+        "Java_io_ionic_android_1js_1engine_Context_dispatchEvent"
+      ]
+    },
+    {
+      "path": "lib/x86_64/libJSEngine.so",
+      "elf_class": 2,
+      "machine": 62,
+      "strings": []
+    },
+    {
+      "path": "lib/x86_64/libandroid_js_engine.so",
+      "elf_class": 2,
+      "machine": 62,
+      "strings": [
+        "Java_io_ionic_android_1js_1engine_NativeLib_stringFromJNI",
+        "Java_io_ionic_android_1js_1engine_Runner_initRunner",
+        "Java_io_ionic_android_1js_1engine_Runner_hasPendingJobs",
+        "Java_io_ionic_android_1js_1engine_Runner_executePendingJobs",
+        "Java_io_ionic_android_1js_1engine_Runner_destroyRunner",
+        "Java_io_ionic_android_1js_1engine_Context_createRunnerContext",
+        "Java_io_ionic_android_1js_1engine_Context_destroyRunnerContext",
+        "Java_io_ionic_android_1js_1engine_Context_evaluate",
+        "Java_io_ionic_android_1js_1engine_Context_registerGlobalFunction",
+        "Java_io_ionic_android_1js_1engine_Context_dispatchEvent"
+      ]
+    }
+  ],
+  "dex": [
+    {
+      "path": "classes.dex",
+      "class_count": 6123,
+      "app_classes": []
+    },
+    {
+      "path": "classes10.dex",
+      "class_count": 20,
+      "app_classes": [
+        "Lcom/emptybox/companion/ListenForegroundService;",
+        "Lcom/emptybox/companion/LockAccessibilityService$$ExternalSyntheticLambda0;",
+        "Lcom/emptybox/companion/LockAccessibilityService$$ExternalSyntheticLambda1;",
+        "Lcom/emptybox/companion/LockAccessibilityService;",
+        "Lcom/emptybox/companion/LockOverlayActivity$$ExternalSyntheticLambda0;",
+        "Lcom/emptybox/companion/LockOverlayActivity$1;",
+        "Lcom/emptybox/companion/LockOverlayActivity;",
+        "Lcom/emptybox/companion/LockOverlayView$$ExternalSyntheticLambda0;",
+        "Lcom/emptybox/companion/LockOverlayView$1;",
+        "Lcom/emptybox/companion/LockOverlayView;",
+        "Lcom/emptybox/companion/LockPrefs;",
+        "Lcom/emptybox/companion/MainActivity$$ExternalSyntheticLambda0;",
+        "Lcom/emptybox/companion/MainActivity$1$$ExternalSyntheticLambda0;",
+        "Lcom/emptybox/companion/MainActivity$1$$ExternalSyntheticLambda1;",
+        "Lcom/emptybox/companion/MainActivity$1$$ExternalSyntheticLambda2;",
+        "Lcom/emptybox/companion/MainActivity$1$$ExternalSyntheticLambda3;",
+        "Lcom/emptybox/companion/MainActivity$1$$ExternalSyntheticLambda4;",
+        "Lcom/emptybox/companion/MainActivity$1$1;",
+        "Lcom/emptybox/companion/MainActivity$1;",
+        "Lcom/emptybox/companion/MainActivity;"
+      ]
+    },
+    {
+      "path": "classes2.dex",
+      "class_count": 28,
+      "app_classes": [
+        "Lcom/capacitorjs/plugins/localnotifications/DateMatch$$ExternalSyntheticLambda0;",
+        "Lcom/capacitorjs/plugins/localnotifications/DateMatch$Companion;",
+        "Lcom/capacitorjs/plugins/localnotifications/DateMatch;",
+        "Lcom/capacitorjs/plugins/localnotifications/LegacyNotificationMigrator;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotification$Companion;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotification;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotificationAttachment$Companion;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotificationAttachment;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotificationManager$Companion;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotificationManager;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotificationRestoreReceiver;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotificationSchedule$Companion;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotificationSchedule;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotificationsAssetProvider;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotificationsError;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotificationsPlugin$$ExternalSyntheticLambda0;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotificationsPlugin$Companion;",
+        "Lcom/capacitorjs/plugins/localnotifications/LocalNotificationsPlugin;",
+        "Lcom/capacitorjs/plugins/localnotifications/NotificationAction$Companion;",
+        "Lcom/capacitorjs/plugins/localnotifications/NotificationAction;",
+        "Lcom/capacitorjs/plugins/localnotifications/NotificationChannelManager$Companion;",
+        "Lcom/capacitorjs/plugins/localnotifications/NotificationChannelManager;",
+        "Lcom/capacitorjs/plugins/localnotifications/NotificationDismissReceiver;",
+        "Lcom/capacitorjs/plugins/localnotifications/NotificationStorage$Companion;",
+        "Lcom/capacitorjs/plugins/localnotifications/NotificationStorage;",
+        "Lcom/capacitorjs/plugins/localnotifications/SoundResolver;",
+        "Lcom/capacitorjs/plugins/localnotifications/TimedNotificationPublisher$Companion;",
+        "Lcom/capacitorjs/plugins/localnotifications/TimedNotificationPublisher;"
+      ]
+    },
+    {
+      "path": "classes3.dex",
+      "class_count": 11,
+      "app_classes": [
+        "Lcom/capacitorjs/plugins/statusbar/StatusBar$ChangeListener;",
+        "Lcom/capacitorjs/plugins/statusbar/StatusBar;",
+        "Lcom/capacitorjs/plugins/statusbar/StatusBarConfig;",
+        "Lcom/capacitorjs/plugins/statusbar/StatusBarInfo;",
+        "Lcom/capacitorjs/plugins/statusbar/StatusBarPlugin$$ExternalSyntheticLambda0;",
+        "Lcom/capacitorjs/plugins/statusbar/StatusBarPlugin$$ExternalSyntheticLambda1;",
+        "Lcom/capacitorjs/plugins/statusbar/StatusBarPlugin$$ExternalSyntheticLambda2;",
+        "Lcom/capacitorjs/plugins/statusbar/StatusBarPlugin$$ExternalSyntheticLambda3;",
+        "Lcom/capacitorjs/plugins/statusbar/StatusBarPlugin$$ExternalSyntheticLambda4;",
+        "Lcom/capacitorjs/plugins/statusbar/StatusBarPlugin$$ExternalSyntheticLambda5;",
+        "Lcom/capacitorjs/plugins/statusbar/StatusBarPlugin;"
+      ]
+    },
+    {
+      "path": "classes4.dex",
+      "class_count": 21,
+      "app_classes": []
+    },
+    {
+      "path": "classes5.dex",
+      "class_count": 15,
+      "app_classes": [
+        "Lio/ionic/backgroundrunner/plugin/api/App;",
+        "Lio/ionic/backgroundrunner/plugin/api/AppState$Companion;",
+        "Lio/ionic/backgroundrunner/plugin/api/AppState;",
+        "Lio/ionic/backgroundrunner/plugin/api/Device;",
+        "Lio/ionic/backgroundrunner/plugin/api/Geolocation$Companion;",
+        "Lio/ionic/backgroundrunner/plugin/api/Geolocation;",
+        "Lio/ionic/backgroundrunner/plugin/api/KV;",
+        "Lio/ionic/backgroundrunner/plugin/api/NetworkStatus$ConnectionType;",
+        "Lio/ionic/backgroundrunner/plugin/api/NetworkStatus;",
+        "Lio/ionic/backgroundrunner/plugin/api/Notification;",
+        "Lio/ionic/backgroundrunner/plugin/api/Notifications$Companion;",
+        "Lio/ionic/backgroundrunner/plugin/api/Notifications;",
+        "Lio/ionic/backgroundrunner/plugin/api/SetBadgeOptions;",
+        "Lio/ionic/backgroundrunner/plugin/api/TimedNotificationPublisher$Companion;",
+        "Lio/ionic/backgroundrunner/plugin/api/TimedNotificationPublisher;"
+      ]
+    },
+    {
+      "path": "classes6.dex",
+      "class_count": 82,
+      "app_classes": []
+    },
+    {
+      "path": "classes7.dex",
+      "class_count": 25,
+      "app_classes": [
+        "Lcom/capacitorjs/plugins/screenorientation/ScreenOrientation;",
+        "Lcom/capacitorjs/plugins/screenorientation/ScreenOrientationPlugin;"
+      ]
+    },
+    {
+      "path": "classes8.dex",
+      "class_count": 15,
+      "app_classes": [
+        "Lio/ionic/backgroundrunner/plugin/BackgroundRunner$$ExternalSyntheticLambda0;",
+        "Lio/ionic/backgroundrunner/plugin/BackgroundRunner$execute$1;",
+        "Lio/ionic/backgroundrunner/plugin/BackgroundRunner$execute$RejectCallback;",
+        "Lio/ionic/backgroundrunner/plugin/BackgroundRunner$execute$ResolveCallback;",
+        "Lio/ionic/backgroundrunner/plugin/BackgroundRunner;",
+        "Lio/ionic/backgroundrunner/plugin/BackgroundRunnerPlugin$Companion;",
+        "Lio/ionic/backgroundrunner/plugin/BackgroundRunnerPlugin$dispatchEvent$1;",
+        "Lio/ionic/backgroundrunner/plugin/BackgroundRunnerPlugin;",
+        "Lio/ionic/backgroundrunner/plugin/ConditionalAwait$await$2;",
+        "Lio/ionic/backgroundrunner/plugin/ConditionalAwait;",
+        "Lio/ionic/backgroundrunner/plugin/CoroutineHelperKt;",
+        "Lio/ionic/backgroundrunner/plugin/RunnerConfig$Companion;",
+        "Lio/ionic/backgroundrunner/plugin/RunnerConfig;",
+        "Lio/ionic/backgroundrunner/plugin/RunnerWorker$doWork$1;",
+        "Lio/ionic/backgroundrunner/plugin/RunnerWorker;"
+      ]
+    },
+    {
+      "path": "classes9.dex",
+      "class_count": 170,
+      "app_classes": [
+        "Lcom/capacitorjs/plugins/backgroundrunner/R;",
+        "Lcom/capacitorjs/plugins/localnotifications/R$drawable;",
+        "Lcom/capacitorjs/plugins/localnotifications/R$xml;",
+        "Lcom/capacitorjs/plugins/localnotifications/R;",
+        "Lcom/capacitorjs/plugins/screenorientation/R;",
+        "Lcom/capacitorjs/plugins/statusbar/R;",
+        "Lcom/emptybox/companion/R$color;",
+        "Lcom/emptybox/companion/R$drawable;",
+        "Lcom/emptybox/companion/R$layout;",
+        "Lcom/emptybox/companion/R$mipmap;",
+        "Lcom/emptybox/companion/R$string;",
+        "Lcom/emptybox/companion/R$style;",
+        "Lcom/emptybox/companion/R$xml;",
+        "Lcom/emptybox/companion/R;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "path": "assets/public/index.html",
+      "title": [
+        "Empty Box · 陪伴版"
+      ],
+      "ids": [
+        "app",
+        "backBtn",
+        "installBtn",
+        "settingsBtn",
+        "screen-home",
+        "helloLine",
+        "cards",
+        "groupEntry",
+        "listenEntry",
+        "screen-date",
+        "dateGate",
+        "dateChars",
+        "datePlaceWrap",
+        "datePlaces",
+        "dateRoom",
+        "dateStage",
+        "dateBg",
+        "dateSprite",
+        "dateBack",
+        "dateWho",
+        "dateWhere",
+        "dateLines",
+        "dateChoices",
+        "dateInput",
+        "dateSend",
+        "screen-moments",
+        "momentsCover",
+        "momentsCoverBtn",
+        "momentsAvatar",
+        "momentsName",
+        "momentsPostBtn",
+        "momentsFeed",
+        "momentsCoverInput",
+        "screen-chat",
+        "stageBg",
+        "sprite",
+        "mouth",
+        "stageName",
+        "artExit",
+        "artLook",
+        "intruder",
+        "intruderSprite",
+        "intruderText",
+        "intruderGo",
+        "intruderStay",
+        "closeIntruder",
+        "chatName",
+        "chatSub",
+        "spriteMode",
+        "musicBtn",
+        "memoryBtn",
+        "lookBtn",
+        "replayVoice",
+        "voiceBtn",
+        "clearChat",
+        "lookPanel",
+        "closeLook",
+        "lookBody",
+        "musicPanel",
+        "closeMusic",
+        "musicNow",
+        "musicList",
+        "bgmToggle",
+        "bgmVolume",
+        "bgm",
+        "memoryPanel",
+        "memoryChar",
+        "closeMemory",
+        "memoryText",
+        "saveMemory",
+        "clearMemory",
+        "messages",
+        "attachmentPreview",
+        "attachmentImage",
+        "removeAttachment",
+        "imageBtn",
+        "micBtn",
+        "input",
+        "send",
+        "attachMenu",
+        "attachImage",
+        "attachCall",
+        "imageInput",
+        "chatBgInput",
+        "screen-group",
+        "groupBack",
+        "groupMessages",
+        "groupTyping",
+        "groupTargets",
+        "groupInput",
+        "groupSend",
+        "tabbar",
+        "momentComposer",
+        "momentClose",
+        "momentText",
+        "momentPreview",
+        "momentPreviewImg",
+        "momentRemoveImg",
+        "momentPickImg",
+        "momentPublish",
+        "momentImageInput",
+        "modal",
+        "modalTitle",
+        "closeModal",
+        "f-name",
+        "f-birthday",
+        "avatarRow",
+        "avatarPreview",
+        "f-avatar",
+        "clearAvatar",
+        "charAvatarRows",
+        "avatar-load-preview",
+        "f-avatar-load",
+        "avatar-zj-preview",
+        "f-avatar-zj",
+        "avatar-lc-preview",
+        "f-avatar-lc",
+        "f-book",
+        "f-food",
+        "f-fruit",
+        "f-animal",
+        "f-sport",
+        "f-weather",
+        "f-hobby",
+        "f-wish",
+        "f-key",
+        "f-showkey",
+        "f-proactive",
+        "f-jealousy",
+        "f-spritefull",
+        "f-background",
+        "burstRow",
+        "f-burst",
+        "testBg",
+        "batteryPerm",
+        "chatBgPick",
+        "chatBgClear",
+        "f-calls",
+        "f-sleep",
+        "usageRow",
+        "f-usage",
+        "usagePerm",
+        "usageTest",
+        "usageStatus",
+        "lockSection",
+        "f-lock",
+        "f-lock-min",
+        "lockOverlayPerm",
+        "lockAccessPerm",
+        "lockStatus",
+        "lockApps",
+        "f-voice",
+        "f-minimax",
+        "f-voice-load",
+        "f-voice-zj",
+        "f-voice-lc",
+        "testVoice",
+        "f-base",
+        "f-model",
+        "testKey",
+        "saveProfile",
+        "toast",
+        "listenOverlay",
+        "listenFrame",
+        "listenMini",
+        "miniGrip",
+        "miniToggle",
+        "miniOpen",
+        "miniTitle",
+        "miniMeta",
+        "miniStop",
+        "incomingCall",
+        "incomingBg",
+        "incomingAvatar",
+        "incomingName",
+        "incomingReason",
+        "incomingDecline",
+        "incomingAccept",
+        "callOverlay",
+        "callBg",
+        "callTimer",
+        "callQuality",
+        "callAvatar",
+        "callName",
+        "callStatus",
+        "callTranscript",
+        "callTalk",
+        "callMute",
+        "callHangup",
+        "callSpeaker"
+      ],
+      "links": [
+        "manifest.webmanifest",
+        "icon-192.png",
+        "icon-192.png",
+        "styles.css?v=6.7",
+        "sleep.html",
+        "sleep.html"
+      ],
+      "native_refs": []
+    },
+    {
+      "path": "assets/public/listen.html",
+      "title": [
+        "一起听歌 · Empty Box"
+      ],
+      "ids": [
+        "bgImg",
+        "gate",
+        "gateBack",
+        "room",
+        "backGate",
+        "changeChar",
+        "meAvatar",
+        "meName",
+        "whoAvatar",
+        "whoName",
+        "pairName",
+        "listenDuration",
+        "vinyl",
+        "cover",
+        "bubbleName",
+        "bubbleText",
+        "songTitle",
+        "songMeta",
+        "trackCount",
+        "coverInput",
+        "coverBtn",
+        "curTime",
+        "seek",
+        "durTime",
+        "prev",
+        "play",
+        "next",
+        "loop",
+        "importBtn",
+        "clearAll",
+        "fileInput",
+        "plCount",
+        "tracks",
+        "listenChatName",
+        "listenChatLog",
+        "listenChatInput",
+        "listenChatSend",
+        "audio"
+      ],
+      "links": [],
+      "native_refs": []
+    },
+    {
+      "path": "assets/public/sleep-lite-standalone.html",
+      "title": [
+        "Empty Box · 睡眠陪伴 Lite"
+      ],
+      "ids": [
+        "gate",
+        "choices",
+        "enter",
+        "landscape",
+        "room",
+        "bg",
+        "name",
+        "clock",
+        "date",
+        "landscape2",
+        "exit",
+        "tabs",
+        "msg",
+        "session",
+        "total",
+        "hint",
+        "hideHint"
+      ],
+      "links": [
+        "index.html"
+      ],
+      "native_refs": []
+    },
+    {
+      "path": "assets/public/sleep-lite.html",
+      "title": [
+        "Empty Box · 睡眠陪伴 Lite"
+      ],
+      "ids": [
+        "gate",
+        "choices",
+        "enter",
+        "landscape",
+        "room",
+        "bg",
+        "name",
+        "clock",
+        "date",
+        "landscape2",
+        "exit",
+        "tabs",
+        "msg",
+        "session",
+        "total",
+        "hint",
+        "hideHint"
+      ],
+      "links": [
+        "index.html"
+      ],
+      "native_refs": []
+    },
+    {
+      "path": "assets/public/sleep.html",
+      "title": [
+        "Empty Box · 睡眠陪伴"
+      ],
+      "ids": [
+        "room",
+        "bg",
+        "name",
+        "clock",
+        "date",
+        "fullscreen",
+        "exit",
+        "tabs",
+        "session",
+        "total",
+        "message",
+        "rotateHint",
+        "hideHint",
+        "gate",
+        "choices",
+        "enter"
+      ],
+      "links": [
+        "sleep-lite.html",
+        "index.html"
+      ],
+      "native_refs": [
+        "Capacitor.Plugins.ScreenOrientation",
+        "Capacitor.Plugins",
+        "Capacitor"
+      ]
+    }
+  ],
+  "network": [
+    {
+      "file": "assets/public/app.js",
+      "line": 21,
+      "code": "baseUrl: \"https://api.deepseek.com/v1\","
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 432,
+      "code": "const res = await fetch(modelsEndpoint(base), {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 433,
+      "code": "headers: { \"Authorization\": \"Bearer \" + key },"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 475,
+      "code": "const res = await fetch(endpoint(profile.baseUrl), {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 479,
+      "code": "\"Authorization\": \"Bearer \" + profile.apiKey,"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 514,
+      "code": "const res = await fetch(endpoint(profile.baseUrl), {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 518,
+      "code": "\"Authorization\": \"Bearer \" + profile.apiKey,"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 660,
+      "code": "const res = await fetch(endpoint(state.profile.baseUrl), {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 664,
+      "code": "\"Authorization\": \"Bearer \" + state.profile.apiKey,"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 770,
+      "code": "const res = await fetch(endpoint(profile.baseUrl), {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 774,
+      "code": "\"Authorization\": \"Bearer \" + profile.apiKey,"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 812,
+      "code": "const res = await fetch(endpoint(state.profile.baseUrl), {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 816,
+      "code": "\"Authorization\": \"Bearer \" + state.profile.apiKey,"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 945,
+      "code": "const res = await fetch(endpoint(profile.baseUrl), {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 949,
+      "code": "\"Authorization\": \"Bearer \" + profile.apiKey,"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 997,
+      "code": "const res = await fetch(\"https://api.minimaxi.com/v1/t2a_v2\", {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 1001,
+      "code": "\"Authorization\": \"Bearer \" + key,"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 2607,
+      "code": "const fd = new FormData();"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 2609,
+      "code": "const res = await fetch(\"https://api.deepseek.com/v1/tools/asr\", {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 2611,
+      "code": "headers: { \"Authorization\": \"Bearer \" + profile.apiKey },"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 3665,
+      "code": "const res = await fetch(endpoint(state.profile.baseUrl), {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 3667,
+      "code": "headers: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + state.profile.apiKey },"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 3703,
+      "code": "const res = await fetch(endpoint(state.profile.baseUrl), {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 3705,
+      "code": "headers: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + state.profile.apiKey },"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 3816,
+      "code": "const res = await fetch(endpoint(state.profile.baseUrl), {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 3818,
+      "code": "headers: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + state.profile.apiKey },"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 3883,
+      "code": "const headers = { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + state.profile.minimaxKey };"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 3891,
+      "code": "let res = await fetch(\"https://api.minimaxi.com/v1/coding_plan/vlm\", {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 3901,
+      "code": "let res = await fetch(\"https://api.minimaxi.com/v1/chat/completions\", {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 3949,
+      "code": "const res = await fetch(endpoint(state.profile.baseUrl), {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 3951,
+      "code": "headers: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + state.profile.apiKey },"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 4214,
+      "code": "const res = await fetch(endpoint(state.profile.baseUrl), {"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 4216,
+      "code": "headers: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + state.profile.apiKey },"
+    },
+    {
+      "file": "assets/public/background.js",
+      "line": 70,
+      "code": "const res = await fetch(config.endpoint || \"https://api.deepseek.com/v1/chat/completions\", {"
+    },
+    {
+      "file": "assets/public/background.js",
+      "line": 74,
+      "code": "\"Authorization\": \"Bearer \" + config.apiKey,"
+    },
+    {
+      "file": "assets/public/index.html",
+      "line": 362,
+      "code": "<label>Base URL<input id=\"f-base\" placeholder=\"https://api.deepseek.com/v1\"></label>"
+    },
+    {
+      "file": "assets/public/listen.html",
+      "line": 229,
+      "code": "'<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"200\">' +"
+    },
+    {
+      "file": "assets/public/styles.css",
+      "line": 255,
+      "code": "background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E\")}"
+    },
+    {
+      "file": "assets/public/sw.js",
+      "line": 65,
+      "code": "fetch(req)"
+    },
+    {
+      "file": "assets/public/sw.js",
+      "line": 81,
+      "code": "fetch(req).then((res) => {"
+    },
+    {
+      "file": "assets/public/sw.js",
+      "line": 95,
+      "code": "return fetch(req).then((res) => {"
+    }
+  ],
+  "storage": [
+    {
+      "file": "assets/public/app.js",
+      "line": 5,
+      "code": "const PROFILE_KEY = \"eb_profile_v1\";"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 6,
+      "code": "const CHAT_KEY = \"eb_chats_v1\";"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 7,
+      "code": "const META_KEY = \"eb_meta_v1\";"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 8,
+      "code": "const LOOK_KEY = \"eb_look_v1\";"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 9,
+      "code": "const MEMORY_KEY = \"eb_memory_v1\";"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 282,
+      "code": "const raw = localStorage.getItem(key);"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 287,
+      "code": "try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 993,
+      "code": "// that may still be in a returning visitor's localStorage."
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 1746,
+      "code": "const MINI_POS_KEY = \"eb_listen_mini_pos_v1\";"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 1768,
+      "code": "try { localStorage.setItem(MINI_POS_KEY, JSON.stringify(p)); } catch (e) {}"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 1781,
+      "code": "try { saved = JSON.parse(localStorage.getItem(MINI_POS_KEY) || \"null\"); } catch (e) {}"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 3859,
+      "code": "const MOMENTS_KEY = \"eb_moments_v1\";"
+    },
+    {
+      "file": "assets/public/app.js",
+      "line": 4119,
+      "code": "const GROUP_KEY = \"eb_group_chat_v1\";"
+    },
+    {
+      "file": "assets/public/background.js",
+      "line": 6,
+      "code": "const CONFIG_KEY = \"emptybox_bg_config_v1\";"
+    },
+    {
+      "file": "assets/public/background.js",
+      "line": 7,
+      "code": "const PENDING_KEY = \"emptybox_bg_pending_v1\";"
+    },
+    {
+      "file": "assets/public/listen.html",
+      "line": 244,
+      "code": "try { profile = JSON.parse(localStorage.getItem(\"eb_profile_v1\") || \"{}\") || {}; } catch (e) { profile = {}; }"
+    },
+    {
+      "file": "assets/public/listen.html",
+      "line": 247,
+      "code": "const TIME_KEY = \"eb_listen_time_v1\";"
+    },
+    {
+      "file": "assets/public/listen.html",
+      "line": 249,
+      "code": "try { listenTotals = JSON.parse(localStorage.getItem(TIME_KEY) || \"{}\") || {}; } catch (e) { listenTotals = {}; }"
+    },
+    {
+      "file": "assets/public/listen.html",
+      "line": 261,
+      "code": "const req = indexedDB.open(DB_NAME, 1);"
+    },
+    {
+      "file": "assets/public/listen.html",
+      "line": 333,
+      "code": "try { localStorage.setItem(TIME_KEY, JSON.stringify(listenTotals)); } catch (e) {}"
+    },
+    {
+      "file": "assets/public/sleep-lite-standalone.html",
+      "line": 107,
+      "code": "var KEY=\"eb_sleep_v1\";"
+    },
+    {
+      "file": "assets/public/sleep-lite-standalone.html",
+      "line": 110,
+      "code": "function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}"
+    },
+    {
+      "file": "assets/public/sleep-lite-standalone.html",
+      "line": 111,
+      "code": "function save(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}"
+    },
+    {
+      "file": "assets/public/sleep-lite.html",
+      "line": 107,
+      "code": "var KEY=\"eb_sleep_v1\";"
+    },
+    {
+      "file": "assets/public/sleep-lite.html",
+      "line": 108,
+      "code": "var WALL_KEY=\"eb_sleep_wallpaper_v1\";"
+    },
+    {
+      "file": "assets/public/sleep-lite.html",
+      "line": 109,
+      "code": "var wallpapers=(function(){try{return JSON.parse(localStorage.getItem(WALL_KEY))||{};}catch(e){return {};}})();"
+    },
+    {
+      "file": "assets/public/sleep-lite.html",
+      "line": 112,
+      "code": "function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}"
+    },
+    {
+      "file": "assets/public/sleep-lite.html",
+      "line": 113,
+      "code": "function save(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}"
+    },
+    {
+      "file": "assets/public/sleep-lite.html",
+      "line": 128,
+      "code": "w.onclick=function(){wallpapers[char]=wallpapers[char]?0:1;try{localStorage.setItem(WALL_KEY,JSON.stringify(wallpapers));}catch(e){}apply();};"
+    },
+    {
+      "file": "assets/public/sleep.html",
+      "line": 145,
+      "code": "const KEY = \"eb_sleep_v1\";"
+    },
+    {
+      "file": "assets/public/sleep.html",
+      "line": 146,
+      "code": "const WALL_KEY = \"eb_sleep_wallpaper_v1\";"
+    },
+    {
+      "file": "assets/public/sleep.html",
+      "line": 148,
+      "code": "try { return JSON.parse(localStorage.getItem(WALL_KEY)) || {}; } catch (e) { return {}; }"
+    },
+    {
+      "file": "assets/public/sleep.html",
+      "line": 160,
+      "code": "try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }"
+    },
+    {
+      "file": "assets/public/sleep.html",
+      "line": 162,
+      "code": "const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };"
+    },
+    {
+      "file": "assets/public/sleep.html",
+      "line": 198,
+      "code": "try { localStorage.setItem(WALL_KEY, JSON.stringify(wallpapers)); } catch (e) {}"
+    }
+  ],
+  "framework": "Capacitor + HTML/CSS/JavaScript, statically discovered",
+  "android_runtime": "NOT EXECUTED: no device or emulator connected"
+}

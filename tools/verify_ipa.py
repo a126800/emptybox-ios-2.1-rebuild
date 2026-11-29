@@ -24,7 +24,9 @@ def verify(path):
         assert 'Payload/EmptyBox.app/Web/index.html' in z.namelist(), 'Web resources missing'
         assert 'Payload/EmptyBox.app/ios-bridge.js' in z.namelist(), 'iOS bridge missing'
         assert not any(n.endswith(('.dex','.so','.apk')) for n in z.namelist()), 'Android executable packaged as iOS'
-        images=sum(n.endswith('.webp') for n in z.namelist()); assert images==320
+        images=sum(n.endswith('.webp') for n in z.namelist()); assert images==529
+        assert sum(n.endswith('.webp') and '/Companion/' not in n for n in z.namelist())==320
+        assert 'Payload/EmptyBox.app/companion-adapter.js' in z.namelist()
     return {'ipa':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'architecture':'arm64','platform':'iOS device','minimum_ios':minimum,'bundle_id':info['CFBundleIdentifier'],'webp_images':images,'signature_load_command':signature,'trollstore_device_install':'NOT TESTED','iphone11_ios16_6_runtime':'NOT TESTED'}
 
 if __name__=='__main__':

@@ -2,6 +2,26 @@ import Foundation
 import UserNotifications
 
 enum NotificationService {
+    static func schedule(_ items:[[String:Any]],completion:@escaping(String?)->Void){
+        authorization{allowed in
+            guard allowed else{completion("通知权限未允许");return}
+            let group=DispatchGroup();let lock=NSLock();var failure:String?
+            for item in items.prefix(60){
+                let content=UNMutableNotificationContent();content.title=item["title"] as? String ?? "空盒子";content.body=item["body"] as? String ?? "";content.sound = .default
+                if let extra=item["extra"] as? [String:Any]{content.userInfo=extra}
+                let schedule=item["schedule"] as? [String:Any] ?? [:]
+                let at=schedule["at"] as? String ?? ""
+                let formatter=ISO8601DateFormatter();formatter.formatOptions=[.withInternetDateTime,.withFractionalSeconds]
+                let date=formatter.date(from:at) ?? ISO8601DateFormatter().date(from:at)
+                let seconds=max(1,date?.timeIntervalSinceNow ?? 1)
+                let id="emptybox.special."+String(describing:item["id"] ?? UUID().uuidString)
+                group.enter();UNUserNotificationCenter.current().add(UNNotificationRequest(identifier:id,content:content,trigger:UNTimeIntervalNotificationTrigger(timeInterval:seconds,repeats:false))){error in
+                    if let error=error{lock.lock();failure=error.localizedDescription;lock.unlock()};group.leave()
+                }
+            }
+            group.notify(queue:.main){completion(failure)}
+        }
+    }
     static func authorization(_ completion: @escaping (Bool) -> Void) {
         UNUserNotificationCenter.current().getNotificationSettings { settings in
             completion([.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus))

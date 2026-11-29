@@ -1,0 +1,3622 @@
+[
+  {
+    "path": "META-INF/com/android/build/gradle/app-metadata.properties",
+    "size": 57,
+    "sha256": "001e962ded2a4883b57c7bb61282f0fa6d9820d48679eeb191742458f8e7b037"
+  },
+  {
+    "path": "classes.dex",
+    "size": 9874728,
+    "sha256": "32c130bd6a1f30c7a90d825374db0f18fdb11df2abeae53b25ced97aad23251f"
+  },
+  {
+    "path": "classes10.dex",
+    "size": 35284,
+    "sha256": "b3879ef3eac0a66dbe3790636a9f0542d76bdd9495b8c27da3bc5bd9039c93a4"
+  },
+  {
+    "path": "classes2.dex",
+    "size": 90944,
+    "sha256": "1f9b1b26a9a1971bfd9320e2295ca9baceae05f1bccb4c7089ad624b21731ccc"
+  },
+  {
+    "path": "classes3.dex",
+    "size": 15468,
+    "sha256": "ce648ad26754c10820411d15f9efef7b5021c1c28d9e9a5d02c3b686ba92d592"
+  },
+  {
+    "path": "classes4.dex",
+    "size": 21924,
+    "sha256": "3639e72bf0f70b11e7a3c2d0df7c6085bc1b442160950161d21dbf1cffda7814"
+  },
+  {
+    "path": "classes5.dex",
+    "size": 32196,
+    "sha256": "e7a83bb18ff6d561cc00a75f09afd4bd4c7d728d37400023411486515e547c77"
+  },
+  {
+    "path": "classes6.dex",
+    "size": 153260,
+    "sha256": "78c81563b3b6e392e78c4c02bb7e3909a072e1f5d2e6e4b827baf571b5455c1f"
+  },
+  {
+    "path": "classes7.dex",
+    "size": 55436,
+    "sha256": "1a3872f47daa98fa9c5e60696e47429d8880a0b6a01fc49f6f15fbda9368a9e6"
+  },
+  {
+    "path": "classes8.dex",
+    "size": 34732,
+    "sha256": "78892fc9c47fd273015c5ee0d3f2a3a462299ed3986045d96f003d461b38da30"
+  },
+  {
+    "path": "classes9.dex",
+    "size": 135324,
+    "sha256": "04b49b325efb1c6c1ac98c83f8e0000cba9374bc92a2e7d9dc8125e55778598c"
+  },
+  {
+    "path": "lib/arm64-v8a/libJSEngine.so",
+    "size": 1600712,
+    "sha256": "4b25e9baeb8f279981deb0b42560c80d0569ee7141f529501643c21228b4f136"
+  },
+  {
+    "path": "lib/arm64-v8a/libandroid_js_engine.so",
+    "size": 176840,
+    "sha256": "7364eca9469f9db634d049a4792dce65c5365f648bb0b72c3fe3619588d96fc5"
+  },
+  {
+    "path": "lib/armeabi-v7a/libJSEngine.so",
+    "size": 937208,
+    "sha256": "9ac2eadeb9fcc7e7c50459902520aec0d321ac58ea267ea39173e3c4799efbc2"
+  },
+  {
+    "path": "lib/armeabi-v7a/libandroid_js_engine.so",
+    "size": 86720,
+    "sha256": "bd229e4c42568fef6360223be64a091f19880aa3a99a395a91a93bbbb08239e6"
+  },
+  {
+    "path": "lib/x86/libJSEngine.so",
+    "size": 1590036,
+    "sha256": "f78d31d9b8704f87aee27234790733e4ecdf2a7e2c67bc2ba2795ba298b50be5"
+  },
+  {
+    "path": "lib/x86/libandroid_js_engine.so",
+    "size": 168716,
+    "sha256": "1e8aa45de472631680748e909e52a06b15ccb87d41b92608d4ac0ea1ea86ba48"
+  },
+  {
+    "path": "lib/x86_64/libJSEngine.so",
+    "size": 1690152,
+    "sha256": "4c81b5976c7087ee26ffe6fc5d6400ca57625344dd567300732be3d7d80e6f41"
+  },
+  {
+    "path": "lib/x86_64/libandroid_js_engine.so",
+    "size": 172712,
+    "sha256": "21066d3cc854b092ca45b5960244fcb102293f90682fa4c69b5dd992e63ef810"
+  },
+  {
+    "path": "assets/capacitor.config.json",
+    "size": 337,
+    "sha256": "ae1342694f7bdf9c58b085ec06f64592c09176a8ad0d45f96fa210a0e746416a"
+  },
+  {
+    "path": "assets/capacitor.plugins.json",
+    "size": 499,
+    "sha256": "d3161d1630a04635a8747d07e962666c2066b470aa692162f191385129a4892b"
+  },
+  {
+    "path": "assets/native-bridge.js",
+    "size": 53392,
+    "sha256": "02dfc17bd41d1e5d0748f7f6c48aa9f2a3e624bb3677df488db466fbc93f2246"
+  },
+  {
+    "path": "assets/public/README.txt",
+    "size": 2185,
+    "sha256": "ed9d0f95b88757ebcc55d0151cafa0fc25306e325e237290ddb609f479c2631b"
+  },
+  {
+    "path": "assets/public/_headers",
+    "size": 104,
+    "sha256": "b375a29ce224f0114561ef6973fd557c20ba5f0f6110aba3b4c26c512b601a2b"
+  },
+  {
+    "path": "assets/public/app.js",
+    "size": 180945,
+    "sha256": "272c32eec857851f13a060ade1cf0d0e9341a34eae4c9a2698a8cde5cf411d0e"
+  },
+  {
+    "path": "assets/public/background.js",
+    "size": 4591,
+    "sha256": "4528421c5eef5cd6bd3453c8a12b808b2d43c238ae7ab9cf1de3bfd6fdb3bd9d"
+  },
+  {
+    "path": "assets/public/backgrounds/lc_art.webp",
+    "size": 58176,
+    "sha256": "e5b1fbd6f436e7d542686e950d3fb597ce05701ec8c0639f1cee594afd6aeab4"
+  },
+  {
+    "path": "assets/public/backgrounds/lc_class.webp",
+    "size": 73514,
+    "sha256": "22cd06bfaab829f33b11239cd62c1a9cfa0631356eca9f8129cae71eaa4441d5"
+  },
+  {
+    "path": "assets/public/backgrounds/lc_corridor.webp",
+    "size": 62314,
+    "sha256": "022dbcf4d74774ca8834b47645ea6ca33aab38ab400c2d51b01c5ec1a198da2b"
+  },
+  {
+    "path": "assets/public/backgrounds/lc_library.webp",
+    "size": 78754,
+    "sha256": "22fb70451d2f4001e8407056c997978418991602a5b933f17cb1fe10d9566e79"
+  },
+  {
+    "path": "assets/public/backgrounds/lc_maple.webp",
+    "size": 177336,
+    "sha256": "b14544aae618d5e56aa9ae9ef12c490f86909519f76bffc1009079591a23d6d2"
+  },
+  {
+    "path": "assets/public/backgrounds/load_bedroom.webp",
+    "size": 54176,
+    "sha256": "abb6d2ec4f7a60eb545b5ebf25a55fd55c148bf8f464170d74151f63d9b6b4ec"
+  },
+  {
+    "path": "assets/public/backgrounds/load_council.webp",
+    "size": 42940,
+    "sha256": "bd1fc033079d9653f5beae663b3c636baa3df5736ce0cf44f9a75f1a6d432177"
+  },
+  {
+    "path": "assets/public/backgrounds/load_home.webp",
+    "size": 43660,
+    "sha256": "d3592121e92b569a2d23abfec58545749263f131ccb5fecb654c954ef5b42f0e"
+  },
+  {
+    "path": "assets/public/backgrounds/load_kitchen.webp",
+    "size": 65174,
+    "sha256": "2272e4f30e2749ab32ecc3dff6dbd21b35812a7fb4bdd85e4256c323b97b051c"
+  },
+  {
+    "path": "assets/public/backgrounds/load_library.webp",
+    "size": 106590,
+    "sha256": "b41feab6d4ff6b0e4888a1652f38e1b26b60aa16579d44ae9b0555cff75b0b60"
+  },
+  {
+    "path": "assets/public/backgrounds/load_roof.webp",
+    "size": 94998,
+    "sha256": "4d24c0f7b2f176f06b602340166e5f75d12417005ab263c18f13665e54a0faba"
+  },
+  {
+    "path": "assets/public/backgrounds/load_school.webp",
+    "size": 45622,
+    "sha256": "89d245c1b60ec1f93a73fc9a17bf996c4883831170be0d73695f33a416c5fd9d"
+  },
+  {
+    "path": "assets/public/backgrounds/zj_bar.webp",
+    "size": 207792,
+    "sha256": "f41c19b167f1f8761f889b68dec9bed851d3015195ee05aee5d2c5474838d025"
+  },
+  {
+    "path": "assets/public/backgrounds/zj_cafe.webp",
+    "size": 82496,
+    "sha256": "7134034ac2a7a9e2e1438cc223da78a68a9edaeff721c7d620718d222f4cc756"
+  },
+  {
+    "path": "assets/public/backgrounds/zj_door.webp",
+    "size": 97550,
+    "sha256": "476ce46428f6fa7b52187dc4de915af52163d240c953d5290b6c8fbc153e5065"
+  },
+  {
+    "path": "assets/public/backgrounds/zj_home.webp",
+    "size": 79850,
+    "sha256": "7663fcb80d0be4167ed50cd9a9e35325534b0d0e175e6862b41ccdc4fc11cd86"
+  },
+  {
+    "path": "assets/public/backgrounds/zj_piano.webp",
+    "size": 54400,
+    "sha256": "3311439b674a1715315ebc18560f002e1009b4bd564e7d99bc92e35508f7cf8f"
+  },
+  {
+    "path": "assets/public/backgrounds/zj_stage.webp",
+    "size": 20044,
+    "sha256": "325b7f6c08ec0fd6f3619f46b48998afa0a971ae074ede48e764fe08eb4f2580"
+  },
+  {
+    "path": "assets/public/backgrounds/zj_street.webp",
+    "size": 169534,
+    "sha256": "12f97019e42289361a10af906191cbdda743e2d991c301e2ef69575fd72c7558"
+  },
+  {
+    "path": "assets/public/bgm/01_infer.mp3",
+    "size": 1654078,
+    "sha256": "0c13542f2767ea3130f30f323eaae00516541a223fb377b5424f00859ca3b3ec"
+  },
+  {
+    "path": "assets/public/bgm/02_question.mp3",
+    "size": 1785982,
+    "sha256": "e5cbde6ef74a2a757f8569e1ddc5fc438931bb7aa3ce408cab2be99181c897d6"
+  },
+  {
+    "path": "assets/public/bgm/03_romantic.mp3",
+    "size": 2317063,
+    "sha256": "08526909f5bc2e7249130a36c22739a127e6e83646891a33ac8e5d07fcdb2930"
+  },
+  {
+    "path": "assets/public/bgm/04_schoolday.mp3",
+    "size": 2259166,
+    "sha256": "53b89fc32b3153dc397dd34dba351dac48ebcb0cc825f12a8ccd36e22e7b961d"
+  },
+  {
+    "path": "assets/public/bgm/05_sad.mp3",
+    "size": 1421950,
+    "sha256": "a3fb76364e77fcd7dfa55ab695c6237edf82e4534289cc09bc0825b8e651111f"
+  },
+  {
+    "path": "assets/public/bgm/06_warm.mp3",
+    "size": 1746526,
+    "sha256": "b14f5a26cc25ab7ef1e49b80257bb04adb5fffc4e2b834e196cd12d472c3c9e8"
+  },
+  {
+    "path": "assets/public/bgm/07_elf.mp3",
+    "size": 1754590,
+    "sha256": "a6e0eb992904a209edbc57d034435eee1366656f9daa22ec96c1207eab27530a"
+  },
+  {
+    "path": "assets/public/bgm/08_loadsad.mp3",
+    "size": 1719166,
+    "sha256": "29ea462a6fd2f8bbc70529a377207283d167efc2a09fcb822708b5c9eef3fab2"
+  },
+  {
+    "path": "assets/public/bgm/09_fantasy.mp3",
+    "size": 2680798,
+    "sha256": "9ce66701433eaf70c27d731a36b28745f6ee877a6098a5b2efd0f1172cc73201"
+  },
+  {
+    "path": "assets/public/bgm/10_club.mp3",
+    "size": 2741020,
+    "sha256": "22c0b0c907ad118d087f646043c5065fffd9fecf70d98ce65857a109f0d1d45b"
+  },
+  {
+    "path": "assets/public/bgm/11_beautiful.mp3",
+    "size": 2668652,
+    "sha256": "3c8c81bba9750f2b65daba112aa5b606dee9b96e547cbcb6e0cfaf599cc19bd6"
+  },
+  {
+    "path": "assets/public/bgm/12_bjy06.mp3",
+    "size": 1345478,
+    "sha256": "f92a87e0bebf829c74ef3f31a48e5c0ef2c5e4c0032ca23d9460faaf126b9a9c"
+  },
+  {
+    "path": "assets/public/bgm/13_daily.mp3",
+    "size": 1809702,
+    "sha256": "707b801534e40cf85c2f4b4691f36d47a25f0bea2673a76985eadb0042f9ae62"
+  },
+  {
+    "path": "assets/public/bgm/14_emptybox.mp3",
+    "size": 989089,
+    "sha256": "c913daa6310ed818f69291c95be81ca0b45829c1a718c0b2823b0c5958862a46"
+  },
+  {
+    "path": "assets/public/bgm/15_forever.mp3",
+    "size": 904105,
+    "sha256": "9daf5b7432180ee654554ea422e5d3468e40b3d38d5833fab278e72afb141ba2"
+  },
+  {
+    "path": "assets/public/bgm/16_handsome.mp3",
+    "size": 1703563,
+    "sha256": "794ae343f405670641179b9e7a91236ed172fcc42d8dad17ffa66c93d59e3fb5"
+  },
+  {
+    "path": "assets/public/bgm/17_islove.mp3",
+    "size": 2354199,
+    "sha256": "406ad5b7694fa1b6198e1e8efecc725f42ab1fce4fa0d8a3feb8b4e1572eacdf"
+  },
+  {
+    "path": "assets/public/bgm/18_kb.mp3",
+    "size": 1204225,
+    "sha256": "81d58c35a3a7cba6665a655459181cb0a37680374fb86f6b3fbeac1fb8914b09"
+  },
+  {
+    "path": "assets/public/bgm/19_lclove.mp3",
+    "size": 1688638,
+    "sha256": "df74ede995020ac48aa54ab48e98f10dac58cda16c89f7e7d975584d435ccff8"
+  },
+  {
+    "path": "assets/public/bgm/20_lclove1.mp3",
+    "size": 2314388,
+    "sha256": "484555575c0f8b3898f1fb381f1d58ca9a0a5880fea2014013bae0ccf464c889"
+  },
+  {
+    "path": "assets/public/bgm/21_load.mp3",
+    "size": 2204613,
+    "sha256": "55e63898e85e709d5bf7822b4cf5587e170cb0556b11c19f49ef35c7d2241837"
+  },
+  {
+    "path": "assets/public/bgm/22_memory.mp3",
+    "size": 2197174,
+    "sha256": "3ca980fea8cf5bc489946ecf738a2fc446941af64018b46dc5bf7c69b43a31e8"
+  },
+  {
+    "path": "assets/public/bgm/23_nogood.mp3",
+    "size": 1781553,
+    "sha256": "a2a61d6878cca187d8fe3498eb9d7400cc0aeba5e833b87ce56b52d7068ffdac"
+  },
+  {
+    "path": "assets/public/bgm/24_nogood1.mp3",
+    "size": 1781956,
+    "sha256": "0c395d6608bf5ed04a71a6388dfd05cfcf590408e6c88efd767a804337cf9d2b"
+  },
+  {
+    "path": "assets/public/bgm/25_sj.mp3",
+    "size": 82129,
+    "sha256": "769abf41495ba2a2b3416cc871c3581347285ebe339d4c8610e9de117eb038a7"
+  },
+  {
+    "path": "assets/public/bgm/26_theend.mp3",
+    "size": 752876,
+    "sha256": "e54eccd7c1adc60e4cda78180dbc58acbaaa1a41863f188fd816561e63cdb0f5"
+  },
+  {
+    "path": "assets/public/bgm/27_uneasy.mp3",
+    "size": 2091964,
+    "sha256": "4c67b8657edfbe5dac4ec6a6a384c62b09f49ff425701c2c0574771dca02138f"
+  },
+  {
+    "path": "assets/public/bgm/28_zjlove.mp3",
+    "size": 2149190,
+    "sha256": "3c18462682ff9c0e8c882b84e87340368bdc73faa4e5d3df696f9579219d39dc"
+  },
+  {
+    "path": "assets/public/bgm/29_zjm.mp3",
+    "size": 2634092,
+    "sha256": "b0d782516ab6b5a0164c2c7ad960cd10b92b83a3b12cdf322d65568a16394355"
+  },
+  {
+    "path": "assets/public/bgm/30_zjm2.mp3",
+    "size": 2634092,
+    "sha256": "8049266f2b382ad2987cb654ffe7a0cc5f009d9cffbda5a376ce8ba1656bb557"
+  },
+  {
+    "path": "assets/public/cordova.js",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "assets/public/cordova_plugins.js",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "assets/public/full/lc_angry.webp",
+    "size": 257468,
+    "sha256": "aec964b951540892c00dbd8b2b5d72f12fec92316229b0a487ae0883ce1f24ad"
+  },
+  {
+    "path": "assets/public/full/lc_angry_say.webp",
+    "size": 257404,
+    "sha256": "444cb896f0897f9d13f87baa68d88d952ee2f749b8191071c2381df3b23df43e"
+  },
+  {
+    "path": "assets/public/full/lc_eye.webp",
+    "size": 257242,
+    "sha256": "58afe1cdbcc2bd6818ff7cf13c154cc6fdd4c6c5d6d7b558acfae9f46b205a29"
+  },
+  {
+    "path": "assets/public/full/lc_eye_say.webp",
+    "size": 257458,
+    "sha256": "7b61e651034b2aec4b28b605def54fcaada93e917b9ca20aaa71de449e577e07"
+  },
+  {
+    "path": "assets/public/full/lc_happy.webp",
+    "size": 257374,
+    "sha256": "ae30ab37e6afd0e463be2e5afbd60578c9b2c383ad59e8077c9bb914323a2b0e"
+  },
+  {
+    "path": "assets/public/full/lc_happy_say.webp",
+    "size": 257698,
+    "sha256": "0b85ba2fcbbe0816fe1d0f5ad6a86ad0f04189af4b7d211d8c05f095e0b77dfd"
+  },
+  {
+    "path": "assets/public/full/lc_normal.webp",
+    "size": 257328,
+    "sha256": "d33e2304abe3d95dc86b4d634c7d56a466a704d746b273a891c1b97c4baea890"
+  },
+  {
+    "path": "assets/public/full/lc_normal_say.webp",
+    "size": 257692,
+    "sha256": "53fb180c2f67e5553be738dd66858c5795634009918a390049efc8d4a426bf8b"
+  },
+  {
+    "path": "assets/public/full/lc_okfine.webp",
+    "size": 255734,
+    "sha256": "48a00aa8836563b49fdd5909b8ce0b45adbffe463e6a02855cbd8a96273061e6"
+  },
+  {
+    "path": "assets/public/full/lc_okfine_say.webp",
+    "size": 256028,
+    "sha256": "3acde0ed8e4e9ed8c01e3386b47ef8fff6d02809901fab943202854e9527c3ff"
+  },
+  {
+    "path": "assets/public/full/lc_sad.webp",
+    "size": 255516,
+    "sha256": "5addef4438771d5261ad221c902b45657a7b5ecfd13634fc1d4e9c0ec62a488c"
+  },
+  {
+    "path": "assets/public/full/lc_sad_say.webp",
+    "size": 256140,
+    "sha256": "24c89d4f154e9cbae773870b9098d064fd4a92e32c6318b58f3fb2100d8d8228"
+  },
+  {
+    "path": "assets/public/full/lc_shy.webp",
+    "size": 257218,
+    "sha256": "8833fbd475fc8633b1d471c81e37dcd4b57f7506ac9437a077472f6ee6a2fdce"
+  },
+  {
+    "path": "assets/public/full/lc_shy_say.webp",
+    "size": 257572,
+    "sha256": "cd490400a78eecf8de7f3ff85d9d6fc94d5e15bc20e0a33504177061d6be2e03"
+  },
+  {
+    "path": "assets/public/full/lc_smile.webp",
+    "size": 257374,
+    "sha256": "ae30ab37e6afd0e463be2e5afbd60578c9b2c383ad59e8077c9bb914323a2b0e"
+  },
+  {
+    "path": "assets/public/full/lc_smile_say.webp",
+    "size": 257698,
+    "sha256": "0b85ba2fcbbe0816fe1d0f5ad6a86ad0f04189af4b7d211d8c05f095e0b77dfd"
+  },
+  {
+    "path": "assets/public/full/lc_think.webp",
+    "size": 253192,
+    "sha256": "e872d0c4e7aecaa957314056db95d5f6f966b788a4cd916e86ecc7b8b0b77de9"
+  },
+  {
+    "path": "assets/public/full/lc_think_say.webp",
+    "size": 253790,
+    "sha256": "860c78b89b0e538594d92d7ef3a994a1feb461e02713d2cde8c87dc8d460db4c"
+  },
+  {
+    "path": "assets/public/full/lc_worry.webp",
+    "size": 255692,
+    "sha256": "a2d12199cf3e42fbe6d091c9ba423087be22a6ec4e4a02c72ff34fe62fef7f54"
+  },
+  {
+    "path": "assets/public/full/lc_worry_say.webp",
+    "size": 255692,
+    "sha256": "a2d12199cf3e42fbe6d091c9ba423087be22a6ec4e4a02c72ff34fe62fef7f54"
+  },
+  {
+    "path": "assets/public/full/load_cute.webp",
+    "size": 138250,
+    "sha256": "bd35464bc1e1933c8332dbac109243c27f1f3c8f95a05d5ae55f02dafecf43a2"
+  },
+  {
+    "path": "assets/public/full/load_cute_say.webp",
+    "size": 138388,
+    "sha256": "0f549b8544acb5b09783ddaa97d5204b2ad1cd3127a505b3d14efb9f401361d7"
+  },
+  {
+    "path": "assets/public/full/load_eye_shy.webp",
+    "size": 143804,
+    "sha256": "76de75d99853f8c20236fe756f5e7ce1f5919ab82ef77c90d9e1c50fbe9aca50"
+  },
+  {
+    "path": "assets/public/full/load_eye_shy_say.webp",
+    "size": 143804,
+    "sha256": "76de75d99853f8c20236fe756f5e7ce1f5919ab82ef77c90d9e1c50fbe9aca50"
+  },
+  {
+    "path": "assets/public/full/load_eye_smile.webp",
+    "size": 138394,
+    "sha256": "9b850cf7d22db1d682d685e9181264425cbcf9d20ab69242a9a372293e1d9476"
+  },
+  {
+    "path": "assets/public/full/load_eye_smile_say.webp",
+    "size": 138928,
+    "sha256": "84bf1949f9c378d4213054e17c0445c6a70967550314a9cac709deebe016e66d"
+  },
+  {
+    "path": "assets/public/full/load_happy.webp",
+    "size": 137808,
+    "sha256": "1c05933a3cff3a4ed4275a895b2f33c88349a98fdf9d2323b237fab60e7232ac"
+  },
+  {
+    "path": "assets/public/full/load_happy_say.webp",
+    "size": 138256,
+    "sha256": "c3b920a6c20d452fde9f4e2eb956b2fe0eb5c0be89f88b0b03dc659f5964587f"
+  },
+  {
+    "path": "assets/public/full/load_normal.webp",
+    "size": 138238,
+    "sha256": "497643127e90ce548511318643e131d0f2043cb65a903521b3dc4a5f9cfe9a98"
+  },
+  {
+    "path": "assets/public/full/load_normal_say.webp",
+    "size": 138388,
+    "sha256": "0f549b8544acb5b09783ddaa97d5204b2ad1cd3127a505b3d14efb9f401361d7"
+  },
+  {
+    "path": "assets/public/full/load_okfine.webp",
+    "size": 138202,
+    "sha256": "60ac0be4290ef2cfc36117cf930253b628bea211297c3c0a27cb76e95cc358eb"
+  },
+  {
+    "path": "assets/public/full/load_okfine_say.webp",
+    "size": 138858,
+    "sha256": "9e41d79f56d94ae1b47d2e8ddf1223bbb5b9450656c9c0c6ef5d9965b4f210f5"
+  },
+  {
+    "path": "assets/public/full/load_shy.webp",
+    "size": 143112,
+    "sha256": "f3a37c460f0f63e8334b1c23d5789ffa05df0e90fe2fb8f6b99259d46a3b9f97"
+  },
+  {
+    "path": "assets/public/full/load_shy2.webp",
+    "size": 143774,
+    "sha256": "3fd90ad3543a01757538f6b32084f6a8af9f0e00499c89fbc98481213d8aa158"
+  },
+  {
+    "path": "assets/public/full/load_shy_say.webp",
+    "size": 144034,
+    "sha256": "32e09212d9aeab069272a7ba30781401a0182ed04049e021150abafc147985f4"
+  },
+  {
+    "path": "assets/public/full/load_smile.webp",
+    "size": 138418,
+    "sha256": "d46b8efc866fb601cf79cf1ea6e6a85b1dd71197b0b41587a7a74cd8ab5c7e04"
+  },
+  {
+    "path": "assets/public/full/load_smile_say.webp",
+    "size": 138940,
+    "sha256": "2ecf3a41319521d144107cd49781a764f7c9ce130ec9efad711ba95cd7da7aba"
+  },
+  {
+    "path": "assets/public/full/load_worry.webp",
+    "size": 138152,
+    "sha256": "7aafa7f52e86f0dc564a0cc9f5f7a682072f0f7af24478e045c068bfcfb27c92"
+  },
+  {
+    "path": "assets/public/full/load_worry_say.webp",
+    "size": 138336,
+    "sha256": "a3c8e4c7ebb8207cd0a1ec97022c733aada7f517068ad3b4c19b7cbc77c87907"
+  },
+  {
+    "path": "assets/public/full/mouth/lc_angry.webp",
+    "size": 8994,
+    "sha256": "f564c6811452667ae931f573fec08271d0eb02ca9a85f4ca6a01a54eec185efe"
+  },
+  {
+    "path": "assets/public/full/mouth/lc_eye.webp",
+    "size": 9100,
+    "sha256": "46cec99315c24d9c40089c8f8dcae6eb35a4428d9c5bd83d4452582b98ed49bc"
+  },
+  {
+    "path": "assets/public/full/mouth/lc_happy.webp",
+    "size": 9112,
+    "sha256": "daf06f383fb24aa19af794e017e03f317a366fb6c1887a356e6c744843b21cdf"
+  },
+  {
+    "path": "assets/public/full/mouth/lc_normal.webp",
+    "size": 8916,
+    "sha256": "e42aefc47a200e4231996ccf8648ed85fb69384fdf97aedef711e41f6bd771a0"
+  },
+  {
+    "path": "assets/public/full/mouth/lc_okfine.webp",
+    "size": 8888,
+    "sha256": "7fcc4604b1d18e52de86abb17c60dee8dbed1b309d36ec04046ad0bc3edf376f"
+  },
+  {
+    "path": "assets/public/full/mouth/lc_sad.webp",
+    "size": 8828,
+    "sha256": "c03570db4561c6b2376ca9e8b7fc9e564fa19a1a33e252a38df4a6e48a8a2dcb"
+  },
+  {
+    "path": "assets/public/full/mouth/lc_shy.webp",
+    "size": 8946,
+    "sha256": "98a6a21da21e968b969866c0aac15c47e6dd7ee52f9ea5c1b6e4f9512511879a"
+  },
+  {
+    "path": "assets/public/full/mouth/lc_smile.webp",
+    "size": 9112,
+    "sha256": "daf06f383fb24aa19af794e017e03f317a366fb6c1887a356e6c744843b21cdf"
+  },
+  {
+    "path": "assets/public/full/mouth/lc_think.webp",
+    "size": 9058,
+    "sha256": "f9461c2e1aa42f5428fdd32256db2f0c51e2b2e678a1e6b679617528943017c7"
+  },
+  {
+    "path": "assets/public/full/mouth/lc_worry.webp",
+    "size": 8578,
+    "sha256": "1d1dae7a9914a0e3b35dbb9bef943dfa1d2b31832a9cdda01c6af9affd6a2287"
+  },
+  {
+    "path": "assets/public/full/mouth/load_cute.webp",
+    "size": 7274,
+    "sha256": "c0020a3aea071de115be19d916d20d086dfc6448c6e8995d1fe3bbf524a08cbb"
+  },
+  {
+    "path": "assets/public/full/mouth/load_eye_shy.webp",
+    "size": 7412,
+    "sha256": "4fafedcfb0eb051d3e7dd359853fd1c4d07391ee22e1ffb6538d164abe579e8f"
+  },
+  {
+    "path": "assets/public/full/mouth/load_eye_smile.webp",
+    "size": 7356,
+    "sha256": "344e037c8eecf9022cce09ec136915e2002fd2c67fea8fb000cfbc1f9af6c76c"
+  },
+  {
+    "path": "assets/public/full/mouth/load_happy.webp",
+    "size": 7356,
+    "sha256": "79f3aaa007683eacaba9e811b12b439e1d49956739408217657bf1182b262194"
+  },
+  {
+    "path": "assets/public/full/mouth/load_normal.webp",
+    "size": 7274,
+    "sha256": "c0020a3aea071de115be19d916d20d086dfc6448c6e8995d1fe3bbf524a08cbb"
+  },
+  {
+    "path": "assets/public/full/mouth/load_okfine.webp",
+    "size": 7562,
+    "sha256": "51560f303bff7dfb77a79946599e545eef8f354d69e9024cbcc5b4c7cdd45c21"
+  },
+  {
+    "path": "assets/public/full/mouth/load_shy.webp",
+    "size": 7388,
+    "sha256": "574d494a35f5aa20c00f9590b73caba18e2a19d6a3a83f7b14a12fa4ebe1442c"
+  },
+  {
+    "path": "assets/public/full/mouth/load_smile.webp",
+    "size": 7370,
+    "sha256": "8d0ce80f50abf9ea567739ea3ef7c35d8213fdd8847d964a96850b79c42fbac2"
+  },
+  {
+    "path": "assets/public/full/mouth/load_worry.webp",
+    "size": 7266,
+    "sha256": "161a35ae49b2b6a7661e925d4fc50f8d892027a4a54ced523c62a0ce3553bec2"
+  },
+  {
+    "path": "assets/public/full/mouth/zj_angry.webp",
+    "size": 6922,
+    "sha256": "e6167f8788467d35829456a6fdd7e1782e07e7a4fd75a110bb5f8e05b5881f13"
+  },
+  {
+    "path": "assets/public/full/mouth/zj_eye.webp",
+    "size": 6786,
+    "sha256": "0fa731b5bfef4028401a05f7532ce78bd6cffcc2981dfdf16ab9028a48f4ef59"
+  },
+  {
+    "path": "assets/public/full/mouth/zj_fun.webp",
+    "size": 6976,
+    "sha256": "f83ac8e10ff00bd885cc164df5179bc45211d234dfeb0a7a499aef6cb8a94f88"
+  },
+  {
+    "path": "assets/public/full/mouth/zj_happy.webp",
+    "size": 7062,
+    "sha256": "41c823b2bcc2c1f5c600cf75cfdcdbbd2399599b42e209438c6bc8b78b1f4316"
+  },
+  {
+    "path": "assets/public/full/mouth/zj_normal.webp",
+    "size": 6796,
+    "sha256": "96e37a21bd7008d4395c88161f61d1ac2d6c3b441ec59a4f3062e63b52613846"
+  },
+  {
+    "path": "assets/public/full/mouth/zj_shy.webp",
+    "size": 6982,
+    "sha256": "131535bef12ebb6baf74e2e8911e31a923e42e31cc736f8eb01910542add3826"
+  },
+  {
+    "path": "assets/public/full/mouth/zj_smile.webp",
+    "size": 7008,
+    "sha256": "a9a78ecae4fc8f3cf95876553ea5344835228c301c31923ab6ba482b3b0c2263"
+  },
+  {
+    "path": "assets/public/full/mouth/zj_worry.webp",
+    "size": 6936,
+    "sha256": "df7eabcb9f882e455bbe7a555c7c095382c737f722a6e88c769ffd5df8866202"
+  },
+  {
+    "path": "assets/public/full/zj_angry.webp",
+    "size": 251012,
+    "sha256": "16c100719dc8cbbfaa8994b01c0e102d136700246c4419c298a306f23118e900"
+  },
+  {
+    "path": "assets/public/full/zj_angry_say.webp",
+    "size": 251142,
+    "sha256": "a5718e6ee4cf6ae33fbd7839150648ac91dc093657a66a2f1e4660585aac2008"
+  },
+  {
+    "path": "assets/public/full/zj_eye.webp",
+    "size": 250854,
+    "sha256": "d1ffe5520a5e1c3eb94710ac7813470ae318a60e46381f17a66366344809536b"
+  },
+  {
+    "path": "assets/public/full/zj_eye_say.webp",
+    "size": 251090,
+    "sha256": "d57e1b42685b492d5e3dac3c53e4748f54cf4a3bc531c2059b093ecabca1296e"
+  },
+  {
+    "path": "assets/public/full/zj_eye_smile.webp",
+    "size": 251184,
+    "sha256": "b606ec3c70c2f7887718bc459a54f447202364e3e6d9cdef7f32b26a9626c07d"
+  },
+  {
+    "path": "assets/public/full/zj_fun.webp",
+    "size": 251180,
+    "sha256": "475a42de9bb150f04c1f5aa10b5c3dbef307976e6491c695d97825c7e539b7ca"
+  },
+  {
+    "path": "assets/public/full/zj_fun_say.webp",
+    "size": 251428,
+    "sha256": "0757e3563264ea7cb50bfdd784204dce756bcc99596b6a240e2582ae47bd2b6b"
+  },
+  {
+    "path": "assets/public/full/zj_happy.webp",
+    "size": 250104,
+    "sha256": "0a96445c124d99bb5d7e80373aa40b48923de4f9de88f3970fb409f26c08ff99"
+  },
+  {
+    "path": "assets/public/full/zj_happy_say.webp",
+    "size": 250540,
+    "sha256": "98c2fe056c4e459073a1461a01ba8f18a6ae6f828d7a44088c1bfe3c9da0d341"
+  },
+  {
+    "path": "assets/public/full/zj_normal.webp",
+    "size": 250992,
+    "sha256": "781eec75a72e2cbda4af78a51f175408bc4e840cc34f3c49e574a648808e6ced"
+  },
+  {
+    "path": "assets/public/full/zj_normal_say.webp",
+    "size": 251334,
+    "sha256": "1c1497d6cc9edb0158b5892b91f804387f635d6f30eda03e1d8d550383216412"
+  },
+  {
+    "path": "assets/public/full/zj_shy.webp",
+    "size": 251072,
+    "sha256": "96722df4dfa01039630045a03127e8b3e8468237527d5297312dbaec4fba045d"
+  },
+  {
+    "path": "assets/public/full/zj_shy_say.webp",
+    "size": 251272,
+    "sha256": "d1abb554f8089b058e7bf49524bb952ad3bd5e7c4e0d8c6896b7e2a67a38c3fb"
+  },
+  {
+    "path": "assets/public/full/zj_smile.webp",
+    "size": 251252,
+    "sha256": "ca96f02f3811381068865ad393655c3cd64dc8c49260e642b9a3cac9377fa8ea"
+  },
+  {
+    "path": "assets/public/full/zj_smile_say.webp",
+    "size": 251716,
+    "sha256": "3b64b2bcd45d47cbed0a8f178836b4b458faeb663778deb8fcce89f4df75a725"
+  },
+  {
+    "path": "assets/public/full/zj_worry.webp",
+    "size": 250786,
+    "sha256": "4d2c738b85f4edd54cf47494183349273a1c27fff5bf17e49070f14f4a4d33e9"
+  },
+  {
+    "path": "assets/public/full/zj_worry_say.webp",
+    "size": 251106,
+    "sha256": "07bcf220e4d145c7934f2403cabf1e411b030911b7006173fe3ca9abc9666500"
+  },
+  {
+    "path": "assets/public/icon-192.png",
+    "size": 19690,
+    "sha256": "dc8e53bf3d1f3a1d5491afc5d054bfdc84e05422a9e718f02c017493390e9cb6"
+  },
+  {
+    "path": "assets/public/icon-512.png",
+    "size": 116044,
+    "sha256": "63d86d554832fcd49a976ff79ffcb4f1e98993682a91e9b8f78fdff8e971401e"
+  },
+  {
+    "path": "assets/public/index.html",
+    "size": 22430,
+    "sha256": "4b2441deb9bed555f83dda26185f162e983eb290da60c6612392f97ace9f4b1d"
+  },
+  {
+    "path": "assets/public/listen.html",
+    "size": 30912,
+    "sha256": "25da0a4ae02488adf51f7e9003bcb9df14e7a13e13bbc072cc263977d3af62a9"
+  },
+  {
+    "path": "assets/public/manifest.webmanifest",
+    "size": 602,
+    "sha256": "39bfac56696ff295ff50ec80c2f28d20707e8bfb305cab454156d45bd11ade46"
+  },
+  {
+    "path": "assets/public/outfits/load/apron/cute.webp",
+    "size": 30906,
+    "sha256": "ae220fb893fcafda0a88807b265a571590a77e2f77c3a8410e2244ea57a09ff3"
+  },
+  {
+    "path": "assets/public/outfits/load/apron/eye_shy.webp",
+    "size": 31048,
+    "sha256": "90828290ba0e3610f38d39d4c8cda1844c95600ddedb5e8b16584ceb9fc70cc4"
+  },
+  {
+    "path": "assets/public/outfits/load/apron/eye_smile.webp",
+    "size": 30710,
+    "sha256": "cef44dda6a2f1783b0bb48c6f4e1b1763bf703f1f6d42fe710fb6962dd1c77a4"
+  },
+  {
+    "path": "assets/public/outfits/load/apron/happy.webp",
+    "size": 30670,
+    "sha256": "295783c4fb64554d7aed33ca0b34ad7e61c5a3ef0a3d6fa454b82186b58a81a7"
+  },
+  {
+    "path": "assets/public/outfits/load/apron/normal.webp",
+    "size": 30752,
+    "sha256": "6ac264096e9d27a0c1aefd2b2f932ccf463c746afc05bbaeb660a23e173906e4"
+  },
+  {
+    "path": "assets/public/outfits/load/apron/okfine.webp",
+    "size": 30738,
+    "sha256": "8f8da4e8e55d96b5f68e1fd226f8d34809b006eb5f611028c05320b30fd7a6e4"
+  },
+  {
+    "path": "assets/public/outfits/load/apron/shy.webp",
+    "size": 30978,
+    "sha256": "4c2b6bc0930c84ff693950d10b14c1832d274837b0886070209808dac527b8f1"
+  },
+  {
+    "path": "assets/public/outfits/load/apron/shy2.webp",
+    "size": 31058,
+    "sha256": "44c5131d878acb066b7c34c5755c6524845fe3a2f24cfe371fd1df0239170b9f"
+  },
+  {
+    "path": "assets/public/outfits/load/apron/smile.webp",
+    "size": 30424,
+    "sha256": "d3963951f8348583ee1003f2b653bc1b9286cf354a36d15ce0e9d091bdff7ea9"
+  },
+  {
+    "path": "assets/public/outfits/load/apron/worry.webp",
+    "size": 30700,
+    "sha256": "991f8f87437e000be7c15c484b20399bb01a3bf6500dc9c127ae092843fe92d1"
+  },
+  {
+    "path": "assets/public/outfits/load/casual/cute.webp",
+    "size": 23428,
+    "sha256": "b220decf208b0bfecceb833f40ae00163f1f0dce935edbf2e2cd3690c6357373"
+  },
+  {
+    "path": "assets/public/outfits/load/casual/eye_shy.webp",
+    "size": 23562,
+    "sha256": "7200cd374b9a687aa6683bfc224ccb950e79ed795af06fc1be086e0dadb85278"
+  },
+  {
+    "path": "assets/public/outfits/load/casual/eye_smile.webp",
+    "size": 23264,
+    "sha256": "6a23adf82a95c23bd1c851d1f1897d9daa6a4f0e7088662fbf9cff46c50e7cde"
+  },
+  {
+    "path": "assets/public/outfits/load/casual/happy.webp",
+    "size": 23238,
+    "sha256": "e5ddb4df4293e24475bb2a876cddb4d15cea2d18e4e5b9e7105bd2a56e38583d"
+  },
+  {
+    "path": "assets/public/outfits/load/casual/normal.webp",
+    "size": 23260,
+    "sha256": "ddb36e3db40094ab2f384b0c42396bfe0ac1f4271b132a4550059014963ca1c2"
+  },
+  {
+    "path": "assets/public/outfits/load/casual/okfine.webp",
+    "size": 23266,
+    "sha256": "c4823857b85a0a5d0c404f20ec8daa10fa02e484159321190b57eb0a33820953"
+  },
+  {
+    "path": "assets/public/outfits/load/casual/shy.webp",
+    "size": 23522,
+    "sha256": "d6fc2379e764d24d43e10de2663e10592b047e9f35b7fbac0a9e87343286f618"
+  },
+  {
+    "path": "assets/public/outfits/load/casual/shy2.webp",
+    "size": 23614,
+    "sha256": "a7e6bdc6f44a1dfd84a0bb174887a970550d83b268c846e3800438d49bb846f3"
+  },
+  {
+    "path": "assets/public/outfits/load/casual/smile.webp",
+    "size": 23316,
+    "sha256": "4115420a350261c9e5899a4c1d24a1532db134770f255726e769aa99f5d6efbe"
+  },
+  {
+    "path": "assets/public/outfits/load/casual/worry.webp",
+    "size": 23230,
+    "sha256": "ead86038ac6e2cb314f5115dc5f89dcfb204bc4d02b879b4b16c7fce234aa895"
+  },
+  {
+    "path": "assets/public/outfits/load/plaid/cute.webp",
+    "size": 40488,
+    "sha256": "bc67b2a4a787d65fe5bb70f7ccb764614d67a5ba3663a05fbc8aa663a7b652e2"
+  },
+  {
+    "path": "assets/public/outfits/load/plaid/eye_shy.webp",
+    "size": 41130,
+    "sha256": "1c2cb30d3d4bee318d62f19cb072aa7191a99ee6f51e4521098a9413f89e97f7"
+  },
+  {
+    "path": "assets/public/outfits/load/plaid/eye_smile.webp",
+    "size": 40584,
+    "sha256": "5e00b3163ac39f10ce708d721ffb747d552b503cf3300af3a72120d426f6933d"
+  },
+  {
+    "path": "assets/public/outfits/load/plaid/happy.webp",
+    "size": 40808,
+    "sha256": "c13891da20aec0686e98c14c633c461f2eb7ff3ea2bd7ddf8034ae15f9fa1a66"
+  },
+  {
+    "path": "assets/public/outfits/load/plaid/normal.webp",
+    "size": 40530,
+    "sha256": "43403ff99dd65a0eec0b8c1a026941539ccf098f8fad23d5431715666e55a56c"
+  },
+  {
+    "path": "assets/public/outfits/load/plaid/okfine.webp",
+    "size": 40562,
+    "sha256": "d5868f566abe66b2f980dff03f07272577d178d8cfb13460dd652ba24b1abf20"
+  },
+  {
+    "path": "assets/public/outfits/load/plaid/shy.webp",
+    "size": 41130,
+    "sha256": "1c2cb30d3d4bee318d62f19cb072aa7191a99ee6f51e4521098a9413f89e97f7"
+  },
+  {
+    "path": "assets/public/outfits/load/plaid/shy2.webp",
+    "size": 41256,
+    "sha256": "d6f402a314458d9a9e9e1ca8d8ff745446d0c67f627e5a3d75485026a9742c25"
+  },
+  {
+    "path": "assets/public/outfits/load/plaid/smile.webp",
+    "size": 40558,
+    "sha256": "ed60468e2e4b964302eee964f329a54ed04ff4fdda5b1b851816d1de4d63ce16"
+  },
+  {
+    "path": "assets/public/outfits/load/plaid/worry.webp",
+    "size": 40500,
+    "sha256": "a503d68660c1e8393a2ad0c954c9ad6bb3b5b616aa8947d7c2d91b6155ee796a"
+  },
+  {
+    "path": "assets/public/outfits/load/school/cute.webp",
+    "size": 25436,
+    "sha256": "5ec5e9610bc3d00e3793992ef6a527dbb5e4413910ff2558c8c09e291f351d9a"
+  },
+  {
+    "path": "assets/public/outfits/load/school/eye_shy.webp",
+    "size": 25838,
+    "sha256": "5437bc447768b204a4a6c445b7d2d10b3c03bcf9e02e6588a174a85de45e6434"
+  },
+  {
+    "path": "assets/public/outfits/load/school/eye_smile.webp",
+    "size": 25578,
+    "sha256": "46a7c29531dcb1ed36f5379ebe99ad3ab3b594c47fc627ab0848043d103ce7b1"
+  },
+  {
+    "path": "assets/public/outfits/load/school/happy.webp",
+    "size": 25474,
+    "sha256": "93e3f9f9459dd98e61cd6691b6ea2d786019a542a193b5a3ea360dccc63b473a"
+  },
+  {
+    "path": "assets/public/outfits/load/school/normal.webp",
+    "size": 25452,
+    "sha256": "833f5070f1cb6b68824c1645a06f15a6d2e59271c5d5c18780eec1d0399fe5b3"
+  },
+  {
+    "path": "assets/public/outfits/load/school/okfine.webp",
+    "size": 25470,
+    "sha256": "e8e883e3b745f14e6d06e423c117c8df7ca692741a6f4ad111dd4e811b9a4dcb"
+  },
+  {
+    "path": "assets/public/outfits/load/school/shy.webp",
+    "size": 25644,
+    "sha256": "9a38aadbb2c620f255043ad7fcbb4fbd0058f9c9c830389d0945c2a6051b5127"
+  },
+  {
+    "path": "assets/public/outfits/load/school/shy2.webp",
+    "size": 25666,
+    "sha256": "d310813c6c6ba59b66afc3395088c9e3ad4157841ece6cd2eb4a46f7c823d90a"
+  },
+  {
+    "path": "assets/public/outfits/load/school/smile.webp",
+    "size": 25474,
+    "sha256": "93e3f9f9459dd98e61cd6691b6ea2d786019a542a193b5a3ea360dccc63b473a"
+  },
+  {
+    "path": "assets/public/outfits/load/school/worry.webp",
+    "size": 25428,
+    "sha256": "7c372bd264ea1cf84a90e4f72023def431b7b8954981de0f88b1253f8ff417ef"
+  },
+  {
+    "path": "assets/public/outfits/load/sleep/cute.webp",
+    "size": 40488,
+    "sha256": "bc67b2a4a787d65fe5bb70f7ccb764614d67a5ba3663a05fbc8aa663a7b652e2"
+  },
+  {
+    "path": "assets/public/outfits/load/sleep/eye_shy.webp",
+    "size": 41130,
+    "sha256": "1c2cb30d3d4bee318d62f19cb072aa7191a99ee6f51e4521098a9413f89e97f7"
+  },
+  {
+    "path": "assets/public/outfits/load/sleep/eye_smile.webp",
+    "size": 40584,
+    "sha256": "5e00b3163ac39f10ce708d721ffb747d552b503cf3300af3a72120d426f6933d"
+  },
+  {
+    "path": "assets/public/outfits/load/sleep/happy.webp",
+    "size": 40808,
+    "sha256": "c13891da20aec0686e98c14c633c461f2eb7ff3ea2bd7ddf8034ae15f9fa1a66"
+  },
+  {
+    "path": "assets/public/outfits/load/sleep/normal.webp",
+    "size": 40530,
+    "sha256": "43403ff99dd65a0eec0b8c1a026941539ccf098f8fad23d5431715666e55a56c"
+  },
+  {
+    "path": "assets/public/outfits/load/sleep/okfine.webp",
+    "size": 40562,
+    "sha256": "d5868f566abe66b2f980dff03f07272577d178d8cfb13460dd652ba24b1abf20"
+  },
+  {
+    "path": "assets/public/outfits/load/sleep/shy.webp",
+    "size": 41130,
+    "sha256": "1c2cb30d3d4bee318d62f19cb072aa7191a99ee6f51e4521098a9413f89e97f7"
+  },
+  {
+    "path": "assets/public/outfits/load/sleep/shy2.webp",
+    "size": 41256,
+    "sha256": "d6f402a314458d9a9e9e1ca8d8ff745446d0c67f627e5a3d75485026a9742c25"
+  },
+  {
+    "path": "assets/public/outfits/load/sleep/smile.webp",
+    "size": 40558,
+    "sha256": "ed60468e2e4b964302eee964f329a54ed04ff4fdda5b1b851816d1de4d63ce16"
+  },
+  {
+    "path": "assets/public/outfits/load/sleep/worry.webp",
+    "size": 40500,
+    "sha256": "a503d68660c1e8393a2ad0c954c9ad6bb3b5b616aa8947d7c2d91b6155ee796a"
+  },
+  {
+    "path": "assets/public/outfits/zj/casual/angry.webp",
+    "size": 33562,
+    "sha256": "5a8c575869d7171b17f9061550500ed74ac84819661348d072e3cf13b4139fc4"
+  },
+  {
+    "path": "assets/public/outfits/zj/casual/eye.webp",
+    "size": 33504,
+    "sha256": "c60daab2f70f5038c1f80cb625c3b2aaf91040040dae3a365f48cf11845e06ff"
+  },
+  {
+    "path": "assets/public/outfits/zj/casual/fun.webp",
+    "size": 33576,
+    "sha256": "ee13284c7444a579aeb52199610464dee4a1b91665438423a957beb0ac5e17f5"
+  },
+  {
+    "path": "assets/public/outfits/zj/casual/happy.webp",
+    "size": 33502,
+    "sha256": "092f5dd21eec7bd11447683af9a5e390dc4952ca6390c92e7483fbd1a47750a5"
+  },
+  {
+    "path": "assets/public/outfits/zj/casual/normal.webp",
+    "size": 33548,
+    "sha256": "3eb793ddc9e2c4662003eff0e13ec4d6b380a3aa29a2265d01463eb12f82fba7"
+  },
+  {
+    "path": "assets/public/outfits/zj/casual/shy.webp",
+    "size": 33576,
+    "sha256": "ee13284c7444a579aeb52199610464dee4a1b91665438423a957beb0ac5e17f5"
+  },
+  {
+    "path": "assets/public/outfits/zj/casual/smile.webp",
+    "size": 33576,
+    "sha256": "ee13284c7444a579aeb52199610464dee4a1b91665438423a957beb0ac5e17f5"
+  },
+  {
+    "path": "assets/public/outfits/zj/casual/worry.webp",
+    "size": 33470,
+    "sha256": "5fbbf0f06ab4bcd0781f3316ee49b849a602cee57feaa2f2c8f9ff3e02936667"
+  },
+  {
+    "path": "assets/public/outfits/zj/school/angry.webp",
+    "size": 35294,
+    "sha256": "df56181f9110b2a7e647fc3ee0666aeebf39a77441b4d4334135b407d3cb1000"
+  },
+  {
+    "path": "assets/public/outfits/zj/school/eye.webp",
+    "size": 35300,
+    "sha256": "d879ad840707287e783a69eec0d7478a69b724431a628ed92cebd46745704390"
+  },
+  {
+    "path": "assets/public/outfits/zj/school/fun.webp",
+    "size": 35374,
+    "sha256": "df2e6039c8bc1b00efcaba4aa72df819ffb0e2494e89a456e383c0eb1a1cfb1d"
+  },
+  {
+    "path": "assets/public/outfits/zj/school/happy.webp",
+    "size": 35340,
+    "sha256": "1fec7cb949810dc72fb7dfb0cda83b50cc00cc86204a8f89189c28a3b5b53028"
+  },
+  {
+    "path": "assets/public/outfits/zj/school/normal.webp",
+    "size": 35468,
+    "sha256": "12564bb1c9793a345a515b9ef2dd972e6cdc7e9034fb8d0c2111ed8ddf85ab99"
+  },
+  {
+    "path": "assets/public/outfits/zj/school/shy.webp",
+    "size": 35444,
+    "sha256": "fcaea9eb6abc4293bc37aab604137d2c9bea6dc299b67b5d39d61415a6af6681"
+  },
+  {
+    "path": "assets/public/outfits/zj/school/smile.webp",
+    "size": 35468,
+    "sha256": "4b3dbeb8be3386987642b47d4c5c6e709ec90cbf3ee1c8c22df2d610428e055d"
+  },
+  {
+    "path": "assets/public/outfits/zj/school/worry.webp",
+    "size": 35416,
+    "sha256": "e9e44fa73f6fd8c5e66d5392e395f9fa44a9e92b6e2a5d11415763423224853e"
+  },
+  {
+    "path": "assets/public/outfits/zj/sleep/angry.webp",
+    "size": 36166,
+    "sha256": "30cbe3f60dec27911bc7f2ded59218d5578cd6d6e47cdd49cdee8d1f1731073f"
+  },
+  {
+    "path": "assets/public/outfits/zj/sleep/eye.webp",
+    "size": 36052,
+    "sha256": "362c329717a484ad1af223212d488122bfdcdc892b423208ed8efbeb6ca32441"
+  },
+  {
+    "path": "assets/public/outfits/zj/sleep/fun.webp",
+    "size": 36068,
+    "sha256": "c9cc70c4c5a4baf2f03736145fb20e2d228578e97e3b408796e9ab6ffd5fdd00"
+  },
+  {
+    "path": "assets/public/outfits/zj/sleep/happy.webp",
+    "size": 36068,
+    "sha256": "c9cc70c4c5a4baf2f03736145fb20e2d228578e97e3b408796e9ab6ffd5fdd00"
+  },
+  {
+    "path": "assets/public/outfits/zj/sleep/normal.webp",
+    "size": 36166,
+    "sha256": "30cbe3f60dec27911bc7f2ded59218d5578cd6d6e47cdd49cdee8d1f1731073f"
+  },
+  {
+    "path": "assets/public/outfits/zj/sleep/shy.webp",
+    "size": 36052,
+    "sha256": "362c329717a484ad1af223212d488122bfdcdc892b423208ed8efbeb6ca32441"
+  },
+  {
+    "path": "assets/public/outfits/zj/sleep/smile.webp",
+    "size": 36166,
+    "sha256": "30cbe3f60dec27911bc7f2ded59218d5578cd6d6e47cdd49cdee8d1f1731073f"
+  },
+  {
+    "path": "assets/public/outfits/zj/sleep/worry.webp",
+    "size": 36100,
+    "sha256": "9256378a0d600ef2042ca11d404552feb72bcdcb106364e7766059db0eea6e0f"
+  },
+  {
+    "path": "assets/public/sleep-lite-standalone.html",
+    "size": 1108660,
+    "sha256": "1f4e5e28f0e620fbbf88c9d9ade9f03f1d23f39892b0dd354b7eee6a18278475"
+  },
+  {
+    "path": "assets/public/sleep-lite.html",
+    "size": 10610,
+    "sha256": "24bcbb1a8455b784eab7455279cd2276eea2d8df2e0315b539ee76141cf6712e"
+  },
+  {
+    "path": "assets/public/sleep.html",
+    "size": 14065,
+    "sha256": "bdde7f69f061a1f14f46fdd2cb0a99cedc0edd86d3c50ccbf2481b7a7a6ff0c7"
+  },
+  {
+    "path": "assets/public/sleep/lc.jpg",
+    "size": 482792,
+    "sha256": "432a74a728c2d711497a7d49057ea7a54cd110e5c5493ed386d076c8757c5f9d"
+  },
+  {
+    "path": "assets/public/sleep/lc.webp",
+    "size": 397254,
+    "sha256": "ea3696dd9486c2dce72eedc0bac806863e4d69e0bdae06540e4ba499e8cb5176"
+  },
+  {
+    "path": "assets/public/sleep/lc_alt.jpg",
+    "size": 151577,
+    "sha256": "1d3ca47c05c71b08d044e49c963d220a19cd44901610d16dfa17ee3e0167801b"
+  },
+  {
+    "path": "assets/public/sleep/load.jpg",
+    "size": 204464,
+    "sha256": "075107824d2682f3bab86366ba4bc2bb5f4670e0e2eb307e672c3400d0a7700c"
+  },
+  {
+    "path": "assets/public/sleep/load.webp",
+    "size": 137236,
+    "sha256": "812837ae57e3e6ceded0582a5c0a46e6b77f050138ce9b84d50f10fcb56bc5f1"
+  },
+  {
+    "path": "assets/public/sleep/load_alt.jpg",
+    "size": 93049,
+    "sha256": "f1530df3ca8f3e9be94739379a440015352cbc915ddd372e6a14a3d1219253ce"
+  },
+  {
+    "path": "assets/public/sleep/zj.jpg",
+    "size": 136535,
+    "sha256": "0e4d0fd647434d578593cb23553e6c31c8f1d1a4cd7de143d5ebc1bedd4004fe"
+  },
+  {
+    "path": "assets/public/sleep/zj.webp",
+    "size": 83556,
+    "sha256": "7c0be9c9138c9c70682ffbd344dba49c1fea89e7d69309435f7e959724aabdb5"
+  },
+  {
+    "path": "assets/public/sleep/zj_alt.jpg",
+    "size": 82120,
+    "sha256": "fca563851406fb43050a61ebfcf0406b2f7db6786f7073b1cf762944a4f04387"
+  },
+  {
+    "path": "assets/public/sprites/lc_angry.webp",
+    "size": 55176,
+    "sha256": "52d4fbc046bb55b381c3ee6bee49076920ac660cfdca68a2daa3ce06d2a67fac"
+  },
+  {
+    "path": "assets/public/sprites/lc_eye.webp",
+    "size": 55148,
+    "sha256": "2d9f9cd9d80921d7d40cce35cddf84b51dec59618ae48b5f55f5b89413dfaa90"
+  },
+  {
+    "path": "assets/public/sprites/lc_happy.webp",
+    "size": 55148,
+    "sha256": "2d9f9cd9d80921d7d40cce35cddf84b51dec59618ae48b5f55f5b89413dfaa90"
+  },
+  {
+    "path": "assets/public/sprites/lc_normal.webp",
+    "size": 55118,
+    "sha256": "2833c3cf67299dd66f1674c754e8ae6c735f98df077137fc82689179a44790a8"
+  },
+  {
+    "path": "assets/public/sprites/lc_okfine.webp",
+    "size": 55148,
+    "sha256": "9160ff5c7683a93df0cad42963cc7aebedaa2e47b5ba5d5c7fb3b6f018010db7"
+  },
+  {
+    "path": "assets/public/sprites/lc_sad.webp",
+    "size": 55148,
+    "sha256": "cee20fbb55010873982dba3cc59ca0d747070cfa6288fb3567f3d5e1b51659e0"
+  },
+  {
+    "path": "assets/public/sprites/lc_shy.webp",
+    "size": 55184,
+    "sha256": "08500638a21910985092147502d2ec89505f0347daed1b612aaf0f3c07dc428f"
+  },
+  {
+    "path": "assets/public/sprites/lc_smile.webp",
+    "size": 55138,
+    "sha256": "8ca80647018c68b707c1fa730d1c5b79dab93ad1d085d9ffa81bbe2ac65cab97"
+  },
+  {
+    "path": "assets/public/sprites/lc_think.webp",
+    "size": 54000,
+    "sha256": "dfce3ea17c4595890c180e9bc5b4c7ba291ddd062ab7344d071a8abb22dbbf41"
+  },
+  {
+    "path": "assets/public/sprites/lc_worry.webp",
+    "size": 55146,
+    "sha256": "d4bbd174e1d2fcbe6bd22431445b72e14ab048a378ee13d4e4259e9b8066b78a"
+  },
+  {
+    "path": "assets/public/sprites/load_cute.webp",
+    "size": 24538,
+    "sha256": "d3aded819b6d16bb0739666f4da403ef1f4b930ffd1b7b68bf317da2a3e486bc"
+  },
+  {
+    "path": "assets/public/sprites/load_eye_shy.webp",
+    "size": 24636,
+    "sha256": "968067b7e0eebea5385e15415a194a2d98aed415106a48d2bcf4f41aea581047"
+  },
+  {
+    "path": "assets/public/sprites/load_eye_smile.webp",
+    "size": 24388,
+    "sha256": "9096c024915348763bbd5dc2ba098b7b980e75a64044d764bc7b0aac8fb8502e"
+  },
+  {
+    "path": "assets/public/sprites/load_happy.webp",
+    "size": 24304,
+    "sha256": "dccef22ce776dd9aab63d646f461aa2020681daa449c0d3e4704ccd4f0f23ab6"
+  },
+  {
+    "path": "assets/public/sprites/load_normal.webp",
+    "size": 24428,
+    "sha256": "719156e8a5831fc0efc418a40ae6940c24f4e1b0a181122f8d590e5d99ef7b8f"
+  },
+  {
+    "path": "assets/public/sprites/load_okfine.webp",
+    "size": 24430,
+    "sha256": "aa9d234646691c23d0f76ae4d979b8e39c2e061af37cd36371b8f9cd69dfcb5e"
+  },
+  {
+    "path": "assets/public/sprites/load_shy.webp",
+    "size": 24494,
+    "sha256": "b35546bc641c7a4aa57a249ad4437e6630c5ed206163e3dc47ab69acb4b19e80"
+  },
+  {
+    "path": "assets/public/sprites/load_shy2.webp",
+    "size": 24664,
+    "sha256": "0ab4f4f8f19d710f58d85a6db245b468c14fc8dddcd2c29cdc4934cd7a0250c8"
+  },
+  {
+    "path": "assets/public/sprites/load_shy_eye.webp",
+    "size": 24688,
+    "sha256": "e4486e5a01d2cc080e1110335a7b6a2c6ccb5a9cd6ece85541cba8c36f1f4283"
+  },
+  {
+    "path": "assets/public/sprites/load_shy_happy.webp",
+    "size": 24548,
+    "sha256": "db582bd0cfc2e7565aec92ed9c181c0252431f2f861576c263ce44655bf9d181"
+  },
+  {
+    "path": "assets/public/sprites/load_smile.webp",
+    "size": 24472,
+    "sha256": "c794a6b56999539d20460fd9ce8b51ee87f37889e99f5fb261bfaf2aeb0d6692"
+  },
+  {
+    "path": "assets/public/sprites/load_worry.webp",
+    "size": 24422,
+    "sha256": "28ce89ef628d3c9c83d7c10e770d0ca2eeb91b18efeb7c30e7f57428abad88d2"
+  },
+  {
+    "path": "assets/public/sprites/zj_angry.webp",
+    "size": 37060,
+    "sha256": "6f2769aa279e95580afaae528fe0d7305bfd104238b7a659cda373a68a8a522d"
+  },
+  {
+    "path": "assets/public/sprites/zj_eye.webp",
+    "size": 37116,
+    "sha256": "c7227d90e5b8263b58f4b283d41dd70010fa3a24b7524d6a96fba3bc5b2dd962"
+  },
+  {
+    "path": "assets/public/sprites/zj_fun.webp",
+    "size": 37128,
+    "sha256": "9fa49c05ed38549ec5bb521f796d2d64ff367e77f8d177f0c2c3f6b384774a2c"
+  },
+  {
+    "path": "assets/public/sprites/zj_happy.webp",
+    "size": 37108,
+    "sha256": "95b5833c50dbb9c0eac1cece4237a1b912ebde16858ab0de76090a208b96ac96"
+  },
+  {
+    "path": "assets/public/sprites/zj_normal.webp",
+    "size": 37078,
+    "sha256": "0df29c80b5e7c61f360d34f020b4f9355b85080efba495224c4ee8e519652c25"
+  },
+  {
+    "path": "assets/public/sprites/zj_shy.webp",
+    "size": 37070,
+    "sha256": "979e7ea7386d9bc41734ae905a57603075f0d4389d1149490389c96b01877e95"
+  },
+  {
+    "path": "assets/public/sprites/zj_smile.webp",
+    "size": 37072,
+    "sha256": "a7e4603da9f151b753fd86c2cd8e1d158e8c486ba6f1828c24829ac64f97001f"
+  },
+  {
+    "path": "assets/public/sprites/zj_worry.webp",
+    "size": 37076,
+    "sha256": "30aa0e17f3578ea5ae85afe5a9ae8ce0d0832ace78f8aed4e62c12bafbe8fb38"
+  },
+  {
+    "path": "assets/public/styles.css",
+    "size": 41230,
+    "sha256": "a7180b8df5a7007cb1fa7b0e9233eeff0f5ef9e710a7c51833d87074e750ee9a"
+  },
+  {
+    "path": "assets/public/sw.js",
+    "size": 2661,
+    "sha256": "749e24043b76c95727d2c7e84f4ce5984ddb188980caa3273551fdaac6057d51"
+  },
+  {
+    "path": "AndroidManifest.xml",
+    "size": 13576,
+    "sha256": "7f904a1c8caab5037e2b00412911322dbf9a678f8076ebe5450b047654fc9bb9"
+  },
+  {
+    "path": "res/anim-v21/fragment_fast_out_extra_slow_in.xml",
+    "size": 364,
+    "sha256": "650c54c5eff734092ee09354ffa1d833931b7706f2797e801f825604c47c2dd3"
+  },
+  {
+    "path": "res/anim/abc_fade_in.xml",
+    "size": 388,
+    "sha256": "3067b94eebe8ac9e3a45599822f99d807d712f424494e9fc9cdd28cfb6bdae6a"
+  },
+  {
+    "path": "res/anim/abc_fade_out.xml",
+    "size": 388,
+    "sha256": "bbb0848d98a57a7d05ccddd0311383eef9842d3b1a8c361c429fa060de6f05b2"
+  },
+  {
+    "path": "res/anim/abc_grow_fade_in_from_bottom.xml",
+    "size": 852,
+    "sha256": "6617150e65368e03ae9b705f29c3fb6c04ed6e978825ed2aafe2bc27d5efe28c"
+  },
+  {
+    "path": "res/anim/abc_popup_enter.xml",
+    "size": 508,
+    "sha256": "a2941ba3c10cfb81f9c557be7eb07ff2bc2773b6203fe66a1641023bce9831cb"
+  },
+  {
+    "path": "res/anim/abc_popup_exit.xml",
+    "size": 508,
+    "sha256": "f25d4b975aa08551a2dffb0973bc62feb636ddfe13a5a5aa4558e425d6c14489"
+  },
+  {
+    "path": "res/anim/abc_shrink_fade_out_from_bottom.xml",
+    "size": 852,
+    "sha256": "f56413261b7d8538a0519cb45b797eeb096c2901475644b62ef2c2e8333cb50d"
+  },
+  {
+    "path": "res/anim/abc_slide_in_bottom.xml",
+    "size": 396,
+    "sha256": "486ad705ae37ff41dfabc952fe5f288e5c7bad1d8ddccd37ab09f26d355415a1"
+  },
+  {
+    "path": "res/anim/abc_slide_in_top.xml",
+    "size": 396,
+    "sha256": "d60b273289d358f2b3eea13fa097b1cf2198eb37517f7dc9c312ed3e2b465256"
+  },
+  {
+    "path": "res/anim/abc_slide_out_bottom.xml",
+    "size": 396,
+    "sha256": "e0259df82b318cd7d095daae2cb3d4ee6565adefd6def8c11675649f63717ee5"
+  },
+  {
+    "path": "res/anim/abc_slide_out_top.xml",
+    "size": 396,
+    "sha256": "0a61ab9fb3d5a2256eb81bd9e63340da925695b00ed53030abfb31d35bd384df"
+  },
+  {
+    "path": "res/anim/abc_tooltip_enter.xml",
+    "size": 388,
+    "sha256": "e9712c59488d61f80986569852d2c6403dc19ccb8f245599383d614e251e5fde"
+  },
+  {
+    "path": "res/anim/abc_tooltip_exit.xml",
+    "size": 388,
+    "sha256": "60a57d5a332e59929fb2de7299ec2c6ec0a57e305c5131c947daa5ae6125c36b"
+  },
+  {
+    "path": "res/anim/btn_checkbox_to_checked_box_inner_merged_animation.xml",
+    "size": 2124,
+    "sha256": "2d27fd6517f1de6cf34e19cba2917fb28750a3c6bd5ad365267c416aa13489d6"
+  },
+  {
+    "path": "res/anim/btn_checkbox_to_checked_box_outer_merged_animation.xml",
+    "size": 2780,
+    "sha256": "9ab7efb5c7f05c543c384e9f2f04686298dbe1586d469c86ca258e7074947527"
+  },
+  {
+    "path": "res/anim/btn_checkbox_to_checked_icon_null_animation.xml",
+    "size": 1196,
+    "sha256": "6bd6c250d723381fc0d9928593d86103e7c2bf09c786349566d935d2327278b5"
+  },
+  {
+    "path": "res/anim/btn_checkbox_to_unchecked_box_inner_merged_animation.xml",
+    "size": 2360,
+    "sha256": "c87557437f158ce5f53183874674d2571a99e85dcb13ed46d6d203975b3dcbff"
+  },
+  {
+    "path": "res/anim/btn_checkbox_to_unchecked_check_path_merged_animation.xml",
+    "size": 2520,
+    "sha256": "b880f31abaed0e63e6501ae40b408503f16050ada7033ed2d51de3078b603733"
+  },
+  {
+    "path": "res/anim/btn_checkbox_to_unchecked_icon_null_animation.xml",
+    "size": 1196,
+    "sha256": "991d00a5e4ee0175396e37be6d4382e6552f502f4113cd8c420969b6725ebe69"
+  },
+  {
+    "path": "res/anim/btn_radio_to_off_mtrl_dot_group_animation.xml",
+    "size": 1656,
+    "sha256": "89ec2b3c9369e347bd6d77d4ff1be743ecbd955193cc00b368744f58e9e2e626"
+  },
+  {
+    "path": "res/anim/btn_radio_to_off_mtrl_ring_outer_animation.xml",
+    "size": 1656,
+    "sha256": "395187ec66f1a9eb1c045bcfb5b0a07feb549315570423d4f3c4c93a997bad66"
+  },
+  {
+    "path": "res/anim/btn_radio_to_off_mtrl_ring_outer_path_animation.xml",
+    "size": 1028,
+    "sha256": "61511d9fd55b6ccae13b40372adda829d4055fae6f5f5ee1746151f2c9d4208d"
+  },
+  {
+    "path": "res/anim/btn_radio_to_on_mtrl_dot_group_animation.xml",
+    "size": 1656,
+    "sha256": "65c5564899708a0935601cfeceed1ab2d7f300e9872ccaf663cede054cfba298"
+  },
+  {
+    "path": "res/anim/btn_radio_to_on_mtrl_ring_outer_animation.xml",
+    "size": 1656,
+    "sha256": "1cea1db278d3e121887fc8c12e14c0453d03880c3ab5f75b355964ad4ca36b37"
+  },
+  {
+    "path": "res/anim/btn_radio_to_on_mtrl_ring_outer_path_animation.xml",
+    "size": 1028,
+    "sha256": "88c140c333248314fd4ba90147908d8c6408cf56cbc029e7f0f55d5ef89d4473"
+  },
+  {
+    "path": "res/animator/fragment_close_enter.xml",
+    "size": 1128,
+    "sha256": "bf99875fe47f2726b92e24a19ce2d0de63078ac74920e100b601b2bc6c7466dd"
+  },
+  {
+    "path": "res/animator/fragment_close_exit.xml",
+    "size": 1128,
+    "sha256": "ab99637ff4d7562395db303bac57ec1f9e0e4859de81e9f3707af9c68f1925e3"
+  },
+  {
+    "path": "res/animator/fragment_fade_enter.xml",
+    "size": 452,
+    "sha256": "0b51013fc0f5e916a727b75512c1ee9206178bd134509b7b4be6a397fa4d9a6b"
+  },
+  {
+    "path": "res/animator/fragment_fade_exit.xml",
+    "size": 452,
+    "sha256": "440c234ca8a09188ec558b13771cb29c2da228956bfb58bdade5c1770384acbe"
+  },
+  {
+    "path": "res/animator/fragment_open_enter.xml",
+    "size": 1128,
+    "sha256": "f22d03722ec349fa2fe320e98dee630197cffb5d853cc49039e626c55502298e"
+  },
+  {
+    "path": "res/animator/fragment_open_exit.xml",
+    "size": 1128,
+    "sha256": "9e9196d0fa85f1c9424e34321551d9586f74535802f532b451f3ab4e2aa65363"
+  },
+  {
+    "path": "res/color-v23/abc_btn_colored_borderless_text_material.xml",
+    "size": 500,
+    "sha256": "50f80ca4c48a666f74d4ed0a04744dc3e16ba63c9e4c3e990ef6f9fd1dac557b"
+  },
+  {
+    "path": "res/color-v23/abc_btn_colored_text_material.xml",
+    "size": 500,
+    "sha256": "35f8dd73e67887c32be74aae11f9a67d779b33f72ea61312d4c439b8f73d5ca3"
+  },
+  {
+    "path": "res/color-v23/abc_color_highlight_material.xml",
+    "size": 544,
+    "sha256": "92ab1200575e874979895a13b348253419a3d4d09abca49cbbfd3de8b2d8c524"
+  },
+  {
+    "path": "res/color-v23/abc_tint_btn_checkable.xml",
+    "size": 624,
+    "sha256": "d20ded59b0470dabeb35a602511cb42a0f548bfe67e2ae9bedbc64c39d51d5a5"
+  },
+  {
+    "path": "res/color-v23/abc_tint_default.xml",
+    "size": 1120,
+    "sha256": "12b6335f35d1837ed7945c2330448a80d1b01bfa0957c33109fe04cc777814d8"
+  },
+  {
+    "path": "res/color-v23/abc_tint_edittext.xml",
+    "size": 668,
+    "sha256": "3b6e385aaa1025b75d31c8c5d2657cdff586bede62c3b4c559401c7079f00409"
+  },
+  {
+    "path": "res/color-v23/abc_tint_seek_thumb.xml",
+    "size": 500,
+    "sha256": "2f12143151c1abfa0ff107a2b52023dbd4efa86c11cb0eb318a9dbc8434d031d"
+  },
+  {
+    "path": "res/color-v23/abc_tint_spinner.xml",
+    "size": 668,
+    "sha256": "3b6e385aaa1025b75d31c8c5d2657cdff586bede62c3b4c559401c7079f00409"
+  },
+  {
+    "path": "res/color-v23/abc_tint_switch_track.xml",
+    "size": 664,
+    "sha256": "ec025a6454b90e839b312f176a5c6b6ff11da507ec2f4a4852b3dde46780ca38"
+  },
+  {
+    "path": "res/color/abc_background_cache_hint_selector_material_dark.xml",
+    "size": 468,
+    "sha256": "7d4dfd26cc88091c25e3b4acec3df9cf38d2c02d8714ba37f0ae49623f645d25"
+  },
+  {
+    "path": "res/color/abc_background_cache_hint_selector_material_light.xml",
+    "size": 468,
+    "sha256": "db68b79e2aee0dfd81849f31be7e8e707b23741e036414bf89021aea29575207"
+  },
+  {
+    "path": "res/color/abc_hint_foreground_material_dark.xml",
+    "size": 564,
+    "sha256": "a841eff2f6e547b9a77c6aecfb6e2e25a7ecf504e4864d8e3bbb8aaf319fb05a"
+  },
+  {
+    "path": "res/color/abc_hint_foreground_material_light.xml",
+    "size": 564,
+    "sha256": "6d243acb94f2623039dbebf2cf250f6336b61049fd810de14fa7db1c378e0b5a"
+  },
+  {
+    "path": "res/color/abc_primary_text_disable_only_material_dark.xml",
+    "size": 464,
+    "sha256": "f0295fb65d7efb38500842f77877430ca4ccbccec187fbfc6d1667a12ff61590"
+  },
+  {
+    "path": "res/color/abc_primary_text_disable_only_material_light.xml",
+    "size": 464,
+    "sha256": "74c8e5e96fd1a53ea8707a04c823f51a6db5e4aa3d247a9e079d7a39ff173feb"
+  },
+  {
+    "path": "res/color/abc_primary_text_material_dark.xml",
+    "size": 464,
+    "sha256": "eaddbae792b98d2f5a1b1cc5bd435279526be07ceb66b1f5d1dc5942a060f1f4"
+  },
+  {
+    "path": "res/color/abc_primary_text_material_light.xml",
+    "size": 464,
+    "sha256": "dff2b1971bd65944caf4f9eea77f31606cd6fcca1fea413ead0334233fde661f"
+  },
+  {
+    "path": "res/color/abc_search_url_text.xml",
+    "size": 588,
+    "sha256": "1e4171edfe1875ea4887fcbb8d04c78b72de421b3367df8f715e4941ba5f1b94"
+  },
+  {
+    "path": "res/color/abc_secondary_text_material_dark.xml",
+    "size": 464,
+    "sha256": "42df3134dae1a5cd25d727211724adb5ac7ccf7710bcdc8e42de54d541f9e228"
+  },
+  {
+    "path": "res/color/abc_secondary_text_material_light.xml",
+    "size": 464,
+    "sha256": "eb36d6e19c31c025cb93ea2f71c5921d72f87343b5d22c8cfc44929d4c57d360"
+  },
+  {
+    "path": "res/color/switch_thumb_material_dark.xml",
+    "size": 464,
+    "sha256": "272d93ff6210b2844773243a5b3b66fe4af15f35ca7494ecc3e9f598ed0b5510"
+  },
+  {
+    "path": "res/color/switch_thumb_material_light.xml",
+    "size": 464,
+    "sha256": "050c2422e02621a4a43af9b3e971a07ca30084eb43c74fd2cecb15dd1ff81579"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png",
+    "size": 272,
+    "sha256": "991f73be600ad8821a6743db54af513f9b047058e95066e22fcdd1d72032bc58"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_btn_check_to_on_mtrl_000.png",
+    "size": 227,
+    "sha256": "5eca0280bd38a6887b6e41765cf5da573133874625001eb90156eaeb35fbe088"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_btn_check_to_on_mtrl_015.png",
+    "size": 404,
+    "sha256": "5ced2ab774853050255d7309e10b76217813d56f3f8ab8fb73ac3f635d90c676"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_btn_radio_to_on_mtrl_000.png",
+    "size": 464,
+    "sha256": "5080b07eb486ba05ede737b567eb2bb89d7b79a3edb5c2ca8141c6eba012b75d"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_btn_radio_to_on_mtrl_015.png",
+    "size": 563,
+    "sha256": "7442cda653acbacdf9aef256aa191e5ebb6071a1747312aec45e1db8252a3cfb"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "size": 1096,
+    "sha256": "9f849bcd788adceb32f4c1a5aa892749bd1e244a3787bfbfbd30d3b6f5d8e9db"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "size": 1243,
+    "sha256": "ab94afcb2bb325544c0c1103bf5109b827bf070f441faef909f856ae295a1cf0"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_cab_background_top_mtrl_alpha.9.png",
+    "size": 226,
+    "sha256": "67e701476927078d89ab0bbb39fff12d69702592a7a428237a21168a21ec1038"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_ic_commit_search_api_mtrl_alpha.png",
+    "size": 171,
+    "sha256": "239d602c9c65f156fe024613207955ac8fbdd395ae6ec3efa51be98e3a4473f4"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_list_divider_mtrl_alpha.9.png",
+    "size": 167,
+    "sha256": "378694706fb7256dd2248e2af854efd71ec7e8885f61da2e16a2bd32fcf3d0a9"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_list_focused_holo.9.png",
+    "size": 244,
+    "sha256": "a2f1a37af8e699320a2fadbe54eeaa6112d5a3522d57d682edf04fe97be3b47e"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_list_longpressed_holo.9.png",
+    "size": 212,
+    "sha256": "d5c644b00ee79bd4f1fcb789ebbf89e79c0c6fea878dfbc4a8c64c3be34b5b03"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_list_pressed_holo_dark.9.png",
+    "size": 208,
+    "sha256": "a7523ccf037f7c31cf87a186feecb9139ef92d87e0702cabb08a31914b2b503e"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_list_pressed_holo_light.9.png",
+    "size": 208,
+    "sha256": "91b8358e22ac1b8554c71a528414acf30088d9ad562bdac3814844771c14c8a9"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_list_selector_disabled_holo_dark.9.png",
+    "size": 228,
+    "sha256": "89c28e887b0d60c01b35dcd2be654f416bffb66e8565716dc983e3b0204967e8"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_list_selector_disabled_holo_light.9.png",
+    "size": 229,
+    "sha256": "475f03b3ccff04fce91a7a912142d150a000b1d011da003745dc2c0e3f5fb092"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png",
+    "size": 738,
+    "sha256": "8fcf5b9da03c68dff65adfa8713db9ce3b5e423a9f5046f1785ab640c2a647fb"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_popup_background_mtrl_mult.9.png",
+    "size": 1098,
+    "sha256": "00a1ac74d8164cb5c4749a0b2e77e2c6da4a90abe873d8604f29841c19357c66"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_scrubber_control_off_mtrl_alpha.png",
+    "size": 201,
+    "sha256": "0e631dbfe2575dd16d3fd6c59641dfa4abb5e162d60f59049e4459f0af29fbf6"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "size": 196,
+    "sha256": "c131ab0e2eb9879bd063e736ab81313c5a4f47eaa2f4a0ec9eca93a1a150ed79"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "size": 272,
+    "sha256": "dc08af9d14e6b673bf9f31c248236f0457b322464036647473e3a32a23773f0e"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png",
+    "size": 205,
+    "sha256": "9a1a48038a8d1dc041035b49cc732db23e008d126c8b2e680749dd29616a37b3"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_scrubber_track_mtrl_alpha.9.png",
+    "size": 196,
+    "sha256": "c86d934a5809f32599e42143e306ed6e066b224fe1fa3f32ade1603074e5b136"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_spinner_mtrl_am_alpha.9.png",
+    "size": 345,
+    "sha256": "b0b2dc2cae7811c124ae528d714318bb1043b59d82a640f22c47ace64c283fec"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_switch_track_mtrl_alpha.9.png",
+    "size": 484,
+    "sha256": "2e3d70230977af37c6d7739899a73e63937eebdfe6d802f1a957c43c2f2ab131"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_tab_indicator_mtrl_alpha.9.png",
+    "size": 190,
+    "sha256": "aa61229cd70239278109c5ebe725e72484d0252efa4902a17192366942749289"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_text_select_handle_left_mtrl.png",
+    "size": 278,
+    "sha256": "498b0cbd09b6b4feed8aca9ed77d235f5bb272c53d21b332649a00e942d989da"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_text_select_handle_middle_mtrl.png",
+    "size": 396,
+    "sha256": "a475594ae7c771092a3a2718981e2710c737844f44a4401f72d3953753649a7a"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_text_select_handle_right_mtrl.png",
+    "size": 262,
+    "sha256": "646021cc77e7f4bd68ab59fb32d306f81a2042125e6cdaa16184a062a8183f79"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_textfield_activated_mtrl_alpha.9.png",
+    "size": 186,
+    "sha256": "a933aaebbeae489dea84e78e7fbc4079fdfda576fbdeb339401fda6cdc03e764"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_textfield_default_mtrl_alpha.9.png",
+    "size": 192,
+    "sha256": "94fe9824714ad94c002fe6219e723c0d80c7cbe3a6130d7aa493730b67e294d1"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_textfield_search_activated_mtrl_alpha.9.png",
+    "size": 178,
+    "sha256": "25f25112cc46b285767de7b5b058cfc0a9efd5f21cfe724af031505d66a9eceb"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/abc_textfield_search_default_mtrl_alpha.9.png",
+    "size": 178,
+    "sha256": "1411ae65d8160573c166d2a572106fd1103c12f242f67feec5feaa550197e5f5"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/notification_bg_low_normal.9.png",
+    "size": 212,
+    "sha256": "21f0b55280be10b187ceff8edef4a5a7047683e6e9fcf47de410aa3839f41094"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/notification_bg_low_pressed.9.png",
+    "size": 225,
+    "sha256": "42aee0b03883e94df5e543348a397d1302c1b8221895871a83b81899f5a9647b"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/notification_bg_normal.9.png",
+    "size": 212,
+    "sha256": "0c6328c7b2420570a7ec38b3beb3bac9a29d895ac1ab7239315aba7266418593"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/notification_bg_normal_pressed.9.png",
+    "size": 225,
+    "sha256": "18b328d8017e677d5aad3dbd66bae356b5cac978c6f0670938ea648e51d0eb66"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/notification_oversize_large_icon_bg.png",
+    "size": 909,
+    "sha256": "aa00088d0d9fd97bd92ed9ffd29b54bb69a48a984aa73448ce553fb9d812be41"
+  },
+  {
+    "path": "res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png",
+    "size": 107,
+    "sha256": "8430ec003e003f3f2ba2f78d48fd150e25407667e530e82e87a7d4841c0fd676"
+  },
+  {
+    "path": "res/drawable-land-hdpi-v4/splash.png",
+    "size": 7705,
+    "sha256": "08cc34ad7713fe7ed58bceaa37b2387b670c53cd60264b4bd6442db3098e75dc"
+  },
+  {
+    "path": "res/drawable-land-mdpi-v4/splash.png",
+    "size": 4040,
+    "sha256": "5cf98b4451bd99b20df26f9e608a46946118be6b0ae90762f9ca1786a30c76ff"
+  },
+  {
+    "path": "res/drawable-land-xhdpi-v4/splash.png",
+    "size": 9251,
+    "sha256": "22f87e1e3bc89aa01a7dbc39c9a4db058cd0bf4ad3fe9f55712bf69eb997f4bf"
+  },
+  {
+    "path": "res/drawable-land-xxhdpi-v4/splash.png",
+    "size": 13984,
+    "sha256": "42aa26392546fcdee1b8d3ac6d4b41bfcceb41dc6a4f3a3c30c24a8a8f4db862"
+  },
+  {
+    "path": "res/drawable-land-xxxhdpi-v4/splash.png",
+    "size": 17683,
+    "sha256": "60393ce8636fd263e4e1fea3fd4ab2de948c6295e898fda9b50ac4e5283be809"
+  },
+  {
+    "path": "res/drawable-ldrtl-hdpi-v17/abc_spinner_mtrl_am_alpha.9.png",
+    "size": 345,
+    "sha256": "d4d2b0dbb039f1c6395183abe945b39470ad9a8a7b680a40fa790df6c645bb43"
+  },
+  {
+    "path": "res/drawable-ldrtl-mdpi-v17/abc_spinner_mtrl_am_alpha.9.png",
+    "size": 318,
+    "sha256": "80502979302dee7353f475f558c497ae6697f77181a51f7cc80b40d72c2e0c4c"
+  },
+  {
+    "path": "res/drawable-ldrtl-xhdpi-v17/abc_spinner_mtrl_am_alpha.9.png",
+    "size": 417,
+    "sha256": "77f0ebab2416404eb1d562342e431541d885686dd1e49d6dc93be1a86c2273c4"
+  },
+  {
+    "path": "res/drawable-ldrtl-xxhdpi-v17/abc_spinner_mtrl_am_alpha.9.png",
+    "size": 525,
+    "sha256": "007dbf5fa2dc466a4940b0a6a73dab48cb721f64d358f71ff35aaadb9630b5ec"
+  },
+  {
+    "path": "res/drawable-ldrtl-xxxhdpi-v17/abc_spinner_mtrl_am_alpha.9.png",
+    "size": 437,
+    "sha256": "8c3de5389a4fedf23b1efdf1c7737ca7eb44f381c22369153dfa972613a4c448"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png",
+    "size": 267,
+    "sha256": "f94e2129180c0ba6924430374402456035dcd6b6fff7d05f6de7e24196a3af35"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_btn_check_to_on_mtrl_000.png",
+    "size": 214,
+    "sha256": "055d5f87b1bbb6677096bc7eb7eace57e40216cb97f2b2b926d26c1263f9abce"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_btn_check_to_on_mtrl_015.png",
+    "size": 321,
+    "sha256": "caf1e473df6702c2a6a95d738f1d6f2b73196766b504e5ff333b3c8e747e047b"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_btn_radio_to_on_mtrl_000.png",
+    "size": 324,
+    "sha256": "a547431febf108ccfa9588ab89b1078e387bb351eb54d772394332187f770b74"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_btn_radio_to_on_mtrl_015.png",
+    "size": 356,
+    "sha256": "c8825cd637e59a02500d8b7518562f0c91bef2edd971ba3e5ad0f416794d618e"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "size": 754,
+    "sha256": "562cba1ad1b9abd502da9c03f4c10bb2bd728022c546f18059319f2ad293280e"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "size": 825,
+    "sha256": "b52228a35520e2d786e962e85013fe7f7c97ffb42677f3bdabc032fbb709952a"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_cab_background_top_mtrl_alpha.9.png",
+    "size": 216,
+    "sha256": "fb71e11c090133a97fe84fa3b76a263b429c9032ec467854b0e32a3157a5eba5"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_ic_commit_search_api_mtrl_alpha.png",
+    "size": 173,
+    "sha256": "52549a8d0b6c35faf2795efdf6b4c5fe2cb34b7e8b1039cca7aa2769b6cab3d0"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_list_divider_mtrl_alpha.9.png",
+    "size": 167,
+    "sha256": "378694706fb7256dd2248e2af854efd71ec7e8885f61da2e16a2bd32fcf3d0a9"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_list_focused_holo.9.png",
+    "size": 222,
+    "sha256": "8436624220fba246ae816a3aab379dfd7ff2a484284ab24c3af4989778705bb3"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_list_longpressed_holo.9.png",
+    "size": 211,
+    "sha256": "dbc0af61f440bb3f5382b8ea3fa578659f76c7a6aef620a68afc43a909f2e0e5"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_list_pressed_holo_dark.9.png",
+    "size": 207,
+    "sha256": "5d4161bf9482b5d2a2346cd3fa2739ec3203d995bebac02e89a732943368bbfc"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_list_pressed_holo_light.9.png",
+    "size": 207,
+    "sha256": "e98f192f013a9226010482ab8e14c7f215fb16bda3ccb0ddaec3ed0b27119e7c"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_list_selector_disabled_holo_dark.9.png",
+    "size": 217,
+    "sha256": "a15171ead4b1cd9b80c58b93c0efb453b0cf889b714cc859ee2c9b937f4b37d0"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_list_selector_disabled_holo_light.9.png",
+    "size": 217,
+    "sha256": "7c45e46e405f5b4a3d0c62a22e67010c3327022dd1c1f4bbccea1279a4d1ad74"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png",
+    "size": 541,
+    "sha256": "c7954e2bfbd01e5bbc9d774dd4d743d3f8a26613129fac8071b741bab3018ab0"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_popup_background_mtrl_mult.9.png",
+    "size": 776,
+    "sha256": "5c7c682ffb64f4b531de0f9549c0da11c337576e426618522bfd1d35a451a414"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_scrubber_control_off_mtrl_alpha.png",
+    "size": 159,
+    "sha256": "5a6ca1d0d2fea53813da5b3c9037408087f9f753f58dd2e128a4a48f7689769f"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "size": 145,
+    "sha256": "9f856dd00a4f281d1198e6679ac8611fc67d301f28c07aea97504244ba16cb44"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "size": 197,
+    "sha256": "6151450ece3ab9667213c3987b6d8fffa25baf9ff43d53bcd9c94fd8ea7616d0"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png",
+    "size": 203,
+    "sha256": "5e3f13ee854fa41354ca7378358b99f8e41f3b1c9968c313b630b02de8704e6e"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_scrubber_track_mtrl_alpha.9.png",
+    "size": 194,
+    "sha256": "9a9c940ea133f7e0ac8db6f06e13e852508633c21f8c71f297483165a06d92eb"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_spinner_mtrl_am_alpha.9.png",
+    "size": 327,
+    "sha256": "0fa17d8754d6d163cc433f087cad6c083173ac87ad7097e76950a25eec5f3e90"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_switch_track_mtrl_alpha.9.png",
+    "size": 395,
+    "sha256": "62477adc74d4e6836e3c0e4b5337c37d748cb3f94033f42c629938ef18d38b41"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_tab_indicator_mtrl_alpha.9.png",
+    "size": 186,
+    "sha256": "f62d7aa1f9297302a43332a59834755edbd3a38670b8c523614ae1366b5f947f"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_text_select_handle_left_mtrl.png",
+    "size": 203,
+    "sha256": "0fd2f53946eb93b3154f44bdafc8896ea93195a64ce5fc64049e8b7293cd6801"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_text_select_handle_middle_mtrl.png",
+    "size": 310,
+    "sha256": "5358737cb680ea1cdd6ba400d33316fabf872fd44f6a0e127bfc8bdd1632b374"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_text_select_handle_right_mtrl.png",
+    "size": 186,
+    "sha256": "7c8472b72441cc28a1ac53a08b4f0c14f310af338175ba6c46fd6342ac8ce2ff"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_textfield_activated_mtrl_alpha.9.png",
+    "size": 181,
+    "sha256": "fa50162bdb3501c6b50cfa36c14dab9c94e48d57f558607ec9858124d70412f9"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_textfield_default_mtrl_alpha.9.png",
+    "size": 178,
+    "sha256": "9fd37c82f87df00464554344ddddea55e480d09c33b505ac13252036d4d6276e"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_textfield_search_activated_mtrl_alpha.9.png",
+    "size": 178,
+    "sha256": "4bc8f4d13d2acccc1338f73ff90cd97695d9210e04de5da924215243c8950bf3"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/abc_textfield_search_default_mtrl_alpha.9.png",
+    "size": 178,
+    "sha256": "b800fac7d2f0a75b17fad7009707ea49134919e48984e89815a9d24c0fa704d8"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/notification_bg_low_normal.9.png",
+    "size": 215,
+    "sha256": "2f7fbda0ba6e53e9a47e2fc0e24e32c447c613a5808c2d6285dc651e83a07ad7"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/notification_bg_low_pressed.9.png",
+    "size": 223,
+    "sha256": "e17761ed280edd93d7141bd504b70f9e9e15a8652288d9e6333bf4ce964ef844"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/notification_bg_normal.9.png",
+    "size": 215,
+    "sha256": "a8676a1793ac8310ffb12986232df66df092d29c242aeedc2b73556c010d38dc"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/notification_bg_normal_pressed.9.png",
+    "size": 223,
+    "sha256": "99c14d6855b8be296d58017d3751b8dc849c47b6d1d80ab614ff9075080e461b"
+  },
+  {
+    "path": "res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png",
+    "size": 98,
+    "sha256": "0d773e62c756422313262846c787e58f67e0ee87e45e1ae9942002e816c4cb9e"
+  },
+  {
+    "path": "res/drawable-port-hdpi-v4/splash.png",
+    "size": 7934,
+    "sha256": "c5015f4ba3628392b538386c5e210f0b94f352a3160adab934fd0311972137ca"
+  },
+  {
+    "path": "res/drawable-port-mdpi-v4/splash.png",
+    "size": 4096,
+    "sha256": "07fa579e1c83e04ba7f9cbcbfcf41b68e15fe3638f2c44a04e58b809103e6b69"
+  },
+  {
+    "path": "res/drawable-port-xhdpi-v4/splash.png",
+    "size": 9875,
+    "sha256": "b73049cb37fe76d6c11b87a796766bf6af0c85483b31eb6a921657b0d764a4b9"
+  },
+  {
+    "path": "res/drawable-port-xxhdpi-v4/splash.png",
+    "size": 13346,
+    "sha256": "0c7f1212f25b7b90e9a6e1d320013e4ff3d3e03e634cbb07b7b7981cac51627f"
+  },
+  {
+    "path": "res/drawable-port-xxxhdpi-v4/splash.png",
+    "size": 17489,
+    "sha256": "3db071a03b2f8ffe0dfd4170fc59842d53cd15bba5e88af59401d58efabf7827"
+  },
+  {
+    "path": "res/drawable-v21/abc_action_bar_item_background_material.xml",
+    "size": 264,
+    "sha256": "5c4046ca717bff82a55d3d4d3e5ee8635fbadfe64ac358aa396fd4664085ea60"
+  },
+  {
+    "path": "res/drawable-v21/abc_btn_colored_material.xml",
+    "size": 1716,
+    "sha256": "a10af62537f859a947100aadf1f55512f74bf6c9cf7b17048f4643f944b27a35"
+  },
+  {
+    "path": "res/drawable-v21/abc_dialog_material_background.xml",
+    "size": 716,
+    "sha256": "4e95c26493d0adde2ff899cae158080e0930d8d111faf25cbc48e6ce1ceef5ec"
+  },
+  {
+    "path": "res/drawable-v21/abc_edit_text_material.xml",
+    "size": 1172,
+    "sha256": "df81a2262c21389c2fbdcc066bf3d4cfeaff45d50597ceebd8bc68a39bee1b48"
+  },
+  {
+    "path": "res/drawable-v21/abc_list_divider_material.xml",
+    "size": 516,
+    "sha256": "976c8b16e6a0728e6389e244e8f8e27d2c5dc8b55a4d20e6d4735a49a1058743"
+  },
+  {
+    "path": "res/drawable-v21/notification_action_background.xml",
+    "size": 1180,
+    "sha256": "3965c656c0fed41d0122c4f081e71c4b7cb1af0df82a7af483630bea49086e9b"
+  },
+  {
+    "path": "res/drawable-v23/abc_control_background_material.xml",
+    "size": 304,
+    "sha256": "eab0b1933584952c1dc6737cb90956751e5249190dd450837b3fb1fcd3b20315"
+  },
+  {
+    "path": "res/drawable-v23/compat_splash_screen.xml",
+    "size": 1216,
+    "sha256": "eff18e61da56467d260a8f6940b2638cf19ae3f56bb22831d641522899f7f187"
+  },
+  {
+    "path": "res/drawable-v23/compat_splash_screen_no_icon_background.xml",
+    "size": 1076,
+    "sha256": "0e1c374c27c466620e723c59a09a7e14308f68d5a3e88d9d0ad1838bfddda1c3"
+  },
+  {
+    "path": "res/drawable-v24/$ic_launcher_foreground__0.xml",
+    "size": 788,
+    "sha256": "b94e3162c0206db88fe6ed2995e06d723bcaf530406b8e81f2088ce1e382340a"
+  },
+  {
+    "path": "res/drawable-v24/ic_launcher_foreground.xml",
+    "size": 1696,
+    "sha256": "d9ea93c2f30331b14c0a103443c0740b8f4ec97fb0b183a4c1ed6d357cdec497"
+  },
+  {
+    "path": "res/drawable-watch-v20/abc_dialog_material_background.xml",
+    "size": 372,
+    "sha256": "49f4ee033a368be6286501a7786bb178320100987f959bc33c98e7da1fc861f1"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png",
+    "size": 280,
+    "sha256": "a04708369abe0920ded20d87d58aebf6992ebb67efefa248a8421895efc5353f"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_btn_check_to_on_mtrl_000.png",
+    "size": 281,
+    "sha256": "43ccf1f0a5e9e9ed9a6df33e1b3d378d49dbc8dc60d83b1cdb985e5e48f52497"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_btn_check_to_on_mtrl_015.png",
+    "size": 432,
+    "sha256": "2fa524cda78d7ebd66164a896a042277b7a56b8658fb318fc700a114cb04f7b2"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_btn_radio_to_on_mtrl_000.png",
+    "size": 651,
+    "sha256": "d19092254aa4133fba8b7795fb5db560ad5dcd16c6f79201bec31b0f1e9b608b"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_btn_radio_to_on_mtrl_015.png",
+    "size": 785,
+    "sha256": "02ad0ea6ff5a560e947452c7d64f679afa2056b44f86ea3b707a1cb175c2ceb0"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "size": 1526,
+    "sha256": "1417574134c5e9321c0b18fea711a08448ccf49957f55e10cedafb13237510f7"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "size": 1731,
+    "sha256": "4d2fe45a8169f368052c921230a268ba9f53ea5fedbcb09ff35107473551e50c"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_cab_background_top_mtrl_alpha.9.png",
+    "size": 229,
+    "sha256": "f65a87efa2f53d6fe2d848cfca1f6c90aea5e9fc67ff47f5949a6dd2a76ebe1b"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_ic_commit_search_api_mtrl_alpha.png",
+    "size": 228,
+    "sha256": "b84a277807f8f3bb5378e6353d99d1344aee10bd9a05f47c30afe3832d9ca7f0"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_list_divider_mtrl_alpha.9.png",
+    "size": 167,
+    "sha256": "378694706fb7256dd2248e2af854efd71ec7e8885f61da2e16a2bd32fcf3d0a9"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_list_focused_holo.9.png",
+    "size": 244,
+    "sha256": "671d27e5a4b42111174b888d57118e05075a556d703bd54f9335202d2a416791"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_list_longpressed_holo.9.png",
+    "size": 214,
+    "sha256": "727d78fec3f903a271c0476a50e8c064d28b32f7829b016ae0a07da53b83b281"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_list_pressed_holo_dark.9.png",
+    "size": 209,
+    "sha256": "636d7f24be686e9515f7d6830ce936baa0a5416468220e94e8e257547967e22c"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_list_pressed_holo_light.9.png",
+    "size": 209,
+    "sha256": "07bf5ce5ff8937257afd146062c9bf5ca1f4115a1643529d81845d0202c7ddef"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_list_selector_disabled_holo_dark.9.png",
+    "size": 236,
+    "sha256": "fd719e497aaf091c3166cb51bf4404ca4bc3b6545dfbefbfaa0cf31f0790b7d1"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_list_selector_disabled_holo_light.9.png",
+    "size": 235,
+    "sha256": "cc162d4b8c12ee329e37c8d651442f0ef0a9d1c6f88ef352e54da8dfd9a50dfe"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png",
+    "size": 966,
+    "sha256": "006f2dc25bacc39e736bc720e26a6545df7427b6c103b2dd77c1eb872c3f3306"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_popup_background_mtrl_mult.9.png",
+    "size": 1544,
+    "sha256": "1f7dd8b3521353af473f41850887e9385cf61c390c6e34e4e2bd991921ccfdf8"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_scrubber_control_off_mtrl_alpha.png",
+    "size": 267,
+    "sha256": "777a1cf53820aa467267d1f64e5f923656f93047038ea6375bcce257b517930e"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "size": 267,
+    "sha256": "4133830f43f9baa0b0ed3cc80d798b20071da9f51fe12ef6b0bd09abc8d5d33a"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "size": 391,
+    "sha256": "29953bd8019dd96b7701329b9a203cff63460519549b9cca9a5eb74f9b1b0930"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png",
+    "size": 208,
+    "sha256": "c0f930a722a16df986923bf419081d1090f9476a7287c8b655ab36ffc08064cb"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_scrubber_track_mtrl_alpha.9.png",
+    "size": 198,
+    "sha256": "6b2372b414abc1cfcfd71c98f51901a84c46c5b712046aae019b6110de265175"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_spinner_mtrl_am_alpha.9.png",
+    "size": 448,
+    "sha256": "c63a94e7136ceeef43b0ade8b49e8e1ef4d1060d584f6cb9ab58b7d6eaa16312"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_switch_track_mtrl_alpha.9.png",
+    "size": 618,
+    "sha256": "468607601140955b21c6091897bfc65f609d386fa68d56c199201895e03b3fbc"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_tab_indicator_mtrl_alpha.9.png",
+    "size": 194,
+    "sha256": "b8b26708d71b4c7a5cf5311abcdfa741fee39c9f5e1383d49ca0c677fcdb03cd"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_text_select_handle_left_mtrl.png",
+    "size": 335,
+    "sha256": "83a46279e2f65d852c9452c86e38326ef9f3def6f5bec2ef1416c72815a5fbfa"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_text_select_handle_middle_mtrl.png",
+    "size": 585,
+    "sha256": "3dbbad926d540586d6bd1230f3293108774c95e73f6604f0bbf88c3a11530223"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_text_select_handle_right_mtrl.png",
+    "size": 318,
+    "sha256": "6b45aef8bf43767c2c1c83dee2bd9ceb9017994fbef6613891e6bc215e2a5ee3"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_textfield_activated_mtrl_alpha.9.png",
+    "size": 189,
+    "sha256": "23439b8899f4b63d68ae9385eaa49286a4b95b95f79b8b8d37de3b0e4fdbc747"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_textfield_default_mtrl_alpha.9.png",
+    "size": 187,
+    "sha256": "0caaea0060b3772ba433c0e9e3a5452f26f3421ba5023c855157270bc675b309"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_textfield_search_activated_mtrl_alpha.9.png",
+    "size": 184,
+    "sha256": "5ae9594240ada5e53500e2524215b3e2b3c91e6dd95b05e0acdd27d9d8c57e72"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/abc_textfield_search_default_mtrl_alpha.9.png",
+    "size": 182,
+    "sha256": "779a2606a931a399a2c9d3bd01f3c510c412f2916478aa687e430e6003b0a5f3"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/notification_bg_low_normal.9.png",
+    "size": 221,
+    "sha256": "3e09afa21c45372c035598c017c8fb405a6d678e6cb84dc857581cb3b40e482d"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/notification_bg_low_pressed.9.png",
+    "size": 252,
+    "sha256": "20343222f9f79dd565c3a2248494d452e70820ac1c437173c38badd45f962afd"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/notification_bg_normal.9.png",
+    "size": 221,
+    "sha256": "559bf783d765c02338e97952bdc9c6689c7ff99090b8c9813369118da8b080f0"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png",
+    "size": 247,
+    "sha256": "d27af435101ca4cbec0c840bd30687918cd39eb83aab1487420855623a45998b"
+  },
+  {
+    "path": "res/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png",
+    "size": 138,
+    "sha256": "b44eeda34d7a529c2fe55719eb098fa29707caa91d18de06a7a775d6e6bcf973"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png",
+    "size": 286,
+    "sha256": "f81412c5131046a83f5d9de1d10e2b4b31f6e2657c4c08743825cd40f605fdd3"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_btn_check_to_on_mtrl_000.png",
+    "size": 307,
+    "sha256": "18620c151330289bba196c1cc1e2699f98061a35be3551876296a8c4d592ba17"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_btn_check_to_on_mtrl_015.png",
+    "size": 593,
+    "sha256": "71a2ba63a5d4e91f7c14324fa1c3eb9290b73cb7b3c7828018d05adb1cfaab45"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_btn_radio_to_on_mtrl_000.png",
+    "size": 984,
+    "sha256": "0eed99d0a5e36a468b557605e6ccea495c029f3569844a45f4b5d8dadd77d4a7"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_btn_radio_to_on_mtrl_015.png",
+    "size": 1208,
+    "sha256": "5e0799a0d0b5d43ed5ae3a378aaa0847a810ceeff58db9a0f7836ebf4ef17146"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "size": 2463,
+    "sha256": "0f8db605d63bf1d6d35fd647d592ac4e70c9a712ff5d1c2114c8d58a88b8228a"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "size": 2834,
+    "sha256": "1f9538745cfd3209cc09ed451c198302aac3a1c5da41e87394377814b1bcc5ee"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_cab_background_top_mtrl_alpha.9.png",
+    "size": 237,
+    "sha256": "d68d03967fb222f7e35772a2e0637f73b4dd0d6cbb9ee3f2b4432d2f90c257db"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_ic_commit_search_api_mtrl_alpha.png",
+    "size": 224,
+    "sha256": "f5f349c1e949f0e66374f83b667fc0d0f477379614f36912ade22a299f2194d5"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_list_divider_mtrl_alpha.9.png",
+    "size": 171,
+    "sha256": "49903073ab23abfc11a55e1333eb2905c743e1b382006c27c15434fd76e0207c"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_list_focused_holo.9.png",
+    "size": 245,
+    "sha256": "8c6846f4105ef1c02107e842142e9ce60b08819296e9510b2d0c12cf4560c5e1"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_list_longpressed_holo.9.png",
+    "size": 221,
+    "sha256": "44c29766b2d88b78a71393b3e3a771ca7eef5f552630c6074f33d6291241d0b9"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_list_pressed_holo_dark.9.png",
+    "size": 212,
+    "sha256": "a77aaa207fd579f64383323b93f048ee9434e345ca8bb641743a77901b4383c2"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_list_pressed_holo_light.9.png",
+    "size": 212,
+    "sha256": "93b7657184473d5881669b80e3d43fd64e442d1ed71be4ced3518380b6cec69d"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_list_selector_disabled_holo_dark.9.png",
+    "size": 260,
+    "sha256": "94ae2273a335672c1c67988e7af595d42e80526edb7f5654ee130dce06fd40d7"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_list_selector_disabled_holo_light.9.png",
+    "size": 258,
+    "sha256": "4f186547c3fe5796ef49da96d60a4a9a4b347357eaff3794f38e5f2aade3e400"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png",
+    "size": 1779,
+    "sha256": "a8252f52638c80df119db031626198a4a8d4b32ee618e96c3a36b9b946e26894"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_popup_background_mtrl_mult.9.png",
+    "size": 2305,
+    "sha256": "e1a2b864d0114a8471662f8e30ffcbb2eb9ffd414d36239612def8c7792a450a"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_scrubber_control_off_mtrl_alpha.png",
+    "size": 322,
+    "sha256": "136d08fab0fe416fc7e0eca9c498e63c68357b2caa4241f444bbc3f26f9a74c9"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "size": 403,
+    "sha256": "63fad0a19cb9e416586049d40b62161b0cc4c2513d83931d3852e2f5a72e6d13"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "size": 595,
+    "sha256": "4f2f8c2a7b042e55aa8f43f4ce8134b3217ee9cda432c5ff8d4c33d09d86df68"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png",
+    "size": 210,
+    "sha256": "7656f2f19a84cefc2bf9fafc00760216775d333fc0b08eb85ff1e0006b46fc20"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_scrubber_track_mtrl_alpha.9.png",
+    "size": 207,
+    "sha256": "c56ab9375b149ba1c5ee268f22b3cf6507bb47986f628391500fba38147dab28"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_spinner_mtrl_am_alpha.9.png",
+    "size": 524,
+    "sha256": "bd893783c8d2bebb167ac05a27cdaea5dfd651fe8d64bcb30c14e7b925380c79"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_switch_track_mtrl_alpha.9.png",
+    "size": 851,
+    "sha256": "bb4b092ae69c429e9d4f7ff97c60ba10c2e443a2b0ca19a9f6c77854bf32e293"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_tab_indicator_mtrl_alpha.9.png",
+    "size": 204,
+    "sha256": "3633ec99d66aae4332f9a6b2dbd3480513433001a8eec0e796d2bcb69d75b73f"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_text_select_handle_left_mtrl.png",
+    "size": 420,
+    "sha256": "afbcaede66a97ddc9b54c4d9891c09415cb6944d79c4c1ae8440cda553963957"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_text_select_handle_middle_mtrl.png",
+    "size": 753,
+    "sha256": "24f5db226f1cd56e5e775f82c37f65f3d1eec9091b26b74861629caf0019c3bd"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_text_select_handle_right_mtrl.png",
+    "size": 422,
+    "sha256": "3cfd0554844896b500c33513b1e89ed62028d0c80df73d3c5935479f49704a3c"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_textfield_activated_mtrl_alpha.9.png",
+    "size": 199,
+    "sha256": "682c466d3e4f39e31f114abc1632d85e734557bd39814e3ba7d7c61eae2d069b"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_textfield_default_mtrl_alpha.9.png",
+    "size": 200,
+    "sha256": "a0d63ec76ec21d40fe96a4b6fb4f4aac5b61a6b63a63472dab055e0d9e9890b1"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_textfield_search_activated_mtrl_alpha.9.png",
+    "size": 187,
+    "sha256": "c8d13e5687a34d5b85018ff7a9f0f22870a297b261ff140b3ed041ce7e7f4b81"
+  },
+  {
+    "path": "res/drawable-xxhdpi-v4/abc_textfield_search_default_mtrl_alpha.9.png",
+    "size": 186,
+    "sha256": "f232714ccbecca97adc63b0811d62629057c77dcbd0b062c82e26754cb744831"
+  },
+  {
+    "path": "res/drawable-xxxhdpi-v4/abc_btn_check_to_on_mtrl_000.png",
+    "size": 275,
+    "sha256": "b0aa010e7a885e4b7a669c16c7ba10fcd862a12dff3f142c7354778442a63fde"
+  },
+  {
+    "path": "res/drawable-xxxhdpi-v4/abc_btn_check_to_on_mtrl_015.png",
+    "size": 476,
+    "sha256": "52a0358e54439373ca39f99cd83cf3a7be73c257f07fae83edd83c9b4891895d"
+  },
+  {
+    "path": "res/drawable-xxxhdpi-v4/abc_btn_radio_to_on_mtrl_000.png",
+    "size": 785,
+    "sha256": "6002eb56783b956b5f91e6ddffaf36cc867402a01a225e627b4c25c8d21a4e23"
+  },
+  {
+    "path": "res/drawable-xxxhdpi-v4/abc_btn_radio_to_on_mtrl_015.png",
+    "size": 946,
+    "sha256": "53340b0b0f529b26db6af632a0112708233bf312448c5b89a1357b2cd70b3f42"
+  },
+  {
+    "path": "res/drawable-xxxhdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "size": 2505,
+    "sha256": "c367b73a33a933429e1d57d33fcfbf243f0274e7cdba221a0b983ee15b5baca9"
+  },
+  {
+    "path": "res/drawable-xxxhdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "size": 2816,
+    "sha256": "b4af73e52266be570c2c163d987e64348066db311b41e7a382000529c0136c6b"
+  },
+  {
+    "path": "res/drawable-xxxhdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "size": 415,
+    "sha256": "1e3b02e24fa431b1abe0a97ad6723fad43df79fda8176c1060b6fbd31178619f"
+  },
+  {
+    "path": "res/drawable-xxxhdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "size": 631,
+    "sha256": "683691d79ef11e863fe4ec84ddc631696e5984b5584fc4549d6586dbaca220c7"
+  },
+  {
+    "path": "res/drawable-xxxhdpi-v4/abc_spinner_mtrl_am_alpha.9.png",
+    "size": 430,
+    "sha256": "2552cd1bcdd9882d6c258833fb70bc081a31a2a093ef9c256f92431370a6e5de"
+  },
+  {
+    "path": "res/drawable-xxxhdpi-v4/abc_switch_track_mtrl_alpha.9.png",
+    "size": 813,
+    "sha256": "100cc6ae3870dd769a252e44608a81956522e867674f854619ba7c68d314cad7"
+  },
+  {
+    "path": "res/drawable-xxxhdpi-v4/abc_tab_indicator_mtrl_alpha.9.png",
+    "size": 202,
+    "sha256": "e7e36c3cbcedc97bc28aff91ed72c4310b16c331713a1698a692c66d46f63227"
+  },
+  {
+    "path": "res/drawable-xxxhdpi-v4/abc_text_select_handle_left_mtrl.png",
+    "size": 513,
+    "sha256": "55bc27772f6d35be9334fb80c371b327db25faa9a6098c3c14049e92654ac1bf"
+  },
+  {
+    "path": "res/drawable-xxxhdpi-v4/abc_text_select_handle_right_mtrl.png",
+    "size": 513,
+    "sha256": "d83543f0c82b62cf499f2618ad99431f9ef50da60b415980ec8e0e50b90e3893"
+  },
+  {
+    "path": "res/drawable/abc_btn_borderless_material.xml",
+    "size": 588,
+    "sha256": "60746ec5f31c24ac142a1f1d2500f08b2a78a00e44504532ede5d786eadc1205"
+  },
+  {
+    "path": "res/drawable/abc_btn_check_material.xml",
+    "size": 464,
+    "sha256": "c5ed21eea81bf3ca80ceb1c228721ec268afb5e4a608731cdf8a5568e2e6c27c"
+  },
+  {
+    "path": "res/drawable/abc_btn_check_material_anim.xml",
+    "size": 816,
+    "sha256": "0047b435c151a53bffbdfb4fbddc8197cb5b0f41fabda9e6c7002312c158c3b6"
+  },
+  {
+    "path": "res/drawable/abc_btn_default_mtrl_shape.xml",
+    "size": 932,
+    "sha256": "1d01514fa0d0288a479df7de733e970e0e0debdc997e8d4670fcf474219553a0"
+  },
+  {
+    "path": "res/drawable/abc_btn_radio_material.xml",
+    "size": 464,
+    "sha256": "164bb2ebdea120b373914e7569a5e979020ac4f1e5424c4c4b7ca976f5fbfc88"
+  },
+  {
+    "path": "res/drawable/abc_btn_radio_material_anim.xml",
+    "size": 816,
+    "sha256": "29076dc0acd4c0cabb07a69a72ea27a95c5c8fcbb965fe087549eee3148fd477"
+  },
+  {
+    "path": "res/drawable/abc_cab_background_internal_bg.xml",
+    "size": 372,
+    "sha256": "cb486473bc0f7d6c90dea564fd61bb612496371b6b0bcab82b95a10cf70db41e"
+  },
+  {
+    "path": "res/drawable/abc_cab_background_top_material.xml",
+    "size": 336,
+    "sha256": "1d6d789501f02c91bc839ae4397789fa88b2570d6a3250ac48ce3d7b6669b5eb"
+  },
+  {
+    "path": "res/drawable/abc_ic_ab_back_material.xml",
+    "size": 692,
+    "sha256": "f3aeb8339d88892c18781085aeac21de2a97acd1f75aec314a08e2f3568d9940"
+  },
+  {
+    "path": "res/drawable/abc_ic_arrow_drop_right_black_24dp.xml",
+    "size": 1000,
+    "sha256": "29bfdbe0743f184a4f514c47b6913d66a8242cb19a1b0eeda70aee71038459b1"
+  },
+  {
+    "path": "res/drawable/abc_ic_clear_material.xml",
+    "size": 684,
+    "sha256": "db8d3ef7b0c6e00367a7d376480bf43975b103d1c97f41aa32f7186eab7a0eb7"
+  },
+  {
+    "path": "res/drawable/abc_ic_go_search_api_material.xml",
+    "size": 640,
+    "sha256": "af18438c3578d59da511446a078e610da89e5530fc66596b223cb6cedca716d6"
+  },
+  {
+    "path": "res/drawable/abc_ic_menu_copy_mtrl_am_alpha.xml",
+    "size": 756,
+    "sha256": "84dbdf78ad99472866fd7f9f40447fcae377c02e0780935987a960bdb6d69ecc"
+  },
+  {
+    "path": "res/drawable/abc_ic_menu_cut_mtrl_alpha.xml",
+    "size": 1096,
+    "sha256": "30d56de8667e6cdeefb48d9a2a004b40520bcdbc65a7c0c843679022e17169fb"
+  },
+  {
+    "path": "res/drawable/abc_ic_menu_overflow_material.xml",
+    "size": 792,
+    "sha256": "918541fb4aa5ac6c1d7d47a04d37b4a513c311e0e87724f4b24b298fa80f537f"
+  },
+  {
+    "path": "res/drawable/abc_ic_menu_paste_mtrl_am_alpha.xml",
+    "size": 796,
+    "sha256": "a3dbfe4e5cb06788f6d57bde7b908ec285643261bd21abf1ae7318d2aca1bc39"
+  },
+  {
+    "path": "res/drawable/abc_ic_menu_selectall_mtrl_alpha.xml",
+    "size": 920,
+    "sha256": "3816c83d42d23c0dc86b97f887b3152009180c452cf3bbe51abd6990d44529a5"
+  },
+  {
+    "path": "res/drawable/abc_ic_menu_share_mtrl_alpha.xml",
+    "size": 980,
+    "sha256": "909f4468b73823cb500570ab47067a41b3730aac73729afdb73ea325d3dda04b"
+  },
+  {
+    "path": "res/drawable/abc_ic_search_api_material.xml",
+    "size": 812,
+    "sha256": "05fb2e91ad21f2607b7011b311e2405c8919175d05ba2556b9b96469e6639d27"
+  },
+  {
+    "path": "res/drawable/abc_ic_voice_search_api_material.xml",
+    "size": 828,
+    "sha256": "c96a4a4aabb4e49bee12af667d97672147ab0cb41c1c31f3b6bcd3f79f8ebcce"
+  },
+  {
+    "path": "res/drawable/abc_item_background_holo_dark.xml",
+    "size": 1012,
+    "sha256": "7d8562f4e1cd092e7def131ade6ad7bc4e0d077cba0586f7d6b2bf7c46510a46"
+  },
+  {
+    "path": "res/drawable/abc_item_background_holo_light.xml",
+    "size": 1012,
+    "sha256": "297c3a5c2790ff325428532ddc5308e24c9ce2caff8ebb260e5a94ec7f9b31ce"
+  },
+  {
+    "path": "res/drawable/abc_list_selector_background_transition_holo_dark.xml",
+    "size": 424,
+    "sha256": "20a09a7c34d9fa3b3a24bf326bccfd1cd77b8e9ac0b005a1e5a7c881463f7008"
+  },
+  {
+    "path": "res/drawable/abc_list_selector_background_transition_holo_light.xml",
+    "size": 424,
+    "sha256": "0ce5d4dd0ac0a1876d210f6fbbbcc48ca13e298f680a19fc80907a1d0cd02756"
+  },
+  {
+    "path": "res/drawable/abc_list_selector_holo_dark.xml",
+    "size": 1064,
+    "sha256": "04bc74d366665edcead796b5dfe4e008c9d000f380adfa05aaf4c2b1080236e8"
+  },
+  {
+    "path": "res/drawable/abc_list_selector_holo_light.xml",
+    "size": 1064,
+    "sha256": "66c5de623773962384377e620b036061f122bd1cd62764d640f921357ddeff0a"
+  },
+  {
+    "path": "res/drawable/abc_ratingbar_indicator_material.xml",
+    "size": 124,
+    "sha256": "9b0ac791a3fa953e28b526e020fd2e629b40812ee1bc4693ff5fdfef15044202"
+  },
+  {
+    "path": "res/drawable/abc_ratingbar_material.xml",
+    "size": 124,
+    "sha256": "9b0ac791a3fa953e28b526e020fd2e629b40812ee1bc4693ff5fdfef15044202"
+  },
+  {
+    "path": "res/drawable/abc_ratingbar_small_material.xml",
+    "size": 124,
+    "sha256": "9b0ac791a3fa953e28b526e020fd2e629b40812ee1bc4693ff5fdfef15044202"
+  },
+  {
+    "path": "res/drawable/abc_seekbar_thumb_material.xml",
+    "size": 1100,
+    "sha256": "e87e5be345861b6f4afb5fcd0d114e54c963c32931651a979e97d9c42cabf9cf"
+  },
+  {
+    "path": "res/drawable/abc_seekbar_tick_mark_material.xml",
+    "size": 516,
+    "sha256": "965abe54fd42db2ee2e854b428b0ba1780d1d63425743c64ea7fc5cfa60d7ce0"
+  },
+  {
+    "path": "res/drawable/abc_seekbar_track_material.xml",
+    "size": 1408,
+    "sha256": "f82b8c40494e4fefbe83889c43f02b343747685fb6e33244407cd9f517fcc097"
+  },
+  {
+    "path": "res/drawable/abc_spinner_textfield_background_material.xml",
+    "size": 1160,
+    "sha256": "f70c3ce33470cda3180aa61fd651e04d2908f1580dfdb1da406af432837d3dd2"
+  },
+  {
+    "path": "res/drawable/abc_star_black_48dp.xml",
+    "size": 640,
+    "sha256": "74f13910c634a6b4730de4fa99c5a595cd4939df021fbe79a5a4f73f6094565a"
+  },
+  {
+    "path": "res/drawable/abc_star_half_black_48dp.xml",
+    "size": 600,
+    "sha256": "05b5baedcd58fd995fb013f2067c87dbb5f9489d7935723829a8df803d507609"
+  },
+  {
+    "path": "res/drawable/abc_switch_thumb_material.xml",
+    "size": 464,
+    "sha256": "78b90eb1c7a058ddba3c18f8b93529b9ab98db7900ddc6390b8789440b4aedc7"
+  },
+  {
+    "path": "res/drawable/abc_tab_indicator_material.xml",
+    "size": 468,
+    "sha256": "fb1bf2c15c0d5388d26d4a5499347ffc54af73fb29390960f161733c9c82fab6"
+  },
+  {
+    "path": "res/drawable/abc_text_cursor_material.xml",
+    "size": 516,
+    "sha256": "e49a3d6549f8ffce9ef6716a1dce006f64797eaae60bc091b16c560e20ee59bd"
+  },
+  {
+    "path": "res/drawable/abc_textfield_search_material.xml",
+    "size": 756,
+    "sha256": "36c6e895210147ca6dd37f3a0d470b332d6326a2549e8e4f9896ed051f87eca6"
+  },
+  {
+    "path": "res/drawable/abc_vector_test.xml",
+    "size": 612,
+    "sha256": "b2b8eab570357610a73322e777914936a1eb6399ade30906783eae1a0d632564"
+  },
+  {
+    "path": "res/drawable/btn_checkbox_checked_mtrl.xml",
+    "size": 2688,
+    "sha256": "c2d4585b382ece8a545149e2677f041f1131e6739dc7545088aa030723693ead"
+  },
+  {
+    "path": "res/drawable/btn_checkbox_checked_to_unchecked_mtrl_animation.xml",
+    "size": 688,
+    "sha256": "816efb32497fa7a2561bb9bff4b85a26fa8e8d8d702abc1152b45af69964b21b"
+  },
+  {
+    "path": "res/drawable/btn_checkbox_unchecked_mtrl.xml",
+    "size": 2660,
+    "sha256": "e618d2ffe965ae475f462281a349c0177b76bc95c1d0bac219325873a2b51ad7"
+  },
+  {
+    "path": "res/drawable/btn_checkbox_unchecked_to_checked_mtrl_animation.xml",
+    "size": 688,
+    "sha256": "f01bc746e6a10afa62942038a8671ab76fa9550fdee161df19872a78f11a8c4b"
+  },
+  {
+    "path": "res/drawable/btn_radio_off_mtrl.xml",
+    "size": 1728,
+    "sha256": "2a12a29193791d349bb512452f54e3d67755ded679c47b4b8e1540e88695e72f"
+  },
+  {
+    "path": "res/drawable/btn_radio_off_to_on_mtrl_animation.xml",
+    "size": 680,
+    "sha256": "c4932ea45f94229f5d0f96cb951f652a2abfbf8bf03cd7fbf6d2fcebac1cfc38"
+  },
+  {
+    "path": "res/drawable/btn_radio_on_mtrl.xml",
+    "size": 1656,
+    "sha256": "f2c4cdf65caa5981c52511bca1f3e5413695f82445183d6a95d0dd8120dd6a14"
+  },
+  {
+    "path": "res/drawable/btn_radio_on_to_off_mtrl_animation.xml",
+    "size": 680,
+    "sha256": "bf7a21d6242decbbac2cc89ee64c7d54133af150006994c048ec37f497288b6a"
+  },
+  {
+    "path": "res/drawable/ic_call_answer.xml",
+    "size": 1356,
+    "sha256": "5f6376dfe199d8a6e40033d3e623989d052c9b2f974d00c824fbb8b76fc6fde8"
+  },
+  {
+    "path": "res/drawable/ic_call_answer_low.xml",
+    "size": 1320,
+    "sha256": "8f9acacabaf2dfb4bb53dab7ce7bec9c1451ce0a0219ffaa41760ea82da3d2d6"
+  },
+  {
+    "path": "res/drawable/ic_call_answer_video.xml",
+    "size": 772,
+    "sha256": "5d4cdaae5838ad9442c085f951b766b2808bff13b8c85a14e0bcf8571514492c"
+  },
+  {
+    "path": "res/drawable/ic_call_answer_video_low.xml",
+    "size": 736,
+    "sha256": "4a959580080ebb1d822a2459a4234d2abf0dd0b65d9c28bda8c258dafc888c51"
+  },
+  {
+    "path": "res/drawable/ic_call_decline.xml",
+    "size": 1528,
+    "sha256": "2d825b79cce60203492ff09a04826db0ac8d9eb9bc0fb9fb139ae1aa5cde0f67"
+  },
+  {
+    "path": "res/drawable/ic_call_decline_low.xml",
+    "size": 1492,
+    "sha256": "c8321364802409baf4d76e2a84e303871585bdc95b0395040c5ecea0e2051105"
+  },
+  {
+    "path": "res/drawable/ic_launcher_background.xml",
+    "size": 5696,
+    "sha256": "15ed1a20acad2fcda8e3a3a7d3f5f7e490a9c1d144b73bde77508b4bb17b7c34"
+  },
+  {
+    "path": "res/drawable/ic_transparent.xml",
+    "size": 520,
+    "sha256": "8a15621794218a88c77c067b55c16a6af99e8589e08ef2fc87a67bd603e31a46"
+  },
+  {
+    "path": "res/drawable/icon_background.xml",
+    "size": 372,
+    "sha256": "c91ec901eb7a9041073c467fe5f7da409f5b22c9e802b00fb7be45872ac46b6e"
+  },
+  {
+    "path": "res/drawable/notification_bg.xml",
+    "size": 532,
+    "sha256": "9857e3b204060684d63ebf42f9ef743ae8d6c44378089045351d403a084928ff"
+  },
+  {
+    "path": "res/drawable/notification_bg_low.xml",
+    "size": 532,
+    "sha256": "cc8dd98277b245110ff9500afb6f7140a8c82690beac08ef3acdb68382ac2f6e"
+  },
+  {
+    "path": "res/drawable/notification_icon_background.xml",
+    "size": 372,
+    "sha256": "6c1450242a2ef6b96f1078e76986836a94e787b12185c1df20b38995a790106f"
+  },
+  {
+    "path": "res/drawable/notification_tile_bg.xml",
+    "size": 304,
+    "sha256": "f36f84e659b4ebb1d3c8f73e6941cee02d869c5ce868d975b19a0f8f32a8622d"
+  },
+  {
+    "path": "res/drawable/splash.png",
+    "size": 4040,
+    "sha256": "5cf98b4451bd99b20df26f9e608a46946118be6b0ae90762f9ca1786a30c76ff"
+  },
+  {
+    "path": "res/drawable/test_level_drawable.xml",
+    "size": 448,
+    "sha256": "130e6351aa7c9f002fb205922c97587c0e8e55e798185d7b21d9698672bb1783"
+  },
+  {
+    "path": "res/drawable/tooltip_frame_dark.xml",
+    "size": 484,
+    "sha256": "442465f2ea0320d774f0c3a25950acaf2d6cb0a11875d7a907a93a867c7195cf"
+  },
+  {
+    "path": "res/drawable/tooltip_frame_light.xml",
+    "size": 484,
+    "sha256": "d78b5749974660264a91fedbfb204dee79e678bf689dd59278924932bb7a316a"
+  },
+  {
+    "path": "res/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_0.xml",
+    "size": 316,
+    "sha256": "68b7fc0e819c526c7e31c1413b1821bc0ccfcf4ab550c356a7f740a9d84917dc"
+  },
+  {
+    "path": "res/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_1.xml",
+    "size": 328,
+    "sha256": "0ab3bc82b3b9fd8499202cafe3d494a9f66fba248d01e90b90e932c8849947cc"
+  },
+  {
+    "path": "res/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_0.xml",
+    "size": 316,
+    "sha256": "68b7fc0e819c526c7e31c1413b1821bc0ccfcf4ab550c356a7f740a9d84917dc"
+  },
+  {
+    "path": "res/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1.xml",
+    "size": 328,
+    "sha256": "0ab3bc82b3b9fd8499202cafe3d494a9f66fba248d01e90b90e932c8849947cc"
+  },
+  {
+    "path": "res/interpolator/btn_radio_to_off_mtrl_animation_interpolator_0.xml",
+    "size": 320,
+    "sha256": "a8d7341c20d07c9fdab602e7c39187c9abb9caf5fbf9b2832cd6d9f18a2c86c2"
+  },
+  {
+    "path": "res/interpolator/btn_radio_to_on_mtrl_animation_interpolator_0.xml",
+    "size": 320,
+    "sha256": "a8d7341c20d07c9fdab602e7c39187c9abb9caf5fbf9b2832cd6d9f18a2c86c2"
+  },
+  {
+    "path": "res/interpolator/fast_out_slow_in.xml",
+    "size": 400,
+    "sha256": "8237d47bafc3bab9098bd9344b12dc6c87fdd879a4e1f01c856400c595f298f0"
+  },
+  {
+    "path": "res/layout-v21/notification_action.xml",
+    "size": 1052,
+    "sha256": "35f736c16c77640337a1d0dae3c9049df4af65ff6e059bd2705b28d909e45b58"
+  },
+  {
+    "path": "res/layout-v21/notification_action_tombstone.xml",
+    "size": 1228,
+    "sha256": "213cab6ce2db4922cca01a806dbfbea085536572f7d0bf7f723b29da83e3c568"
+  },
+  {
+    "path": "res/layout-v21/notification_template_custom_big.xml",
+    "size": 2456,
+    "sha256": "cff588277315b811c97a734e3a98a22d6fe600a19cca059da3e2c1af9ff7c0fb"
+  },
+  {
+    "path": "res/layout-v21/notification_template_icon_group.xml",
+    "size": 988,
+    "sha256": "a9a3686ce14029d3529c53bd6c6a9807d2c27e975aea379730eb79984484d51e"
+  },
+  {
+    "path": "res/layout-v26/abc_screen_toolbar.xml",
+    "size": 1560,
+    "sha256": "a4155869f81e1260806d325d2f94177bbc0d376a067489ffeb4771998d9dbc89"
+  },
+  {
+    "path": "res/layout-watch-v20/abc_alert_dialog_button_bar_material.xml",
+    "size": 1208,
+    "sha256": "78f323f960941c11ac0bf6c6e2a582cf6e509a13c52ce1a44fdd92e8a1872fb8"
+  },
+  {
+    "path": "res/layout-watch-v20/abc_alert_dialog_title_material.xml",
+    "size": 1352,
+    "sha256": "e1a3ad2f343c994efa49abd9cb077338ae25f32714f85c8f81029a59f85fc732"
+  },
+  {
+    "path": "res/layout/abc_action_bar_title_item.xml",
+    "size": 872,
+    "sha256": "ab50112a8f0feb7368642bef9a5612c80355ed6914dae5cb5fdbca7808e9fab6"
+  },
+  {
+    "path": "res/layout/abc_action_bar_up_container.xml",
+    "size": 440,
+    "sha256": "534d8148fa1f913615e86561bc74f2453d97455790fd250b3e45f8a7a9a91f10"
+  },
+  {
+    "path": "res/layout/abc_action_menu_item_layout.xml",
+    "size": 768,
+    "sha256": "2cdb73ef0229857b54f07f05652a062672678de2ecf092f772db1e5540ac3d17"
+  },
+  {
+    "path": "res/layout/abc_action_menu_layout.xml",
+    "size": 576,
+    "sha256": "5bbe766f2148f9be09924d6166aa6f62a1e99aa8af02cb74a4704dc361ba78e7"
+  },
+  {
+    "path": "res/layout/abc_action_mode_bar.xml",
+    "size": 464,
+    "sha256": "3376cd54cb58e0e3f53e59bfb2542c0fb80d6c03975a6afb0f85d5b6d9344701"
+  },
+  {
+    "path": "res/layout/abc_action_mode_close_item_material.xml",
+    "size": 840,
+    "sha256": "2c897dc6c6994b93f193ec7e3ab9762f81ef4db6d01bb89f22df46d53d87d10e"
+  },
+  {
+    "path": "res/layout/abc_activity_chooser_view.xml",
+    "size": 1684,
+    "sha256": "c1228c5dd8ee6cb9d4434de9e5d33e90a2ebeb74e4a4dc7d848df9f50974e080"
+  },
+  {
+    "path": "res/layout/abc_activity_chooser_view_list_item.xml",
+    "size": 1304,
+    "sha256": "58ab88016cfb72200ea2db07037cd4639d20e88be9b5bb57043f1d019684f498"
+  },
+  {
+    "path": "res/layout/abc_alert_dialog_button_bar_material.xml",
+    "size": 1584,
+    "sha256": "a2b8bdccf901d5da4d5c3d7d9608da03215f332a15c28698d6cf1bc82c33d776"
+  },
+  {
+    "path": "res/layout/abc_alert_dialog_material.xml",
+    "size": 2648,
+    "sha256": "6824d4f4d36957e3320ac52d15abde2bb179a2871de4d213086ee8a7769d7007"
+  },
+  {
+    "path": "res/layout/abc_alert_dialog_title_material.xml",
+    "size": 1560,
+    "sha256": "5681f44aa86a34eff573b6c02b15ffe276696674c84bb785cef55da2b46e3c8f"
+  },
+  {
+    "path": "res/layout/abc_cascading_menu_item_layout.xml",
+    "size": 1868,
+    "sha256": "0948aeb803901c49b74f5ac867afa5cd6f2f3a7c8f8ba4ed9f36607807d9260e"
+  },
+  {
+    "path": "res/layout/abc_dialog_title_material.xml",
+    "size": 1116,
+    "sha256": "52037f547c23f72598beffa00542411227172df7a32f4aac2c7bf1bc18cbab81"
+  },
+  {
+    "path": "res/layout/abc_expanded_menu_layout.xml",
+    "size": 388,
+    "sha256": "e31e456540ba91bf587e16404eb34db42b1a1669f3d954b386fa900da00506f3"
+  },
+  {
+    "path": "res/layout/abc_list_menu_item_checkbox.xml",
+    "size": 528,
+    "sha256": "410aed87264e0500d84f0f8f5b8255bc40acf0cb9d9f16154db25f8120a915ad"
+  },
+  {
+    "path": "res/layout/abc_list_menu_item_icon.xml",
+    "size": 780,
+    "sha256": "37a1ec1ccb942b60b342844ea469582f22c0af4923036360952a6293d6e88172"
+  },
+  {
+    "path": "res/layout/abc_list_menu_item_layout.xml",
+    "size": 1396,
+    "sha256": "fe58a99373052f119d62c4dfb2dcbcf494cb2781819f454e8dcf8a3cf31c6d70"
+  },
+  {
+    "path": "res/layout/abc_list_menu_item_radio.xml",
+    "size": 532,
+    "sha256": "d48149606f60e0364a45d0f0e8c6301c3c2396701d3c557aa6c857d164913535"
+  },
+  {
+    "path": "res/layout/abc_popup_menu_header_item_layout.xml",
+    "size": 848,
+    "sha256": "97a34a81466e3c544a9d7620c3873ac7e02e9d45fc88d040fa6f42a886de6d54"
+  },
+  {
+    "path": "res/layout/abc_popup_menu_item_layout.xml",
+    "size": 2072,
+    "sha256": "6ec62c135786749e44fac39074ae4c90415fd4f95ffd2fa3ecc36d5345147d8f"
+  },
+  {
+    "path": "res/layout/abc_screen_content_include.xml",
+    "size": 548,
+    "sha256": "1fed2162648de53112bc777628b545b2eb8e5109db08cd831bf4208d8125f44d"
+  },
+  {
+    "path": "res/layout/abc_screen_simple.xml",
+    "size": 832,
+    "sha256": "a686ec6925482bfdd73f8f96bf83a71b22263f037f88d84561c599913fb8d57b"
+  },
+  {
+    "path": "res/layout/abc_screen_simple_overlay_action_mode.xml",
+    "size": 792,
+    "sha256": "33ce85988ac201445ef5bbc06cd17d67fb5638c92a0fa9ffb763584e99eb2e76"
+  },
+  {
+    "path": "res/layout/abc_screen_toolbar.xml",
+    "size": 1504,
+    "sha256": "3f466dc8f87f6da4260799eb32e98d36f410498dae5370b56303f2c633544a82"
+  },
+  {
+    "path": "res/layout/abc_search_dropdown_item_icons_2line.xml",
+    "size": 1916,
+    "sha256": "e9e5bab634bac6fa3f2b4825abc06849c57055e64e8689cd2fd5a281a58a4c81"
+  },
+  {
+    "path": "res/layout/abc_search_view.xml",
+    "size": 3472,
+    "sha256": "d73cf3770253b287f677b9d74a6dfe895abf739dffd9fc04e24efd02835be972"
+  },
+  {
+    "path": "res/layout/abc_select_dialog_material.xml",
+    "size": 1020,
+    "sha256": "bc41e5a808834aca80eaed176f58f74ce5dcae9f4db7b9787222c82be21eccb8"
+  },
+  {
+    "path": "res/layout/abc_tooltip.xml",
+    "size": 1056,
+    "sha256": "1417905e4fcd88fde6a5ad12150bdf449c9b6c1d54527d8bb8905830a4308c7a"
+  },
+  {
+    "path": "res/layout/activity_main.xml",
+    "size": 580,
+    "sha256": "6a71e0c5581552dc66285f0a11ebdeced69e37cdc18694f76038fc57102bc5f5"
+  },
+  {
+    "path": "res/layout/capacitor_bridge_layout_main.xml",
+    "size": 640,
+    "sha256": "bead39a52f9cb49eacc8f541fd80059f42caa3efbe20516d6ee892a4701c0c73"
+  },
+  {
+    "path": "res/layout/custom_dialog.xml",
+    "size": 612,
+    "sha256": "f4549dbbf3e713305545237dd02ff682edce0cb2650ea78c38ec1f6773eba5eb"
+  },
+  {
+    "path": "res/layout/ime_base_split_test_activity.xml",
+    "size": 364,
+    "sha256": "37ff040591f96786bfaf9d3d937fedf2f2f97e218c06beb3e7fe8a2442a181a8"
+  },
+  {
+    "path": "res/layout/ime_secondary_split_test_activity.xml",
+    "size": 876,
+    "sha256": "e17e3705be937f8ad3b6cc6f7b8a7dbbd66c4789ec74d6aad7374b0d99cd1a62"
+  },
+  {
+    "path": "res/layout/no_webview.xml",
+    "size": 628,
+    "sha256": "89e0e42602c5ef1c0887c2a812f86ba3e9645fc1fe4ac40f918d79d1580e63f3"
+  },
+  {
+    "path": "res/layout/notification_template_part_chronometer.xml",
+    "size": 440,
+    "sha256": "84de9f1338a43cb18aac242322a79896c26e23e80475ee6c2d2a215cbed37573"
+  },
+  {
+    "path": "res/layout/notification_template_part_time.xml",
+    "size": 440,
+    "sha256": "c12866440a03aeb2b2690db9e002d75107463f1844ddd3e79c096e6409918689"
+  },
+  {
+    "path": "res/layout/select_dialog_item_material.xml",
+    "size": 640,
+    "sha256": "8efb2e20e2b88275f7f62b61c52ba13308ac05dbc0b1189c80867ee10319d4d0"
+  },
+  {
+    "path": "res/layout/select_dialog_multichoice_material.xml",
+    "size": 864,
+    "sha256": "b28a56fe9b6b93a5cc796762e71baa7aaec71796f3c16ddcf1a9ed2ded8a6569"
+  },
+  {
+    "path": "res/layout/select_dialog_singlechoice_material.xml",
+    "size": 864,
+    "sha256": "5b41e54515407849554437577e050a3a61d95f254c33b4b519dcde9e010b37f2"
+  },
+  {
+    "path": "res/layout/splash_screen_view.xml",
+    "size": 616,
+    "sha256": "f058dce62331eee7d3995c13a287b05cb5630adca89ce67f7f3ff3e3a2981517"
+  },
+  {
+    "path": "res/layout/support_simple_spinner_dropdown_item.xml",
+    "size": 464,
+    "sha256": "2de6ffe43e15231ea02ef6faebd08e84d8334f0aa6e58983db2008ed2d68263f"
+  },
+  {
+    "path": "res/mipmap-anydpi-v26/ic_launcher.xml",
+    "size": 448,
+    "sha256": "e9331ef43d0efb3227e4134bf3f0d4deed5f717c8be9a6cc04b05fe67fd6bd0e"
+  },
+  {
+    "path": "res/mipmap-anydpi-v26/ic_launcher_round.xml",
+    "size": 448,
+    "sha256": "e9331ef43d0efb3227e4134bf3f0d4deed5f717c8be9a6cc04b05fe67fd6bd0e"
+  },
+  {
+    "path": "res/mipmap-hdpi-v4/ic_launcher.png",
+    "size": 4433,
+    "sha256": "ae0e47fa10079b517cfbda10f1b674788153673af54160d1aebcc592e3ab2783"
+  },
+  {
+    "path": "res/mipmap-hdpi-v4/ic_launcher_foreground.png",
+    "size": 2895,
+    "sha256": "ecef2cc8330d0d9a7a4d02bc3e337a3ca8060a1d41ba2ff74ff0f563175ed187"
+  },
+  {
+    "path": "res/mipmap-hdpi-v4/ic_launcher_round.png",
+    "size": 4433,
+    "sha256": "ae0e47fa10079b517cfbda10f1b674788153673af54160d1aebcc592e3ab2783"
+  },
+  {
+    "path": "res/mipmap-mdpi-v4/ic_launcher.png",
+    "size": 2439,
+    "sha256": "b631fbb9da53681ab807eb441810bf35e2c75006a0d48f99a404a79dc0e6e56a"
+  },
+  {
+    "path": "res/mipmap-mdpi-v4/ic_launcher_foreground.png",
+    "size": 1653,
+    "sha256": "79ce9c65f2e2fd6b4a0a5e3f3a211ae50f87f55d0769d177db233498acd72aa4"
+  },
+  {
+    "path": "res/mipmap-mdpi-v4/ic_launcher_round.png",
+    "size": 2439,
+    "sha256": "b631fbb9da53681ab807eb441810bf35e2c75006a0d48f99a404a79dc0e6e56a"
+  },
+  {
+    "path": "res/mipmap-xhdpi-v4/ic_launcher.png",
+    "size": 6821,
+    "sha256": "fa3404971fc262ceb9074469753301a305e83efc81d8012c429b54dae1698ce3"
+  },
+  {
+    "path": "res/mipmap-xhdpi-v4/ic_launcher_foreground.png",
+    "size": 4424,
+    "sha256": "73a5a2315266e8399ba9ea6fff3c4beaa439adfe15d38e51aa4793f96cc03d77"
+  },
+  {
+    "path": "res/mipmap-xhdpi-v4/ic_launcher_round.png",
+    "size": 6821,
+    "sha256": "fa3404971fc262ceb9074469753301a305e83efc81d8012c429b54dae1698ce3"
+  },
+  {
+    "path": "res/mipmap-xxhdpi-v4/ic_launcher.png",
+    "size": 13217,
+    "sha256": "9974968b76883eb79aa00f2efb5a0695ebe709714a76b939515b574133a1f8b5"
+  },
+  {
+    "path": "res/mipmap-xxhdpi-v4/ic_launcher_foreground.png",
+    "size": 8066,
+    "sha256": "667e5385cd249d2b666b619ff4639a91a09d49011d0dad50a685541031e59dd6"
+  },
+  {
+    "path": "res/mipmap-xxhdpi-v4/ic_launcher_round.png",
+    "size": 13217,
+    "sha256": "9974968b76883eb79aa00f2efb5a0695ebe709714a76b939515b574133a1f8b5"
+  },
+  {
+    "path": "res/mipmap-xxxhdpi-v4/ic_launcher.png",
+    "size": 21648,
+    "sha256": "c8c57b50d6655b7ced77a9070bf1b4cecf36c46cd749279a7acfbd74535f1903"
+  },
+  {
+    "path": "res/mipmap-xxxhdpi-v4/ic_launcher_foreground.png",
+    "size": 13134,
+    "sha256": "256421a3c9503ef70c0a323742aee0789b4af1e4a504c993205e1ddc55bd7ac7"
+  },
+  {
+    "path": "res/mipmap-xxxhdpi-v4/ic_launcher_round.png",
+    "size": 21648,
+    "sha256": "c8c57b50d6655b7ced77a9070bf1b4cecf36c46cd749279a7acfbd74535f1903"
+  },
+  {
+    "path": "res/xml/accessibility_service_config.xml",
+    "size": 500,
+    "sha256": "530e50bd31fa8415393d49b37e25250c73f60f7e40ba3a5089b3e5e8e66de34c"
+  },
+  {
+    "path": "res/xml/config.xml",
+    "size": 464,
+    "sha256": "f8d99b4033143d2601247c0edaee2c78cfe763b6a41c341f8743f485805ef601"
+  },
+  {
+    "path": "res/xml/file_paths.xml",
+    "size": 532,
+    "sha256": "af5f878fc840ee3eec353bb87b0d1a243b6cb81196b14501f28089fbada31aeb"
+  },
+  {
+    "path": "res/xml/localnotifications_provider_paths.xml",
+    "size": 552,
+    "sha256": "42b04b6441a2ea35c19b481300024e792ac238c2d809f1037f56c530215f7889"
+  },
+  {
+    "path": "resources.arsc",
+    "size": 291564,
+    "sha256": "436f602f758bd97a97c6acdb9ac160b993f23ae07c8315bba907b4d19f3726ab"
+  },
+  {
+    "path": "DebugProbesKt.bin",
+    "size": 1728,
+    "sha256": "4d13bd92f86a0b1415062b8ed57655c0738ccfbdf0786c1d730d988b27fd4400"
+  },
+  {
+    "path": "META-INF/androidx.activity_activity.version",
+    "size": 7,
+    "sha256": "74ee4d121463989183f9a9b848577eb2434f3f5d095de2a4b197bf29ffa2399b"
+  },
+  {
+    "path": "META-INF/androidx.annotation_annotation-experimental.version",
+    "size": 6,
+    "sha256": "7d072b48526b023950e4c48db01e8c273554a6401119f5691e7589ba9bc65d9d"
+  },
+  {
+    "path": "META-INF/androidx.appcompat_appcompat-resources.version",
+    "size": 6,
+    "sha256": "249182a01164b81a5f7af87e5c5cdbd3344a80a7a66dfca624cecfb1501b2420"
+  },
+  {
+    "path": "META-INF/androidx.appcompat_appcompat.version",
+    "size": 6,
+    "sha256": "249182a01164b81a5f7af87e5c5cdbd3344a80a7a66dfca624cecfb1501b2420"
+  },
+  {
+    "path": "META-INF/androidx.arch.core_core-runtime.version",
+    "size": 67,
+    "sha256": "1b7c606370188534dac5561fba2b2988093829697fce9e6e8832e9291d24ed00"
+  },
+  {
+    "path": "META-INF/androidx.coordinatorlayout_coordinatorlayout.version",
+    "size": 6,
+    "sha256": "64d23f858ef51b0f996e4966d4e27c0371b437e2d2787890b1f7ad22d4ec5663"
+  },
+  {
+    "path": "META-INF/androidx.core_core-ktx.version",
+    "size": 7,
+    "sha256": "00afc49f1599e59129a59b64c2b019de3fe35300c05bb9d96cb25002576ff43b"
+  },
+  {
+    "path": "META-INF/androidx.core_core-splashscreen.version",
+    "size": 6,
+    "sha256": "1e5b51cde515396a9fa762909cf8ca6584ccc564b325d2eebeea76175fe95c4d"
+  },
+  {
+    "path": "META-INF/androidx.core_core-viewtree.version",
+    "size": 6,
+    "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+  },
+  {
+    "path": "META-INF/androidx.core_core.version",
+    "size": 7,
+    "sha256": "00afc49f1599e59129a59b64c2b019de3fe35300c05bb9d96cb25002576ff43b"
+  },
+  {
+    "path": "META-INF/androidx.cursoradapter_cursoradapter.version",
+    "size": 6,
+    "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+  },
+  {
+    "path": "META-INF/androidx.customview_customview.version",
+    "size": 6,
+    "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+  },
+  {
+    "path": "META-INF/androidx.drawerlayout_drawerlayout.version",
+    "size": 6,
+    "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+  },
+  {
+    "path": "META-INF/androidx.emoji2_emoji2-views-helper.version",
+    "size": 6,
+    "sha256": "64d23f858ef51b0f996e4966d4e27c0371b437e2d2787890b1f7ad22d4ec5663"
+  },
+  {
+    "path": "META-INF/androidx.emoji2_emoji2.version",
+    "size": 6,
+    "sha256": "64d23f858ef51b0f996e4966d4e27c0371b437e2d2787890b1f7ad22d4ec5663"
+  },
+  {
+    "path": "META-INF/androidx.fragment_fragment.version",
+    "size": 6,
+    "sha256": "f26c3d2f53617cde2e8471318e0a060d125c9f1edbf3a47e1a5271c1538a7ca4"
+  },
+  {
+    "path": "META-INF/androidx.interpolator_interpolator.version",
+    "size": 6,
+    "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+  },
+  {
+    "path": "META-INF/androidx.lifecycle_lifecycle-livedata-core.version",
+    "size": 78,
+    "sha256": "474006d0cc8100f8dfc68d9269f233a347c29eb4a36d859c20a4953aa41d4dfc"
+  },
+  {
+    "path": "META-INF/androidx.lifecycle_lifecycle-livedata.version",
+    "size": 73,
+    "sha256": "8fb16c24c98902ba99917588dbfd038df0d9bf8693c9256e2ba9952c78b44b33"
+  },
+  {
+    "path": "META-INF/androidx.lifecycle_lifecycle-process.version",
+    "size": 72,
+    "sha256": "ade1aef8b090839ec122c696be949dd1633ccbac22bcb1a0f895bacde74f66fd"
+  },
+  {
+    "path": "META-INF/androidx.lifecycle_lifecycle-runtime.version",
+    "size": 72,
+    "sha256": "4257cccbba3f7aea521a40937d1bfdd5949f5f3e1ed689c402a4f2977109030b"
+  },
+  {
+    "path": "META-INF/androidx.lifecycle_lifecycle-service.version",
+    "size": 72,
+    "sha256": "7f6fa137a5c28f6911408a6fa6d73cb1db86b1813ac4895bfec6029326b283f0"
+  },
+  {
+    "path": "META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version",
+    "size": 85,
+    "sha256": "421fc63528b574159fbab9883b3767b85c6f073415e4f58a166acd93706db90c"
+  },
+  {
+    "path": "META-INF/androidx.lifecycle_lifecycle-viewmodel.version",
+    "size": 74,
+    "sha256": "405e9f0f83651ca097dac96b53a9d149a9b6f1c890d232e1f3e86bc03fcc62b1"
+  },
+  {
+    "path": "META-INF/androidx.loader_loader.version",
+    "size": 6,
+    "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+  },
+  {
+    "path": "META-INF/androidx.profileinstaller_profileinstaller.version",
+    "size": 6,
+    "sha256": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7"
+  },
+  {
+    "path": "META-INF/androidx.room_room-runtime.version",
+    "size": 6,
+    "sha256": "362148d7721ad4a1bb64981ff8d604ef7f4d22267ea8845042f54f90940f24fd"
+  },
+  {
+    "path": "META-INF/androidx.savedstate_savedstate.version",
+    "size": 6,
+    "sha256": "6cf4e084b47f33c9b02ef79279d157833868f8f70514169a768be353ee328fea"
+  },
+  {
+    "path": "META-INF/androidx.sqlite_sqlite-framework.version",
+    "size": 6,
+    "sha256": "732f64d874f90788c0199b0c19bfd9b3b6436e140114e53e462832532d74c61c"
+  },
+  {
+    "path": "META-INF/androidx.sqlite_sqlite.version",
+    "size": 6,
+    "sha256": "732f64d874f90788c0199b0c19bfd9b3b6436e140114e53e462832532d74c61c"
+  },
+  {
+    "path": "META-INF/androidx.startup_startup-runtime.version",
+    "size": 6,
+    "sha256": "cc52f678848b814373757b460383bf61960e4943c203735adde0a350b3e50989"
+  },
+  {
+    "path": "META-INF/androidx.tracing_tracing-ktx.version",
+    "size": 6,
+    "sha256": "1e5b51cde515396a9fa762909cf8ca6584ccc564b325d2eebeea76175fe95c4d"
+  },
+  {
+    "path": "META-INF/androidx.tracing_tracing.version",
+    "size": 6,
+    "sha256": "1e5b51cde515396a9fa762909cf8ca6584ccc564b325d2eebeea76175fe95c4d"
+  },
+  {
+    "path": "META-INF/androidx.vectordrawable_vectordrawable-animated.version",
+    "size": 6,
+    "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8"
+  },
+  {
+    "path": "META-INF/androidx.vectordrawable_vectordrawable.version",
+    "size": 6,
+    "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8"
+  },
+  {
+    "path": "META-INF/androidx.versionedparcelable_versionedparcelable.version",
+    "size": 6,
+    "sha256": "cc52f678848b814373757b460383bf61960e4943c203735adde0a350b3e50989"
+  },
+  {
+    "path": "META-INF/androidx.viewpager_viewpager.version",
+    "size": 6,
+    "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+  },
+  {
+    "path": "META-INF/androidx.webkit_webkit.version",
+    "size": 7,
+    "sha256": "bb0df1bd902faba507c15975eb9973e695f2732f760d851b4f9c7ba17068f5ff"
+  },
+  {
+    "path": "META-INF/androidx.work_work-runtime-ktx.version",
+    "size": 7,
+    "sha256": "f526f5e7f214e4916c51e16a61fb1be5d530d67e44c65d86db25b8416463b10c"
+  },
+  {
+    "path": "META-INF/androidx.work_work-runtime.version",
+    "size": 7,
+    "sha256": "f526f5e7f214e4916c51e16a61fb1be5d530d67e44c65d86db25b8416463b10c"
+  },
+  {
+    "path": "META-INF/androidx/annotation/annotation/LICENSE.txt",
+    "size": 10175,
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "path": "META-INF/androidx/room/room-common/LICENSE.txt",
+    "size": 10175,
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "path": "META-INF/kotlinx_coroutines_android.version",
+    "size": 5,
+    "sha256": "7717cbf90c63a3b096008763a02066239916fa9916f98254d1aa3b2470830fcd"
+  },
+  {
+    "path": "META-INF/kotlinx_coroutines_core.version",
+    "size": 5,
+    "sha256": "7717cbf90c63a3b096008763a02066239916fa9916f98254d1aa3b2470830fcd"
+  },
+  {
+    "path": "META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler",
+    "size": 54,
+    "sha256": "3129b8edf6db07de6f8ff47695e2177c8bba4eed2962d3085c719e5acbb58a33"
+  },
+  {
+    "path": "META-INF/services/kotlinx.coroutines.internal.MainDispatcherFactory",
+    "size": 52,
+    "sha256": "a1ea77ea8f93f419256b6e66f29713f950d8d6e90442b608d880a48003b5eb72"
+  },
+  {
+    "path": "kotlin/annotation/annotation.kotlin_builtins",
+    "size": 1006,
+    "sha256": "5f75d4352e432664b2a235c472b991cf88365c73f5fcb5e1f9cc2cbe4b410abe"
+  },
+  {
+    "path": "kotlin/collections/collections.kotlin_builtins",
+    "size": 8308,
+    "sha256": "0e654e03a38e119de0f4d11633711bd57e1e8b1a876eda74a90100a2a6e7daa4"
+  },
+  {
+    "path": "kotlin/concurrent/atomics/atomics.kotlin_builtins",
+    "size": 2674,
+    "sha256": "955035527393d165a22da4cb9d992f42b4a30b6f070918f3e2b1f2678f83cc9d"
+  },
+  {
+    "path": "kotlin/coroutines/coroutines.kotlin_builtins",
+    "size": 137,
+    "sha256": "98ab3a3c18fcb237528dd63fa489815c583e1d6c13debd2a27ac6d74ccf8717b"
+  },
+  {
+    "path": "kotlin/internal/internal.kotlin_builtins",
+    "size": 590,
+    "sha256": "64712f94840e6b3f8123f522f32d08c46f083d87c312a74901f7c00224de775e"
+  },
+  {
+    "path": "kotlin/kotlin.kotlin_builtins",
+    "size": 29399,
+    "sha256": "c4240215bc20e71b01cc62b43edebd02749b3249d7daa8e7f1dc1514f064c274"
+  },
+  {
+    "path": "kotlin/ranges/ranges.kotlin_builtins",
+    "size": 4184,
+    "sha256": "f9d35b836ccb5380803aab5e6c76d708b1536fc6c82f27185e8cff5913824e1c"
+  },
+  {
+    "path": "kotlin/reflect/reflect.kotlin_builtins",
+    "size": 4827,
+    "sha256": "23ecbc7cbb354f31ba37a1be1793d3bb53c00c92cdcf3867759d09d938a1d7c3"
+  },
+  {
+    "path": "org/apache/cordova/allowlist/index.html",
+    "size": 2109,
+    "sha256": "5540004eb5fba60d58e9ecc4da04652841d4fac98c2a9ecae594ca5afccf080b"
+  },
+  {
+    "path": "org/apache/cordova/allowlist/index2.html",
+    "size": 1683,
+    "sha256": "479c0823d6d57965d0903fa682ca4e5f8d287c4a8737dd0ff637495987e5fc57"
+  }
+]
