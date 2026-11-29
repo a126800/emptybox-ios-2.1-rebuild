@@ -4,11 +4,23 @@ import UIKit
 @testable import EmptyBox
 
 final class EmptyBoxTests: XCTestCase {
+    @MainActor private func whenCompanionReady(_ controller:WebViewController, completion:@escaping()->Void) {
+        let deadline=Date().addingTimeInterval(30)
+        func check(){
+            controller.webView.evaluateJavaScript("document.readyState==='complete' && !!window.CompanionFeatures && !!window.IOSCompanion && !!window.L188Features"){value,error in
+                if value as? Bool == true { completion();return }
+                if Date()>deadline { XCTFail("Companion never became ready: \(String(describing:error))");completion();return }
+                DispatchQueue.main.asyncAfter(deadline:.now()+0.25){check()}
+            }
+        }
+        check()
+    }
+
     @MainActor func testL188FileURLGalleryLoadsWithoutFetch() throws {
         let seed:[String:Any]=["settings":["key":"","profile":["names":["load":"测试"],"onboarded":true],"companionProfile":["proactive":false,"proactiveCalls":false,"sleepReminder":false]],"chats":["load":[]]]
         let controller=WebViewController(companionRoute:"chat-load",seed:seed,usesEphemeralStore:true);controller.loadViewIfNeeded()
         let done=expectation(description:"Bundled catalog, preset and CG work from file URL")
-        DispatchQueue.main.asyncAfter(deadline:.now()+6){
+        whenCompanionReady(controller){
             controller.webView.evaluateJavaScript("L188Features.menu();document.getElementById('l188Gallery').click();true"){_,error in
                 XCTAssertNil(error)
                 DispatchQueue.main.asyncAfter(deadline:.now()+2){
@@ -23,7 +35,7 @@ final class EmptyBoxTests: XCTestCase {
                 }
             }
         }
-        wait(for:[done],timeout:25)
+        wait(for:[done],timeout:45)
     }
     func testL188ResourcesAndSpeechPermissionAreBundled() throws {
         let root=try XCTUnwrap(Bundle.main.resourceURL?.appendingPathComponent("Web/Companion"))
@@ -41,7 +53,7 @@ final class EmptyBoxTests: XCTestCase {
         let seed:[String:Any]=["settings":["key":"fixture-private","profile":["names":["load":"测试"],"onboarded":true],"companionProfile":["proactive":false,"proactiveCalls":false,"sleepReminder":false]],"chats":["load":[["role":"user","text":"修改前","ts":1000]],"zuo":[["role":"user","text":"保留左见","ts":2000]]],"day":["index":17]]
         let controller=WebViewController(companionRoute:"chat-load",seed:seed,usesEphemeralStore:true);controller.loadViewIfNeeded()
         let done=expectation(description:"L188 incremental mutation runs in native WKWebView")
-        DispatchQueue.main.asyncAfter(deadline:.now()+6){
+        whenCompanionReady(controller){
             let script="""
             (()=>{const F=CompanionFeatures,original=F.state.chats.load[0];F.state.chats.load=IOSCompanion.mutateMessage('load',original,{...original,text:'修改后'});F.saveChats();F.renderMessages();const root=IOSCompanion.readCanonical();return {tools:!!document.getElementById('l188Tools'),old:root.chats.load.some(m=>m.text==='修改前'),edited:root.chats.load.some(m=>m.text==='修改后'),other:root.chats.zuo[0].text,day:root.day.index,redacted:!JSON.stringify(L188Features.backupPack()).includes('fixture-private'),errors:window.__companionErrors||[]};})()
             """
@@ -53,7 +65,7 @@ final class EmptyBoxTests: XCTestCase {
                 XCTAssertEqual((r?["errors"] as? [String])?.count,0);done.fulfill()
             }
         }
-        wait(for:[done],timeout:25)
+        wait(for:[done],timeout:45)
     }
 
     func testBundledOriginalAssets() throws {
@@ -109,7 +121,7 @@ final class EmptyBoxTests: XCTestCase {
         let controller=WebViewController(companionRoute:"date",seed:seed,usesEphemeralStore:true)
         controller.loadViewIfNeeded()
         let done=expectation(description:"Companion boots in existing WKWebView host")
-        DispatchQueue.main.asyncAfter(deadline:.now()+6){
+        whenCompanionReady(controller){
             controller.webView.evaluateJavaScript("({features:typeof CompanionFeatures,date:document.getElementById('screen-date').hidden,chat:JSON.parse(localStorage.getItem('eb_chats_v1')).zj[0].text,name:JSON.parse(localStorage.getItem('eb_profile_v1')).name,legacy:JSON.parse(localStorage.getItem('emptybox.daily.v3')).chats.zuo[0].text,errors:window.__companionErrors||[]})"){value,error in
                 XCTAssertNil(error)
                 let result=value as? [String:Any]
@@ -122,7 +134,7 @@ final class EmptyBoxTests: XCTestCase {
                 done.fulfill()
             }
         }
-        wait(for:[done],timeout:25)
+        wait(for:[done],timeout:45)
     }
 
     @MainActor func testFirstRunChatAndPersistentMemory() throws {
