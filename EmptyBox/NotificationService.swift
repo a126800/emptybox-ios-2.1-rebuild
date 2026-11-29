@@ -1,0 +1,43 @@
+import Foundation
+import UserNotifications
+
+enum NotificationService {
+    static func authorization(_ completion: @escaping (Bool) -> Void) {
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            completion([.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus))
+        }
+    }
+
+    static func request(_ completion: @escaping (Bool, String?) -> Void) {
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
+            if granted { scheduleDaily() }
+            completion(granted, error?.localizedDescription)
+        }
+    }
+
+    static func scheduleDaily() {
+        let content = UNMutableNotificationContent()
+        content.title = "空盒子 · 日常"
+        content.body = "他还在等你。今天要不要去见一面？"
+        content.sound = .default
+        var date = DateComponents(); date.hour = 20; date.minute = 0
+        let request = UNNotificationRequest(identifier: "emptybox.daily", content: content, trigger: UNCalendarNotificationTrigger(dateMatching: date, repeats: true))
+        UNUserNotificationCenter.current().add(request)
+    }
+
+    static func test(_ completion: @escaping (String?) -> Void) {
+        let content = UNMutableNotificationContent()
+        content.title = "Load"
+        content.body = "这是一条测试消息。看到它就说明通知是通的。"
+        content.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "emptybox.test", content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 3, repeats: false))) { error in
+            completion(error?.localizedDescription)
+        }
+    }
+
+    static func postMessage(_ text: String) {
+        let content = UNMutableNotificationContent()
+        content.title = "Load"; content.body = text; content.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "emptybox.message." + UUID().uuidString, content: content, trigger: nil))
+    }
+}

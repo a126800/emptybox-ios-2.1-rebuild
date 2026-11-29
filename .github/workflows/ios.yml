@@ -1,0 +1,41 @@
+name: Build TrollStore IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check original resources and modifications
+        run: python3 tools/check_project.py
+      - name: Build ARM64 app and ad-hoc IPA
+        run: bash scripts/build-ipa.sh
+      - name: Test WKWebView on iOS Simulator
+        run: bash scripts/test-ios.sh
+      - name: Upload IPA and build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: EmptyBox-iOS-IPA-and-evidence
+          path: |
+            dist/*
+            build/logs/*
+            build/iOS-Tests.xcresult
+          if-no-files-found: warn
+      - name: Publish verified build
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ios-build-$GITHUB_RUN_NUMBER"
+          gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
+            --title "EmptyBox iOS build $GITHUB_RUN_NUMBER" \
+            --notes "Native ARM64, minimum iOS 16.0. Built and WKWebView-tested by Actions. Ad-hoc signed for TrollStore. Physical iPhone 11 / iOS 16.6 installation not tested. Cross-app guardian and system-wide usage statistics not equivalent; see analysis/RECONSTRUCTION.md."

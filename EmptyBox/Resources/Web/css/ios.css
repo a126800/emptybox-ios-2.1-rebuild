@@ -1,0 +1,7 @@
+/* Original design retained; platform-specific additions only. */
+#ios-guard { position:fixed; inset:0; z-index:9999; background:rgba(11,9,18,.95); display:grid; place-items:center; padding:24px; }
+.ios-guard-card { max-width:360px; text-align:center; padding:28px; border:1px solid #3a2f5c; border-radius:24px; background:#1e1830; }
+.ios-guard-card h2 { font-size:23px; color:#f2eefb; }
+.ios-guard-card p { color:#aaa0bc; line-height:1.7; }
+.ios-guard-card .btn { margin:10px 6px 0; }
+input, textarea, select { font-size:16px; }

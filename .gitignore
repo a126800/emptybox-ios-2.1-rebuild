@@ -1,0 +1,11 @@
+.DS_Store
+.tools/
+build/
+dist/
+*.xcodeproj/
+*.xcworkspace/
+__pycache__/
+node_modules/
+*.tmp
+*.previous
+*.xcuserstate

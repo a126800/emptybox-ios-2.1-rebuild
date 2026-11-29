@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+bash scripts/setup-xcodegen.sh
+mkdir -p build/logs
+xcrun simctl list devices available --json > build/logs/simulators.json
+DEVICE=$(python3 - <<'PY'
+import json
+items=json.load(open('build/logs/simulators.json'))['devices']
+devices=[d for runtime,ds in items.items() if 'iOS' in runtime for d in ds if 'iPhone' in d['name'] and d['isAvailable']]
+if not devices: raise SystemExit('No available iPhone simulator')
+print(next((d for d in devices if d['name']=='iPhone 11'),devices[0])['udid'])
+PY
+)
+xcodebuild -project EmptyBox.xcodeproj -scheme EmptyBox -configuration Debug \
+  -sdk iphonesimulator -destination "platform=iOS Simulator,id=$DEVICE" \
+  -derivedDataPath build/simulator -resultBundlePath build/iOS-Tests.xcresult \
+  CODE_SIGNING_ALLOWED=NO test 2>&1 | tee build/logs/ios-tests.log

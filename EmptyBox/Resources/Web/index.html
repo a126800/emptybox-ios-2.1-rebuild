@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="author" content="阿白了个白白白" />
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#0b0912" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>空盒子 · 日常</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="css/style.css?v=69" />
+<link rel="stylesheet" href="css/ios.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= 首页：今天去见谁 ================= -->
+  <section class="screen" id="screen-onboard">
+  <div class="onboard">
+    <div class="ob-step" id="ob-step1">
+      <div class="ob-kicker">EMPTY BOX · FIRST TIME</div>
+      <h1>先告诉我，<br />他们该怎么叫你</h1>
+      <p class="ob-sub">三个人可以叫得不一样。之后随时能在设置里改。</p>
+      <label class="ob-label">Load 叫你</label>
+      <input class="ob-input" id="ob-name-load" placeholder="例如：Lily" />
+      <label class="ob-label">左见 叫你</label>
+      <input class="ob-input" id="ob-name-zuo" placeholder="例如：阿白" />
+      <label class="ob-label">林创 叫你</label>
+      <input class="ob-input" id="ob-name-lin" placeholder="例如：阿白" />
+      <button class="ob-btn" id="ob-next1">下一步</button>
+      <p class="ob-credit">空盒子日常 v2.1 · 作者 阿白了个白白白</p>
+    </div>
+    <div class="ob-step" id="ob-step2" hidden>
+      <div class="ob-kicker">LOAD · 十个问题</div>
+      <h1>Load 自己的<br />十件事</h1>
+      <p class="ob-sub">这是关于 Load 的十个答案——他最喜欢的书、动物……你记住它们，他会很高兴。可以按游戏原设定，也可以自己改。</p>
+      <div class="ob-grid" id="ob-prefs"></div>
+      <div class="ob-row">
+        <button class="ob-btn ghost" id="ob-back2">上一步</button>
+        <button class="ob-btn" id="ob-next2">下一步</button>
+      </div>
+    </div>
+    <div class="ob-step" id="ob-step3" hidden>
+      <div class="ob-kicker">最后一步</div>
+      <h1>要不要接入 AI</h1>
+      <p class="ob-sub">接入后对话更自由、有长期记忆；不接入也能玩，用本地对话模式。</p>
+      <div class="ob-toggle">
+        <button class="ob-choice" id="ob-ai-on">接入 AI</button>
+        <button class="ob-choice" id="ob-ai-off">本地模式</button>
+      </div>
+      <div id="ob-key-box" hidden>
+        <label class="ob-label">API Key（DeepSeek，只存在本机）</label>
+        <input class="ob-input" id="ob-key" placeholder="sk-..." />
+        <button class="ob-btn ghost" id="ob-test">测试连接</button>
+        <div class="ob-note" id="ob-key-note"></div>
+      </div>
+      <div class="ob-row">
+        <button class="ob-btn ghost" id="ob-back3">上一步</button>
+        <button class="ob-btn" id="ob-done">开始</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen home" id="screen-home">
+    <header class="home-head">
+      <div class="brand">
+        <div class="brand-mark">◈</div>
+        <div>
+          <h1>空盒子 <span>·</span> 日常</h1>
+          <p id="home-date">—</p>
+          <p class="home-credit">作者 阿白了个白白白 · v2.1</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="btn-settings" aria-label="设置">⚙</button>
+    </header>
+
+    <div class="home-hero">
+      <p class="hero-kicker">EMPTY BOX · DAILY</p>
+      <h2>今天，去见谁？</h2>
+      <p class="hero-sub" id="home-sub">世界还在原处。他们都在等你。</p>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <footer class="home-foot">
+      <span id="home-foot-text">四周目 · 囚禁线</span>
+      <span class="dot">·</span>
+      <span>记忆已保留</span>
+    </footer>
+  </section>
+
+  <!-- ================= 聊天 ================= -->
+  <section class="screen chat" id="screen-chat">
+    <div class="stage">
+      <div class="bg" id="chat-bg"></div>
+      <div class="bg-tint"></div>
+      <div class="cg-bg" id="cg-bg"></div>
+      <div class="cg" id="cg"></div>
+      <div class="sprite-wrap">
+        <img id="sprite" class="sprite" alt="" />
+        <img id="sprite2" class="sprite second" alt="" />
+        <span id="earring" aria-hidden="true"></span>
+        <div class="sprite-glow" id="sprite-glow"></div>
+      </div>
+      <div class="stage-top">
+        <button class="icon-btn ghost" id="btn-back" aria-label="返回">‹</button>
+        <div class="who">
+          <span class="who-name" id="chat-name">—</span>
+          <span class="who-status" id="chat-status">在世界里</span>
+        </div>
+        <button class="icon-btn ghost" id="btn-history" aria-label="记录">☰</button>
+        <button class="icon-btn ghost" id="btn-chat-settings" aria-label="设置">⚙</button>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheet">
+      <div class="sheet-grip"></div>
+      <div class="messages" id="messages"></div>
+      <div class="line-view" id="line-view">
+        <div class="who-tag" id="line-who"></div>
+        <div class="text" id="line-text"></div>
+        <div class="line-hint" id="line-hint">▽</div>
+      </div>
+      <div class="typing" id="typing" hidden><span></span><span></span><span></span></div>
+
+      <div class="chips" id="chips"></div>
+
+      <form class="composer" id="composer">
+        <button type="button" class="composer-mode" id="btn-mode" title="切换输入/选项">…</button>
+        <input id="input" type="text" placeholder="说点什么…" autocomplete="off" enterkeyhint="send" maxlength="200" />
+        <button type="submit" class="send" id="btn-send" aria-label="发送">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 11.5 21 4l-7.5 18-2.2-7.3L3 11.5z" fill="currentColor"/></svg>
+        </button>
+      </form>
+      <div class="sheet-note" id="sheet-note"></div>
+    </div>
+  </section>
+
+  <!-- ================= 设置 ================= -->
+  <section class="screen settings" id="screen-settings">
+    <header class="settings-head">
+      <button class="icon-btn ghost" id="btn-settings-back" aria-label="返回">‹</button>
+      <h2>设置</h2>
+      <span></span>
+    </header>
+    <div class="settings-body">
+      <div class="group">
+        <h3>AI 自由对话</h3>
+        <p class="hint">填入任意 OpenAI 兼容接口即可在后台生成对话（全程不会切到别的 App）；不填就用本地对话。</p>
+        <label>接口地址 <input id="set-base" type="url" placeholder="https://api.deepseek.com/v1" /></label>
+        <label>API Key <input id="set-key" type="password" placeholder="sk-..." /></label>
+        <label>模型 <input id="set-model" type="text" placeholder="deepseek-flash" /></label>
+        <div class="row">
+          <button class="btn" id="btn-test">测试连接</button>
+          <span class="status" id="test-status"></span>
+        </div>
+      </div>
+      <div class="group">
+        <h3>他的主动消息</h3>
+        <p class="hint">关掉 App 也会在通知栏给你留言，大约每 3 小时一次（9:00–23:00）。点通知就能直接回来回他。</p>
+        <button class="btn small" id="btn-proactive">主动消息：开</button>
+      </div>
+
+      <div class="group">
+        <h3>手机权限</h3>
+        <p class="hint">两个权限互相独立，分别点各自的按钮。</p>
+
+        <div class="mem-item" style="cursor:default">
+          <span>使用情况权限<br/><small>用于让他知道你今天在手机上花了多久</small></span>
+          <div class="row"><button class="btn small" id="btn-perm-usage">去授权</button></div>
+          <div class="hint" id="perm-status" style="margin-top:6px">使用情况权限：未检测</div>
+        </div>
+
+        <div class="mem-item" style="cursor:default">
+          <span>通知权限<br/><small>用于每天的「去看看他」提醒</small></span>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <button class="btn small" id="btn-perm-notif">去授权</button>
+            <button class="btn small ghost" id="btn-test-notif">测试通知</button>
+          </div>
+          <div class="hint" id="notif-status" style="margin-top:6px">通知权限：未检测</div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>记忆</h3>
+        <p class="hint">每个角色的对话与「游戏内记忆」都会保存在本机；聊天中会自动提取长期记忆。</p>
+        <div class="row" style="margin-bottom:12px">
+          <button class="btn small" id="btn-mem-toggle">自动记忆：开</button>
+          <button class="btn small" id="btn-loadsees">Load 可见聊天：开</button>
+        </div>
+        <div class="mem-list" id="mem-list"></div>
+      </div>
+
+      <div class="group">
+        <h3>守护（2.1）</h3>
+        <p class="hint">只要离开 App（切到后台超过 2 秒）就立刻锁；在 App 里超过 1 分钟没和他说话也会锁。其他应用一律打不开，只会不停回到他这里，说一句话才解开。这个版本不提供关闭开关。</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <button class="btn small" id="btn-guard-toggle">守护：开（不可关闭）</button>
+          <button class="btn small ghost" id="btn-guard-perm">开启悬浮窗权限</button>
+          <button class="btn small ghost" id="btn-guard-test">立刻试一次</button>
+          <button class="btn small ghost" id="btn-guard-force">立即锁住</button>
+        </div>
+        <div class="hint" id="guard-status" style="margin-top:8px">状态：未开启</div>
+      </div>
+
+      <div class="group">
+        <h3>CG 图鉴</h3>
+        <p class="hint">看看 App 里到底打包了哪些 CG。</p>
+        <button class="btn small" id="btn-cg-gallery">打开图鉴</button>
+      </div>
+
+      <div class="group">
+        <h3>自定义 CG</h3>
+        <p class="hint">可以把自己喜欢的图加进来，会混进 CG 轮播。图片只存在本机。</p>
+        <div class="row" style="margin-bottom:10px">
+          <select id="cg-char" class="cg-select">
+            <option value="load">Load</option>
+            <option value="zuo">左见</option>
+            <option value="lin">林创</option>
+          </select>
+          <label class="btn small" for="cg-file" style="display:inline-flex;align-items:center;justify-content:center">选择图片</label>
+          <input id="cg-file" type="file" accept="image/*" multiple style="display:none" />
+        </div>
+        <div class="mem-list" id="cg-list"></div>
+      </div>
+
+      <div class="group">
+        <h3>数据</h3>
+        <div class="row">
+          <button class="btn danger" id="btn-clear">清空全部对话</button>
+          <button class="btn small ghost" id="btn-diag">诊断</button>
+          <button class="btn danger" id="btn-reset-all">重置全部数据</button>
+        </div>
+      </div>
+
+      <div class="group about">
+        <h3>关于</h3>
+        <p class="hint">同人向日常对话应用。角色、立绘与剧情来自《Empty Box 空盒子》。<br/>Load 会叫你 Lily，左见和林创会叫你阿白。</p>
+        <p class="author-line">作者：<b>阿白了个白白白</b>　·　版本 <b>2.1</b></p>
+        <p class="author-line douyin">抖音号 <a id="douyin-link" href="https://www.douyin.com/search/Lily19960831" data-id="Lily19960831"><b>Lily19960831</b></a>　点这里搜索关注（免费获取）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 记忆查看弹层 -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">记忆</h3>
+        <button class="icon-btn ghost" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="place-modal" hidden>
+    <div class="modal-card place-card">
+      <div class="modal-head">
+        <h3 id="place-title">去哪里见他？</h3>
+        <button class="icon-btn ghost" id="place-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <button class="place-btn main" data-place="home">
+          <span>家里</span><small>默认 · 他可能不在</small>
+        </button>
+        <div class="place-sep">或者，出去找他</div>
+        <div id="place-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+</div>
+
+<script src="data/characters.js?v=69"></script>
+<script src="data/player.js?v=69"></script>
+<!-- APK referenced missing data/legacy.js; no legacy content invented. -->
+<script src="data/assets.js?v=69"></script>
+<script src="data/corpus.js?v=69"></script>
+<script src="js/store.js?v=69"></script>
+<script src="js/ai.js?v=69"></script>
+<script src="js/voice.js?v=69"></script>
+<script src="js/world.js?v=69"></script>
+<script src="js/engine.js?v=69"></script>
+<script src="js/app.js?v=69"></script>
+</body>
+</html>
