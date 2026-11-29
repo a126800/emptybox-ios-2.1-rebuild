@@ -2422,5 +2422,93 @@
   "database_files": [],
   "font_files": [],
   "android_execution": "NOT EXECUTED: no attached device",
-  "backend_execution": "NOT EXECUTED: provider credentials not supplied"
+  "backend_execution": "NOT EXECUTED: provider credentials not supplied",
+  "compiled_xml": {
+    "res/layout/widget_load.xml": [
+      {
+        "tag": "LinearLayout",
+        "attributes": {
+          "gravity": 16,
+          "orientation": 0,
+          "background": 4278913552,
+          "padding": 2561,
+          "layout_width": 4294967295,
+          "layout_height": 4294967295
+        }
+      },
+      {
+        "tag": "ImageView",
+        "attributes": {
+          "id": 2130837504,
+          "layout_width": 12289,
+          "layout_height": 12289,
+          "src": 2130771968,
+          "scaleType": 6
+        }
+      },
+      {
+        "tag": "LinearLayout",
+        "attributes": {
+          "orientation": 1,
+          "paddingLeft": 2561,
+          "layout_width": 1,
+          "layout_height": 4294967294,
+          "layout_weight": 1065353216
+        }
+      },
+      {
+        "tag": "TextView",
+        "attributes": {
+          "textSize": 2818,
+          "textColor": 4289305599,
+          "id": 2130837505,
+          "layout_width": 4294967294,
+          "layout_height": 4294967294,
+          "text": "Load"
+        }
+      },
+      {
+        "tag": "TextView",
+        "attributes": {
+          "textSize": 3074,
+          "textColor": 4293782514,
+          "id": 2130837506,
+          "layout_width": 4294967295,
+          "layout_height": 4294967294,
+          "text": "他还没说话。",
+          "maxLines": 3
+        }
+      }
+    ],
+    "res/xml/load_widget_info.xml": [
+      {
+        "tag": "appwidget-provider",
+        "attributes": {
+          "minWidth": 64001,
+          "minHeight": 17921,
+          "updatePeriodMillis": 1800000,
+          "initialLayout": 2130903040,
+          "resizeMode": 3,
+          "widgetCategory": 1
+        }
+      }
+    ],
+    "res/xml/lock_access.xml": [
+      {
+        "tag": "accessibility-service",
+        "attributes": {
+          "description": 2131034112,
+          "accessibilityEventTypes": 32,
+          "accessibilityFeedbackType": 16,
+          "notificationTimeout": 100,
+          "canRetrieveWindowContent": false
+        }
+      }
+    ]
+  },
+  "storage_evidence": {
+    "web": "eb_phone_v2 JSON state: h, mood, notes, memos, st, cgu, letter, persona and provider settings",
+    "android": "MainActivity / ProactiveService SharedPreferences: config and pending messages; Store.notis in-memory queue",
+    "database_schema": "No bundled SQL database or SQLite API references found in inspected classes; not a complete backend schema"
+  }
 }

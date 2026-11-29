@@ -4,6 +4,7 @@ import Speech
 /// Uses the user's explicit recording, not ambient or background audio.
 final class SpeechRecognitionService {
     private var task:SFSpeechRecognitionTask?
+    private var recognizer:SFSpeechRecognizer?
     private var timer:Timer?
     private var file:URL?
     private var completion:((String?,String?)->Void)?
@@ -13,6 +14,7 @@ final class SpeechRecognitionService {
         SFSpeechRecognizer.requestAuthorization{status in DispatchQueue.main.async{
             guard status == .authorized else{self.finish(nil,"语音识别权限未允许，请在系统设置中开启");return}
             guard let recognizer=SFSpeechRecognizer(locale:Locale(identifier:"zh-CN")),recognizer.isAvailable else{self.finish(nil,"中文识别服务当前不可用，请稍后重试");return}
+            self.recognizer=recognizer
             do{
                 let url=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString+".wav")
                 self.file=url;try bytes.write(to:url,options:.atomic)
@@ -27,7 +29,7 @@ final class SpeechRecognitionService {
     }
     private func finish(_ text:String?,_ error:String?){
         guard let callback=completion else{return};completion=nil
-        timer?.invalidate();timer=nil;task?.cancel();task=nil
+        timer?.invalidate();timer=nil;task?.cancel();task=nil;recognizer=nil
         if let file=file{try? FileManager.default.removeItem(at:file)};file=nil;callback(text,error)
     }
     func cancel(){finish(nil,"语音识别已取消")}

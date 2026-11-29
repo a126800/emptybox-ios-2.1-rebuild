@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-11-29T22:56:01.765Z",
+  "executedAt": "2026-11-29T23:14:34.079Z",
   "cases": [
     {
       "name": "original-webkit:apk-webpage-boots",
@@ -63,6 +63,10 @@
       "status": "PASS"
     },
     {
+      "name": "webkit:bundled-preset-only-changes-editor-until-save",
+      "status": "PASS"
+    },
+    {
       "name": "webkit:sticker-upload-ai-tag-and-user-send",
       "status": "PASS"
     },
@@ -89,6 +93,11 @@
       "name": "webkit:system-tts-and-asr-use-existing-native-bridge",
       "status": "PASS",
       "detail": "Native permission and audio outputs are fixtures, not real device"
+    },
+    {
+      "name": "webkit:two-extra-tts-provider-request-and-error-fixtures",
+      "status": "PASS",
+      "detail": "Protocol/error fixtures; no live provider credentials"
     },
     {
       "name": "webkit:backup-removes-credentials-without-removing-lore-keywords",
@@ -159,6 +168,10 @@
       "status": "PASS"
     },
     {
+      "name": "chromium:bundled-preset-only-changes-editor-until-save",
+      "status": "PASS"
+    },
+    {
       "name": "chromium:sticker-upload-ai-tag-and-user-send",
       "status": "PASS"
     },
@@ -185,6 +198,11 @@
       "name": "chromium:system-tts-and-asr-use-existing-native-bridge",
       "status": "PASS",
       "detail": "Native permission and audio outputs are fixtures, not real device"
+    },
+    {
+      "name": "chromium:two-extra-tts-provider-request-and-error-fixtures",
+      "status": "PASS",
+      "detail": "Protocol/error fixtures; no live provider credentials"
     },
     {
       "name": "chromium:backup-removes-credentials-without-removing-lore-keywords",

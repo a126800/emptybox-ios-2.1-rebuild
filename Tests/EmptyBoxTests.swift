@@ -4,6 +4,27 @@ import UIKit
 @testable import EmptyBox
 
 final class EmptyBoxTests: XCTestCase {
+    @MainActor func testL188FileURLGalleryLoadsWithoutFetch() throws {
+        let seed:[String:Any]=["settings":["key":"","profile":["names":["load":"测试"],"onboarded":true],"companionProfile":["proactive":false,"proactiveCalls":false,"sleepReminder":false]],"chats":["load":[]]]
+        let controller=WebViewController(companionRoute:"chat-load",seed:seed);controller.loadViewIfNeeded()
+        let done=expectation(description:"Bundled catalog, preset and CG work from file URL")
+        DispatchQueue.main.asyncAfter(deadline:.now()+6){
+            controller.webView.evaluateJavaScript("L188Features.menu();document.getElementById('l188Gallery').click();true"){_,error in
+                XCTAssertNil(error)
+                DispatchQueue.main.asyncAfter(deadline:.now()+2){
+                    controller.webView.evaluateJavaScript("({scheme:location.protocol,files:window.L188Catalog?.length,preset:!!window.L188Preset?.persona,image:document.getElementById('l188CGImage')?.naturalWidth||0,error:document.getElementById('l188Status')?.textContent,errors:window.__companionErrors||[]})"){value,error in
+                        XCTAssertNil(error);let r=value as? [String:Any]
+                        XCTAssertEqual(r?["scheme"] as? String,"file:")
+                        XCTAssertEqual(r?["files"] as? Int,53);XCTAssertEqual(r?["preset"] as? Bool,true)
+                        XCTAssertGreaterThan(r?["image"] as? Int ?? 0,0)
+                        XCTAssertEqual(r?["error"] as? String,"")
+                        XCTAssertEqual((r?["errors"] as? [String])?.count,0);done.fulfill()
+                    }
+                }
+            }
+        }
+        wait(for:[done],timeout:25)
+    }
     func testL188ResourcesAndSpeechPermissionAreBundled() throws {
         let root=try XCTUnwrap(Bundle.main.resourceURL?.appendingPathComponent("Web/Companion"))
         let catalog=try JSONSerialization.jsonObject(with:Data(contentsOf:root.appendingPathComponent("L188/catalog.json"))) as? [[String:Any]]

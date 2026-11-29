@@ -38,11 +38,17 @@ def main():
         for text in preset.values():assert not re.search(r'sk-[A-Za-z0-9]{24,}|gh[pousr]_[A-Za-z0-9]{30,}',text)
         (assets/'preset.json').write_text(json.dumps(preset,ensure_ascii=False,indent=2),encoding='utf-8')
         (assets/'catalog.json').write_text(json.dumps(mapping,ensure_ascii=False,indent=2),encoding='utf-8')
+        # Script resources load within WKWebView's explicit bundle read scope;
+        # local JSON must not depend on file:// Fetch API behavior.
+        (assets/'preset.js').write_text('window.L188Preset='+json.dumps(preset,ensure_ascii=False)+';\n',encoding='utf-8')
+        (assets/'catalog.js').write_text('window.L188Catalog='+json.dumps(mapping,ensure_ascii=False)+';\n',encoding='utf-8')
         functions=[{'name':m.group(1),'line':html[:m.start()].count('\n')+1} for m in re.finditer(r'(?:async\s+)?function\s+([\w$]+)',html)]
         network=[]
         for i,line in enumerate(html.splitlines(),1):
             if len(line)<2400 and re.search(r'fetch\(|XMLHttpRequest|https?://api\.|Authorization|body: JSON.stringify',line):network.append({'line':i,'code':line.strip()})
         evidence={'apk_sha256':digest(a.apk.read_bytes()),'apk_bytes':a.apk.stat().st_size,'entries':len(inv),'framework':'Android WebView + embedded HTML/CSS/JavaScript; LPhone JavascriptInterface; no framework bundle found','confidence':'STATIC ONLY; browser execution reported separately','manifest':manifest,'dex_classes':d['classes'],'dex_methods':d['methods'],'native_libraries':[e for e in inv if e['path'].endswith('.so')],'extensions':dict(Counter(Path(e['path']).suffix for e in inv)),'controls':parsed.nodes,'functions':functions,'network':network,'storage_keys':sorted(set(re.findall(r'"(eb_[a-zA-Z0-9_]+)"',html))),'database_files':[e['path'] for e in inv if e['path'].endswith(('.db','.sqlite','.sqlite3'))],'font_files':[e['path'] for e in inv if e['path'].endswith(('.ttf','.otf','.woff','.woff2'))],'android_execution':'NOT EXECUTED: no attached device','backend_execution':'NOT EXECUTED: provider credentials not supplied'}
+        evidence['compiled_xml']={e['path']:axml(z.read(e['path'])) for e in inv if e['path'].startswith('res/') and e['path'].endswith('.xml')}
+        evidence['storage_evidence']={'web':'eb_phone_v2 JSON state: h, mood, notes, memos, st, cgu, letter, persona and provider settings','android':'MainActivity / ProactiveService SharedPreferences: config and pending messages; Store.notis in-memory queue','database_schema':'No bundled SQL database or SQLite API references found in inspected classes; not a complete backend schema'}
         (out/'apk-evidence.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding='utf-8')
         (out/'asset-inventory.json').write_text(json.dumps(inv,ensure_ascii=False,indent=2),encoding='utf-8')
         (out/'resource-map.json').write_text(json.dumps(mapping,ensure_ascii=False,indent=2),encoding='utf-8')

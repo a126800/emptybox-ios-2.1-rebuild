@@ -33,6 +33,8 @@ def main():
         p=web/'Companion'/item['ios_path']
         assert p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==item['sha256'],str(p)
     assert len(l188)==53
+    assert json.loads((web/'Companion/L188/catalog.js').read_text(encoding='utf-8').removeprefix('window.L188Catalog=').strip().removesuffix(';'))==l188
+    assert (web/'Companion/L188/preset.js').is_file()
     assert (root/'EmptyBox/Resources/companion-adapter.js').exists()
     assert not re.search('阿白了个白白白|Lily19960831|douyin|btn-guard|guard-status',index)
     bridge=(root/'EmptyBox/Resources/ios-bridge.js').read_text(encoding='utf-8')

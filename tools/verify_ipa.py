@@ -29,6 +29,8 @@ def verify(path):
         assert 'Payload/EmptyBox.app/companion-adapter.js' in z.namelist()
         assert 'Payload/EmptyBox.app/Web/Companion/l188-features.js' in z.namelist()
         catalog=json.loads(z.read('Payload/EmptyBox.app/Web/Companion/L188/catalog.json'))
+        assert json.loads(z.read('Payload/EmptyBox.app/Web/Companion/L188/catalog.js').decode('utf-8').removeprefix('window.L188Catalog=').strip().removesuffix(';'))==catalog
+        assert 'Payload/EmptyBox.app/Web/Companion/L188/preset.js' in z.namelist()
         for item in catalog:
             data=z.read('Payload/EmptyBox.app/Web/Companion/'+item['ios_path'])
             assert hashlib.sha256(data).hexdigest()==item['sha256'],item['ios_path']

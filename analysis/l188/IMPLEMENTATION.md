@@ -24,17 +24,17 @@ android目录为jadx关键类反编译结果，是静态证据，不是原始源
 
 ## 网络与后端证据
 
-静态找到DeepSeek兼容chat/completions、ElevenLabs text-to-speech、MiniMax t2a_v2、OpenAI兼容audio/speech。鉴权Bearer或xi-api-key，实际参数见apk-evidence.json。没有独立登录/支付/服务器存档证据。未获得用户真实服务Key。测试中的AI回复、原生权限、TTS/ASR结果明确为fixture，不证明真实提供方可用。新增服务全部走现有http.request/HTTPClient。
+静态找到DeepSeek兼容chat/completions、ElevenLabs text-to-speech、MiniMax t2a_v2、OpenAI兼容audio/speech。鉴权Bearer或xi-api-key，实际参数见apk-evidence.json。没有独立登录/支付/服务器存档证据。未获得用户真实服务Key；新增OpenAI兼容与ElevenLabs请求/401处理已用明确夹具验证。测试中的AI回复、原生权限、TTS/ASR结果明确为fixture，不证明真实提供方可用。新增服务全部走现有http.request/HTTPClient。
 
 ## 构建与签名
 
 Windows有Python、Node、Java、adb、git和已登录gh，没有本地Xcode。复用已有公开库a126800/emptybox-ios-2.1-rebuild，不另建重复库。GitHub Actions macos-15执行资源验证、arm64设备构建、ad-hoc签名、IPA结构核验和真实iOS模拟器测试，通过才发布。
 
-Bundle ID保持com.lily.emptybox.ios21，最低iOS16.0，ARM64。现有证据以此前iPhone11/iOS16.6目标继续；本次用户写iPhone17/iOS16.6需核对准确设备，不据此虚构设备测试。没有使用常规开发者证书分发。新增语音识别用途描述，无新增私有entitlement。
+Bundle ID保持com.lily.emptybox.ios21，最低iOS16.0，ARM64。用户已在本轮直接确认iPhone11/iOS16.6，继续以此为兼容目标，不据此虚构真机测试。没有使用常规开发者证书分发。新增语音识别用途描述，无新增私有entitlement。媒体目录与人格预设以随包脚本读取，不依赖file:// fetch。
 
 ## 验证状态
 
-新增浏览器48项通过（原包网页4项＋WebKit22项＋Chromium22项），报告browser-tests/results.json。旧日常32项、Companion38项另列原报告。原生XCTest新增资源/权限检查与WKWebView单条编辑/备份脱敏，UI测试新增工具入口与返回；其本轮结果以Actions日志为准，未运行前不算通过。
+新增浏览器52项通过（原包网页4项＋WebKit24项＋Chromium24项），报告browser-tests/results.json。旧日常32项、Companion38项另列原报告。原生XCTest新增资源/权限检查、WKWebView单条编辑/备份脱敏与file://相册加载，UI测试新增工具入口与返回；其本轮结果以Actions日志为准，未运行前不算通过。
 
 未执行：iPhone11/iOS16.6真机安装、第三方键盘实机、真实AI/TTS/ASR、Android原生服务。
 

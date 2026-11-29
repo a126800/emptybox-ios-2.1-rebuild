@@ -116,7 +116,7 @@
     input(box,'图片模型（留空保留现有配置）','l188Vision',c.visionModel||'');
     for(const[k,label]of fields)input(box,label,'l188Profile-'+k,c.profile?.[k]||'');
     input(box,'关键词记忆：每行 关键词1,关键词2 | 记忆内容','l188Lore',(c.lore||[]).map(x=>x.keywords.join(',')+' | '+x.text).join('\n'),'textarea');
-    if(modalRole==='load')box.append(button('载入 APK 的 L 人格到编辑框','l188Preset',async()=>{const p=await(await fetch('L188/preset.json')).json();$('l188Full').value=p.persona;$('l188Extra').value=p.memory;F.toast('仅载入编辑框，保存后才生效');}));
+    if(modalRole==='load')box.append(button('载入 APK 的 L 人格到编辑框','l188Preset',()=>{const p=window.L188Preset;if(!p)throw new Error('随包人格资源缺失，请重新安装');$('l188Full').value=p.persona;$('l188Extra').value=p.memory;F.toast('仅载入编辑框，保存后才生效');}));
     box.append(button('保存','l188SavePersona',()=>{
       const lore=$('l188Lore').value.split('\n').map(x=>x.trim()).filter(Boolean).map(line=>{const at=line.indexOf('|');if(at<1||!line.slice(at+1).trim())throw new Error('关键词记忆格式应为 关键词 | 内容');return {keywords:line.slice(0,at).split(/[,，]/).map(s=>s.trim()).filter(Boolean),text:line.slice(at+1).trim()};});
       setConfig(modalRole,{personaFull:$('l188Full').value.trim(),personaExtra:$('l188Extra').value.trim(),level:Number(level.value),visionModel:$('l188Vision').value.trim(),profile:Object.fromEntries(fields.map(([k])=>[k,$('l188Profile-'+k).value.trim()])),lore});close();
@@ -128,7 +128,7 @@
     for(const s of read().stickers||[]){const item=node('div',undefined,{class:'l188-sticker-item'});item.append(node('img',undefined,{src:s.url,alt:s.tag,class:'l188-sticker'}),node('span',s.tag));item.append(button('发送','l188Send-'+s.id,()=>{close();F.openChat(modalRole);F.state.pendingImage=s.url;$('input').value='（表情：'+s.tag+'）';return F.send();}));item.append(button('删除','l188Remove-'+s.id,()=>{const c=open('删除表情？');c.append(button('确认删除','l188ConfirmSticker',()=>{update(x=>x.stickers=x.stickers.filter(x=>x.id!==s.id));stickers();}));}));box.append(item);}
     if(!(read().stickers||[]).length)box.append(node('p','还没有表情，填写标签后选择图片。'));
   }
-  async function ensureCatalog(){if(!catalog.length)catalog=await(await fetch('L188/catalog.json')).json();return catalog;}
+  async function ensureCatalog(){if(!catalog.length){if(!Array.isArray(window.L188Catalog))throw new Error('随包媒体目录缺失，请重新安装');catalog=window.L188Catalog;}return catalog;}
   function customCG(){return IOSCompanion.readCanonical().customCG?.[map[modalRole]]||[];}
   async function gallery(index){
     const resources=(await ensureCatalog()).filter(x=>x.path.endsWith('.jpg')),all=[...(modalRole==='load'?resources.map(x=>({url:x.ios_path,name:x.path.split('/').at(-1)})):[]),...customCG().map((url,i)=>({url,name:'自定义 '+(i+1),custom:true}))];
