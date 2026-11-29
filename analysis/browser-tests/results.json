@@ -1,0 +1,207 @@
+{
+  "executed_at": "2026-11-29T18:25:17.870Z",
+  "cases": [
+    {
+      "name": "webkit:first-launch",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:onboarding-home",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:three-local-characters",
+      "status": "PASS",
+      "detail": [
+        {
+          "id": "load",
+          "result": {
+            "text": "……你问这个，是想听我说什么？",
+            "emotion": "neutral"
+          }
+        },
+        {
+          "id": "zuo",
+          "result": {
+            "text": "怎么，想套我话？",
+            "emotion": "neutral"
+          }
+        },
+        {
+          "id": "lin",
+          "result": {
+            "text": "……你觉得呢。",
+            "emotion": "neutral"
+          }
+        }
+      ]
+    },
+    {
+      "name": "webkit:chat-navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:storage-and-memory",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:decode-320-images",
+      "status": "PASS",
+      "detail": {
+        "total": 320,
+        "failed": []
+      }
+    },
+    {
+      "name": "webkit:AI-protocol-fixture",
+      "status": "PASS",
+      "detail": {
+        "url": "https://fixture.invalid/v1/chat/completions",
+        "mode": "fixture only, not live provider"
+      }
+    },
+    {
+      "name": "webkit:AI-401-fixture",
+      "status": "PASS",
+      "detail": "Key 无效（复制不全，或已在平台上被删除/重置）"
+    },
+    {
+      "name": "webkit:notification-bridge-fixture",
+      "status": "PASS",
+      "detail": {
+        "permission": true,
+        "usage": {
+          "granted": false,
+          "apps": [],
+          "total": 0,
+          "reason": "not-implemented-on-ios"
+        },
+        "diag": {
+          "enabled": true,
+          "locked": false,
+          "canDraw": false,
+          "usage": false,
+          "service": false,
+          "idle": 16
+        },
+        "called": true
+      }
+    },
+    {
+      "name": "webkit:gallery-and-custom-CG",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:dismissible-in-app-guard",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:no-javascript-errors",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "chromium:first-launch",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:onboarding-home",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:three-local-characters",
+      "status": "PASS",
+      "detail": [
+        {
+          "id": "load",
+          "result": {
+            "text": "嗯。你先告诉我，你怎么想。",
+            "emotion": "neutral"
+          }
+        },
+        {
+          "id": "zuo",
+          "result": {
+            "text": "……你猜。",
+            "emotion": "neutral"
+          }
+        },
+        {
+          "id": "lin",
+          "result": {
+            "text": "……你觉得呢。",
+            "emotion": "neutral"
+          }
+        }
+      ]
+    },
+    {
+      "name": "chromium:chat-navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:storage-and-memory",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:decode-320-images",
+      "status": "PASS",
+      "detail": {
+        "total": 320,
+        "failed": []
+      }
+    },
+    {
+      "name": "chromium:AI-protocol-fixture",
+      "status": "PASS",
+      "detail": {
+        "url": "https://fixture.invalid/v1/chat/completions",
+        "mode": "fixture only, not live provider"
+      }
+    },
+    {
+      "name": "chromium:AI-401-fixture",
+      "status": "PASS",
+      "detail": "Key 无效（复制不全，或已在平台上被删除/重置）"
+    },
+    {
+      "name": "chromium:notification-bridge-fixture",
+      "status": "PASS",
+      "detail": {
+        "permission": true,
+        "usage": {
+          "granted": false,
+          "apps": [],
+          "total": 0,
+          "reason": "not-implemented-on-ios"
+        },
+        "diag": {
+          "enabled": true,
+          "locked": false,
+          "canDraw": false,
+          "usage": false,
+          "service": false,
+          "idle": 8
+        },
+        "called": true
+      }
+    },
+    {
+      "name": "chromium:gallery-and-custom-CG",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:dismissible-in-app-guard",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:no-javascript-errors",
+      "status": "PASS",
+      "detail": []
+    }
+  ],
+  "screenshotWarnings": [],
+  "native_responses": "FIXTURES ONLY",
+  "physical_iphone11_ios16_6": "NOT TESTED",
+  "live_ai_with_user_key": "NOT TESTED"
+}

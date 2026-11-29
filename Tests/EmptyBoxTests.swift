@@ -39,4 +39,50 @@ final class EmptyBoxTests: XCTestCase {
         }
         wait(for: [done], timeout: 2)
     }
+
+    @MainActor func testFirstRunChatAndPersistentMemory() throws {
+        let controller = WebViewController(); controller.loadViewIfNeeded()
+        let done = expectation(description: "Original first-run workflow sends and saves a local chat")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+            let script = """
+            (() => {
+              if (!Store.profile().onboarded) {
+                document.getElementById('ob-name-load').value = 'iOS 测试';
+                document.getElementById('ob-next1').click();
+                document.getElementById('ob-next2').click();
+                document.getElementById('ob-ai-off').click();
+                document.getElementById('ob-done').click();
+              }
+              Store.saveSettings({key:''});
+              window.__openPlace('load');
+              const place=World.currentPlace('load');
+              const buttons=[...document.querySelectorAll('#place-modal .place-btn')];
+              const button=place.id==='home' ? buttons[0] : buttons.find(b=>b.textContent.includes('他在这里'));
+              button.click();
+              setTimeout(()=>{
+                document.getElementById('input').value='iOS 本地聊天验证';
+                document.getElementById('composer').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+                Store.addMemories('load',['iOS 测试记忆']);
+                IOSBridge.flush();
+              },1800);
+              return true;
+            })()
+            """
+            controller.webView.evaluateJavaScript(script) { _, error in
+                XCTAssertNil(error)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
+                    controller.webView.evaluateJavaScript("({sent:Store.chat('load').some(m=>m.role==='user'&&m.text==='iOS 本地聊天验证'),memory:Store.memories('load').some(m=>m.t==='iOS 测试记忆'),saved:JSON.parse(localStorage.getItem('emptybox.daily.v3')).chats.load.some(m=>m.text==='iOS 本地聊天验证'),error:window.__lastError||''})") { value, error in
+                        XCTAssertNil(error)
+                        let data=value as? [String: Any]
+                        XCTAssertEqual(data?["sent"] as? Bool,true)
+                        XCTAssertEqual(data?["memory"] as? Bool,true)
+                        XCTAssertEqual(data?["saved"] as? Bool,true)
+                        XCTAssertEqual(data?["error"] as? String,"")
+                        done.fulfill()
+                    }
+                }
+            }
+        }
+        wait(for:[done],timeout:30)
+    }
 }

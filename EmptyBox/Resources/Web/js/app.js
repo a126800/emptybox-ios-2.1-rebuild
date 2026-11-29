@@ -2119,6 +2119,7 @@
     document.getElementById('screen-onboard').classList.remove('active');
     show(el.home);
     renderHome();
+    if (window.IOSBridge) { bind(); inputWatcher(); } // iOS: finish first-run event initialization
     toast(data.ai ? '已接入 AI' : '本地模式');
   }
 

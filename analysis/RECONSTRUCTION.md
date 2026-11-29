@@ -36,6 +36,8 @@
 
 冷咖啡：妈的，原 index.html 引用包中不存在的 data/legacy.js，移植移除该引用，没有编造缺失剧情。
 
+冷咖啡：操，真实浏览器测试发现原 finishOnboarding 未调用 bind / inputWatcher，首次完成引导后聊天发送和设置未绑定，移植补齐初始化，不把原包缺陷原封不动交给用户。
+
 冷咖啡：他妈的，voice.js 未在原 HTML 引入，Android 也未注册 NativeVoice，因此 iOS 语音属于补充功能，不声称原语音一比一还原。
 
 冷咖啡：操，没有 Android 真机完整交互录屏和基准截图，未测字体、键盘、滚动、时序和所有剧情分支的像素一致率。

@@ -92,7 +92,7 @@
     document.getElementById('ios-guard-chat').onclick = () => {
       dismissGuard();
       if (document.getElementById('screen-settings')?.classList.contains('active')) document.getElementById('btn-settings-back')?.click();
-      document.querySelector('.card[data-id="load"]')?.click();
+      if (window.__openPlace) window.__openPlace('load');
     };
     document.getElementById('ios-guard-close').onclick = dismissGuard;
   }
@@ -114,6 +114,15 @@
   });
   document.addEventListener('DOMContentLoaded', () => {
     renderStatus();
+    const guardGroup = document.getElementById('btn-guard-toggle')?.closest('.group');
+    if (guardGroup) {
+      guardGroup.querySelector('h3').textContent = '守护（iOS App 内）';
+      guardGroup.querySelector('.hint').textContent = '只在本 App 内显示守护对话，可以返回或去聊天，不会锁住系统、拦截其他 App 或显示跨应用悬浮窗。';
+    }
+    const proactiveGroup = document.getElementById('btn-proactive')?.closest('.group');
+    if (proactiveGroup) proactiveGroup.querySelector('.hint').textContent = '9:00–23:00 间由 iOS 后台刷新尝试生成消息，唤醒时间由系统决定，不保证关闭 App 后固定频率触发，每日提醒在 20:00 本地发送。';
+    const usageGroup = document.getElementById('btn-perm-usage')?.closest('.mem-item');
+    if (usageGroup) usageGroup.querySelector('small').textContent = '此版本未实现 iOS 全机应用使用统计';
     const settings = document.querySelector('.settings-body');
     if (settings) {
       const group = document.createElement('div'); group.className = 'group';

@@ -20,6 +20,9 @@ def main():
     for name in ['guardDiagText','guardRefresh','refreshPermStatuses']:
         old='function '+name+'() {'; new=old+'\n    if (window.IOSBridge) { window.IOSBridge.renderStatus(); return; }'
         if new not in data: data=data.replace(old,new)
+    old="    toast(data.ai ? '已接入 AI' : '本地模式');"
+    new="    if (window.IOSBridge) { bind(); inputWatcher(); } // iOS: finish first-run event initialization\n"+old
+    if new not in data: data=data.replace(old,new)
     write(app,data.encode('utf-8'))
     inventory=json.loads((root/'analysis/asset-inventory.json').read_text(encoding='utf-8')); changes=[]; unchanged=0
     for entry in inventory:
