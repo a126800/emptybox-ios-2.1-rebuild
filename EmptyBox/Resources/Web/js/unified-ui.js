@@ -30,6 +30,7 @@
     $('profile-avatar-preview').src=p.avatar||'icons/icon-192.png';
     for(const cid of Object.keys(voices))$('profile-avatar-'+cid+'-preview').src=p.charAvatars?.[cid]||'Companion/sprites/'+cid+'_normal.webp';
     $('voice-status').textContent='';$('settings-save-status').textContent='';
+    if($('ios-voice-mode'))$('ios-voice-mode').value=storyMode();
   }
   function savePreferences(){
     const names={...Store.profile().names};for(const id of ['load','zuo','lin'])names[id]=$('profile-name-'+id).value.trim()||names[id]||'你';
@@ -81,9 +82,9 @@
     $('unified-chat-bg').onchange=async e=>{try{if(!e.target.files?.[0])return;const url=await compressImage(e.target.files[0]);Store.saveSettings({companionProfile:{...profile(),chatBg:url}});save();IOSBridge.toast('聊天背景已保存');}catch(error){IOSBridge.toast(error.message);}finally{e.target.value='';}};
     $('unified-clear-bg').onclick=()=>{Store.saveSettings({companionProfile:{...profile(),chatBg:''}});save();IOSBridge.toast('已恢复默认聊天背景');};
     $('btn-stop-voice').onclick=()=>{stopSpeech();$('voice-status').textContent='已停止';};
-    // Keep the native/system TTS capability previously exposed in daily settings.
-    const system=document.createElement('label');system.innerHTML='剧情朗读<select id="ios-voice-mode"><option value="off">关闭</option><option value="system">系统中文朗读</option><option value="deepseek">旧服务商 TTS（未验证）</option></select>';
-    $('voice-settings-group').append(system);$('ios-voice-mode').value=prefs().voiceMode||'off';$('ios-voice-mode').onchange=()=>{Store.saveSettings({voiceMode:$('ios-voice-mode').value});save();if($('ios-voice-mode').value==='off')request('stop').catch(()=>{});};
+    const system=document.createElement('label');system.innerHTML='剧情与日程配音<select id="ios-voice-mode"><option value="japanese">日语角色配音（共用上方配置）</option><option value="off">关闭剧情配音</option><option value="system">系统中文朗读</option><option value="deepseek">旧服务商 TTS（未验证）</option></select>';
+    $('voice-settings-group').append(system);$('ios-voice-mode').value=storyMode();$('ios-voice-mode').onchange=()=>{const mode=$('ios-voice-mode').value;Store.saveSettings({storyVoiceMode:mode,voiceMode:['system','deepseek'].includes(mode)?mode:'off'});save();stopSpeech();request('stop').catch(()=>{});};
+    const storyHint=document.createElement('p');storyHint.className='hint';storyHint.textContent='剧情与日程中的角色台词显示完成后播放，点击快进也会触发；使用同一模型翻译和 MiniMax Key。日语模式需开启上方“启用日语配音”。';system.after(storyHint);
     // Hidden usage controls describe a platform gap, not a usable permission request.
     const usage=$('btn-perm-usage')?.closest('.mem-item');if(usage){usage.classList.add('platform-note');$('btn-perm-usage').disabled=true;$('btn-perm-usage').textContent='iOS 暂不支持';}
     for(const b of document.querySelectorAll('button.icon-btn'))if(!b.hasAttribute('aria-label'))b.setAttribute('aria-label',b.title||b.textContent.trim()||'操作');
@@ -97,6 +98,17 @@
     }finally{b.disabled=false;}
   }
   function stopSpeech(){generation++;lastTest++;request('voice.stop').catch(()=>{});}
+  function storyMode(){return prefs().storyVoiceMode||(prefs().voiceEnabled?'japanese':prefs().voiceMode||'off');}
+  async function playStoryLine(line){
+    if(!line?.text?.trim())return;
+    const mode=storyMode();if(mode==='off')return;
+    if(mode==='japanese'){
+      if(!prefs().voiceEnabled)return;
+      if(!cleanKey(prefs().minimaxKey))throw new Error('剧情日语配音需要在设置填写 MiniMax Key');
+      return speak(line.cid,line.text);
+    }
+    const character=window.CHARACTERS?.[line.cid];if(character)Voice.speak(character,line.text);
+  }
   async function speak(cid,text){
     if(!prefs().voiceEnabled)return;const key=cleanKey(prefs().minimaxKey);if(!key)return;
     const run=++generation,p=prefs(),id=characterIDs[cid]||cid||'load';
@@ -106,7 +118,7 @@
     const json=JSON.parse(raw);if(json.error)throw new Error('日文翻译失败，请检查模型接口设置');const translated=json.choices?.[0]?.message?.content?.trim();if(!translated)throw new Error('翻译没有返回内容，请重试');if(run!==generation)return;
     const audio=await request('minimax.tts',{key,region:p.minimaxRegion||'cn',text:translated,voice:voices[id]||voices.load,model:'speech-02-hd',speed:.95});if(run!==generation)return;await request('voice.play',{data:audio.data});
   }
-  window.UnifiedUI={openRoute,openChat,refreshSettings,savePreferences,testVoice,speak,stopSpeech,applyAppearance,compressImage};
+  window.UnifiedUI={openRoute,openChat,refreshSettings,savePreferences,testVoice,speak,stopSpeech,storyMode,playStoryLine,applyAppearance,compressImage};
   $('activity-grid').addEventListener('click',e=>{const b=e.target.closest('[data-route]');if(b)openRoute(b.dataset.route);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeech();});
   window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyAppearance);

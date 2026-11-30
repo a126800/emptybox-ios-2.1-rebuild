@@ -47,6 +47,7 @@
   let lineQueue = [];
   let lineTyping = false;
   let lineTimer = null;
+  let storyLineSerial=0,activeStoryLine=null;
   let autoAdvance = false;
   let advancing = false;
   let currentPlaceId = 'home';
@@ -77,6 +78,7 @@
   }
 
   function show(screen) {
+    if(screen!==el.chat){window.UnifiedUI?.stopSpeech();window.Voice?.stop?.();activeStoryLine=null;}
     [el.home, el.chat, el.settings].forEach(s => s.classList.remove('active'));
     screen.classList.add('active');
   }
@@ -849,6 +851,7 @@
   }
 
   function openChat(charId, placeId) {
+    window.UnifiedUI?.stopSpeech();activeStoryLine=null;
     placeId = placeId || 'home';
     current = charId;
     const c = C[charId];
@@ -1088,11 +1091,24 @@
     lineTyping = false;
     if (el.lineTypingText) el.lineText.textContent = el.lineTypingText;
     el.lineHint.hidden = false;
+    completeStoryVoice();
+  }
+
+  function completeStoryVoice(){
+    const line=activeStoryLine;
+    if(!line||line.spoken||line.role==='user')return Promise.resolve();
+    line.spoken=true;
+    line.playback=Promise.resolve(window.UnifiedUI?.playStoryLine({id:line.id,cid:line.cid,text:line.text})).catch(error=>toast(error.message||'剧情配音失败'));
+    return line.playback;
   }
 
   function showLine(m) {
+    window.UnifiedUI?.stopSpeech();window.Voice?.stop?.();
     const c = C[current];
     const who = m.who || (m.role === 'user' ? '我' : (c ? c.name : ''));
+    const speaker=Object.values(C).find(character=>character.name===who)||c;
+    activeStoryLine={id:++storyLineSerial,cid:speaker?.id||current,text:String(m.text||''),role:m.role,spoken:false};
+    el.lineText.dataset.storyLine=String(activeStoryLine.id);el.lineText.dataset.storyRole=m.role;el.lineText.dataset.storyCharacter=activeStoryLine.cid;
     el.lineWho.textContent = who;
     el.lineWho.style.display = who ? '' : 'none';
     let color = '#ffffff';
@@ -1129,8 +1145,10 @@
         lineTyping = false;
         el.lineHint.hidden = false;
         if (autoAdvance && lineQueue.length) {
-          setTimeout(() => { if (!lineTyping) nextLine(); }, 900);
+          const completedLine=activeStoryLine;
+          completeStoryVoice().finally(()=>setTimeout(() => { if (!lineTyping&&activeStoryLine===completedLine) nextLine(); }, 900));
         } else {
+          completeStoryVoice();
           autoAdvance = false;
           setInputVisible(true);
         }

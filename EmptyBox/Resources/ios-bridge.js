@@ -164,19 +164,6 @@
     if (proactiveGroup) proactiveGroup.querySelector('.hint').textContent = '9:00–23:00 间由 iOS 后台刷新尝试生成消息，唤醒时间由系统决定，不保证关闭 App 后固定频率触发，每日提醒在 20:00 本地发送。';
     const usageGroup = document.getElementById('btn-perm-usage')?.closest('.mem-item');
     if (usageGroup) usageGroup.querySelector('small').textContent = '此版本未实现 iOS 全机应用使用统计';
-    const line = document.getElementById('line-text');
-    if (line) new MutationObserver(() => {
-      clearTimeout(window.__iosVoiceTimer);
-      window.__iosVoiceTimer = setTimeout(() => {
-        const text = line.textContent.trim(), mode = Store.settings().voiceMode || 'off';
-        if ((mode !== 'off'||Store.settings().voiceEnabled) && text && text !== lastSpoken && document.getElementById('screen-chat').classList.contains('active')) {
-          lastSpoken = text;
-          const name = document.getElementById('chat-name').textContent;
-          const character = Object.values(window.CHARACTERS).find(c => c.name === name) || window.CHARACTERS.load;
-          if(Store.settings().voiceEnabled)UnifiedUI.speak(character.id,text).catch(e=>IOSBridge.toast(e.message));else Voice.speak(character,text);
-        }
-      }, 500);
-    }).observe(line, { childList: true, subtree: true, characterData: true });
     setupKeyboard();
   });
 })();

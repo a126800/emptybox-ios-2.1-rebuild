@@ -74,6 +74,26 @@ async function run(name,engine,base){
  }
  return measurements;
 });
+ await test(name+':story-japanese-completed-lines-three-speakers-and-off',async()=>{
+ await page.goto(base+'/index.html');await page.waitForFunction(()=>window.UnifiedUI);
+ await page.evaluate(()=>{Store.saveSettings({voiceEnabled:true,minimaxKey:'story-voice-fixture',key:'story-model-fixture',base:'https://story.fixture.invalid/',model:'story-model',storyVoiceMode:'japanese',proactive:false});window.__storyVoiceEvents=[];const original=UnifiedUI.playStoryLine;UnifiedUI.playStoryLine=async line=>{__storyVoiceEvents.push(line);return original(line);};});
+ const voices={load:'Japanese_IntellectualSenior',zuo:'Japanese_SportyStudent',lin:'Japanese_InnocentBoy'};
+ for(const cid of ['load','zuo','lin']){
+  await page.evaluate(()=>{window.__storyVoiceEvents=[];window.__calls=[];});
+  await page.evaluate(id=>{window.__openPlace(id);const place=World.currentPlace(id);const buttons=[...document.querySelectorAll('#place-modal .place-btn')];(place.id==='home'?buttons[0]:buttons.find(b=>b.textContent.includes('他在这里'))).click();},cid);
+  await page.waitForFunction(()=>document.querySelector('#screen-chat.active')&&document.getElementById('line-text').dataset.storyRole==='char'&&document.getElementById('line-text').textContent.length>0);
+  await page.locator('#line-view').click();
+  await page.waitForFunction(()=>__calls.some(c=>c.action==='minimax.tts'));
+  const events=await page.evaluate(()=>__storyVoiceEvents);assert.ok(events.length>=1);const last=events.at(-1);assert.ok(last.text.length>0);assert.equal(last.cid,cid);
+  const tts=await page.evaluate(()=>__calls.filter(c=>c.action==='minimax.tts').at(-1));assert.equal(tts.args.voice,voices[cid]);
+  const translate=await page.evaluate(()=>__calls.filter(c=>c.action==='http').at(-1));assert.equal(translate.args.url,'https://story.fixture.invalid/v1/chat/completions');
+  const lineId=last.id;await page.waitForTimeout(100);assert.equal((await page.evaluate(()=>__storyVoiceEvents)).filter(x=>x.id===lineId).length,1);
+  await page.evaluate(()=>window.__backHandler());
+ }
+ await page.evaluate(()=>{Store.saveSettings({storyVoiceMode:'off'});window.__calls=[];});await page.evaluate(()=>UnifiedUI.playStoryLine({id:'off',cid:'load',text:'关闭测试'}));assert.equal(await page.evaluate(()=>__calls.some(c=>c.action==='minimax.tts')),false);
+ await page.click('#btn-settings');assert.equal(await page.inputValue('#ios-voice-mode'),'off');await page.selectOption('#ios-voice-mode','japanese');assert.equal(await page.evaluate(()=>Store.settings().storyVoiceMode),'japanese');
+ return 'Real story UI -> completed-line trigger -> translation/TTS/playback protocol fixtures. Provider credentials not used.';
+});
  await test(name+':model-relay-path-discovery-select-and-error',async()=>{
  await page.goto(base+'/index.html');await page.waitForFunction(()=>window.UnifiedUI&&window.ModelAPI);await page.click('#btn-settings');
  const urls=await page.evaluate(()=>['https://relay.fixture.invalid','https://relay.fixture.invalid/','https://relay.fixture.invalid/v1','https://relay.fixture.invalid/v1/chat/completions','https://relay.fixture.invalid/chat/completions'].map(base=>({chat:ModelAPI.url(base),models:ModelAPI.url(base,'models')})));
