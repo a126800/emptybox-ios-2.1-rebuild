@@ -21,7 +21,8 @@ final class KeyboardUITests: XCTestCase {
             XCTAssertTrue(input.isHittable);XCTAssertLessThan(input.frame.maxY,app.frame.maxY-20)
             input.tap();XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout:10));input.typeText("visible input")
             XCTAssertLessThanOrEqual(input.frame.maxY,app.keyboards.firstMatch.frame.minY+3)
-            screenshot(name+"-fullscreen-keyboard-composer-visible");app.terminate()
+            screenshot(name+"-fullscreen-keyboard-composer-visible")
+            exit.tap();XCTAssertTrue(companion.buttons["返回主页"].firstMatch.waitForExistence(timeout:20));app.terminate()
         }
     }
 
@@ -33,6 +34,7 @@ final class KeyboardUITests: XCTestCase {
         XCTAssertTrue(chat.waitForExistence(timeout:20),app.debugDescription);chat.tap()
         let companion=app.webViews["companion.web"]
         XCTAssertTrue(companion.waitForExistence(timeout:35),app.debugDescription)
+        if companion.buttons["退出全屏"].firstMatch.waitForExistence(timeout:3){companion.buttons["退出全屏"].firstMatch.tap()}
         let close=companion.buttons["返回主页"].firstMatch
         XCTAssertTrue(close.waitForExistence(timeout:20),app.debugDescription);screenshot("merged-home-chat")
         close.tap();XCTAssertTrue(daily.buttons["设置"].firstMatch.waitForExistence(timeout:20),app.debugDescription)

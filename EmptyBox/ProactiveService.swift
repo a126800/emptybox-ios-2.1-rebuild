@@ -119,7 +119,8 @@ final class ProactiveService {
         var payload: [String: Any] = ["model": context["model"] as? String ?? "deepseek-flash", "messages": [["role": "system", "content": system], ["role": "user", "content": user]], "temperature": 1.0, "max_tokens": 120, "stream": false]
         if base.contains("deepseek.com") { payload["thinking"] = ["type": "disabled"] }
         guard let bytes = try? JSONSerialization.data(withJSONObject: payload), let body = String(data: bytes, encoding: .utf8) else { completion(false); return nil }
-        return HTTPClient.post(url: base.trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/chat/completions", headers: ["Content-Type": "application/json", "Authorization": "Bearer " + key], body: body) { result in
+        guard let endpoint=ModelEndpoint.url(base) else{completion(false);return nil}
+        return HTTPClient.post(url: endpoint, headers: ["Content-Type": "application/json", "Authorization": "Bearer " + key], body: body) { result in
             guard case .success(let response) = result, let status = response["status"] as? Int, (200...299).contains(status),
                   let text = response["text"] as? String, let data = text.data(using: .utf8),
                   let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],

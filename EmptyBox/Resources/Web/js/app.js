@@ -1822,9 +1822,9 @@
     });
 
     $('#set-base').addEventListener('change', (e) => { Store.saveSettings({ base: e.target.value.trim() }); syncContext(); });
-    $('#set-key').addEventListener('change', (e) => { Store.saveSettings({ key: e.target.value.trim() }); syncContext(); });
+    $('#set-key').addEventListener('change', (e) => {try{Store.saveSettings({ key: ModelAPI.cleanKey(e.target.value) });syncContext();}catch(error){$('#test-status').textContent=error.message;}});
     $('#set-model').addEventListener('change', (e) => Store.saveSettings({ model: e.target.value.trim() }));
-    $('#set-minimax').addEventListener('change', (e) => { Store.saveSettings({ minimaxKey: e.target.value.trim() }); syncContext(); });
+    $('#set-minimax').addEventListener('change', (e) => {try{Store.saveSettings({ minimaxKey: ModelAPI.cleanKey(e.target.value) });syncContext();}catch(error){$('#voice-status').textContent=error.message;}});
     $('#set-voice-region').addEventListener('change',e=>Store.saveSettings({minimaxRegion:e.target.value}));
     $('#set-voice').addEventListener('change', (e) => { Store.saveSettings({ voiceEnabled: e.target.checked }); syncContext(); });
     $('#btn-test-voice').addEventListener('click', async () => {

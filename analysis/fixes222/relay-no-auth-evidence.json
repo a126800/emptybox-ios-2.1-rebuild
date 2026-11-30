@@ -1,0 +1,24 @@
+{
+  "credentials_sent": false,
+  "requests": [
+    {
+      "path": "/models",
+      "http": 404,
+      "text": "{\"error\":{\"message\":\"未找到接口路径 /models\",\"type\":\"not_found\"}}"
+    },
+    {
+      "path": "/v1/models",
+      "http": 401,
+      "text": "{\"error\":{\"code\":\"missing_api_key\",\"message\":\"缺少 API key。请在 Authorization 请求头中使用 'Bearer sk-xxx'，或使用 'x-api-key' 请求头。\",\"type\":\"authentication_error\"}}"
+    },
+    {
+      "path": "/chat/completions",
+      "error": "<urlopen error [Errno 2] No such file or directory>"
+    },
+    {
+      "path": "/v1/chat/completions",
+      "http": 404,
+      "text": "{\"error\":{\"code\":null,\"message\":\"Invalid URL (GET /v1/chat/completions). 请确认 base_url 为 https://api.lk888.ai（主域名）或 https://api.lk666.ai（备用域名），调用路径需以 /v1/ 开头(例如 /v1/chat/completions、/v1/messages、/v1/skills/models)。可调 GET /v1/skills 查看所有可用接口。\",\"param\":null,\"type\":\"invalid_request_error\"}}"
+    }
+  ]
+}

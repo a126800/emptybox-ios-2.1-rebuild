@@ -9,7 +9,36 @@ concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned browser test runtime
+        run: |
+          mkdir -p .browser-tests
+          npm install --prefix .browser-tests --no-save playwright@1.65.1
+          .browser-tests/node_modules/.bin/playwright install --with-deps webkit chromium
+      - name: Run daily, companion and new regression suites
+        run: |
+          export NODE_PATH="$PWD/.browser-tests/node_modules"
+          node tools/web-tests.cjs
+          node tools/companion-tests.cjs
+          node tools/unified-tests.cjs
+      - name: Upload actual browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: EmptyBox-browser-evidence
+          path: |
+            analysis/browser-tests/**
+            analysis/v670/browser-tests/**
+            analysis/ui221/**
   build:
+    needs: browser
     runs-on: macos-15
     timeout-minutes: 40
     steps:
@@ -38,5 +67,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "空盒子.伴侣 2.2.2 · 布局、消息与网易云修复" \
-            --notes "2.2.2: fix three-character full/small chat composer bounds, remove obsolete phone-permissions section, repair persistent proactive toggle/cancellation, replace default display name, relay opaque file-frame native requests, serialize and validate holiday notification dates. ARM64 iOS16+, ad-hoc for TrollStore. Native/browser regressions include fixture and real WKWebView file-frame checks. Physical iPhone11/iOS16.6 install, real NetEase authentication/private favorites and MiniMax account remain untested."
+            --title "空盒子.伴侣 2.2.2 · 布局、通知与模型接口修复" \
+            --notes "2.2.2: fix three-character full/small chat composer bounds, remove obsolete phone-permissions section, repair persistent proactive toggle/cancellation, replace default display name, relay opaque file-frame native requests, serialize and validate holiday notification dates, normalize root/versioned relay endpoints and add actual model-list selection. Existing working MiniMax speech preserved after user confirmation. ARM64 iOS16+, ad-hoc for TrollStore. Native/browser regressions include fixture and real WKWebView file-frame checks. Physical iPhone11/iOS16.6 install, real NetEase authentication/private favorites and MiniMax account remain untested."

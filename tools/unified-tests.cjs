@@ -16,6 +16,7 @@ async function run(name,engine,base){
     if(m.action==='voice.play')value=true;
     if(m.action==='http')value={status:200,text:JSON.stringify({choices:[{message:{content:'こんにちは。'}}]})};
     if(m.action==='http.request')value={status:200,headers:{'content-type':'application/json'},bodyBase64:btoa(JSON.stringify({choices:[{message:{content:'[emotion:normal]fixture'}}]}))};
+    if(m.action==='http.request'&&m.args.method==='GET')value=window.__modelsFail?{status:401,text:JSON.stringify({error:{message:'fixture unauthorized'}})}:{status:200,text:JSON.stringify({data:[{id:'relay-chat-b'},{id:'relay-chat-a'},{id:'relay-chat-a'}]})};
     if(m.action==='local.reply')value={text:'离线桥接夹具',emotion:'neutral'};
     if(m.action==='companion.pending')value=[];
     if(m.action==='notifications.status'||m.action==='notifications.request')value=false;
@@ -72,6 +73,19 @@ async function run(name,engine,base){
   }
  }
  return measurements;
+});
+ await test(name+':model-relay-path-discovery-select-and-error',async()=>{
+ await page.goto(base+'/index.html');await page.waitForFunction(()=>window.UnifiedUI&&window.ModelAPI);await page.click('#btn-settings');
+ const urls=await page.evaluate(()=>['https://relay.fixture.invalid','https://relay.fixture.invalid/','https://relay.fixture.invalid/v1','https://relay.fixture.invalid/v1/chat/completions','https://relay.fixture.invalid/chat/completions'].map(base=>({chat:ModelAPI.url(base),models:ModelAPI.url(base,'models')})));
+ for(const row of urls){assert.equal(row.chat,'https://relay.fixture.invalid/v1/chat/completions');assert.equal(row.models,'https://relay.fixture.invalid/v1/models');}
+ await page.fill('#set-base','https://relay.fixture.invalid/');await page.fill('#set-key','Bearer fixture-relay');await page.fill('#set-model','original-custom-model');await page.click('#fetch-models');await page.waitForFunction(()=>!document.getElementById('fetch-models').disabled);
+ assert.equal(await page.locator('#available-models option').count(),3);assert.equal(await page.inputValue('#set-model'),'original-custom-model');
+ const call=await page.evaluate(()=>__calls.filter(c=>c.action==='http.request'&&c.args.method==='GET').at(-1));assert.equal(call.args.url,'https://relay.fixture.invalid/v1/models');assert.equal(call.args.headers.Authorization,'Bearer fixture-relay');
+ await page.selectOption('#available-models','relay-chat-a');assert.equal(await page.inputValue('#set-model'),'relay-chat-a');assert.equal(await page.evaluate(()=>Store.settings().model),'relay-chat-a');
+ await page.click('#btn-test');await page.waitForFunction(()=>document.getElementById('test-status').textContent.includes('连接成功'));assert.equal(await page.evaluate(()=>__calls.filter(c=>c.action==='http').at(-1).args.url),'https://relay.fixture.invalid/v1/chat/completions');
+ await page.evaluate(()=>window.__modelsFail=true);await page.click('#fetch-models');await page.waitForFunction(()=>!document.getElementById('fetch-models').disabled);assert.match(await page.locator('#models-status').innerText(),/401/);assert.equal(await page.inputValue('#set-model'),'relay-chat-a');
+ await page.fill('#set-base','https://another.fixture.invalid/custom/v2');assert.equal(await page.locator('#available-models').isDisabled(),true);assert.equal(await page.evaluate(()=>ModelAPI.url('https://another.fixture.invalid/custom/v2')),'https://another.fixture.invalid/custom/v2/chat/completions');
+ return 'Explicit response fixtures; no real user key or billable generation used';
 });
  await test(name+':no-uncaught-errors' ,async()=>assert.deepEqual(errors,[]));
  }catch(e){await page.screenshot({path:path.join(out,name+'-failure.png')}).catch(()=>{});console.error(await page.evaluate(()=>({title:document.title,fatal:document.getElementById('fatal-box')?.textContent,errors:window.__companionErrors,status:document.getElementById('settings-save-status')?.textContent})));throw e;}finally{await context.close();await browser.close();}

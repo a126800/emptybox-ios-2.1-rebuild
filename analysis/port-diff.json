@@ -20,17 +20,17 @@
     {
       "path": "EmptyBox/Resources/Web/index.html",
       "original_sha256": "d2e8bd9353e0d7302236b1e7aa4498e332df717f6436eaa335bb140e2d2aea7b",
-      "ios_sha256": "85cad150ef78d1670ea4a32577e398be3ddba6cc468d62875c149249568f191f"
+      "ios_sha256": "1774e95e96d0797c0634586c795c8c5bb15939de1e2f8ec30a03e14e8e5289c0"
     },
     {
       "path": "EmptyBox/Resources/Web/js/ai.js",
       "original_sha256": "98a22c2e45b43b900c7a9f2b1f82f1c98c592032f2417cecdf2ba90157b0a761",
-      "ios_sha256": "e163642bda2c3e6dc7e816d32b52443150aebba53b2df64bbb61e76995c99c10"
+      "ios_sha256": "9bf97909acf63f353ef533aa5388aff73b85baddafdda81c628d58e72791f3a4"
     },
     {
       "path": "EmptyBox/Resources/Web/js/app.js",
       "original_sha256": "c80716873054741ab66392f328a9b824d95f8d8651d547fbaeddcce70c317dd4",
-      "ios_sha256": "694904fd3c98fc42f96e338acc6bf838e94b7c6a2074e69e6ac93eabc1120890"
+      "ios_sha256": "03d438b1e4db46da80441c5e53d84486d8ce5cf9b2c6887ac0b11272d71df117"
     },
     {
       "path": "EmptyBox/Resources/Web/js/engine.js",

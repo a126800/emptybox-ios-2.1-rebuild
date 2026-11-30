@@ -282,9 +282,7 @@ const AI = (() => {
 
   function endpoint() {
     const s = Store.settings();
-    let base = (s.base || '').trim().replace(/\/+$/, '');
-    if (!base) return '';
-    return base + '/chat/completions';
+    return window.ModelAPI.url(s.base);
   }
 
   function configured() {

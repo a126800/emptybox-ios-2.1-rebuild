@@ -407,6 +407,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   function endpoint(base) {
+    if(window.ModelAPI)return ModelAPI.url(base||DEFAULT_PROFILE.baseUrl);
     let b = String(base || "").trim().replace(/\/+$/, "");
     if (!b) b = DEFAULT_PROFILE.baseUrl;
     if (b.endsWith("/chat/completions")) return b;
@@ -415,6 +416,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   function modelsEndpoint(base) {
+    if(window.ModelAPI)return ModelAPI.url(base||DEFAULT_PROFILE.baseUrl,'models');
     let b = String(base || "").trim().replace(/\/+$/, "");
     if (!b) b = DEFAULT_PROFILE.baseUrl;
     if (b.endsWith("/v1")) return b + "/models";

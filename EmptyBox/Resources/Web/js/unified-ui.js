@@ -9,7 +9,7 @@
   function save(){IOSBridge.flush();}
   function openRoute(route){save();return request('companion.open',{route}).catch(e=>IOSBridge.toast(e.message));}
   function openChat(cid){return openRoute('chat-'+(characterIDs[cid]||'load'));}
-  function cleanKey(value){return String(value||'').trim().replace(/^Bearer\s+/i,'').replace(/^["']|["']$/g,'').trim();}
+  function cleanKey(value){return ModelAPI.cleanKey(value);}
   const prefs=()=>Store.settings();
   function applyAppearance(){
     const p=prefs(),systemDark=window.matchMedia('(prefers-color-scheme:dark)').matches;
@@ -45,6 +45,21 @@
     $('settings-save-status').textContent='已保存，聊天和剧情共用这些设置。';return true;
   }
   function buildSettings(){
+    const modelField=$('set-model'),models=document.createElement('div');
+    models.innerHTML='<button type="button" class="btn" id="fetch-models">获取可用模型</button><label>选择接口返回的模型<select id="available-models" disabled><option value="">先获取模型列表，或继续手动填写</option></select></label><p id="models-status" class="status" role="status" aria-live="polite"></p>';
+    modelField.closest('label').after(models);
+    const status=$('models-status'),select=$('available-models'),button=$('fetch-models');let revision=0;
+    for(const id of ['set-base','set-key'])$(id).addEventListener('input',()=>{revision++;select.replaceChildren(new Option('接口或 Key 已改变，请重新获取',''));select.disabled=true;status.textContent='';});
+    button.onclick=async()=>{
+      const current=++revision;button.disabled=true;status.textContent='正在获取该接口允许使用的模型…';
+      try{const result=await ModelAPI.discover($('set-base').value,$('set-key').value);if(current!==revision)return;
+        select.replaceChildren(new Option('请选择模型，不会覆盖当前模型',''),...result.ids.map(id=>new Option(id,id)));select.disabled=false;
+        if(result.ids.includes(modelField.value.trim()))select.value=modelField.value.trim();
+        status.textContent='已读取 '+result.ids.length+' 个模型。选择后应用；也可以手动填写。';
+      }catch(error){if(current===revision)status.textContent=error.message;}finally{button.disabled=false;}
+    };
+    select.onchange=()=>{if(!select.value)return;modelField.value=select.value;Store.saveSettings({model:select.value});save();status.textContent='已选择：'+select.value;};
+    $('btn-test').addEventListener('click',event=>{try{Store.saveSettings({base:$('set-base').value.trim(),key:cleanKey($('set-key').value),model:modelField.value.trim()});}catch(error){event.stopImmediatePropagation();status.textContent=error.message;}},true);
     const body=$('unified-settings-body'),personal=document.createElement('section');personal.className='group';personal.id='personal-settings';
     personal.innerHTML='<h3>个人资料与称呼</h3><p class="hint">一份资料用于聊天、群聊和陪伴，原聊天与记忆保留。</p>'+['load','zuo','lin'].map((id,i)=>'<label>'+['Load','左见','林创'][i]+' 对你的称呼<input id="profile-name-'+id+'" maxlength="40" autocomplete="nickname"></label>').join('')+'<label>生日（可选）<input id="profile-birthday" placeholder="MM-DD" maxlength="5" inputmode="numeric"></label><div class="avatar-editor"><img id="profile-avatar-preview" alt="我的头像"><label class="btn">选择头像<input id="profile-avatar" type="file" accept="image/*" hidden></label><button class="btn ghost" id="profile-remove-avatar">移除头像</button></div><details><summary>角色头像与 Load 的喜好</summary>'+Object.keys(voices).map((cid,i)=>'<div class="avatar-editor"><img id="profile-avatar-'+cid+'-preview" alt="'+['Load','左见','林创'][i]+'头像"><label class="btn">更换'+['Load','左见','林创'][i]+'头像<input id="profile-avatar-'+cid+'" type="file" accept="image/*" hidden></label><button class="btn ghost" data-remove-avatar="'+cid+'">移除</button></div>').join('')+favorites.map(([key,label])=>'<label>'+label+'<input id="profile-favorite-'+key+'" maxlength="80"></label>').join('')+'</details>';
     body.insertBefore(personal,body.firstChild);
@@ -85,7 +100,7 @@
   async function speak(cid,text){
     if(!prefs().voiceEnabled)return;const key=cleanKey(prefs().minimaxKey);if(!key)return;
     const run=++generation,p=prefs(),id=characterIDs[cid]||cid||'load';
-    const url=String(p.base||'').replace(/\/+$/,'').replace(/\/chat\/completions$/,'')+'/chat/completions';
+    const url=ModelAPI.url(p.base);
     if(!p.key)throw new Error('日文翻译需要模型 Key，请到设置填写');
     const raw=await NativeHttp.post(url,JSON.stringify({'Content-Type':'application/json',Authorization:'Bearer '+cleanKey(p.key)}),JSON.stringify({model:p.model,messages:[{role:'system',content:'将台词翻译为自然日语，只输出译文，不解释。'},{role:'user',content:text}],temperature:.3,max_tokens:600}));
     const json=JSON.parse(raw);if(json.error)throw new Error('日文翻译失败，请检查模型接口设置');const translated=json.choices?.[0]?.message?.content?.trim();if(!translated)throw new Error('翻译没有返回内容，请重试');if(run!==generation)return;

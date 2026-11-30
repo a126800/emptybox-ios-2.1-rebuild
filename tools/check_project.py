@@ -50,7 +50,7 @@ def main():
     assert 'visualViewport.height' not in bridge
     assert 'LSApplicationQueriesSchemes' not in info
     for file in root.rglob('*'):
-        if not file.is_file() or any(p in file.parts for p in ['.git','build','dist','node_modules']): continue
+        if not file.is_file() or any(p in file.parts for p in ['.git','build','dist','node_modules','.browser-tests']): continue
         if file.suffix in ['.js','.swift','.java','.json','.html','.md','.yml']:
             text=file.read_text(encoding='utf-8-sig',errors='replace')
             assert not re.search(r'gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{24,}',text), 'Credential-like literal: '+str(file)
