@@ -3,7 +3,7 @@ import WebKit
 import AVFoundation
 import UserNotifications
 
-final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, AVSpeechSynthesizerDelegate, UIScrollViewDelegate {
+final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, AVSpeechSynthesizerDelegate, AVAudioPlayerDelegate, UIScrollViewDelegate {
     private(set) var webView: WKWebView!
     private let speech = AVSpeechSynthesizer()
     private var audio: AVAudioPlayer?
@@ -12,12 +12,12 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private var didLoadPage = false
     private var pendingNotification:[AnyHashable:Any]?
     private let companionRoute: String?
-    private let usesEphemeralStore: Bool
+    private let ephemeral:Bool
+    private var voiceReplyID:String?
     private var seedState: [String:Any]?
     private let seedSession=UUID().uuidString
     private var onCompanionClose: (([String:Any]?) -> Void)?
     private let recording = RecordingService()
-    private let recognition = SpeechRecognitionService()
     private lazy var media:MediaPlaybackService={
         let service=MediaPlaybackService()
         service.control={[weak self]action in self?.javascript(function:"window.__iosMediaControl",value:action)}
@@ -26,8 +26,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     }()
     private var landscapeAllowed = false
     private var statusHidden = false
-    init(companionRoute: String? = nil, seed: [String:Any]? = nil, usesEphemeralStore:Bool = false, onClose: (([String:Any]?) -> Void)? = nil) {
-        self.companionRoute=companionRoute;self.seedState=seed;self.usesEphemeralStore=usesEphemeralStore;self.onCompanionClose=onClose
+    init(companionRoute: String? = nil, seed: [String:Any]? = nil, ephemeral:Bool = false, onClose: (([String:Any]?) -> Void)? = nil) {
+        self.companionRoute=companionRoute;self.seedState=seed;self.ephemeral=ephemeral;self.onCompanionClose=onClose
         super.init(nibName:nil,bundle:nil)
     }
     required init?(coder:NSCoder){fatalError("Use programmatic initialization")}
@@ -41,20 +41,20 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         guard let i = args.firstIndex(of: "--ui-test-character"), args.indices.contains(i + 1), ["load", "zuo", "lin"].contains(args[i + 1]) else { return nil }
         return args[i + 1]
     }
-    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+    override var preferredStatusBarStyle: UIStatusBarStyle { overrideUserInterfaceStyle == .light ? .darkContent : .lightContent }
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor(red: 11/255, green: 9/255, blue: 18/255, alpha: 1)
         speech.delegate = self
         let config = WKWebViewConfiguration()
-        config.websiteDataStore = keyboardTestCharacter == nil && !usesEphemeralStore ? .default() : .nonPersistent()
+        config.websiteDataStore = keyboardTestCharacter == nil && !ephemeral ? .default() : .nonPersistent()
         config.mediaTypesRequiringUserActionForPlayback = []
         config.allowsInlineMediaPlayback = true
         let controller = WKUserContentController()
         controller.add(self, name: "emptybox")
         if companionRoute != nil {
-            controller.addUserScript(WKUserScript(source:"window.__IOS_COMPANION_HOST__=true;",injectionTime:.atDocumentStart,forMainFrameOnly:true))
+            controller.addUserScript(WKUserScript(source:"window.__UNIFIED_COMPANION_HOST__=true;",injectionTime:.atDocumentStart,forMainFrameOnly:true))
         }
         if keyboardTestCharacter != nil {
             let testSetup = "window.__EMPTYBOX_UI_TEST__=true;window.__LEGACY_MODE__=true;window.__LEGACY_PROFILE__={onboarded:true,names:{load:'测试',zuo:'测试',lin:'测试'},prefs:[],ai:false,route:'囚禁线'};"
@@ -68,12 +68,11 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             if let seed=seedState,let data=try? JSONSerialization.data(withJSONObject:seed),let json=String(data:data,encoding:.utf8){
                 controller.addUserScript(WKUserScript(source:"window.__legacySeed="+json+";window.__legacySeedSession='"+seedSession+"';",injectionTime:.atDocumentStart,forMainFrameOnly:true))
             }
-            // The adapter is loaded synchronously by the bundled HTML, after
-            // file origin and storage are available, before business scripts.
+
         }
 
         webView = WKWebView(frame: .zero, configuration: config)
-        webView.accessibilityIdentifier = companionRoute == nil ? "emptybox.daily.web" : "emptybox.companion.web"
+        webView.accessibilityIdentifier=companionRoute == nil ? "daily.web" : "companion.web"
         webView.navigationDelegate = self; webView.uiDelegate = self
         webView.isOpaque = false; webView.backgroundColor = view.backgroundColor
         webView.scrollView.contentInsetAdjustmentBehavior = .never
@@ -89,6 +88,12 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         loadPage()
     }
 
+    private func publishAppearance(){
+        let category=traitCollection.preferredContentSizeCategory
+        let sizes:[UIContentSizeCategory:Double]=[.extraSmall:0.9,.small:0.95,.medium:1,.large:1,.extraLarge:1.08,.extraExtraLarge:1.16,.extraExtraExtraLarge:1.24,.accessibilityMedium:1.3,.accessibilityLarge:1.4,.accessibilityExtraLarge:1.5,.accessibilityExtraExtraLarge:1.6,.accessibilityExtraExtraExtraLarge:1.7]
+        javascript(function:"window.__iosAppearance",value:["textScale":sizes[category] ?? 1])
+    }
+    override func traitCollectionDidChange(_ previousTraitCollection:UITraitCollection?){super.traitCollectionDidChange(previousTraitCollection);if didLoadPage{publishAppearance()}}
     private func loadPage() {
         guard let root = Bundle.main.resourceURL?.appendingPathComponent("Web", isDirectory: true), FileManager.default.fileExists(atPath: root.appendingPathComponent("index.html").path) else {
             showError("安装包中缺少 Web/index.html"); return
@@ -107,6 +112,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         didLoadPage = true
         publishKeyboardGeometry()
         resumed()
+        publishAppearance()
         if let info=pendingNotification{pendingNotification=nil;resumeFromNotification(info)}
     }
 
@@ -145,7 +151,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         present(alert, animated: true)
     }
 
-    @objc private func backgrounded() { recording.cancel();webView?.evaluateJavaScript("window.IOSCompanion ? window.IOSCompanion.flush() : (window.IOSBridge && window.IOSBridge.flush())") }
+    @objc private func backgrounded() { recording.cancel();stopVoice();webView?.evaluateJavaScript("window.IOSCompanion ? window.IOSCompanion.flush() : (window.IOSBridge && window.IOSBridge.flush())") }
     @objc private func resumed() {
         guard didLoadPage else { return }
         if companionRoute != nil { webView.evaluateJavaScript("window.CompanionFeatures && window.CompanionFeatures.resume()",completionHandler:nil);return }
@@ -195,7 +201,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             guard companionRoute == nil,presentedViewController == nil else{reply(id,error:"扩展页面已经打开");return}
             webView.evaluateJavaScript("IOSBridge.flush();JSON.parse(localStorage.getItem('emptybox.daily.v3')||'{}')"){value,error in
                 guard error == nil else{self.reply(id,error:error?.localizedDescription);return}
-                let child=WebViewController(companionRoute:args["route"] as? String ?? "home",seed:value as? [String:Any]){state in
+                let child=WebViewController(companionRoute:args["route"] as? String ?? "home",seed:value as? [String:Any],ephemeral:self.keyboardTestCharacter != nil || self.ephemeral){state in
                     UIApplication.shared.isIdleTimerDisabled=false
                     if let state=state { self.javascript(function:"window.__iosImportState",value:state) }
                 }
@@ -203,9 +209,37 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             }
         case "companion.close":
             guard companionRoute != nil else{reply(id,error:"当前不是扩展页面");return}
-            recording.cancel();recognition.cancel();media.clear();UIApplication.shared.isIdleTimerDisabled=false
-            let state=args["state"] as? [String:Any];reply(id,result:true)
-            dismiss(animated:true){self.onCompanionClose?(state)}
+            recording.cancel();media.clear();UIApplication.shared.isIdleTimerDisabled=false
+            let state=args["state"] as? [String:Any];let openSettings=args["openSettings"] as? Bool ?? false
+            reply(id,result:true)
+            let parent=self.presentingViewController as? WebViewController
+            dismiss(animated:true){
+                self.onCompanionClose?(state)
+                if openSettings { parent?.javascript(function:"window.__iosOpenSettings",value:NSNull()) }
+            }
+        case "minimax.tts":
+            do {
+                let req=try MiniMaxSpeech.request(args)
+                URLSession.shared.dataTask(with:req){data,response,error in
+                    if let error=error{self.reply(id,error:error.localizedDescription);return}
+                    do{
+                        guard let response=response as? HTTPURLResponse else{throw MiniMaxSpeech.failure("MiniMax 没有返回 HTTP 响应")}
+                        let audio=try MiniMaxSpeech.audio(data ?? Data(),status:response.statusCode)
+                        self.reply(id,result:["data":audio.base64EncodedString(),"type":"audio/mpeg","bytes":audio.count])
+                    }catch{self.reply(id,error:error.localizedDescription)}
+                }.resume()
+            }catch{reply(id,error:error.localizedDescription)}
+        case "voice.play":
+            stopVoice()
+            guard let data=Data(base64Encoded:args["data"] as? String ?? ""),!data.isEmpty,data.count<=20_000_000 else{reply(id,error:"音频为空或超过20MB");return}
+            do{
+                let player=try AVAudioPlayer(data:data);player.delegate=self
+                try AVAudioSession.sharedInstance().setCategory(.playback,mode:.spokenAudio)
+                try AVAudioSession.sharedInstance().setActive(true)
+                audio=player;voiceReplyID=id
+                guard player.prepareToPlay(),player.play() else{throw MiniMaxSpeech.failure("音频无法播放，请重新生成")}
+            }catch{voiceReplyID=nil;audio=nil;reply(id,error:error.localizedDescription)}
+        case "voice.stop": stopVoice();reply(id,result:true)
         case "notifications.status": NotificationService.authorization{allowed in self.reply(id,result:allowed)}
         case "notifications.schedule": NotificationService.schedule(args["notifications"] as? [[String:Any]] ?? []){error in self.reply(id,result:error == nil,error:error)}
         case "notifications.cancel":
@@ -217,37 +251,37 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         case "record.start": recording.start{ok,error in self.reply(id,result:ok,error:error)}
         case "record.stop": do{reply(id,result:try recording.stop())}catch{reply(id,error:error.localizedDescription)}
         case "record.cancel": recording.cancel();reply(id,result:true)
-        case "speech.transcribe":
-            guard let data=Data(base64Encoded:args["data"] as? String ?? ""),data.count>44,data.count<5_000_000 else{reply(id,error:"录音为空或超过识别大小限制");return}
-            recognition.transcribe(data){text,error in self.reply(id,result:text,error:error)}
-        case "backup.save", "document.share":
-            guard let text=args["text"] as? String,text.utf8.count<30_000_000 else{reply(id,error:"备份为空或超过30MB");return}
-            let proposed=args["name"] as? String ?? "EmptyBox.json"
-            guard proposed == (proposed as NSString).lastPathComponent,proposed.hasSuffix(".json"),!proposed.contains("..") else{reply(id,error:"备份文件名无效");return}
-            do{
-                let backup=action == "backup.save"
-                let base=backup ? FileManager.default.urls(for:.documentDirectory,in:.userDomainMask)[0].appendingPathComponent("Backups",isDirectory:true):FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
-                try FileManager.default.createDirectory(at:base,withIntermediateDirectories:true)
-                let file=base.appendingPathComponent(proposed)
-                try Data(text.utf8).write(to:file,options:[.atomic,.completeFileProtectionUntilFirstUserAuthentication])
-                if backup{reply(id,result:["saved":true,"name":proposed])}
-                else{
-                    let share=UIActivityViewController(activityItems:[file],applicationActivities:nil)
-                    share.popoverPresentationController?.sourceView=view
-                    share.completionWithItemsHandler={_,completed,_,error in
-                        try? FileManager.default.removeItem(at:base)
-                        self.reply(id,result:["shared":completed],error:error?.localizedDescription)
-                    }
-                    present(share,animated:true)
-                }
-            }catch{reply(id,error:error.localizedDescription)}
         case "media.state":do{try media.update(args);reply(id,result:true)}catch{reply(id,error:error.localizedDescription)}
+        case "netease.login":
+            guard presentedViewController == nil else{reply(id,error:"请先关闭当前弹窗");return}
+            let login=NetEaseLoginController();login.completion={success in self.reply(id,result:success)}
+            let nav=UINavigationController(rootViewController:login);nav.modalPresentationStyle = .fullScreen
+            present(nav,animated:true)
+        case "netease.account":NetEaseMusicService.shared.account{result in
+            switch result{case .success(let value):self.reply(id,result:value);case .failure(let error):self.reply(id,error:error.localizedDescription)}
+        }
+        case "netease.favorites":NetEaseMusicService.shared.favorites{result in
+            switch result{case .success(let value):self.reply(id,result:value);case .failure(let error):self.reply(id,error:error.localizedDescription)}
+        }
+        case "netease.logout":NetEaseMusicService.shared.logout{self.reply(id,result:true)}
+        case "netease.play":
+            NetEaseMusicService.shared.playable(id:args["id"] as? String ?? ""){result in
+                switch result{
+                case .success(let value):
+                    guard let raw=value["url"] as? String,let url=URL(string:raw) else{self.reply(id,error:"网易云音源为空");return}
+                    self.media.stream(url:url,title:args["title"] as? String ?? "网易云音乐"){error in self.reply(id,result:error == nil,error:error)}
+                case .failure(let error):self.reply(id,error:error.localizedDescription)
+                }
+            }
         case "media.import":
             guard let data=Data(base64Encoded:args["data"] as? String ?? ""),data.count<=120_000_000 else{reply(id,error:"音频数据为空或超过120MB");return}
             do{reply(id,result:try media.loadMusic(data))}catch{reply(id,error:error.localizedDescription)}
         case "media.command":do{try media.command(args);reply(id,result:true)}catch{reply(id,error:error.localizedDescription)}
         case "audio.speaker":
             do{try AVAudioSession.sharedInstance().overrideOutputAudioPort((args["enabled"] as? Bool ?? true) ? .speaker : .none);reply(id,result:true)}catch{reply(id,error:error.localizedDescription)}
+        case "appearance":
+            overrideUserInterfaceStyle=(args["dark"] as? Bool ?? true) ? .dark:.light
+            setNeedsStatusBarAppearanceUpdate();reply(id,result:true)
         case "idle": UIApplication.shared.isIdleTimerDisabled=args["active"] as? Bool ?? false;reply(id,result:true)
         case "statusbar":statusHidden=args["hidden"] as? Bool ?? false;setNeedsStatusBarAppearanceUpdate();reply(id,result:true)
         case "orientation":
@@ -297,7 +331,15 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         }
     }
 
+    func audioPlayerDidFinishPlaying(_ player:AVAudioPlayer,successfully flag:Bool){
+        if let id=voiceReplyID{voiceReplyID=nil;reply(id,result:flag,error:flag ? nil:"音频播放未完成")}
+        audio=nil
+    }
+    func audioPlayerDecodeErrorDidOccur(_ player:AVAudioPlayer,error:Error?){
+        if let id=voiceReplyID{voiceReplyID=nil;reply(id,error:error?.localizedDescription ?? "音频解码失败")};audio=nil
+    }
     private func stopVoice() {
+        if let id=voiceReplyID{voiceReplyID=nil;reply(id,result:["cancelled":true])}
         voiceGeneration += 1; audioTask?.cancel(); audioTask = nil
         speech.stopSpeaking(at: .immediate); audio?.stop(); audio = nil
     }

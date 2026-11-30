@@ -328,8 +328,13 @@
         <div class="art"><img src="${avatar ? assetUrl(avatar) : ''}" alt="${c.name}" /></div>
         ${lastMsg ? '<span class="dot-badge"></span>' : ''}
       `;
-      card.onclick = function () { openPlacePicker(c.id); };
-      el.cards.appendChild(card);
+      card.dataset.character=c.id;
+      card.setAttribute('aria-label','与'+c.name+'聊天');
+      card.onclick = function () { if(window.UnifiedUI)UnifiedUI.openChat(c.id);else openPlacePicker(c.id); };
+      const story=document.createElement('button');story.type='button';story.className='story-entry';
+      story.textContent='剧情与日程';story.setAttribute('aria-label',c.name+'剧情与日程');story.onclick=()=>openPlacePicker(c.id);
+      const pair=document.createElement('div');pair.className='character-pair';pair.append(card,story);el.cards.appendChild(pair);
+      return;
     });
   }
 
@@ -1486,6 +1491,9 @@
     $('#set-base').value = s.base || '';
     $('#set-key').value = s.key || '';
     $('#set-model').value = s.model || '';
+    $('#set-minimax').value = s.minimaxKey || '';
+    $('#set-voice-region').value=s.minimaxRegion||'cn';
+    $('#set-voice').checked = s.voiceEnabled === true;
     $('#test-status').textContent = '';
     $('#btn-mem-toggle').textContent = '自动记忆：' + (s.autoMemory ? '开' : '关');
     $('#btn-loadsees').textContent = 'Load 可见聊天：' + (s.loadSeesAll === false ? '关' : '开');
@@ -1496,6 +1504,7 @@
     renderCGCustom();
     renderUsageStatus();
     show(el.settings);
+    window.UnifiedUI?.refreshSettings();
   }
 
   function updatePermStatus() {
@@ -1813,6 +1822,14 @@
     $('#set-base').addEventListener('change', (e) => { Store.saveSettings({ base: e.target.value.trim() }); syncContext(); });
     $('#set-key').addEventListener('change', (e) => { Store.saveSettings({ key: e.target.value.trim() }); syncContext(); });
     $('#set-model').addEventListener('change', (e) => Store.saveSettings({ model: e.target.value.trim() }));
+    $('#set-minimax').addEventListener('change', (e) => { Store.saveSettings({ minimaxKey: e.target.value.trim() }); syncContext(); });
+    $('#set-voice-region').addEventListener('change',e=>Store.saveSettings({minimaxRegion:e.target.value}));
+    $('#set-voice').addEventListener('change', (e) => { Store.saveSettings({ voiceEnabled: e.target.checked }); syncContext(); });
+    $('#btn-test-voice').addEventListener('click', async () => {
+      const status=$('#voice-status'); status.textContent='正在生成日语试听…';
+      try { await UnifiedUI.testVoice(); status.textContent='试听完成'; }
+      catch(e) { status.textContent='失败：'+(e.message||e); }
+    });
 
     safeBind('#btn-test', 'click', async () => {
       const st = $('#test-status');
@@ -2265,6 +2282,7 @@
     if (m) openChat(m[1], m[2] || 'home');
     const pm = location.hash.match(/^#place=(load|zuo|lin)$/);
     if (pm) openPlacePicker(pm[1]);
+    window.__dailyOpenSettings=openSettings;
     if (location.hash === '#settings') openSettings();
     const zm = location.hash.match(/^#zoom=(load|zuo|lin)$/);
     if (zm) { openChat(zm[1], World.currentPlace(zm[1]).id); setTimeout(() => setDistance('loving', '靠近你'), 3500); }
@@ -2293,9 +2311,9 @@
         '<p style="color:#a8a0be;margin:0 0 16px">' + String(msg || '未知错误') + '</p>' +
         '<p style="color:#a8a0be;margin:0 0 10px">可以试试：</p>' +
         '<ol style="color:#cfc8e6;padding-left:20px;margin:0 0 18px">' +
-        '<li>到应用商店把「Android System WebView」和「Chrome」更新到最新</li>' +
-        '<li>手机设置 → 应用 → 本应用 → 存储 → 清除数据后重开</li>' +
-        '<li>仍不行就把这张截图发给作者</li></ol>' +
+        '<li>点“重新加载”重试当前页面</li>' +
+        '<li>检查设备剩余空间和网络，不要卸载或清空存档</li>' +
+        '<li>仍不行请保留错误截图，便于定位问题</li></ol>' +
         '<button onclick="location.reload()" style="padding:12px 22px;border:0;border-radius:12px;' +
         'background:#7b5cff;color:#fff;font-size:15px">重新加载</button>';
     } catch (e) {}

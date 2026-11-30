@@ -19,7 +19,7 @@
   function mapped(key) { return key.startsWith('eb_') || key.startsWith('emptybox_sleep'); }
   function get(key) {
     const root=read(),settings=root.settings||{},extras=root.companion||{};
-    if(key==='eb_profile_v1')return {...(settings.companionProfile||{}),name:settings.companionProfile?.name||settings.profile?.names?.load||'',apiKey:settings.key||'',baseUrl:settings.base||'https://api.deepseek.com/v1',model:settings.model||'deepseek-chat',proactive:settings.proactive!==false,lockEnabled:false,lockApps:[],usageAccess:false};
+    if(key==='eb_profile_v1')return {...(settings.companionProfile||{}),name:settings.companionProfile?.name||settings.profile?.names?.load||'',apiKey:settings.key||'',baseUrl:settings.base||'https://api.deepseek.com/v1',model:settings.model||'deepseek-chat',minimaxKey:Object.prototype.hasOwnProperty.call(settings,'minimaxKey')?settings.minimaxKey:(settings.companionProfile?.minimaxKey||''),voiceEnabled:Object.prototype.hasOwnProperty.call(settings,'voiceEnabled')?settings.voiceEnabled===true:settings.companionProfile?.voiceEnabled===true,minimaxRegion:settings.minimaxRegion||'cn',proactive:settings.proactive!==false,lockEnabled:false,lockApps:[],usageAccess:false};
     if(key==='eb_chats_v1')return Object.fromEntries(Object.entries(IDS).map(([id,old])=>[id,(root.chats?.[old]||[]).map(m=>({...m,role:m.role==='char'?'assistant':m.role}))]));
     if(key==='eb_memory_v1')return Object.fromEntries(Object.entries(IDS).map(([id,old])=>[id,{text:(root.memories?.[old]||[]).map(m=>m.t).join('\n')} ]));
     return extras[key]??null;
@@ -28,12 +28,15 @@
     const root=read();root.settings ||= {};root.companion ||= {};
     if(value===null){delete root.companion[key];write(root);return;}
     if(key==='eb_profile_v1') {
-      const {apiKey,baseUrl,model,...profile}=value;
+      const {apiKey,baseUrl,model,minimaxKey,voiceEnabled,minimaxRegion,...profile}=value;
       profile.lockEnabled=false;profile.lockApps=[];profile.usageAccess=false;
       root.settings.companionProfile=profile;
       if(apiKey!==undefined)root.settings.key=apiKey;
       if(baseUrl!==undefined)root.settings.base=baseUrl;
       if(model!==undefined)root.settings.model=model;
+      if(value.minimaxKey!==undefined)root.settings.minimaxKey=value.minimaxKey;
+      if(value.voiceEnabled!==undefined)root.settings.voiceEnabled=value.voiceEnabled===true;
+      if(value.minimaxRegion!==undefined)root.settings.minimaxRegion=value.minimaxRegion;
       if(value.proactive!==undefined)root.settings.proactive=value.proactive;
     }else if(key==='eb_chats_v1'){
       root.chats ||= {};
@@ -73,18 +76,9 @@
   };
   window.IOSCompanion={
     request,readCanonical:read,flush:()=>write(read()),
-    updateCanonical(change){const root=read();change(root);write(root);return root;},
-    mutateMessage(character,original,replacement){
-      const root=read(),cid=IDS[character]||character,list=root.chats?.[cid]||[];
-      const signature=m=>JSON.stringify([m.role==='assistant'?'char':m.role,m.ts,m.text,m.speaker||'']);
-      const i=list.findIndex(m=>signature(m)===signature(original));
-      if(i<0)throw new Error('消息已变化，请刷新后重试');
-      if(replacement===null)list.splice(i,1);
-      else list[i]={...replacement,role:replacement.role==='assistant'?'char':replacement.role};
-      write(root);return get('eb_chats_v1')[character];
-    },
     clearChat(character){const root=read();root.chats ||= {};root.chats[IDS[character]||character]=[];write(root);},
     async close(){await request('companion.close',{state:read()});},
+    async openSettings(){await request('companion.close',{state:read(),openSettings:true});},
     async recordStart(){return request('record.start');},
     async recordStop(){const result=await request('record.stop');return new Blob([Uint8Array.from(atob(result.data),c=>c.charCodeAt(0))],{type:'audio/wav'});},
     async recordCancel(){return request('record.cancel');},
@@ -96,6 +90,7 @@
     if(frame?.contentWindow){frame.contentWindow.postMessage({type:'ios-audio-state',state},'*');return;}
     if(!nativeAudio)return;
     const wasPaused=nativeAudio.state.paused;Object.assign(nativeAudio.state,state);
+    if(state.error){nativeAudio.element.dispatchEvent(new CustomEvent('native-error',{detail:state.error}));return;}
     if(wasPaused!==state.paused)nativeAudio.element.dispatchEvent(new Event(state.paused?'pause':'play'));
     nativeAudio.element.dispatchEvent(new Event(state.event||'timeupdate'));
   };
@@ -128,6 +123,14 @@
   document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))request('keyboard.focus',{focused:true}).catch(()=>{});});
   document.addEventListener('focusout',e=>{if(e.target.matches('input,textarea'))request('keyboard.focus',{focused:false}).catch(()=>{});});
   document.addEventListener('DOMContentLoaded',()=>{
+    const unified=!!window.__UNIFIED_COMPANION_HOST__;document.documentElement.classList.toggle('unified-route',unified);
+    const appearance=read().settings||{},dark=appearance.appearance!=='light';
+    document.documentElement.dataset.theme=appearance.appearance==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):(dark?'dark':'light');
+    document.documentElement.style.setProperty('--text-scale',String(appearance.textScale||1));
+    window.__iosAppearance=snapshot=>document.documentElement.style.setProperty('--text-scale',String((appearance.textScale||1)*(snapshot.textScale||1))); 
+    document.querySelectorAll('button.iconbtn').forEach(b=>{if(!b.hasAttribute('aria-label'))b.setAttribute('aria-label',b.title||b.textContent.trim());});
+
+
     const importedAudio=document.getElementById('audio');
     if(importedAudio&&location.pathname.endsWith('/listen.html')){
       const state={duration:0,elapsed:0,paused:true,loop:false};nativeAudio={element:importedAudio,state};
@@ -136,13 +139,14 @@
       Object.defineProperty(importedAudio,'loop',{configurable:true,get:()=>state.loop,set:value=>{state.loop=!!value;request('media.command',{command:'loop',enabled:!!value}).catch(()=>{});}});
       importedAudio.play=async()=>{await request('media.command',{command:'play'});state.paused=false;importedAudio.dispatchEvent(new Event('play'));};
       importedAudio.pause=()=>{state.paused=true;request('media.command',{command:'pause'}).catch(()=>{});importedAudio.dispatchEvent(new Event('pause'));};
+      IOSCompanion.loadNetEase=async(id,title)=>{const result=await request('netease.play',{id:String(id),title});state.elapsed=0;state.paused=false;importedAudio.dispatchEvent(new Event('play'));return result;};
       IOSCompanion.loadAudio=async bytes=>{
         const result=await request('media.import',{data:base64(bytes)});state.duration=result.duration;state.elapsed=0;state.paused=true;
         importedAudio.dispatchEvent(new Event('loadedmetadata'));return result;
       };
     }
     if(window.top===window){
-      const close=document.createElement('button');close.id='ios-return-daily';close.className='ios-return-daily';close.textContent='‹ 返回日常';
+      const close=document.createElement('button');close.id='ios-return-daily';close.className='ios-return-daily';close.textContent='‹ 主页';close.setAttribute('aria-label','返回主页');
       close.onclick=()=>IOSCompanion.close().catch(e=>alert(e.message));document.body.prepend(close);
     }
     if(!fullHeight)__iosKeyboard({layoutHeight:window.innerHeight,height:0});

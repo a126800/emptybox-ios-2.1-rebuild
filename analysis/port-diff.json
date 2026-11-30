@@ -1,11 +1,21 @@
 {
   "original_web_files": 337,
-  "byte_identical": 334,
+  "byte_identical": 331,
   "changed": [
+    {
+      "path": "EmptyBox/Resources/Web/icons/icon-192.png",
+      "original_sha256": "553af674e77b492e5160d3be27945cd03ac1ddc1c8b7f2639a09ea62559c66fa",
+      "ios_sha256": "d156aac145eae51e596729f010c421b0835dab7bbb1dc55dc5a2833021aa3a76"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/icons/icon-512.png",
+      "original_sha256": "1cfb53e242e125a4e25e8ccc56aa237f9bc3d7331e564592e5f51733511ebaa1",
+      "ios_sha256": "309761743371b5190abe6496b7b4c4019ae911c4f87fa7b686701508159fe998"
+    },
     {
       "path": "EmptyBox/Resources/Web/index.html",
       "original_sha256": "d2e8bd9353e0d7302236b1e7aa4498e332df717f6436eaa335bb140e2d2aea7b",
-      "ios_sha256": "3fc225ad8c732337571987b648bb08898a3a7b0b678d2d6e98c223518b44570c"
+      "ios_sha256": "6d3fae04fe5bcbdd103affe5eb7ea0f4bc38ab9ad418d0d5b7185aa99fdff1e4"
     },
     {
       "path": "EmptyBox/Resources/Web/js/ai.js",
@@ -15,7 +25,12 @@
     {
       "path": "EmptyBox/Resources/Web/js/app.js",
       "original_sha256": "c80716873054741ab66392f328a9b824d95f8d8651d547fbaeddcce70c317dd4",
-      "ios_sha256": "cd22d6802a126a887b1006aeed584d3f16c4d6ebdc4321da5e8359f4a4d2f45d"
+      "ios_sha256": "192eaec055c15a79805ac167672d93471baeefd3d4ee64d95d6aa694e134000c"
+    },
+    {
+      "path": "EmptyBox/Resources/Web/js/store.js",
+      "original_sha256": "063daffa651b6ba24a69219cef430555a6836442ef24a4165683aee25571f73d",
+      "ios_sha256": "a67639624e348b67c4787f8930ec9fedd9449f455eb3f5ca5d0b1d7f3c312e69"
     }
   ],
   "added": [

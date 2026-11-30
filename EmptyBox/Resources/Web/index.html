@@ -8,10 +8,11 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>空盒子 · 日常</title>
+<title>空盒子.伴侣</title>
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="stylesheet" href="css/style.css?v=69" />
 <link rel="stylesheet" href="css/ios.css" />
+<link rel="stylesheet" href="css/unified.css">
 </head>
 <body>
 <div id="app">
@@ -43,18 +44,14 @@
     </div>
     <div class="ob-step" id="ob-step3" hidden>
       <div class="ob-kicker">最后一步</div>
-      <h1>要不要接入 AI</h1>
-      <p class="ob-sub">接入后对话更自由、有长期记忆；不接入也能玩，用本地对话模式。</p>
-      <div class="ob-toggle">
+      <h1>准备好了</h1>
+      <p class="ob-sub">聊天与剧情共用记忆。你可以先用本地对话，稍后在设置中接入 AI。</p>
+      <div class="ob-toggle" hidden inert>
         <button class="ob-choice" id="ob-ai-on">接入 AI</button>
         <button class="ob-choice" id="ob-ai-off">本地模式</button>
       </div>
-      <div id="ob-key-box" hidden>
-        <label class="ob-label">API Key（DeepSeek，只存在本机）</label>
-        <input class="ob-input" id="ob-key" placeholder="sk-..." />
-        <button class="ob-btn ghost" id="ob-test">测试连接</button>
-        <div class="ob-note" id="ob-key-note"></div>
-      </div>
+      <div id="ob-key-box" hidden inert aria-hidden="true"><input id="ob-key" type="password"><button id="ob-test">测试连接</button><div id="ob-key-note"></div></div>
+      <p class="ob-note">先开始体验，模型接口与配音都在「设置」中配置。</p>
       <div class="ob-row">
         <button class="ob-btn ghost" id="ob-back3">上一步</button>
         <button class="ob-btn" id="ob-done">开始</button>
@@ -66,9 +63,9 @@
 <section class="screen home" id="screen-home">
     <header class="home-head">
       <div class="brand">
-        <div class="brand-mark">◈</div>
+        <img class="brand-mark" src="icons/icon-192.png" alt="">
         <div>
-          <h1>空盒子 <span>·</span> 日常</h1>
+          <h1>空盒子.伴侣</h1>
           <p id="home-date">—</p>
         </div>
       </div>
@@ -76,12 +73,21 @@
     </header>
 
     <div class="home-hero">
-      <p class="hero-kicker">EMPTY BOX · DAILY</p>
-      <h2>今天，去见谁？</h2>
+      <p class="hero-kicker">EMPTY BOX · COMPANION</p>
+      <h2>今天，想和谁在一起？</h2>
       <p class="hero-sub" id="home-sub">世界还在原处。他们都在等你。</p>
     </div>
 
-    <div class="cards" id="cards"></div>
+    <div class="cards" id="cards" aria-label="角色与聊天"></div>
+    <section class="home-activities" aria-labelledby="activities-title">
+      <h2 id="activities-title">一起度过</h2>
+      <div id="activity-grid" class="activity-grid">
+        <button data-route="group"><span class="activity-symbol">☷</span><strong>三人群聊</strong><small>和他们一起聊</small></button>
+        <button data-route="date"><span class="activity-symbol">♡</span><strong>约会</strong><small>选择角色与地点</small></button>
+        <button data-route="listen"><span class="activity-symbol">♫</span><strong>一起听歌</strong><small>音乐与本地歌单</small></button>
+        <button data-route="sleep"><span class="activity-symbol">☾</span><strong>睡眠陪伴</strong><small>横屏时钟与计时</small></button>
+      </div>
+    </section>
 
     <footer class="home-foot">
       <span id="home-foot-text">四周目 · 囚禁线</span>
@@ -144,9 +150,9 @@
       <h2>设置</h2>
       <span></span>
     </header>
-    <div class="settings-body">
+    <div class="settings-body" id="unified-settings-body">
       <div class="group">
-        <h3>AI 自由对话</h3>
+        <h3>模型接口</h3>
         <p class="hint">填入任意 OpenAI 兼容接口即可在后台生成对话（全程不会切到别的 App）；不填就用本地对话。</p>
         <label>接口地址 <input id="set-base" type="url" placeholder="https://api.deepseek.com/v1" /></label>
         <label>API Key <input id="set-key" type="password" placeholder="sk-..." /></label>
@@ -155,6 +161,14 @@
           <button class="btn" id="btn-test">测试连接</button>
           <span class="status" id="test-status"></span>
         </div>
+      </div>
+      <div class="group" id="voice-settings-group">
+        <h3>日语配音</h3><p class="hint">中文台词使用上方模型翻译成日文，再由 MiniMax 生成语音。模型 Key 和配音 Key 分别填写。</p>
+        <label>MiniMax API Key<input id="set-minimax" type="password" autocomplete="off" placeholder="粘贴 MiniMax 开放平台 API Key"></label>
+        <label class="toggle-row"><span>启用日语配音</span><input id="set-voice" type="checkbox"></label>
+        <label>MiniMax 服务区域<select id="set-voice-region"><option value="cn">中国大陆 · api.minimaxi.com</option><option value="global">国际 · api.minimax.io</option></select></label>
+        <label>试听角色<select id="set-voice-character"><option value="load">Load · Intellectual Senior</option><option value="zj">左见 · Sporty Student</option><option value="lc">林创 · Innocent Boy</option></select></label>
+        <div class="row"><button class="btn" id="btn-test-voice">试听日语配音</button><button class="btn ghost" id="btn-stop-voice">停止</button></div><p class="status" id="voice-status" role="status" aria-live="polite"></p>
       </div>
       <div class="group">
         <h3>他的主动消息</h3>
@@ -224,7 +238,7 @@
 
       <div class="group about">
         <h3>关于</h3>
-        <p class="app-version">版本 2.2.0</p>
+        <p class="app-version">版本 2.2.1</p>
         <p class="hint">同人向日常对话应用。角色、立绘与剧情来自《Empty Box 空盒子》。<br/>Load 会叫你 Lily，左见和林创会叫你阿白。</p>
       </div>
     </div>
@@ -271,5 +285,6 @@
 <script src="js/world.js?v=69"></script>
 <script src="js/engine.js?v=69"></script>
 <script src="js/app.js?v=69"></script>
+<script src="js/unified-ui.js"></script>
 </body>
 </html>

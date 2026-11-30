@@ -7,6 +7,8 @@ const Store = (() => {
       base: 'https://api.deepseek.com/v1',
       key: '',
       model: 'deepseek-flash',
+      minimaxKey: '',
+      voiceEnabled: false,
       showChips: true,
       autoMemory: true,
       handoff: true,
@@ -38,6 +40,11 @@ const Store = (() => {
   } catch (e) {
     state = defaults();
   }
+  // Preserve credentials entered in 2.2.0's former companion settings.
+  state.settings ||= {};
+  const oldVoice=state.settings.companionProfile||{};
+  if(!Object.prototype.hasOwnProperty.call(state.settings,'minimaxKey'))state.settings.minimaxKey=oldVoice.minimaxKey||'';
+  if(!Object.prototype.hasOwnProperty.call(state.settings,'voiceEnabled'))state.settings.voiceEnabled=oldVoice.voiceEnabled===true;
   state.settings = Object.assign(defaults().settings, state.settings || {});
   state.chats = state.chats || {};
   state.memories = state.memories || {};

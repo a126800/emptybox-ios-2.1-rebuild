@@ -6,6 +6,17 @@ def verify(path):
     with zipfile.ZipFile(path) as z:
         assert z.testzip() is None, 'ZIP CRC failure'
         info=plistlib.loads(z.read('Payload/EmptyBox.app/Info.plist'))
+        assert info['CFBundleDisplayName']=='空盒子.伴侣', 'Incorrect app name'
+        assert info['CFBundleShortVersionString']=='2.2.1', 'Incorrect patch version'
+        assert info['CFBundleIdentifier']=='com.lily.emptybox.ios21', 'Save-data identity changed'
+        assert info.get('CFBundleIcons'), 'Compiled icon missing'
+        assert not any('/L188/' in n for n in z.namelist()), 'Removed 2.3 resources are still packaged'
+        for asset in ['Web/js/unified-ui.js','Web/css/unified.css','Web/Companion/ios-adapter.js']:
+            assert 'Payload/EmptyBox.app/'+asset in z.namelist(),asset+' missing'
+        companion=z.read('Payload/EmptyBox.app/Web/Companion/index.html').decode('utf-8')
+        assert 'data-tab="moments"' not in companion and 'id="screen-moments"' not in companion, 'Removed Moments UI still packaged'
+        assert 'neteaseLogin' in z.read('Payload/EmptyBox.app/Web/Companion/listen.html').decode('utf-8'), 'Music integration missing'
+        assert z.read('Payload/EmptyBox.app/Web/Companion/ios-adapter.js')==z.read('Payload/EmptyBox.app/companion-adapter.js'), 'Bridge mirror mismatch'
         exe=z.read('Payload/EmptyBox.app/'+info['CFBundleExecutable'])
         magic,cpu,subtype,filetype,ncmds,size,flags,reserved=struct.unpack_from('<8I',exe)
         assert magic==0xfeedfacf and cpu==0x100000c, 'Not native arm64 Mach-O'
@@ -27,16 +38,7 @@ def verify(path):
         images=sum(n.endswith('.webp') for n in z.namelist()); assert images==529
         assert sum(n.endswith('.webp') and '/Companion/' not in n for n in z.namelist())==320
         assert 'Payload/EmptyBox.app/companion-adapter.js' in z.namelist()
-        assert 'Payload/EmptyBox.app/Web/Companion/l188-features.js' in z.namelist()
-        catalog=json.loads(z.read('Payload/EmptyBox.app/Web/Companion/L188/catalog.json'))
-        assert json.loads(z.read('Payload/EmptyBox.app/Web/Companion/L188/catalog.js').decode('utf-8').removeprefix('window.L188Catalog=').strip().removesuffix(';'))==catalog
-        assert 'Payload/EmptyBox.app/Web/Companion/L188/preset.js' in z.namelist()
-        for item in catalog:
-            data=z.read('Payload/EmptyBox.app/Web/Companion/'+item['ios_path'])
-            assert hashlib.sha256(data).hexdigest()==item['sha256'],item['ios_path']
-        assert len(catalog)==53
-        assert info.get('NSSpeechRecognitionUsageDescription')
-    return {'ipa':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'architecture':'arm64','platform':'iOS device','minimum_ios':minimum,'bundle_id':info['CFBundleIdentifier'],'webp_images':images,'signature_load_command':signature,'trollstore_device_install':'NOT TESTED','iphone11_ios16_6_runtime':'NOT TESTED'}
+    return {'ipa':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'display_name':info['CFBundleDisplayName'],'version':info['CFBundleShortVersionString'],'architecture':'arm64','platform':'iOS device','minimum_ios':minimum,'bundle_id':info['CFBundleIdentifier'],'webp_images':images,'signature_load_command':signature,'compiled_app_icon':True,'removed_23_resources_absent':True,'moments_ui_absent':True,'trollstore_device_install':'NOT TESTED','iphone11_ios16_6_runtime':'NOT TESTED'}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('ipa',type=Path); p.add_argument('--out',type=Path); a=p.parse_args()

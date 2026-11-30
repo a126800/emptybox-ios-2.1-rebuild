@@ -38,5 +38,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "EmptyBox iOS build $GITHUB_RUN_NUMBER" \
-            --notes "Version 2.3.0 incrementally integrates L 1.8.8 search, message actions, letters, persona/profile, stickers, CG/music, sanitized backups and speech bridges without replacing previous features. Native ARM64, minimum iOS 16.0, ad-hoc signed for TrollStore. Actions performs device build and actual WKWebView/iOS Simulator tests. Physical iPhone/iOS16.6 install and real provider AI/TTS/ASR remain unverified. See analysis/l188/IMPLEMENTATION.md and feature-matrix.csv for known gaps; no claim of 100% parity."
+            --title "空盒子.伴侣 2.2.1 · 2.2.0 修复与 UI 优化" \
+            --notes "Based on 2.2.0: unified home/settings, removed Moments, supplied app icon/name, Japanese voice authorization and native playback repair, official NetEase login page and favorites synchronization. ARM64, minimum iOS 16.0, ad-hoc signed for TrollStore. Actions build and simulator tests passed for this commit; physical iPhone 11/iOS 16.6 install, live MiniMax account and live NetEase login/playback remain untested. QR/phone availability follows the current official login page; restricted tracks are not bypassed. Browser/native protocol fixtures are not live-account evidence."

@@ -98,9 +98,14 @@
     .cover-btn{width:100%;text-align:center}
   }
   @media (min-width:700px){.visual{min-height:270px}.vinyl{width:240px;height:240px}.vinyl img{width:134px;height:134px}}
+
+.netease-account{background:var(--ui-surface,#181620);border:1px solid var(--ui-line,#393243);border-radius:18px;padding:16px;margin:16px 0;color:var(--ui-text,#f3eff9)}
+.netease-account h2{font:600 17px -apple-system,sans-serif;margin:0 0 8px}.netease-account p{font-size:13px;line-height:1.65;overflow-wrap:anywhere}.netease-actions,.music-source-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.netease-actions button,.music-source-tabs button{min-height:44px;padding:10px 12px;color:var(--ui-text,#f3eff9);background:var(--ui-raised,#211e2d);border:1px solid var(--ui-line,#393243);border-radius:12px;font:14px -apple-system,sans-serif}.music-source-tabs{margin-top:18px}.music-source-tabs .active{border-color:var(--ui-accent,#b9a5ff)}
 </style>
 <link rel="stylesheet" href="ios-companion.css">
 <script src="ios-adapter.js"></script>
+<link rel="stylesheet" href="../css/unified.css">
 </head>
 <body>
 <div class="bg"><img id="bgImg" src="full/load_normal.webp" alt=""></div>
@@ -170,6 +175,12 @@
     </div>
     <div class="pair-caption">和 <span id="pairName">Load</span> 一起听了 <span id="listenDuration">不到1分钟</span></div>
 
+    <section class="netease-account" aria-labelledby="netease-title">
+      <h2 id="netease-title">网易云音乐</h2>
+      <p class="hint">在网易云官方页面扫码或手机号登录，同步“我喜欢的音乐”。本地导入的歌单单独保留。</p>
+      <div class="netease-actions"><button id="neteaseLogin" type="button">登录网易云</button><button id="neteaseSync" type="button">同步我喜欢</button><button id="neteaseLogout" type="button">退出账号</button></div>
+      <p id="neteaseStatus" role="status" aria-live="polite">未连接网易云</p>
+    </section>
     <div class="now-card">
       <div class="visual">
         <div class="vinyl" id="vinyl">
@@ -203,6 +214,7 @@
       </div>
     </div>
 
+    <div class="music-source-tabs" role="group" aria-label="歌曲来源"><button type="button" id="sourceLocal" class="active">本地歌曲</button><button type="button" id="sourceNetEase">网易云 · 我喜欢</button></div>
     <div class="playlist">
       <div class="playlist-head"><strong>一起听的歌</strong><small id="plCount">0 首</small></div>
       <div id="tracks" class="tracks"><div class="empty">还没有歌曲。<br>导入一首，和他一起听。</div></div>
@@ -238,6 +250,25 @@
   const STORE = "tracks";
   let db = null;
   let tracks = [];
+  let localTracks=[],cloudTracks=[],musicSource='local',cloudAccount=null,musicGeneration=0,syncingMusic=false;
+  const CLOUD_KEY='eb_netease_favorites_v1';
+  try{const cached=JSON.parse(localStorage.getItem(CLOUD_KEY)||'null');if(cached){cloudTracks=Array.isArray(cached.tracks)?cached.tracks:[];cloudAccount=cached.account||null;}}catch(_){}
+  function cloudStatus(message){$('neteaseStatus').textContent=message;}
+  function chooseSource(source){
+    musicSource=source;tracks=source==='netease'?cloudTracks:localTracks;current=-1;audio.pause();
+    $('sourceLocal').classList.toggle('active',source==='local');$('sourceNetEase').classList.toggle('active',source==='netease');
+    renderTracks();updateCover();
+  }
+  async function syncNetEase(){
+    if(syncingMusic)return;syncingMusic=true;const token=musicGeneration;
+    $('neteaseSync').disabled=true;cloudStatus('正在同步“我喜欢的音乐”…');
+    try{const value=await IOSCompanion.request('netease.favorites');if(token!==musicGeneration)return;if(!Array.isArray(value.tracks)||!value.account)throw new Error('网易云未返回完整歌单');
+      cloudTracks=value.tracks.map(t=>({...t,id:String(t.id),source:'netease'}));cloudAccount=value.account;
+      localStorage.setItem(CLOUD_KEY,JSON.stringify({...value,tracks:cloudTracks}));
+      chooseSource('netease');cloudStatus(cloudAccount.nickname+' · 已同步 '+cloudTracks.length+' / '+value.total+' 首');
+    }catch(error){if(token===musicGeneration){cloudStatus('同步失败：'+error.message+'。已有缓存和本地歌曲保留。');throw error;}}
+    finally{syncingMusic=false;$('neteaseSync').disabled=false;}
+  }
   let current = -1;
   let currentUrl = "";
   let coverUrl = "";
@@ -279,13 +310,15 @@
         req.onsuccess = () => resolve(req.result || []);
         req.onerror = () => reject(req.error);
       });
-      tracks.sort((a, b) => (a.ts || 0) - (b.ts || 0));
-    } catch (e) { tracks = []; }
+      tracks.sort((a, b) => (a.ts || 0) - (b.ts || 0));localTracks=tracks;
+      if(musicSource==='netease')tracks=cloudTracks;
+    } catch (e) { localTracks=[];tracks=musicSource==='netease'?cloudTracks:[]; }
     renderTracks();
     postState(true);
   }
 
   async function addFiles(files) {
+    if(musicSource!=='local')chooseSource('local');
     if (!db) db = await openDB();
     for (const file of files) {
       if (!file.type.startsWith("audio/")) continue;
@@ -394,7 +427,7 @@
     $("trackCount").textContent = tracks.length + " 首";
     $("plCount").textContent = tracks.length + " 首";
     if (!tracks.length) {
-      box.innerHTML = '<div class="empty">还没有歌曲。<br>导入一首，和他一起听。</div>';
+      box.innerHTML = musicSource==='netease'?'<div class="empty">还没有同步的歌曲。<br>登录网易云后点“同步我喜欢”。</div>':'<div class="empty">还没有歌曲。<br>导入一首，和他一起听。</div>';
       $("songTitle").textContent = "还没有导入歌曲";
       $("songMeta").textContent = "本地音频";
       return;
@@ -405,7 +438,7 @@
       row.innerHTML = `<span class="idx">${i + 1}</span><span class="name"></span><button class="del">×</button>`;
       row.querySelector(".name").textContent = t.name || "未命名";
       row.addEventListener("click", () => playTrack(i));
-      row.querySelector(".del").addEventListener("click", (e) => { e.stopPropagation(); deleteTrack(t.id); });
+      if(t.source==='netease')row.querySelector('.del').remove();else row.querySelector('.del').addEventListener('click',e=>{e.stopPropagation();deleteTrack(t.id);});
       box.appendChild(row);
     });
   }
@@ -414,6 +447,16 @@
     if (!tracks[index]) return;
     if (currentUrl) { try { URL.revokeObjectURL(currentUrl); } catch (e) {} }
     current = index;
+    const selected=tracks[index];
+    if(selected.source==='netease')audio.pause();
+    $('songTitle').textContent=selected.name||'未命名歌曲';
+    $('songMeta').textContent=selected.source==='netease'?'网易云 · '+(selected.artist||''):'本地音频';updateCover();
+    if(selected.source==='netease'){
+      cloudStatus('正在获取账号可播放的音源…');
+      try{await IOSCompanion.loadNetEase(selected.id,selected.name);cloudStatus('正在播放 '+selected.name);renderTracks();postState(true);}
+      catch(error){current=-1;renderTracks();cloudStatus(error.message);setBubble('网易云播放失败：'+error.message);}
+      return;
+    }
     try {await IOSCompanion.loadAudio(new Uint8Array(tracks[index].blob));}
     catch(error){setBubble('播放失败：'+error.message);return;}
     audio.play().catch(() => {});
@@ -422,7 +465,8 @@
   }
 
   function togglePlay() {
-    if (!tracks.length) { $("fileInput").click(); return; }
+    if (!tracks.length) { if(musicSource==='netease')syncNetEase().catch(()=>{});else $("fileInput").click(); return; }
+    if(current<0){playTrack(0);return;}
     if (audio.paused) audio.play().catch(() => {}); else audio.pause();
   }
 
@@ -469,7 +513,7 @@
     updateListenLabel();
     lastPos = audio.currentTime || 0;
     postState(true);
-    if (tracks[current]) $("songMeta").textContent = "本地音频 · " + CHARACTERS[char].name + " 正在听";
+    if (tracks[current]) $("songMeta").textContent = (tracks[current].source==='netease'?'网易云':'本地音频') + ' · ' + CHARACTERS[char].name + ' 正在听';
   }
 
   function openRoom(next) {
@@ -511,7 +555,22 @@
     catch(error){setBubble("导入失败："+(error.message||"存储空间或文件不可用"));}
     finally{e.target.value="";}
   });
+  $('sourceLocal').onclick=()=>chooseSource('local');$('sourceNetEase').onclick=()=>chooseSource('netease');
+  $('neteaseLogin').onclick=async()=>{
+    $('neteaseLogin').disabled=true;cloudStatus('请在网易云官方页面选择扫码或手机号登录。');
+    try{const success=await IOSCompanion.request('netease.login');if(success)await syncNetEase();else cloudStatus('已取消登录，原歌曲保留');}
+    catch(error){cloudStatus('登录未完成：'+error.message);}finally{$('neteaseLogin').disabled=false;}
+  };
+  $('neteaseSync').onclick=()=>syncNetEase().catch(()=>{});
+  $('neteaseLogout').onclick=async()=>{
+    if(!confirm('退出网易云并清除本机同步歌单？本地歌曲保留。'))return;
+    musicGeneration++;
+    try{await IOSCompanion.request('netease.logout');if(musicSource==='netease')chooseSource('local');cloudTracks=[];cloudAccount=null;localStorage.removeItem(CLOUD_KEY);cloudStatus('已退出网易云，本地歌曲保留');}catch(error){cloudStatus('退出失败：'+error.message);}
+  };
+  if(cloudAccount)cloudStatus(cloudAccount.nickname+' · 已缓存 '+cloudTracks.length+' 首，点击同步刷新');
+  audio.addEventListener('native-error',e=>{cloudStatus(String(e.detail));setBubble('播放失败：'+e.detail);});
   $("coverBtn").addEventListener("click", () => {
+    if(musicSource==='netease'){setBubble('网易云封面来自原歌单，本地歌曲可自定义封面。');return;}
     if (current < 0) {
       setBubble("先导入一首歌，再给它配封面吧。");
       return;
@@ -549,6 +608,7 @@
     $("loop").title = loop ? "单曲循环：开" : "单曲循环：关";
   });
   $("clearAll").addEventListener("click", async () => {
+    if(musicSource==='netease'){cloudStatus('网易云歌单由原账号管理，退出账号可清除本机缓存。');return;}
     if (!tracks.length) return;
     if (!confirm("清空所有导入的歌曲？")) return;
     if (!db) db = await openDB();
@@ -557,7 +617,7 @@
       tx.objectStore(STORE).clear();
       tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
     });
-    audio.pause(); audio.removeAttribute("src"); current = -1; tracks = [];
+    audio.pause(); audio.removeAttribute("src"); current = -1; tracks = [];localTracks=[];
     renderTracks(); updateCover(); setBubble("……不听了？好吧。");
   });
 

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b10">
 <meta name="description" content="Empty Box 陪伴聊天：Load、左见、林创。">
-<title>Empty Box · 陪伴版</title>
+<title>空盒子.伴侣 · 陪伴</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="styles.css?v=6.7">
 <link rel="stylesheet" href="ios-companion.css">
-<link rel="stylesheet" href="l188-features.css">
 <script src="ios-adapter.js"></script>
+<link rel="stylesheet" href="../css/unified.css">
 </head>
 <body>
 <div id="app">
@@ -21,14 +21,14 @@
     <div class="brand">
       <div class="mark">EB</div>
       <div>
-        <h1>EMPTY BOX</h1>
-        <p>陪伴版 · 日语配音 · JP10 · v6.7</p>
+        <h1>空盒子.伴侣</h1>
+        <p>三个人，一份共同记忆</p>
       </div>
     </div>
     <div class="top-actions">
       <a class="iconbtn" href="sleep.html" title="睡眠陪伴" aria-label="睡眠陪伴">🌙</a>
       <button class="iconbtn" id="installBtn" hidden title="安装到主屏幕">＋</button>
-      <button class="iconbtn" id="settingsBtn" title="设置">⚙</button>
+    <button class="iconbtn" id="settingsBtn" title="统一设置">⚙</button>
     </div>
   </header>
 
@@ -86,21 +86,6 @@
     </section>
   </main>
 
-  <main id="screen-moments" class="screen" hidden>
-    <section class="tab-page moments-page">
-      <div class="moments-cover" id="momentsCover">
-        <div class="moments-cover-shade"></div>
-        <button type="button" class="moments-cover-btn" id="momentsCoverBtn">换背景</button>
-      </div>
-      <div class="moments-profile">
-        <div class="moments-avatar" id="momentsAvatar"></div>
-        <div><strong id="momentsName">你</strong><small>我的朋友圈</small></div>
-        <button type="button" class="moments-post-btn" id="momentsPostBtn">＋ 发表</button>
-      </div>
-      <div id="momentsFeed" class="moments-feed"></div>
-      <input id="momentsCoverInput" type="file" accept="image/*" hidden>
-    </section>
-  </main>
 
   <main id="screen-chat" class="screen chat-screen" hidden>
     <div class="chat-layout">
@@ -133,9 +118,9 @@
           </div>
           <div class="top-actions">
             <button class="iconbtn" id="spriteMode" title="立绘全屏 / 小窗">⛶</button>
-            <button class="iconbtn" id="musicBtn" title="原版背景音乐">🎵</button>
-            <button class="iconbtn" id="memoryBtn" title="长期记忆">🧠</button>
-            <button class="iconbtn" id="lookBtn" title="场景与服装">👗</button>
+            <button class="iconbtn" id="musicBtn" title="原版背景音乐">♫</button>
+            <button class="iconbtn" id="memoryBtn" title="长期记忆">記</button>
+            <button class="iconbtn" id="lookBtn" title="场景与服装">衣</button>
             <button class="iconbtn" id="replayVoice" title="重播上一句语音" hidden>▶</button>
             <button class="iconbtn" id="voiceBtn" title="配音开关">🔇</button>
             <button class="iconbtn" id="clearChat" title="清空这个角色的聊天">⌫</button>
@@ -216,26 +201,13 @@
   </main>
 
   <nav id="tabbar" class="tabbar" hidden>
-    <button type="button" data-tab="home" class="active"><span>⌂</span>主菜单</button>
+    <button type="button" data-tab="home" class="active"><span>⌂</span>返回主页</button>
     <button type="button" data-tab="date"><span>♡</span>约会</button>
-    <button type="button" data-tab="moments"><span>◎</span>朋友圈</button>
     <button type="button" data-tab="settings"><span>⚙</span>设置</button>
   </nav>
 
-  <div id="momentComposer" class="moment-composer" hidden>
-    <div class="moment-sheet">
-      <div class="moment-head"><strong>发表朋友圈</strong><button id="momentClose" type="button">×</button></div>
-      <textarea id="momentText" maxlength="500" placeholder="这一刻的想法……"></textarea>
-      <div id="momentPreview" class="moment-preview" hidden><img id="momentPreviewImg" alt=""><button id="momentRemoveImg" type="button">×</button></div>
-      <div class="moment-actions">
-        <button class="ghost" id="momentPickImg" type="button">配图</button>
-        <button class="primary" id="momentPublish" type="button">发表</button>
-      </div>
-      <input id="momentImageInput" type="file" accept="image/*" hidden>
-    </div>
-  </div>
 
-  <div id="modal" class="modal" hidden>
+  <div id="modal" class="modal" hidden inert aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="sheet-head">
         <h2 id="modalTitle">你的资料</h2>
@@ -427,8 +399,5 @@
   </div>
 </div>
 <script src="app.js?v=6.7"></script>
-<script src="L188/catalog.js"></script>
-<script src="L188/preset.js"></script>
-<script src="l188-features.js"></script>
 </body>
 </html>

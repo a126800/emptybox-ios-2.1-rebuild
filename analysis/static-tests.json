@@ -1,9 +1,10 @@
 {
   "original_web_files_verified": 337,
-  "byte_identical": 334,
-  "changed_files": 3,
+  "byte_identical": 331,
+  "changed_files": 6,
   "webp_images": 320,
-  "javascript_syntax_checks": 23,
+  "javascript_syntax_checks": 20,
+  "inline_script_checks": 5,
   "index_references_exist": true,
   "plist_and_entitlements": "PASS",
   "credential_literal_scan": "PASS",

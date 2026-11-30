@@ -11,7 +11,7 @@
       const native = window.webkit?.messageHandlers?.emptybox;
       if (!native) { reject(new Error('此功能需要 iOS 应用原生桥接')); return; }
       const id = String(++serial);
-      const timer = setTimeout(() => { pending.delete(id); reject(new Error('原生请求超时')); }, ['http','http.request'].includes(action) ? 190000 : action==='speech.transcribe' ? 95000 : action==='document.share' ? 300000 : 35000);
+      const timer = setTimeout(() => { pending.delete(id); reject(new Error('原生请求超时')); }, ['http','http.request','minimax.tts'].includes(action) ? 190000 : action==='voice.play' ? 240000 : action==='netease.login' ? 900000 : action==='netease.favorites' ? 180000 : action==='netease.play' ? 65000 : 35000);
       pending.set(id, { resolve, reject, timer });
       try { native.postMessage({ id, action, args }); }
       catch (error) { clearTimeout(timer); pending.delete(id); reject(error); }
@@ -44,7 +44,7 @@
 
   }
   window.IOSBridge = { request, flush, renderStatus, toast, layoutMetrics };
-  if (window.__IOS_COMPANION_HOST__ || location.pathname.includes('/Companion/')) return;
+  if (window.__UNIFIED_COMPANION_HOST__ || location.pathname.includes('/Companion/')) return;
   window.__iosImportState = imported => {
     try {
       if (!imported || typeof imported !== 'object') return;
@@ -59,6 +59,7 @@
     state.notifications = !!snapshot.notifications; state.messages.push(...(snapshot.pending || [])); renderStatus();
     if (document.readyState !== 'loading') document.dispatchEvent(new Event('visibilitychange'));
   };
+  window.__iosOpenSettings=()=>window.__dailyOpenSettings?.();
   window.NativeHttp = {
     async post(url, headers, body) {
       const response = await request('http', { url, headers: JSON.parse(headers), body });
@@ -69,13 +70,17 @@
     }
   };
   window.NativeBridge = {
-    appVersion: () => '2.3.0-ios', hasNotifications: () => state.notifications,
+    appVersion: () => '2.2.1-ios', hasNotifications: () => state.notifications,
     requestNotifications: () => notify('notifications.request'), testNotification: () => notify('notifications.test'),
     syncContext: json => { notify('context', { json }); flush(); },
     takePendingMessages: () => JSON.stringify(state.messages.splice(0)),
     setProactive: enabled => notify('proactive', { enabled: !!enabled }),
     copyText: text => notify('clipboard', { text }), copyToClipboard: text => notify('clipboard', { text }),
-    openUrl: url => notify('open', { url })
+    openUrl: url => notify('open', { url }),
+    async testMiniMax(key) {
+      const result=await request('minimax.tts',{key,text:'测试日语配音。',voice:'Japanese_Anime',model:'speech-02-hd',speed:0.95});
+      return result.bytes ? ('音频 '+result.bytes+' bytes') : '已返回音频';
+    }
   };
   window.NativeUsage = {
     hasUsageAccess: () => false,
@@ -155,37 +160,20 @@
   }
   document.addEventListener('DOMContentLoaded', () => {
     renderStatus();
-    const home=document.getElementById('screen-home');
-    if(home){
-      const entry=document.createElement('div');entry.className='companion-entries';
-      for(const [route,label]of [['home','陪伴功能'],['date','约会'],['moments','朋友圈'],['group','三人群'],['sleep','睡眠陪伴'],['listen','一起听歌']]){
-        const button=document.createElement('button');button.type='button';button.className='btn';button.textContent=label;
-        button.dataset.companion=route;button.onclick=()=>{flush();notify('companion.open',{route});};entry.appendChild(button);
-      }
-      home.insertBefore(entry,home.querySelector('.home-foot'));
-    }
     const proactiveGroup = document.getElementById('btn-proactive')?.closest('.group');
     if (proactiveGroup) proactiveGroup.querySelector('.hint').textContent = '9:00–23:00 间由 iOS 后台刷新尝试生成消息，唤醒时间由系统决定，不保证关闭 App 后固定频率触发，每日提醒在 20:00 本地发送。';
     const usageGroup = document.getElementById('btn-perm-usage')?.closest('.mem-item');
     if (usageGroup) usageGroup.querySelector('small').textContent = '此版本未实现 iOS 全机应用使用统计';
-    const settings = document.querySelector('.settings-body');
-    if (settings) {
-      const group = document.createElement('div'); group.className = 'group';
-      group.innerHTML = '<h3>iOS 语音</h3><p class="hint">系统朗读可离线使用，在线 TTS 的音色和接口需服务商实际支持，失败时使用系统朗读。</p><select id="ios-voice-mode" class="cg-select"><option value="off">关闭朗读</option><option value="system">系统朗读</option><option value="deepseek">服务商 TTS（未验证）</option></select>';
-      settings.insertBefore(group, settings.firstChild);
-      const select = document.getElementById('ios-voice-mode'); select.value = Store.settings().voiceMode || 'off';
-      select.onchange = () => { Store.saveSettings({ voiceMode: select.value }); if (select.value === 'off') NativeVoice.stop(); };
-    }
     const line = document.getElementById('line-text');
     if (line) new MutationObserver(() => {
       clearTimeout(window.__iosVoiceTimer);
       window.__iosVoiceTimer = setTimeout(() => {
         const text = line.textContent.trim(), mode = Store.settings().voiceMode || 'off';
-        if (mode !== 'off' && text && text !== lastSpoken && document.getElementById('screen-chat').classList.contains('active')) {
+        if ((mode !== 'off'||Store.settings().voiceEnabled) && text && text !== lastSpoken && document.getElementById('screen-chat').classList.contains('active')) {
           lastSpoken = text;
           const name = document.getElementById('chat-name').textContent;
           const character = Object.values(window.CHARACTERS).find(c => c.name === name) || window.CHARACTERS.load;
-          Voice.speak(character, text);
+          if(Store.settings().voiceEnabled)UnifiedUI.speak(character.id,text).catch(e=>IOSBridge.toast(e.message));else Voice.speak(character,text);
         }
       }, 500);
     }).observe(line, { childList: true, subtree: true, characterData: true });

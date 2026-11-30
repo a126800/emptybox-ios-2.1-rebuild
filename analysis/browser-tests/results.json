@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-11-29T22:57:53.352Z",
+  "executed_at": "2026-11-30T04:02:04.062Z",
   "cases": [
     {
       "name": "webkit:first-launch",
@@ -23,14 +23,14 @@
         {
           "id": "zuo",
           "result": {
-            "text": "你问这个干嘛。",
+            "text": "怎么，想套我话？",
             "emotion": "neutral"
           }
         },
         {
           "id": "lin",
           "result": {
-            "text": "……让我想想。",
+            "text": "……为什么这么问。",
             "emotion": "neutral"
           }
         }
@@ -84,6 +84,11 @@
       "status": "PASS"
     },
     {
+      "name": "webkit:unified-settings-and-app-branding",
+      "status": "PASS",
+      "detail": "API、配音和设置统一在主设置；朋友圈不在日常主页"
+    },
+    {
       "name": "webkit:guardian-completely-removed",
       "status": "PASS",
       "detail": {
@@ -121,16 +126,16 @@
           },
           "input": {
             "x": 60,
-            "y": 630,
-            "width": 248,
+            "y": 628,
+            "width": 234,
             "height": 40,
-            "bottom": 670
+            "bottom": 668
           },
           "sheet": {
             "x": 0,
-            "y": 504,
+            "y": 500,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 680
           },
           "font": 16
@@ -157,16 +162,16 @@
           },
           "input": {
             "x": 60,
-            "y": 500,
-            "width": 248,
+            "y": 498,
+            "width": 234,
             "height": 40,
-            "bottom": 540
+            "bottom": 538
           },
           "sheet": {
             "x": 0,
-            "y": 374,
+            "y": 370,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 550
           },
           "font": 16
@@ -193,16 +198,16 @@
           },
           "input": {
             "x": 60,
-            "y": 416,
-            "width": 248,
+            "y": 414,
+            "width": 234,
             "height": 40,
-            "bottom": 456
+            "bottom": 454
           },
           "sheet": {
             "x": 0,
-            "y": 290,
+            "y": 286,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 466
           },
           "font": 16
@@ -220,9 +225,9 @@
           "scrollY": 0,
           "viewportTop": 0,
           "sprite": {
-            "x": 23.546875,
+            "x": 31.4375,
             "y": 107.53125,
-            "width": 366.890625,
+            "width": 351.125,
             "height": 788.46875,
             "bottom": 896
           },
@@ -235,16 +240,16 @@
           },
           "input": {
             "x": 60,
-            "y": 630,
-            "width": 248,
+            "y": 628,
+            "width": 234,
             "height": 40,
-            "bottom": 670
+            "bottom": 668
           },
           "sheet": {
             "x": 0,
-            "y": 504,
+            "y": 500,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 680
           },
           "font": 16
@@ -256,9 +261,9 @@
           "scrollY": 0,
           "viewportTop": 0,
           "sprite": {
-            "x": 23.546875,
+            "x": 31.4375,
             "y": 107.53125,
-            "width": 366.890625,
+            "width": 351.125,
             "height": 788.46875,
             "bottom": 896
           },
@@ -271,16 +276,16 @@
           },
           "input": {
             "x": 60,
-            "y": 500,
-            "width": 248,
+            "y": 498,
+            "width": 234,
             "height": 40,
-            "bottom": 540
+            "bottom": 538
           },
           "sheet": {
             "x": 0,
-            "y": 374,
+            "y": 370,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 550
           },
           "font": 16
@@ -292,9 +297,9 @@
           "scrollY": 0,
           "viewportTop": 0,
           "sprite": {
-            "x": 23.546875,
+            "x": 31.4375,
             "y": 107.53125,
-            "width": 366.890625,
+            "width": 351.125,
             "height": 788.46875,
             "bottom": 896
           },
@@ -307,16 +312,16 @@
           },
           "input": {
             "x": 60,
-            "y": 416,
-            "width": 248,
+            "y": 414,
+            "width": 234,
             "height": 40,
-            "bottom": 456
+            "bottom": 454
           },
           "sheet": {
             "x": 0,
-            "y": 290,
+            "y": 286,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 466
           },
           "font": 16
@@ -349,16 +354,16 @@
           },
           "input": {
             "x": 60,
-            "y": 630,
-            "width": 248,
+            "y": 628,
+            "width": 234,
             "height": 40,
-            "bottom": 670
+            "bottom": 668
           },
           "sheet": {
             "x": 0,
-            "y": 504,
+            "y": 500,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 680
           },
           "font": 16
@@ -385,16 +390,16 @@
           },
           "input": {
             "x": 60,
-            "y": 500,
-            "width": 248,
+            "y": 498,
+            "width": 234,
             "height": 40,
-            "bottom": 540
+            "bottom": 538
           },
           "sheet": {
             "x": 0,
-            "y": 374,
+            "y": 370,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 550
           },
           "font": 16
@@ -421,16 +426,16 @@
           },
           "input": {
             "x": 60,
-            "y": 416,
-            "width": 248,
+            "y": 414,
+            "width": 234,
             "height": 40,
-            "bottom": 456
+            "bottom": 454
           },
           "sheet": {
             "x": 0,
-            "y": 290,
+            "y": 286,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 466
           },
           "font": 16
@@ -457,14 +462,14 @@
         {
           "id": "load",
           "result": {
-            "text": "……你问这个，是想听我说什么？",
+            "text": "这个问题，我想一想再回答你。",
             "emotion": "neutral"
           }
         },
         {
           "id": "zuo",
           "result": {
-            "text": "问得好，我也不知道。",
+            "text": "……你猜。",
             "emotion": "neutral"
           }
         },
@@ -525,6 +530,11 @@
       "status": "PASS"
     },
     {
+      "name": "chromium:unified-settings-and-app-branding",
+      "status": "PASS",
+      "detail": "API、配音和设置统一在主设置；朋友圈不在日常主页"
+    },
+    {
       "name": "chromium:guardian-completely-removed",
       "status": "PASS",
       "detail": {
@@ -562,16 +572,16 @@
           },
           "input": {
             "x": 60,
-            "y": 630,
-            "width": 248,
+            "y": 628,
+            "width": 234,
             "height": 40,
-            "bottom": 670
+            "bottom": 668
           },
           "sheet": {
             "x": 0,
-            "y": 504,
+            "y": 500,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 680
           },
           "font": 16
@@ -598,16 +608,16 @@
           },
           "input": {
             "x": 60,
-            "y": 500,
-            "width": 248,
+            "y": 498,
+            "width": 234,
             "height": 40,
-            "bottom": 540
+            "bottom": 538
           },
           "sheet": {
             "x": 0,
-            "y": 374,
+            "y": 370,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 550
           },
           "font": 16
@@ -634,16 +644,16 @@
           },
           "input": {
             "x": 60,
-            "y": 416,
-            "width": 248,
+            "y": 414,
+            "width": 234,
             "height": 40,
-            "bottom": 456
+            "bottom": 454
           },
           "sheet": {
             "x": 0,
-            "y": 290,
+            "y": 286,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 466
           },
           "font": 16
@@ -661,9 +671,9 @@
           "scrollY": 0,
           "viewportTop": 0,
           "sprite": {
-            "x": 23.546875,
+            "x": 31.4375,
             "y": 107.53125,
-            "width": 366.890625,
+            "width": 351.125,
             "height": 788.46875,
             "bottom": 896
           },
@@ -676,16 +686,16 @@
           },
           "input": {
             "x": 60,
-            "y": 630,
-            "width": 248,
+            "y": 628,
+            "width": 234,
             "height": 40,
-            "bottom": 670
+            "bottom": 668
           },
           "sheet": {
             "x": 0,
-            "y": 504,
+            "y": 500,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 680
           },
           "font": 16
@@ -697,9 +707,9 @@
           "scrollY": 0,
           "viewportTop": 0,
           "sprite": {
-            "x": 23.546875,
+            "x": 31.4375,
             "y": 107.53125,
-            "width": 366.890625,
+            "width": 351.125,
             "height": 788.46875,
             "bottom": 896
           },
@@ -712,16 +722,16 @@
           },
           "input": {
             "x": 60,
-            "y": 500,
-            "width": 248,
+            "y": 498,
+            "width": 234,
             "height": 40,
-            "bottom": 540
+            "bottom": 538
           },
           "sheet": {
             "x": 0,
-            "y": 374,
+            "y": 370,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 550
           },
           "font": 16
@@ -733,9 +743,9 @@
           "scrollY": 0,
           "viewportTop": 0,
           "sprite": {
-            "x": 23.546875,
+            "x": 31.4375,
             "y": 107.53125,
-            "width": 366.890625,
+            "width": 351.125,
             "height": 788.46875,
             "bottom": 896
           },
@@ -748,16 +758,16 @@
           },
           "input": {
             "x": 60,
-            "y": 416,
-            "width": 248,
+            "y": 414,
+            "width": 234,
             "height": 40,
-            "bottom": 456
+            "bottom": 454
           },
           "sheet": {
             "x": 0,
-            "y": 290,
+            "y": 286,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 466
           },
           "font": 16
@@ -790,16 +800,16 @@
           },
           "input": {
             "x": 60,
-            "y": 630,
-            "width": 248,
+            "y": 628,
+            "width": 234,
             "height": 40,
-            "bottom": 670
+            "bottom": 668
           },
           "sheet": {
             "x": 0,
-            "y": 504,
+            "y": 500,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 680
           },
           "font": 16
@@ -826,16 +836,16 @@
           },
           "input": {
             "x": 60,
-            "y": 500,
-            "width": 248,
+            "y": 498,
+            "width": 234,
             "height": 40,
-            "bottom": 540
+            "bottom": 538
           },
           "sheet": {
             "x": 0,
-            "y": 374,
+            "y": 370,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 550
           },
           "font": 16
@@ -862,16 +872,16 @@
           },
           "input": {
             "x": 60,
-            "y": 416,
-            "width": 248,
+            "y": 414,
+            "width": 234,
             "height": 40,
-            "bottom": 456
+            "bottom": 454
           },
           "sheet": {
             "x": 0,
-            "y": 290,
+            "y": 286,
             "width": 414,
-            "height": 176,
+            "height": 180,
             "bottom": 466
           },
           "font": 16

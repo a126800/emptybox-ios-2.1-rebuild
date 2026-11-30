@@ -1,0 +1,187 @@
+{
+  "cases": [
+    {
+      "name": "webkit:old-voice-config-migrates-without-touching-saves",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:one-home-direct-chat-and-four-task-entries",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:story-and-schedule-still-reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:settings-retain-names-avatar-birthday-preferences",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:avatar-is-real-file-upload-and-background-remains-available",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:invalid-date-does-not-overwrite-valid-settings",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:three-japanese-voices-and-real-error-state-fixtures",
+      "status": "PASS",
+      "detail": "Explicit native protocol fixtures, not live provider/audio validation"
+    },
+    {
+      "name": "webkit:layout-dark-light-large-text-across-phone-widths",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 320,
+          "client": 320,
+          "scroll": 320,
+          "theme": "dark",
+          "font": "20.799999px"
+        },
+        {
+          "width": 320,
+          "client": 320,
+          "scroll": 320,
+          "theme": "light",
+          "font": "20.799999px"
+        },
+        {
+          "width": 390,
+          "client": 390,
+          "scroll": 390,
+          "theme": "dark",
+          "font": "20.799999px"
+        },
+        {
+          "width": 390,
+          "client": 390,
+          "scroll": 390,
+          "theme": "light",
+          "font": "20.799999px"
+        },
+        {
+          "width": 414,
+          "client": 414,
+          "scroll": 414,
+          "theme": "dark",
+          "font": "20.799999px"
+        },
+        {
+          "width": 414,
+          "client": 414,
+          "scroll": 414,
+          "theme": "light",
+          "font": "20.799999px"
+        }
+      ]
+    },
+    {
+      "name": "webkit:companion-direct-route-one-home-and-one-settings",
+      "status": "PASS",
+      "detail": "Actual native presentation/return is tested separately in XCTest UI"
+    },
+    {
+      "name": "webkit:companion-keyboard-sprite-stays-put",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:no-uncaught-errors",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:old-voice-config-migrates-without-touching-saves",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:one-home-direct-chat-and-four-task-entries",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:story-and-schedule-still-reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:settings-retain-names-avatar-birthday-preferences",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:avatar-is-real-file-upload-and-background-remains-available",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:invalid-date-does-not-overwrite-valid-settings",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:three-japanese-voices-and-real-error-state-fixtures",
+      "status": "PASS",
+      "detail": "Explicit native protocol fixtures, not live provider/audio validation"
+    },
+    {
+      "name": "chromium:layout-dark-light-large-text-across-phone-widths",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 320,
+          "client": 320,
+          "scroll": 320,
+          "theme": "dark",
+          "font": "20.8px"
+        },
+        {
+          "width": 320,
+          "client": 320,
+          "scroll": 320,
+          "theme": "light",
+          "font": "20.8px"
+        },
+        {
+          "width": 390,
+          "client": 390,
+          "scroll": 390,
+          "theme": "dark",
+          "font": "20.8px"
+        },
+        {
+          "width": 390,
+          "client": 390,
+          "scroll": 390,
+          "theme": "light",
+          "font": "20.8px"
+        },
+        {
+          "width": 414,
+          "client": 414,
+          "scroll": 414,
+          "theme": "dark",
+          "font": "20.8px"
+        },
+        {
+          "width": 414,
+          "client": 414,
+          "scroll": 414,
+          "theme": "light",
+          "font": "20.8px"
+        }
+      ]
+    },
+    {
+      "name": "chromium:companion-direct-route-one-home-and-one-settings",
+      "status": "PASS",
+      "detail": "Actual native presentation/return is tested separately in XCTest UI"
+    },
+    {
+      "name": "chromium:companion-keyboard-sprite-stays-put",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:no-uncaught-errors",
+      "status": "PASS"
+    }
+  ],
+  "executedAt": "2026-11-30T04:03:00.559Z",
+  "nativeAndProviderResponses": "EXPLICIT FIXTURES",
+  "physicalDevice": "NOT EXECUTED"
+}

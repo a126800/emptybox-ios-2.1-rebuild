@@ -725,12 +725,11 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     toast("Load 把你带走了。");
   }
 
-  async function askAI(character, historyOverride) {
+  async function askAI(character) {
     const profile = state.profile;
-    const history = historyOverride || state.chats[character] || [];
-    if (!profile.apiKey) return window.CompanionLocalReply ? window.CompanionLocalReply(character,history.at(-1)?.text||"") : "[emotion:normal]……我在听。";
+    if (!profile.apiKey) return window.CompanionLocalReply ? window.CompanionLocalReply(character,(state.chats[character]||[]).at(-1)?.text||"") : "[emotion:normal]……我在听。";
+    const history = state.chats[character] || [];
     let system = systemPrompt(character) + scenePrompt(character) + REACTION_RULES;
-    if(window.L188Features)system=window.L188Features.context(character,system,history);
     if (BETA) {
       system += NARRATION_RULE;
       const mem = state.memory[character] && state.memory[character].text;
@@ -775,10 +774,10 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
         "Authorization": "Bearer " + profile.apiKey,
       },
       body: JSON.stringify({
-        model: hasImage ? (window.L188Features?.config(character).visionModel || "deepseek-flash") : profile.model,
+        model: hasImage ? "deepseek-flash" : profile.model,
         messages,
-        temperature: window.L188Features?.parameters(character).temperature ?? 0.85,
-        max_tokens: window.L188Features?.parameters(character).max_tokens ?? 650,
+        temperature: 0.85,
+        max_tokens: 650,
       }),
     });
     if (!res.ok) {
@@ -884,6 +883,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   function stopVoice() {
+    window.IOSCompanion?.request('voice.stop').catch(()=>{});
     state.voiceRun += 1;
     stopLipSync();
     if (state.audio) {
@@ -988,13 +988,17 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   async function ttsFetch(character, text) {
-    const key = state.profile.minimaxKey;
+    const key = String(state.profile.minimaxKey||'').trim().replace(/^Bearer\s+/i,'').trim();
     if (!key) throw new Error("没有填 MiniMax Key。");
     // Always use the game's Japanese cast; ignore stale Chinese voice IDs
     // that may still be in a returning visitor's localStorage.
     const voice = VOICE_FALLBACK[character];
-    const cacheKey = voice + "|hq2|" + text;
+    const cacheKey = voice + "|" + (state.profile.minimaxRegion||"cn") + "|" + key + "|" + text;
     if (ttsCache.has(cacheKey)) return ttsCache.get(cacheKey);
+    if (window.IOSCompanion?.request) {
+      const native = await IOSCompanion.request('minimax.tts',{key,text,voice,region:state.profile.minimaxRegion||'cn',model:'speech-02-hd',speed:character==='zj'?0.88:character==='lc'?0.90:0.95});
+      const url='data:audio/mpeg;base64,'+native.data;ttsCache.set(cacheKey,url);return url;
+    }
     const res = await fetch("https://api.minimaxi.com/v1/t2a_v2", {
       method: "POST",
       headers: {
@@ -1032,6 +1036,10 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   function playUrl(url, character) {
+    if(window.IOSCompanion&&String(url).startsWith('data:audio/')){
+      state.lastVoiceUrl=url;$("replayVoice").hidden=false;if(character)startLipSync(character);
+      return IOSCompanion.request('voice.play',{data:url.split(',')[1]}).finally(()=>stopLipSync());
+    }
     return new Promise((resolve, reject) => {
       // Use a fresh element for every line. Reusing one <audio> can replay the
       // tail of the previous clip when the source is swapped while it settles.
@@ -1065,7 +1073,6 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   async function speakReply(character, text) {
-    try{if(await window.L188Features?.speak(character,text))return;}catch(error){toast(error.message);return;}
     if (!state.voiceOn || !state.profile.minimaxKey) return;
     const run = ++state.voiceRun;
     const segs = segmentsOf(text, character)
@@ -1393,6 +1400,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   function renderHome() {
+    if(window.__UNIFIED_COMPANION_HOST__&&window.__companionRouteReady){IOSCompanion.close().catch(e=>toast(e.message));return;}
     stopVoice();
     document.body.classList.remove("art-full");
     $("artExit").hidden = true;
@@ -1419,7 +1427,6 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     $("screen-home").hidden = false;
     $("screen-chat").hidden = true;
     $("screen-date").hidden = true;
-    $("screen-moments").hidden = true;
     $("screen-group").hidden = true;
     $("tabbar").hidden = false;
     document.body.classList.add("has-tabbar");
@@ -1678,21 +1685,6 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     ];
     appendLoadMessages(lines);
     setTimeout(() => { state.loadIdleBusy = false; }, 1500);
-  }
-
-  function triggerLoadMomentJealousy(target, kind, post) {
-    if (!state.profile.jealousy || !target || target === "load") return;
-    const now = Date.now();
-    state.meta.lastLoadMomentJealousy = state.meta.lastLoadMomentJealousy || 0;
-    if (now - state.meta.lastLoadMomentJealousy < 30000) return;
-    state.meta.lastLoadMomentJealousy = now;
-    saveJSON(META_KEY, state.meta);
-    const who = (CHARACTERS[target] && CHARACTERS[target].name) || "他";
-    const snippet = String((post && post.text) || "").slice(0, 24);
-    const lines = kind === "comment"
-      ? ["你在他下面评论了什么。", "「" + (snippet || "那条朋友圈") + "」……你对他倒是话多。", "我看到了。别装。"]
-      : ["……你给" + who + "点赞了。", "他的朋友圈，比我好看？", "你看得很认真。"];
-    appendLoadMessages(lines);
   }
 
   function formatListenTime(seconds) {
@@ -2253,7 +2245,6 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     const c = CHARACTERS[character];
     $("screen-home").hidden = true;
     $("screen-date").hidden = true;
-    $("screen-moments").hidden = true;
     $("screen-group").hidden = true;
     $("tabbar").hidden = true;
     document.body.classList.remove("has-tabbar");
@@ -2334,11 +2325,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     const box = $("messages");
     box.innerHTML = "";
     const history = state.chats[state.current] || [];
-    for (const [index,m] of history.entries()) {
-      const row=messageEl(m.role, m.text, state.current, m.image, m.speaker);
-      row.dataset.messageIndex=index;box.appendChild(row);
-    }
-    window.L188Features?.decorateMessages();
+    for (const m of history) box.appendChild(messageEl(m.role, m.text, state.current, m.image, m.speaker));
     box.scrollTop = box.scrollHeight;
   }
 
@@ -2417,7 +2404,6 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
       history.push({ role: "assistant", text: reply, ts: Date.now() });
       saveChats();
       await animateAssistant(reply);
-      renderMessages();
       speakReply(character, reply);
       maybeUpdateMemory(character);
       if (/记住|我叫|我的名字|我喜欢|我不喜欢|答应|约定|生日|讨厌/.test(userText)) {
@@ -2444,6 +2430,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   function openModal(edit) {
+    if(window.IOSCompanion){IOSCompanion.openSettings().catch(e=>toast(e.message));return;}
     const p = normalizeProfile(state.profile);
     $("modalTitle").textContent = edit ? "设置" : "第一次见面";
     $("f-name").value = p.name;
@@ -2509,7 +2496,6 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   function closeModal() {
     $("modal").hidden = true;
     if ($("screen-date") && !$("screen-date").hidden) setTabActive("date");
-    else if ($("screen-moments") && !$("screen-moments").hidden) setTabActive("moments");
     else if ($("screen-chat") && !$("screen-chat").hidden) {
       document.querySelectorAll("#tabbar button").forEach((b) => b.classList.remove("active"));
     } else setTabActive("home");
@@ -2606,11 +2592,6 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   async function transcribeVoice(blob) {
-    if(window.L188Features?.config(state.current).systemASR){
-      const bytes=new Uint8Array(await blob.arrayBuffer());let data='';
-      for(let i=0;i<bytes.length;i+=32768)data+=String.fromCharCode(...bytes.subarray(i,i+32768));
-      return IOSCompanion.request('speech.transcribe',{data:btoa(data)});
-    }
     const profile = state.profile;
     if (!profile.apiKey) throw new Error("没有 DeepSeek Key。");
     const fd = new FormData();
@@ -3224,6 +3205,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
         return;
       }
       state.voiceOn = !state.voiceOn;
+      state.profile.voiceEnabled=state.voiceOn;saveJSON(PROFILE_KEY,state.profile);
       $("voiceBtn").textContent = state.voiceOn ? "🔊" : "🔇";
       if (!state.voiceOn) stopVoice();
       toast(state.voiceOn ? "配音已开启" : "配音已关闭");
@@ -3413,7 +3395,10 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   function boot() {
+    // 朋友圈已从 2.2.0 陪伴界面移除，清理旧缓存但不触碰聊天、记忆和 CG。
+
     state.profile = normalizeProfile(loadJSON(PROFILE_KEY, null));
+
     const bgmAudio = $("bgm");
     if (bgmAudio) {
       bgmAudio.volume = state.profile.bgmVolume;
@@ -3445,7 +3430,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
       importBackgroundPending();
     }, 1600);
     renderHome();
-    if (!state.profile.name) {
+    if (!state.profile.name && !window.__UNIFIED_COMPANION_HOST__) {
       openModal(false);
     }
     startProactiveLoop();
@@ -3768,265 +3753,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     }
   }
 
-  // ---------------- moments ----------------
-  const MOMENTS_KEY = "eb_moments_v1";
-  const MOMENT_REPLIES = {
-    load: ["……嗯，我看到了。", "这条我记住了。", "下次，也带我一起。", "你拍得很好看。"],
-    zj: ["哟，发这个给谁看？", "行，我点个赞。", "下次带我。", "……还不错。"],
-    lc: ["……我看到了。", "这张，很像你。", "我记住了。", "嗯，好看。"],
-  };
-  const MOMENT_AUTO = {
-    load: ["今天学生会的事有点多。\n不过，看到她的消息就没那么累了。", "路过一家店，想起她上次说喜欢。\n下次带她去。", "她今天没怎么来找我。\n……我没有在等。"],
-    zj: ["排练结束。\n嗓子有点哑，但今天状态不错。", "在街上听到一首挺适合她的歌。\n没录下来。", "今天天气不错。\n适合出门，也适合见某个人。"],
-    lc: ["画室的光很好。\n画了一半，停下来了。", "今天调出一种很接近她的颜色。\n还没想好怎么用。", "窗外在下雨。\n画室很安静。"],
-  };
-  let momentImage = "";
-  let moments = loadJSON(MOMENTS_KEY, []);
-
-  function cleanMomentText(text) {
-    return String(text || "")
-      .replace(/\[\s*(emotion|action|narrate|scene|outfit|think|inner|expression)\s*:[^\]]*\]/gi, "")
-      .replace(/\s{2,}/g, " ")
-      .trim();
-  }
-
-  async function momentCaption(dataUrl) {
-    if (!state.profile.minimaxKey || !dataUrl) return "";
-    const prompt = "用一句中文客观描述这张图片的主体、动作和场景。只描述看得见的内容，不要评价，不要编造。30字以内。";
-    const headers = { "Content-Type": "application/json", "Authorization": "Bearer " + state.profile.minimaxKey };
-    const parse = (data) => {
-      let text = data && (data.reply || data.content || data.text ||
-        (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) ||
-        (data.data && data.data.reply));
-      return cleanMomentText(String(text || "")).slice(0, 100);
-    };
-    try {
-      let res = await fetch("https://api.minimaxi.com/v1/coding_plan/vlm", {
-        method: "POST", headers,
-        body: JSON.stringify({ prompt, image_url: dataUrl }),
-      });
-      if (res.ok) {
-        const text = parse(await res.json());
-        if (text) return text;
-      }
-    } catch (e) {}
-    try {
-      let res = await fetch("https://api.minimaxi.com/v1/chat/completions", {
-        method: "POST", headers,
-        body: JSON.stringify({
-          model: "MiniMax-VL-01",
-          messages: [{
-            role: "user",
-            content: [
-              { type: "text", text: prompt },
-              { type: "image_url", image_url: { url: dataUrl } },
-            ],
-          }],
-          max_tokens: 100,
-        }),
-      });
-      if (res.ok) return parse(await res.json()).slice(0, 100);
-    } catch (e) {}
-    return "";
-  }
-
-  function momentFallbackReply(author, postText) {
-    const text = String(postText || "");
-    if (/不开心|难过|累|烦/.test(text)) {
-      return author === "load" ? "……怎么了。跟我说。" : (author === "zj" ? "谁惹你了？" : "……我在。");
-    }
-    if (/开心|好看|喜欢|高兴/.test(text)) {
-      return author === "load" ? "……嗯，你开心就好。" : (author === "zj" ? "行，看得出来。" : "……我也觉得。");
-    }
-    const pool = MOMENT_REPLIES[author] || ["……嗯。"];
-    return pool[Math.floor(Math.random() * pool.length)];
-  }
-
-  async function momentAI(author, post, playerComment, mode) {
-    if (!state.profile.apiKey) return "";
-    const ch = CHARACTERS[author];
-    const isReply = mode === "reply";
-    const system = "你是《Empty Box: 空盒子》里的" + ch.name + "。" + (ch.persona || "") +
-      "\n这是朋友圈互动，不是聊天。必须严格根据帖子内容和玩家评论回复，不能答非所问，不能通用夸图。只输出一句，20-45字，不要解释。";
-    const visual = post.imageCaption ? "图片内容（视觉识别）：" + post.imageCaption : "";
-    const user = isReply
-      ? "你发了一条朋友圈：\n「" + String(post.text || "").slice(0, 500) + "」\n" +
-        (visual ? visual + "\n" : "") +
-        "玩家在你的朋友圈下评论：\n「" + String(playerComment || "").slice(0, 200) +
-        "」\n请回复她这一条评论。要接住她说的具体内容，符合你的人设。"
-      : "玩家刚刚发了一条朋友圈：\n「" + String(post.text || "").slice(0, 500) + "」\n" +
-        (visual ? visual + "\n你可以自然提到图片里的具体内容。\n" :
-          (post.image ? "（她配了一张图，但视觉识别没有返回内容；不要假装看见了图里的细节。）\n" : "")) +
-        "请以" + ch.name + "的身份留一句评论。要接住她发的具体内容，符合你的人设；如果她只发了图没写文字，就简短回应，不要编造图里的细节。";
-    try {
-      const res = await fetch(endpoint(state.profile.baseUrl), {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.profile.apiKey },
-        body: JSON.stringify({
-          model: state.profile.model,
-          messages: [{ role: "system", content: system }, { role: "user", content: user }],
-          temperature: 0.9,
-          max_tokens: 100,
-        }),
-      });
-      if (!res.ok) return "";
-      const data = await res.json();
-      let text = String(data && data.choices && data.choices[0] && data.choices[0].message
-        ? data.choices[0].message.content || "" : "").trim();
-      text = cleanMomentText(text).replace(/^["“]|["”]$/g, "").replace(/\n+/g, " ").trim();
-      if (!text || /^(哈哈|好看|不错|赞|已阅)$/.test(text)) return "";
-      return text.slice(0, 80);
-    } catch (e) { return ""; }
-  }
-
-  function momentName(author) {
-    return author === "me" ? (state.profile.name || "你") : (CHARACTERS[author] || CHARACTERS.load).name;
-  }
-  function momentAvatar(author) {
-    if (author === "me") return state.profile.avatar || "icon-192.png";
-    return state.profile.charAvatars && state.profile.charAvatars[author] ? state.profile.charAvatars[author] : "full/" + author + "_normal.webp";
-  }
-  function momentTime(ts) {
-    const diff = Math.max(0, Date.now() - ts);
-    if (diff < 60000) return "刚刚";
-    if (diff < 3600000) return Math.floor(diff / 60000) + "分钟前";
-    if (diff < 86400000) return Math.floor(diff / 3600000) + "小时前";
-    if (diff < 604800000) return Math.floor(diff / 86400000) + "天前";
-    return new Date(ts).toLocaleDateString("zh-CN");
-  }
-  function saveMoments() { saveJSON(MOMENTS_KEY, moments); }
-  function seedMoments() {
-    if (moments.length) return;
-    const now = Date.now();
-    moments = [
-      { id: "seed-load", author: "load", text: MOMENT_AUTO.load[0], image: "", ts: now - 3 * 3600000, likes: ["zj"], comments: [] },
-      { id: "seed-zj", author: "zj", text: MOMENT_AUTO.zj[0], image: "", ts: now - 7 * 3600000, likes: [], comments: [] },
-      { id: "seed-lc", author: "lc", text: MOMENT_AUTO.lc[0], image: "", ts: now - 26 * 3600000, likes: ["load"], comments: [] },
-    ];
-    state.meta.lastMomentAt = now;
-    saveJSON(META_KEY, state.meta);
-    saveMoments();
-  }
-  function maybeAutoMoment() {
-    const now = Date.now();
-    state.meta.lastMomentAt = state.meta.lastMomentAt || 0;
-    if (now - state.meta.lastMomentAt < 4 * 3600000) return;
-    state.meta.lastMomentAt = now;
-    saveJSON(META_KEY, state.meta);
-    const chars = ["load", "zj", "lc"];
-    const author = chars[Math.floor(Math.random() * chars.length)];
-    const pool = MOMENT_AUTO[author];
-    moments.push({ id: "auto-" + now, author, text: pool[Math.floor(Math.random() * pool.length)], image: "", ts: now, likes: [], comments: [] });
-    saveMoments();
-    if (!$("screen-moments").hidden) renderMoments();
-  }
-  function renderMoments() {
-    seedMoments();
-    const profile = state.profile;
-    $("momentsName").textContent = profile.name || "你";
-    $("momentsAvatar").style.backgroundImage = 'url("' + (profile.avatar || "icon-192.png") + '")';
-    $("momentsCover").style.backgroundImage = profile.momentsCover
-      ? 'linear-gradient(180deg,rgba(8,7,12,.12),rgba(8,7,12,.6)),url("' + profile.momentsCover + '")'
-      : "linear-gradient(135deg,#4a2d44,#1b1420)";
-    const feed = $("momentsFeed");
-    feed.innerHTML = "";
-    const sorted = moments.slice().sort((a, b) => b.ts - a.ts);
-    for (const post of sorted) {
-      const card = document.createElement("article");
-      card.className = "moment-card"; card.dataset.id = post.id;
-      const head = document.createElement("div"); head.className = "moment-head";
-      const av = document.createElement("div"); av.className = "moment-avatar";
-      av.style.backgroundImage = 'url("' + momentAvatar(post.author) + '")';
-      const name = document.createElement("div"); name.className = "moment-name"; name.textContent = momentName(post.author);
-      const time = document.createElement("div"); time.className = "moment-time"; time.textContent = momentTime(post.ts);
-      head.appendChild(av); head.appendChild(name); head.appendChild(time); card.appendChild(head);
-      const text = document.createElement("div"); text.className = "moment-text"; text.textContent = cleanMomentText(post.text); card.appendChild(text);
-      if (post.image) {
-        const img = document.createElement("img"); img.className = "moment-image"; img.src = post.image; card.appendChild(img);
-      }
-      const actions = document.createElement("div"); actions.className = "moment-actions";
-      const like = document.createElement("button"); like.type = "button";
-      like.className = post.likes && post.likes.indexOf("me") >= 0 ? "liked" : "";
-      like.textContent = "♡ " + ((post.likes || []).length || "");
-      like.onclick = () => {
-        post.likes = Array.isArray(post.likes) ? post.likes : [];
-        const at = post.likes.indexOf("me");
-        if (at >= 0) post.likes.splice(at, 1);
-        else {
-          post.likes.push("me");
-          if (post.author !== "me" && post.author !== "load") triggerLoadMomentJealousy(post.author, "like", post);
-        }
-        saveMoments(); renderMoments();
-      };
-      actions.appendChild(like);
-      const commentBtn = document.createElement("button"); commentBtn.type = "button"; commentBtn.textContent = "评论";
-      actions.appendChild(commentBtn); card.appendChild(actions);
-      const comments = document.createElement("div"); comments.className = "moment-comments";
-      for (const c of post.comments || []) {
-        const row = document.createElement("div"); row.className = "moment-comment";
-        const b = document.createElement("b"); b.textContent = momentName(c.author) + "：";
-        row.appendChild(b); row.appendChild(document.createTextNode(cleanMomentText(c.text))); comments.appendChild(row);
-      }
-      card.appendChild(comments);
-      const commentRow = document.createElement("div"); commentRow.className = "moment-comment-row";
-      const input = document.createElement("input"); input.placeholder = "写评论……"; input.maxLength = 120;
-      const send = document.createElement("button"); send.type = "button"; send.textContent = "发送";
-      const submit = () => {
-        const value = input.value.trim();
-        if (!value) return;
-        post.comments = post.comments || [];
-        post.comments.push({ author: "me", text: value, ts: Date.now() });
-        if (post.author !== "me" && post.author !== "load") triggerLoadMomentJealousy(post.author, "comment", post);
-        saveMoments(); renderMoments();
-        if (post.author !== "me") {
-          const author = post.author;
-          const pending = { author, text: "……", ts: Date.now() };
-          post.comments.push(pending);
-          saveMoments(); if (!$("screen-moments").hidden) renderMoments();
-          momentAI(author, post, value, "reply").then((reply) => {
-            pending.text = reply || momentFallbackReply(author, post.text);
-            saveMoments(); if (!$("screen-moments").hidden) renderMoments();
-          });
-        }
-      };
-      send.onclick = submit;
-      input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
-      commentRow.appendChild(input); commentRow.appendChild(send); card.appendChild(commentRow);
-      commentBtn.onclick = () => input.focus();
-      feed.appendChild(card);
-    }
-  }
-  function openMomentComposer() {
-    momentImage = "";
-    $("momentText").value = "";
-    $("momentPreview").hidden = true;
-    $("momentPreviewImg").src = "";
-    $("momentComposer").hidden = false;
-    setTimeout(() => $("momentText").focus(), 120);
-  }
-  function closeMomentComposer() { $("momentComposer").hidden = true; }
-  async function publishMoment() {
-    const text = $("momentText").value.trim();
-    if (!text && !momentImage) { toast("写点什么或配一张图。"); return; }
-    const post = { id: "me-" + Date.now(), author: "me", text, image: momentImage, ts: Date.now(), likes: [], comments: [], imageCaption: "" };
-    moments.push(post);
-    ["load", "zj", "lc"].forEach((char) => {
-      post.likes.push(char);
-      post.comments.push({ author: char, text: "……", ts: Date.now() });
-    });
-    saveMoments(); closeMomentComposer(); renderMoments();
-    if (momentImage) {
-      const caption = await momentCaption(momentImage);
-      if (caption) { post.imageCaption = caption; saveMoments(); }
-    }
-    for (const char of ["load", "zj", "lc"]) {
-      const pending = post.comments.find((c) => c.author === char && c.text === "……");
-      const reply = await momentAI(char, post, "", "comment");
-      if (pending) pending.text = reply || momentFallbackReply(char, post.text + " " + (post.imageCaption || ""));
-      saveMoments();
-      if (!$("screen-moments").hidden) renderMoments();
-    }
-  }
+  function cleanMomentText(text) { return String(text||'').replace(/\[\s*(emotion|action|narrate|scene|outfit|think|inner|expression)\s*:[^\]]*\]/gi,'').replace(/\s{2,}/g,' ').trim(); }
 
   // ---------------- three-person group chat ----------------
   const GROUP_KEY = "eb_group_chat_v1";
@@ -4203,7 +3930,6 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     $("screen-home").hidden = true;
     $("screen-chat").hidden = true;
     $("screen-date").hidden = true;
-    $("screen-moments").hidden = true;
     $("screen-group").hidden = false;
     $("backBtn").hidden = true;
     renderGroup();
@@ -4223,14 +3949,12 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     $("tabbar").hidden = false;
     $("screen-home").hidden = tab !== "home";
     $("screen-date").hidden = tab !== "date";
-    $("screen-moments").hidden = tab !== "moments";
     $("screen-group").hidden = true;
     $("screen-chat").hidden = true;
     $("backBtn").hidden = true;
     setTabActive(tab);
     if (tab === "home") renderHome();
     if (tab === "date") { dateRenderChars(); dateRenderPlaces(); }
-    if (tab === "moments") { seedMoments(); maybeAutoMoment(); renderMoments(); }
     window.scrollTo(0, 0);
   }
 
@@ -4265,48 +3989,24 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     });
     $("dateSend").addEventListener("click", () => dateSend($("dateInput").value));
     $("dateInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); dateSend($("dateInput").value); } });
-    $("momentsPostBtn").addEventListener("click", openMomentComposer);
-    $("momentClose").addEventListener("click", closeMomentComposer);
-    $("momentPickImg").addEventListener("click", () => $("momentImageInput").click());
-    $("momentImageInput").addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0]; e.target.value = "";
-      if (!file) return;
-      try {
-        momentImage = await compressImage(file, 1400, 0.82);
-        $("momentPreviewImg").src = momentImage;
-        $("momentPreview").hidden = false;
-      } catch (err) { toast("图片读取失败。"); }
-    });
-    $("momentRemoveImg").addEventListener("click", () => {
-      momentImage = ""; $("momentPreview").hidden = true; $("momentPreviewImg").src = "";
-    });
-    $("momentPublish").addEventListener("click", publishMoment);
-    $("momentsCoverBtn").addEventListener("click", () => $("momentsCoverInput").click());
-    $("momentsCoverInput").addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0]; e.target.value = "";
-      if (!file) return;
-      try {
-        state.profile.momentsCover = await compressImage(file, 1600, 0.8);
-        saveJSON(PROFILE_KEY, state.profile); renderMoments(); toast("朋友圈背景已更换");
-      } catch (err) { toast("图片读取失败。"); }
-    });
     showTab("home");
   }
 
-  window.CompanionFeatures={state,showTab,openChat,openGroup,saveProfile,dateStart,dateSend,publishMoment,groupSend,
-    resume:()=>importBackgroundPending(),snapshot:()=>({state,dateState,moments,groupChat}),
-    testConnection,askAI,ttsFetch,transcribeVoice,renderMessages,saveChats,systemPrompt,endpoint,plainDialogue,toast,send,compressImage,stopVoice,playUrl};
+  window.CompanionFeatures={state,showTab,openChat,openGroup,saveProfile,dateStart,dateSend,groupSend,
+    resume:()=>importBackgroundPending(),snapshot:()=>({state,dateState,groupChat}),
+    testConnection,askAI,ttsFetch,transcribeVoice,renderHome,stopVoice,playUrl,translateLines};
   boot();
   setTimeout(async()=>{
     await bootTabs();
     const route=location.hash.slice(1)||'home';
     if(route==='group')openGroup();
-    else if(route==='date'||route==='moments')showTab(route);
+    else if(route==='date')showTab(route);
     else if(route==='listen')openListenOverlay();
     else if(route==='sleep')location.href='sleep.html';
     else if(route.startsWith('chat-')&&CHARACTERS[route.slice(5)])openChat(route.slice(5));
     document.querySelectorAll('#lockSection,#usageRow,#usagePerm,#usageTest,#usageStatus,#batteryPerm').forEach(n=>{n.hidden=true;n.setAttribute('inert','');});
     const background=$('f-background')?.closest('label');if(background)background.lastChild.textContent=' 后台消息（iOS 系统调度，不保证固定间隔）';
     $('f-key')?.removeAttribute('required');
+    window.__companionRouteReady=true;document.documentElement.classList.add('route-ready');
   },0);
 })();
