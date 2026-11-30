@@ -6,6 +6,24 @@ final class KeyboardUITests: XCTestCase {
     func testLoadKeyboardKeepsCharacterOnScreen() throws { try checkCharacter("load", name: "Load") }
     func testZuoKeyboardKeepsCharacterOnScreen() throws { try checkCharacter("zuo", name: "左见") }
     func testLinKeyboardKeepsCharacterOnScreen() throws { try checkCharacter("lin", name: "林创") }
+    func testCompanionAllCharactersKeepComposerVisibleInSmallAndFullMode()throws{
+        for name in ["Load","左见","林创"]{
+            let app=XCUIApplication();app.terminate();app.launchArguments=["--ui-test-character","load"];app.launch()
+            let daily=app.webViews["daily.web"]
+            XCTAssertTrue(daily.buttons["返回"].firstMatch.waitForExistence(timeout:30));daily.buttons["返回"].firstMatch.tap()
+            let chat=daily.buttons["与"+name+"聊天"].firstMatch;XCTAssertTrue(chat.waitForExistence(timeout:20));chat.tap()
+            let companion=app.webViews["companion.web"],input=companion.textViews.firstMatch
+            XCTAssertTrue(input.waitForExistence(timeout:30));XCTAssertTrue(input.isHittable)
+            XCTAssertLessThan(input.frame.maxY,app.frame.maxY-20);screenshot(name+"-small-composer-visible")
+            let mode=companion.buttons["切换人物全屏"].firstMatch
+            XCTAssertTrue(mode.exists);mode.tap()
+            let exit=companion.buttons["退出全屏"].firstMatch;XCTAssertTrue(exit.waitForExistence(timeout:10))
+            XCTAssertTrue(input.isHittable);XCTAssertLessThan(input.frame.maxY,app.frame.maxY-20)
+            input.tap();XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout:10));input.typeText("visible input")
+            XCTAssertLessThanOrEqual(input.frame.maxY,app.keyboards.firstMatch.frame.minY+3)
+            screenshot(name+"-fullscreen-keyboard-composer-visible");app.terminate()
+        }
+    }
 
     func testCompanionEntryAndReturnPreserveOriginalApp() throws {
         let app=XCUIApplication();app.terminate();app.launchArguments=["--ui-test-character","load"];app.launch()

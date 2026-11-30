@@ -21,6 +21,7 @@
   }
   function refreshSettings(){
     const p=profile();
+    if($('btn-proactive')){$('btn-proactive').textContent='主动消息：'+(prefs().proactive===false?'关':'开');$('btn-proactive').setAttribute('aria-pressed',String(prefs().proactive!==false));}
     for(const id of ['load','zuo','lin'])$('profile-name-'+id).value=Store.profile().names?.[id]||'';
     $('profile-birthday').value=p.birthday||'';
     for(const key of ['proactiveCalls','sleepReminder','jealousy','spriteFull','background'])$('profile-'+key).checked=key==='proactiveCalls'||key==='sleepReminder'?p[key]!==false:!!p[key];
@@ -37,7 +38,7 @@
     if(birthday){const [m,d]=birthday.split('-').map(Number);if(new Date(2000,m-1,d).getMonth()!==m-1)throw new Error('生日日期不存在，请检查月份和日期');}
     const cp={...profile(),name:names.load,birthday,loadFavorites:Object.fromEntries(favorites.map(([k])=>[k,$('profile-favorite-'+k).value.trim()]))};
     for(const key of ['proactiveCalls','sleepReminder','jealousy','spriteFull','background'])cp[key]=$('profile-'+key).checked;
-    cp.lockEnabled=false;cp.lockApps=[];
+    cp.lockEnabled=false;cp.lockApps=[];cp.proactive=prefs().proactive!==false;
     Store.saveSettings({base:$('set-base').value.trim(),key:cleanKey($('set-key').value),model:$('set-model').value.trim(),minimaxKey:cleanKey($('set-minimax').value),minimaxRegion:$('set-voice-region').value,voiceEnabled:$('set-voice').checked,profile:{...Store.profile(),names},companionProfile:cp});
     if(window.PLAYER)PLAYER.names=names;for(const id of Object.keys(names))if(window.CHARACTERS?.[id])CHARACTERS[id].callUser=names[id];
     $('set-key').value=prefs().key;$('set-minimax').value=prefs().minimaxKey;save();

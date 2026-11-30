@@ -46,6 +46,10 @@ const Store = (() => {
   if(!Object.prototype.hasOwnProperty.call(state.settings,'minimaxKey'))state.settings.minimaxKey=oldVoice.minimaxKey||'';
   if(!Object.prototype.hasOwnProperty.call(state.settings,'voiceEnabled'))state.settings.voiceEnabled=oldVoice.voiceEnabled===true;
   state.settings = Object.assign(defaults().settings, state.settings || {});
+  // Replace only the former shipped default name, preserving every custom name.
+  const formerName=String.fromCodePoint(0x963f,0x767d);
+  const migrateNames=value=>{if(!value||typeof value!=='object')return;for(const [key,item]of Object.entries(value)){if(typeof item==='string'&&item.includes(formerName))value[key]=item.split(formerName).join('川野');else if(item&&typeof item==='object')migrateNames(item);}};
+  migrateNames(state.settings.profile?.names);migrateNames(state.settings.companionProfile);migrateNames(state.chats);migrateNames(state.memories);migrateNames(state.notes);
   state.chats = state.chats || {};
   state.memories = state.memories || {};
   state.misses = state.misses || [];

@@ -1050,7 +1050,7 @@
   function applyName(text, cid) {
     const n = nameOf(cid);
     if (!n || n === '你') return String(text || '');
-    return String(text || '').replace(/阿白|Lily/g, n);
+    return String(text || '').replace(/川野|Lily/g, n);
   }
 
   function addMsg(role, text, emotion, silent, who) {
@@ -1473,6 +1473,8 @@
 
   /* ---------------- 设置 ---------------- */
   function renderUsageStatus() {
+    const proactiveButton=$('#btn-proactive');
+    if(proactiveButton){const enabled=Store.settings().proactive!==false;proactiveButton.textContent='主动消息：'+(enabled?'开':'关');proactiveButton.setAttribute('aria-pressed',String(enabled));}
     const st = $('#usage-status');
     if (!st) return;
     let granted = false;
@@ -1857,6 +1859,15 @@
       syncContext();
     });
 
+    safeBind('#btn-proactive','click',()=>{
+      const enabled=Store.settings().proactive===false;
+      Store.saveSettings({proactive:enabled});
+      $('#btn-proactive').textContent='主动消息：'+(enabled?'开':'关');
+      $('#btn-proactive').setAttribute('aria-pressed',String(enabled));
+      window.IOSBridge?.request('proactive',{enabled}).catch(()=>{});
+      window.IOSBridge?.flush();
+      if(enabled)window.NativeBridge?.requestNotifications?.();
+    });
     const usageBtn = document.getElementById('btn-perm-usage');
     if (usageBtn) usageBtn.onclick = handlePermClick;
     const oldUsage = document.getElementById('btn-usage');
@@ -1975,7 +1986,7 @@
     const names = {
       load: ($('#ob-name-load').value || '').trim() || '你',
       zuo: ($('#ob-name-zuo').value || '').trim() || '你',
-      lin: ($('#ob-name-lin').value || '').trim() || '阿白'
+      lin: ($('#ob-name-lin').value || '').trim() || '川野'
     };
     const prefs = Array.from(document.querySelectorAll('#ob-prefs [data-pref]'))
       .sort((a, b) => Number(a.dataset.pref) - Number(b.dataset.pref))
@@ -2049,7 +2060,7 @@
   function boot() {
     bindOnboarding();
     if (location.hash === '#t2') {
-      Store.saveSettings({ profile: { onboarded: true, names: { load: 'Lily', zuo: '阿白', lin: '阿白' }, prefs: [], ai: false, key: '' } });
+      Store.saveSettings({ profile: { onboarded: true, names: { load: 'Lily', zuo: '川野', lin: '川野' }, prefs: [], ai: false, key: '' } });
       setTimeout(() => {
         const log = [];
         try {
@@ -2072,7 +2083,7 @@
       }, 1500);
     }
     if (location.hash === '#uitest') {
-      Store.saveSettings({ profile: { onboarded: true, names: { load: 'Lily', zuo: '阿白', lin: '阿白' }, prefs: [], ai: false, key: '' } });
+      Store.saveSettings({ profile: { onboarded: true, names: { load: 'Lily', zuo: '川野', lin: '川野' }, prefs: [], ai: false, key: '' } });
       setTimeout(() => {
         const rows = [];
         try {
@@ -2117,7 +2128,7 @@
     }
 
     if (location.hash === '#exprtest') {
-      Store.saveSettings({ profile: { onboarded: true, names: { load: 'Lily', zuo: '阿白', lin: '阿白' }, prefs: [], ai: false, key: '' } });
+      Store.saveSettings({ profile: { onboarded: true, names: { load: 'Lily', zuo: '川野', lin: '川野' }, prefs: [], ai: false, key: '' } });
       const rows = [];
       const EMOS = ['neutral', 'smile', 'happy', 'shy', 'sad', 'angry', 'worried', 'surprised', 'thinking', 'loving'];
       setTimeout(async () => {
@@ -2150,7 +2161,7 @@
     }
 
     if (location.hash === '#flowtest2') {
-      Store.saveSettings({ profile: { onboarded: true, names: { load: 'Lily', zuo: '阿白', lin: '阿白' }, prefs: [], ai: false, key: '' } });
+      Store.saveSettings({ profile: { onboarded: true, names: { load: 'Lily', zuo: '川野', lin: '川野' }, prefs: [], ai: false, key: '' } });
       setTimeout(() => {
         try {
           openChat('zuo', World.currentPlace('zuo').id);
@@ -2169,7 +2180,7 @@
     }
     const TEST_HASHES = ['#escorttest', '#extratest', '#permtest', '#eargrid', '#shot=', '#cg=', '#cg', '#zoom=', '#duo=', '#uitest', '#exprtest', '#flowtest2', '#t1'];
     if (TEST_HASHES.some(h => location.hash.indexOf(h) === 0) && !Store.profile().onboarded) {
-      Store.saveSettings({ profile: { onboarded: true, names: { load: 'Lily', zuo: '阿白', lin: '阿白' }, prefs: [], ai: false, key: '' } });
+      Store.saveSettings({ profile: { onboarded: true, names: { load: 'Lily', zuo: '川野', lin: '川野' }, prefs: [], ai: false, key: '' } });
     }
     if (location.hash === '#escorttest') {
       setTimeout(() => {
@@ -2207,7 +2218,7 @@
       }, 600);
     }
     if (location.hash === '#t1') {
-      Store.saveSettings({ profile: { onboarded: true, names: { load: 'Lily', zuo: '阿白', lin: '阿白' }, prefs: [], ai: false, key: '' } });
+      Store.saveSettings({ profile: { onboarded: true, names: { load: 'Lily', zuo: '川野', lin: '川野' }, prefs: [], ai: false, key: '' } });
       setTimeout(() => {
         const out = {};
         try {

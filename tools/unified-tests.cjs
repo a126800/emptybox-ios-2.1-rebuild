@@ -47,7 +47,33 @@ async function run(name,engine,base){
  });
  await test(name+':companion-direct-route-one-home-and-one-settings',async()=>{await context.addInitScript(()=>window.__UNIFIED_COMPANION_HOST__=true);await page.evaluate(()=>{Store.saveSettings({companionProfile:{...Store.settings().companionProfile,chatBg:''}});IOSBridge.flush();});await page.goto(base+'/Companion/index.html#chat-load');await page.waitForFunction(()=>window.__companionRouteReady);assert.equal(await page.locator('#screen-home').isVisible(),false);assert.equal(await page.locator('#screen-chat').isVisible(),true);assert.equal(await page.locator('#tabbar').isVisible(),false);assert.equal(await page.locator('#screen-moments').count(),0);const p=await page.evaluate(()=>JSON.parse(localStorage.getItem('eb_profile_v1')));assert.equal(p.minimaxKey,'fixture-voice');assert.equal(p.minimaxRegion,'global');await page.click('#settingsBtn');await page.waitForTimeout(30);assert.ok(await page.evaluate(()=>__calls.some(x=>x.action==='companion.close'&&x.args.openSettings)));return 'Actual native presentation/return is tested separately in XCTest UI';});
  await test(name+':companion-keyboard-sprite-stays-put',async()=>{await page.evaluate(()=>{CompanionFeatures.state.profile.spriteFull=false;});await page.fill('#input','键盘布局测试');const before=await page.locator('#sprite').boundingBox();await page.evaluate(()=>__iosKeyboard({layoutHeight:844,height:340}));const after=await page.locator('#sprite').boundingBox();assert.ok(before&&after);assert.ok(after.y>=0);assert.ok(after.height>0);await page.evaluate(()=>__iosKeyboard({layoutHeight:844,height:0}));await page.screenshot({path:path.join(out,name+'-chat.png')});});
- await test(name+':no-uncaught-errors',async()=>assert.deepEqual(errors,[]));
+ await test(name+':reported-222-proactive-switch-and-removed-permissions',async()=>{
+ await page.goto(base+'/index.html');await page.waitForFunction(()=>window.UnifiedUI);await page.click('#btn-settings');
+ assert.equal(await page.locator('#btn-perm-usage,#btn-perm-notif').count(),0);assert.ok(!(await page.locator('#unified-settings-body').innerText()).includes('手机权限'));
+ await page.evaluate(()=>Store.saveSettings({proactive:true}));await page.click('#btn-proactive');assert.equal(await page.evaluate(()=>Store.settings().proactive),false);
+ await page.click('#save-unified-settings');assert.equal(await page.evaluate(()=>Store.settings().proactive),false);await page.reload();await page.waitForFunction(()=>window.UnifiedUI);assert.equal(await page.evaluate(()=>Store.settings().proactive),false);
+ await page.click('#btn-settings');assert.match(await page.locator('#btn-proactive').innerText(),/关/);await page.click('#btn-proactive');assert.equal(await page.evaluate(()=>Store.settings().proactive),true);
+});
+ await test(name+':reported-222-three-casts-full-small-keyboard-visible',async()=>{
+ const measurements=[];
+ for(const width of [320,414])for(const cid of ['load','zj','lc']){
+  await page.setViewportSize({width,height:width===320?568:896});await page.goto(base+'/Companion/index.html#chat-'+cid);await page.waitForFunction(()=>window.__companionRouteReady);
+  await page.evaluate(()=>{CompanionFeatures.state.profile.spriteFull=false;document.body.classList.remove('art-full','sprite-full');});
+  for(const full of [false,true]){
+   if(full)await page.click('#spriteMode');
+   for(const keyboard of [0,260]){
+    await page.evaluate(height=>__iosKeyboard({layoutHeight:innerHeight,height}),keyboard);
+    const r=await page.evaluate(()=>{const rect=id=>{const r=document.querySelector(id).getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom}};return{input:rect('#input'),composer:rect('.composer'),stage:rect('.stage'),conversation:rect('.conversation'),height:innerHeight,visible:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--companion-visible'))};});
+    assert.ok(r.input.y>=0&&r.input.bottom<=r.visible+2,JSON.stringify({width,cid,full,keyboard,...r}));assert.ok(r.input.w>=70,JSON.stringify(r));assert.ok(r.stage.h>(full?200:50),JSON.stringify(r));
+    if(full&&!keyboard)assert.ok(r.conversation.y>r.stage.y+r.stage.h*.75,JSON.stringify(r));measurements.push({width,cid,full,keyboard,...r});
+   }
+   await page.evaluate(()=>__iosKeyboard({layoutHeight:innerHeight,height:0}));
+   if(full&&cid==='load')await page.screenshot({path:path.join(out,name+'-222-full-'+width+'.png')});
+  }
+ }
+ return measurements;
+});
+ await test(name+':no-uncaught-errors' ,async()=>assert.deepEqual(errors,[]));
  }catch(e){await page.screenshot({path:path.join(out,name+'-failure.png')}).catch(()=>{});console.error(await page.evaluate(()=>({title:document.title,fatal:document.getElementById('fatal-box')?.textContent,errors:window.__companionErrors,status:document.getElementById('settings-save-status')?.textContent})));throw e;}finally{await context.close();await browser.close();}
 }
-(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const base='http://127.0.0.1:'+server.address().port;await run('webkit',webkit,base);await run('chromium',chromium,base);}catch(e){console.error(e);process.exitCode=1;}finally{fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({cases,executedAt:new Date().toISOString(),nativeAndProviderResponses:'EXPLICIT FIXTURES',physicalDevice:'NOT EXECUTED'},null,2));server.close();}})();
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const base='http://127.0.0.1:'+server.address().port;if(process.env.TEST_ENGINE!=='chromium')await run('webkit',webkit,base);if(process.env.TEST_ENGINE!=='webkit')await run('chromium',chromium,base);}catch(e){console.error(e);process.exitCode=1;}finally{fs.writeFileSync(path.join(out,process.env.TEST_ENGINE?'results-'+process.env.TEST_ENGINE+'.json':'results.json'),JSON.stringify({cases,executedAt:new Date().toISOString(),nativeAndProviderResponses:'EXPLICIT FIXTURES',physicalDevice:'NOT EXECUTED'},null,2));server.close();}})();

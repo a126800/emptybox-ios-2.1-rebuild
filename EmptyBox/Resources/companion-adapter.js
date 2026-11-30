@@ -59,7 +59,26 @@
   Storage.prototype.setItem=function(key,value){if(this===localStorage&&mapped(String(key))){set(String(key),JSON.parse(value));return;}return rawSet.call(this,key,value);};
   Storage.prototype.removeItem=function(key){if(this===localStorage&&mapped(String(key))){set(String(key),null);return;}return rawRemove.call(this,key);};
 
-  function bridge(){return window.IOSBridge||window.parent?.IOSBridge;}
+  // file:// frames have opaque origins on real WKWebView. Never read parent properties.
+  const frameCalls=new Map();let frameSerial=0;
+  const frameRequest=(action,args)=>new Promise((resolve,reject)=>{
+    const id='listen-'+(++frameSerial),timer=setTimeout(()=>{frameCalls.delete(id);reject(new Error('原生请求超时，请返回后重试'));},action==='netease.login'?900000:190000);
+    frameCalls.set(id,{resolve,reject,timer});window.parent.postMessage({type:'emptybox-native-request',id,action,args},'*');
+  });
+  window.addEventListener('message',async event=>{
+    const message=event.data;if(!message||typeof message!=='object')return;
+    if(message.type==='emptybox-native-result'&&event.source===window.parent){
+      const pending=frameCalls.get(message.id);if(!pending)return;frameCalls.delete(message.id);clearTimeout(pending.timer);
+      if(message.error)pending.reject(new Error(message.error));else pending.resolve(message.value);return;
+    }
+    const frame=document.getElementById('listenFrame');
+    if(message.type!=='emptybox-native-request'||!frame||event.source!==frame.contentWindow)return;
+    const allowed=['netease.login','netease.account','netease.favorites','netease.logout','netease.play','media.import','media.command','media.state','http.request','idle'];
+    if(!allowed.includes(message.action))return;
+    try{const value=await window.IOSBridge.request(message.action,message.args||{});event.source.postMessage({type:'emptybox-native-result',id:message.id,value},'*');}
+    catch(error){event.source.postMessage({type:'emptybox-native-result',id:message.id,error:error.message},'*');}
+  });
+  function bridge(){return window.IOSBridge||(window.parent!==window?{request:frameRequest}:null);}
   const request=(action,args={})=>bridge()?.request(action,args)||Promise.reject(new Error('iOS 原生服务尚未就绪'));
   const base64=bytes=>{let result='';for(let i=0;i<bytes.length;i+=32768)result+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(result);};
   const originalFetch=window.fetch.bind(window);
@@ -104,7 +123,7 @@
     LocalNotifications:{
       async checkPermissions(){const allowed=await request('notifications.status');return{display:allowed?'granted':'prompt'};},
       async requestPermissions(){const allowed=await request('notifications.request');return{display:allowed?'granted':'denied'};},
-      async schedule(options){return request('notifications.schedule',options);},
+      async schedule(options){return request('notifications.schedule',JSON.parse(JSON.stringify(options)));},
       async cancel(options){return request('notifications.cancel',options);}
     },
     BackgroundRunner:{async dispatchEvent(options){
@@ -118,12 +137,12 @@
     fullHeight=Number(snapshot.layoutHeight)||fullHeight||window.innerHeight;keyboard=Number(snapshot.height)||0;
     document.documentElement.style.setProperty('--companion-height',fullHeight+'px');
     document.documentElement.style.setProperty('--companion-visible',Math.max(120,fullHeight-keyboard)+'px');
-    document.documentElement.classList.toggle('companion-keyboard',keyboard>0);
+    document.documentElement.classList.toggle('companion-keyboard',keyboard>0);document.body?.classList.toggle('companion-keyboard',keyboard>0);
   };
   document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))request('keyboard.focus',{focused:true}).catch(()=>{});});
   document.addEventListener('focusout',e=>{if(e.target.matches('input,textarea'))request('keyboard.focus',{focused:false}).catch(()=>{});});
   document.addEventListener('DOMContentLoaded',()=>{
-    const unified=!!window.__UNIFIED_COMPANION_HOST__;document.documentElement.classList.toggle('unified-route',unified);
+    const unified=!!window.__UNIFIED_COMPANION_HOST__;document.documentElement.classList.toggle('unified-route',unified);document.body.classList.toggle('unified-route',unified);
     const appearance=read().settings||{},dark=appearance.appearance!=='light';
     document.documentElement.dataset.theme=appearance.appearance==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):(dark?'dark':'light');
     document.documentElement.style.setProperty('--text-scale',String(appearance.textScale||1));

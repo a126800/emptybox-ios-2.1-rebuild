@@ -1516,7 +1516,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   function maybeSleepReminder() {
-    if (!state.profile.sleepReminder) return;
+    if (!state.profile.proactive || !state.profile.sleepReminder) return;
     const now = new Date();
     const hour = now.getHours();
     if (!(hour >= 23 || hour < 3)) return;
@@ -1574,6 +1574,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   async function scheduleSpecialNotifications(ask) {
     const ln = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
     if (!ln || !ln.schedule) return;
+    if(!state.profile.proactive){await ln.cancel({notifications:[7100,7101,7102,7200,7201,7202].map(id=>({id}))}).catch(()=>{});return;}
     const items = [];
     const birthday = state.profile.birthday;
     if (birthday) {
@@ -1604,6 +1605,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     try {
       const perm = await ln.checkPermissions();
       if (perm && perm.display !== "granted") {
+        if(!ask)return;
         const asked = await ln.requestPermissions();
         if (!asked || asked.display !== "granted") return;
       }
@@ -1612,6 +1614,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   function checkSpecialDays() {
+    if(!state.profile.proactive)return;
     const now = new Date();
     const year = now.getFullYear();
     const md = String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
@@ -2062,7 +2065,8 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
         "不要提定时任务，不要打断音乐，不要问“在不在”。";
     }
     const config = {
-      enabled: p.background === true && Boolean(p.apiKey),
+      proactive:p.proactive!==false,
+      enabled: p.proactive !== false && p.background === true && Boolean(p.apiKey),
       apiKey: p.apiKey || "",
       endpoint: endpoint(p.baseUrl),
       model: p.model || "deepseek-chat",
@@ -2779,7 +2783,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
 
   function showIncomingCall(character, reason) {
     if (!CHARACTERS[character] || callState.active || incomingState.active) return;
-    if (!state.profile.proactiveCalls) return;
+    if (!state.profile.proactive || !state.profile.proactiveCalls) return;
     if (document.visibilityState !== "visible") return;
     const lines = (INCOMING_LINES[character] || INCOMING_LINES.load)[reason] || INCOMING_LINES.load.longing;
     incomingState.active = true;
@@ -4007,6 +4011,6 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     document.querySelectorAll('#lockSection,#usageRow,#usagePerm,#usageTest,#usageStatus,#batteryPerm').forEach(n=>{n.hidden=true;n.setAttribute('inert','');});
     const background=$('f-background')?.closest('label');if(background)background.lastChild.textContent=' 后台消息（iOS 系统调度，不保证固定间隔）';
     $('f-key')?.removeAttribute('required');
-    window.__companionRouteReady=true;document.documentElement.classList.add('route-ready');
+    window.__companionRouteReady=true;document.documentElement.classList.add('route-ready');document.body.classList.add('route-ready');
   },0);
 })();

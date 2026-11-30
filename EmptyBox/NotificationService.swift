@@ -2,6 +2,26 @@ import Foundation
 import UserNotifications
 
 enum NotificationService {
+    static func scheduledDate(_ raw:Any?)->Date?{
+        if let value=raw as? String{
+            let formatter=ISO8601DateFormatter();formatter.formatOptions=[.withInternetDateTime,.withFractionalSeconds]
+            return formatter.date(from:value) ?? ISO8601DateFormatter().date(from:value)
+        }
+        if let value=raw as? Date,value.timeIntervalSince1970.isFinite{return value}
+        return nil
+    }
+    static func cancelAutomatic(){
+        let center=UNUserNotificationCenter.current()
+        center.getPendingNotificationRequests{items in center.removePendingNotificationRequests(withIdentifiers:items.filter{$0.identifier.hasPrefix("emptybox.")}.map{$0.identifier})}
+        center.getDeliveredNotifications{items in center.removeDeliveredNotifications(withIdentifiers:items.filter{$0.request.identifier.hasPrefix("emptybox.")}.map{$0.request.identifier})}
+    }
+    static func migrateInvalidHolidaySchedules(){
+        guard !UserDefaults.standard.bool(forKey:"emptybox.notification-date-fix.222") else{return}
+        let ids=[7100,7101,7102,7200,7201,7202].map{"emptybox.special.\($0)"}
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers:ids)
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers:ids)
+        UserDefaults.standard.set(true,forKey:"emptybox.notification-date-fix.222")
+    }
     static func schedule(_ items:[[String:Any]],completion:@escaping(String?)->Void){
         authorization{allowed in
             guard allowed else{completion("通知权限未允许");return}
@@ -10,10 +30,8 @@ enum NotificationService {
                 let content=UNMutableNotificationContent();content.title=item["title"] as? String ?? "空盒子";content.body=item["body"] as? String ?? "";content.sound = .default
                 if let extra=item["extra"] as? [String:Any]{content.userInfo=extra}
                 let schedule=item["schedule"] as? [String:Any] ?? [:]
-                let at=schedule["at"] as? String ?? ""
-                let formatter=ISO8601DateFormatter();formatter.formatOptions=[.withInternetDateTime,.withFractionalSeconds]
-                let date=formatter.date(from:at) ?? ISO8601DateFormatter().date(from:at)
-                let seconds=max(1,date?.timeIntervalSinceNow ?? 1)
+                guard let date=scheduledDate(schedule["at"]),date.timeIntervalSinceNow>0 else{failure="通知日期无效或已过期，未发送通知";continue}
+                let seconds=max(1,date.timeIntervalSinceNow)
                 let id="emptybox.special."+String(describing:item["id"] ?? UUID().uuidString)
                 group.enter();UNUserNotificationCenter.current().add(UNNotificationRequest(identifier:id,content:content,trigger:UNTimeIntervalNotificationTrigger(timeInterval:seconds,repeats:false))){error in
                     if let error=error{lock.lock();failure=error.localizedDescription;lock.unlock()};group.leave()

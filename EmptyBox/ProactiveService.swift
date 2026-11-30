@@ -41,13 +41,17 @@ final class ProactiveService {
 
     func setEnabled(_ enabled: Bool) {
         defaults.set(enabled, forKey: "emptybox.proactive.enabled")
-        if enabled { schedule() } else { BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: Self.identifier) }
+        if enabled { schedule() } else {
+            BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: Self.identifier)
+            NotificationService.cancelAutomatic()
+            queue.sync{defaults.set([],forKey:"emptybox.pending");defaults.set([],forKey:"emptybox.companion.pending")}
+        }
     }
 
     func syncCompanion(_ config:[String:Any]) {
         let enabled=config["enabled"] as? Bool ?? false
         if !enabled {
-            if defaults.dictionary(forKey:"emptybox.context")?["companion"] as? Bool == true { setEnabled(false) }
+            if config["proactive"] as? Bool == false || defaults.dictionary(forKey:"emptybox.context")?["companion"] as? Bool == true{setEnabled(false)}
             return
         }
         let endpoint=config["endpoint"] as? String ?? ""
@@ -93,6 +97,7 @@ final class ProactiveService {
 
     @discardableResult
     func generate(completion: @escaping (Bool) -> Void) -> URLSessionDataTask? {
+        guard defaults.object(forKey:"emptybox.proactive.enabled") as? Bool != false else{completion(true);return nil}
         let hour = Calendar.current.component(.hour, from: Date())
         guard hour >= 9 && hour < 23,
               let context = defaults.dictionary(forKey: "emptybox.context"),
@@ -121,6 +126,7 @@ final class ProactiveService {
                   let choices = json["choices"] as? [[String: Any]], let message = choices.first?["message"] as? [String: Any],
                   let raw = message["content"] as? String else { completion(false); return }
             let line = raw.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "\"'“”"))
+            guard self.defaults.object(forKey:"emptybox.proactive.enabled") as? Bool != false,!history.contains(line) else{completion(true);return}
             guard !line.isEmpty, !line.hasPrefix("SKIP"), !line.hasPrefix("【SKIP") else { completion(true); return }
             self.queue.sync {
                 if isCompanion {

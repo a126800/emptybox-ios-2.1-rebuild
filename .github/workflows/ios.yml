@@ -38,5 +38,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "空盒子.伴侣 2.2.1 · 2.2.0 修复与 UI 优化" \
-            --notes "Based on 2.2.0: unified home/settings, removed Moments, supplied app icon/name, Japanese voice authorization and native playback repair, official NetEase login page and favorites synchronization. ARM64, minimum iOS 16.0, ad-hoc signed for TrollStore. Actions build and simulator tests passed for this commit; physical iPhone 11/iOS 16.6 install, live MiniMax account and live NetEase login/playback remain untested. QR/phone availability follows the current official login page; restricted tracks are not bypassed. Browser/native protocol fixtures are not live-account evidence."
+            --title "空盒子.伴侣 2.2.2 · 布局、消息与网易云修复" \
+            --notes "2.2.2: fix three-character full/small chat composer bounds, remove obsolete phone-permissions section, repair persistent proactive toggle/cancellation, replace default display name, relay opaque file-frame native requests, serialize and validate holiday notification dates. ARM64 iOS16+, ad-hoc for TrollStore. Native/browser regressions include fixture and real WKWebView file-frame checks. Physical iPhone11/iOS16.6 install, real NetEase authentication/private favorites and MiniMax account remain untested."
