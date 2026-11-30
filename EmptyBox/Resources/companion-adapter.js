@@ -127,7 +127,7 @@
     const appearance=read().settings||{},dark=appearance.appearance!=='light';
     document.documentElement.dataset.theme=appearance.appearance==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):(dark?'dark':'light');
     document.documentElement.style.setProperty('--text-scale',String(appearance.textScale||1));
-    window.__iosAppearance=snapshot=>document.documentElement.style.setProperty('--text-scale',String((appearance.textScale||1)*(snapshot.textScale||1))); 
+    window.__iosAppearance=snapshot=>document.documentElement.style.setProperty('--text-scale',String((appearance.textScale||1)*(snapshot.textScale||1)));
     document.querySelectorAll('button.iconbtn').forEach(b=>{if(!b.hasAttribute('aria-label'))b.setAttribute('aria-label',b.title||b.textContent.trim());});
 
 
