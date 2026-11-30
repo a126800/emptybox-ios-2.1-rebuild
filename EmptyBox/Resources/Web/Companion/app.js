@@ -2217,7 +2217,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     const statusBar = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StatusBar;
     if (active) {
       try {
-        if (document.documentElement.requestFullscreen) {
+        if (!window.__UNIFIED_COMPANION_HOST__ && document.documentElement.requestFullscreen) {
           document.documentElement.requestFullscreen().catch(function () {});
         }
       } catch (e) {}
