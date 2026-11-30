@@ -1,7 +1,26 @@
 import XCTest
+import WebKit
 @testable import EmptyBox
 
 final class NetEaseMusicTests:XCTestCase {
+    @MainActor func testOfficialLoginAdapterIsBundledAndOnlyChangesLayout()throws{
+        let url=try XCTUnwrap(Bundle.main.url(forResource:"netease-login",withExtension:"js"))
+        let script=try String(contentsOf:url,encoding:.utf8)
+        XCTAssertFalse(script.contains("document.cookie"));XCTAssertFalse(script.contains(".value"))
+        let web=WKWebView(),done=expectation(description:"Login adapter opens one official control on a fixture page")
+        web.loadHTMLString("<html><head></head><body><div class='m-tophead'><a data-action='login' onclick='window.clicks=(window.clicks||0)+1'>登录</a></div></body></html>",baseURL:URL(string:"https://music.163.com/"))
+        DispatchQueue.main.asyncAfter(deadline:.now()+2){
+            web.evaluateJavaScript(script){_,error in
+                XCTAssertNil(error)
+                web.evaluateJavaScript("({opened:window.clicks,style:!!document.getElementById('emptybox-login-layout'),viewport:document.querySelector('meta[name=viewport]').content})"){value,error in
+                    XCTAssertNil(error);let result=value as? [String:Any]
+                    XCTAssertEqual(result?["opened"] as? Int,1);XCTAssertEqual(result?["style"] as? Bool,true)
+                    XCTAssertEqual(result?["viewport"] as? String,"width=device-width, initial-scale=1");done.fulfill()
+                }
+            }
+        }
+        wait(for:[done],timeout:10)
+    }
     func testFavoritesMustBelongToLoggedInAccount(){
         let rows:[[String:Any]]=[["id":1,"specialType":5,"userId":100],["id":2,"specialType":0,"userId":200],["id":3,"specialType":5,"userId":200]]
         XCTAssertEqual((NetEaseMusicService.likedPlaylist(rows,user:"200")?["id"] as? Int),3)

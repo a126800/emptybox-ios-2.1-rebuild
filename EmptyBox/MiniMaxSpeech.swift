@@ -8,7 +8,7 @@ enum MiniMaxSpeech {
         var key=(args["key"] as? String ?? "").trimmingCharacters(in:.whitespacesAndNewlines)
         if key.lowercased().hasPrefix("bearer "){key=String(key.dropFirst(7)).trimmingCharacters(in:.whitespacesAndNewlines)}
         key=key.trimmingCharacters(in:CharacterSet(charactersIn:"\"'"))
-        guard !key.isEmpty,!key.contains("\r"),!key.contains("\n") else{throw failure("请在设置填写完整的 MiniMax API Key")}
+        guard !key.isEmpty,!key.unicodeScalars.contains(where:{CharacterSet.controlCharacters.contains($0)}) else{throw failure("请在设置填写完整的 MiniMax API Key")}
         let region=args["region"] as? String ?? "cn"
         guard ["cn","global"].contains(region) else{throw failure("MiniMax 服务区域无效，请重新选择")}
         let text=(args["text"] as? String ?? "").trimmingCharacters(in:.whitespacesAndNewlines)

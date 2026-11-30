@@ -19,6 +19,7 @@ final class MiniMaxSpeechTests:XCTestCase {
     func testMissingAndInvalidInputsRejectBeforeNetwork(){
         XCTAssertThrowsError(try MiniMaxSpeech.request(["key":"","text":"hello"]))
         XCTAssertThrowsError(try MiniMaxSpeech.request(["key":"fixture\r\nInjected: test","text":"hello"]))
+        XCTAssertThrowsError(try MiniMaxSpeech.request(["key":"fixture\tInjected","text":"hello"]))
         XCTAssertThrowsError(try MiniMaxSpeech.request(["key":"fixture","text":"hello","region":"unknown"]))
         XCTAssertThrowsError(try MiniMaxSpeech.request(["key":"fixture","text":"hello","voice":"Japanese_Anime"]))
         XCTAssertThrowsError(try MiniMaxSpeech.request(["key":"fixture","text":""]))

@@ -11,7 +11,7 @@ def verify(path):
         assert info['CFBundleIdentifier']=='com.lily.emptybox.ios21', 'Save-data identity changed'
         assert info.get('CFBundleIcons'), 'Compiled icon missing'
         assert not any('/L188/' in n for n in z.namelist()), 'Removed 2.3 resources are still packaged'
-        for asset in ['Web/js/unified-ui.js','Web/css/unified.css','Web/Companion/ios-adapter.js']:
+        for asset in ['Web/js/unified-ui.js','Web/css/unified.css','Web/Companion/ios-adapter.js','netease-login.js']:
             assert 'Payload/EmptyBox.app/'+asset in z.namelist(),asset+' missing'
         companion=z.read('Payload/EmptyBox.app/Web/Companion/index.html').decode('utf-8')
         assert 'data-tab="moments"' not in companion and 'id="screen-moments"' not in companion, 'Removed Moments UI still packaged'

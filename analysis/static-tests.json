@@ -3,7 +3,7 @@
   "byte_identical": 331,
   "changed_files": 6,
   "webp_images": 320,
-  "javascript_syntax_checks": 20,
+  "javascript_syntax_checks": 21,
   "inline_script_checks": 5,
   "index_references_exist": true,
   "plist_and_entitlements": "PASS",

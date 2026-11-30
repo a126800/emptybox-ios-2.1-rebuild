@@ -28,6 +28,8 @@ targets:
         buildPhase: resources
       - path: EmptyBox/Resources/companion-adapter.js
         buildPhase: resources
+      - path: EmptyBox/Resources/netease-login.js
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.lily.emptybox.ios21

@@ -1,0 +1,33 @@
+{
+  "performedAt": "2026-11-30T04:30:32.943Z",
+  "engine": "Playwright WebKit on Windows, mobile viewport390x844",
+  "official_entry": "https://music.163.com/",
+  "credentials_entered": false,
+  "authenticated": false,
+  "login_dialog_bounds": {
+    "x": 12,
+    "y": 212,
+    "w": 366,
+    "h": 420,
+    "viewport": 390
+  },
+  "qr_login_view_visible": true,
+  "phone_mode_visible": true,
+  "phone_fields": [
+    {
+      "type": "tel",
+      "placeholder": "请输入手机号"
+    },
+    {
+      "type": "tel",
+      "placeholder": "请输入短信验证码"
+    }
+  ],
+  "page_errors": [],
+  "limitations": [
+    "QR/phone controls and empty forms only; no SMS request sent, no QR scanned, no account login or private favorites verified",
+    "WebKit on Windows is not iPhone WKWebView",
+    "Unrelated advertising request was cancelled by browser"
+  ],
+  "status": "VISIBLE_CONTROLS_CONFIRMED; AUTHENTICATION_NOT_EXECUTED"
+}
