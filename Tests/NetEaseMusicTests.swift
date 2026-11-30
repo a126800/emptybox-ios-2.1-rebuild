@@ -8,8 +8,8 @@ final class NetEaseMusicTests:XCTestCase {
         let script=try String(contentsOf:url,encoding:.utf8)
         XCTAssertFalse(script.contains("document.cookie"));XCTAssertFalse(script.contains(".value"))
         let web=WKWebView(),done=expectation(description:"Login adapter opens one official control on a fixture page")
-        web.loadHTMLString("<html><head></head><body><div class='m-tophead'><a data-action='login' onclick='window.clicks=(window.clicks||0)+1'>登录</a></div></body></html>",baseURL:URL(string:"https://music.163.com/"))
-        DispatchQueue.main.asyncAfter(deadline:.now()+2){
+        let navigation=NetEaseFixtureNavigation()
+        navigation.finished={
             web.evaluateJavaScript(script){_,error in
                 XCTAssertNil(error)
                 web.evaluateJavaScript("({opened:window.clicks,style:!!document.getElementById('emptybox-login-layout'),viewport:document.querySelector('meta[name=viewport]').content})"){value,error in
@@ -19,7 +19,10 @@ final class NetEaseMusicTests:XCTestCase {
                 }
             }
         }
+        web.navigationDelegate=navigation
+        web.loadHTMLString("<html><head></head><body><div class='m-tophead'><a data-action='login' onclick='window.clicks=(window.clicks||0)+1'>登录</a></div></body></html>",baseURL:URL(string:"https://music.163.com/"))
         wait(for:[done],timeout:10)
+        withExtendedLifetime(navigation){}
     }
     func testFavoritesMustBelongToLoggedInAccount(){
         let rows:[[String:Any]]=[["id":1,"specialType":5,"userId":100],["id":2,"specialType":0,"userId":200],["id":3,"specialType":5,"userId":200]]
@@ -73,6 +76,11 @@ final class NetEaseMusicTests:XCTestCase {
         service.playable(id:"123"){result in if case .success=result{XCTFail("Unavailable song accepted")};restricted.fulfill()}
         wait(for:[restricted],timeout:5)
     }
+}
+
+private final class NetEaseFixtureNavigation:NSObject,WKNavigationDelegate {
+    var finished:(()->Void)?
+    func webView(_ webView:WKWebView,didFinish navigation:WKNavigation!){let callback=finished;finished=nil;callback?()}
 }
 
 /// Explicit responses exercise the real parser and request chain, not a live account.

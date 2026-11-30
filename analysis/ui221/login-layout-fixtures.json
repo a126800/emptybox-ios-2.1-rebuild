@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "engine": "Chromium/msedge",
+  "type": "EXPLICIT HTML/CSS FIXTURES based on observed official DOM",
+  "phone": {
+    "viewport": 390,
+    "width": 320,
+    "x": 35,
+    "root": 390
+  },
+  "dialog": {
+    "viewport": 390,
+    "w": 366,
+    "x": 12,
+    "section": 366,
+    "clicks": 1
+  },
+  "accountAuthenticated": false,
+  "live_page_scope": "Earlier WebKit probe confirmed official QR view and phone/SMS form only. Final additional container CSS is separately fixture-tested. No authentication executed."
+}
