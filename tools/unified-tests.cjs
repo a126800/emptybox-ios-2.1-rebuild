@@ -80,7 +80,7 @@ async function run(name,engine,base){
  const voices={load:'Japanese_IntellectualSenior',zuo:'Japanese_SportyStudent',lin:'Japanese_InnocentBoy'};
  for(const cid of ['load','zuo','lin']){
   await page.evaluate(()=>{window.__storyVoiceEvents=[];window.__calls=[];});
-  await page.evaluate(id=>{window.__openPlace(id);const place=World.currentPlace(id);const buttons=[...document.querySelectorAll('#place-modal .place-btn')];(place.id==='home'?buttons[0]:buttons.find(b=>b.textContent.includes('他在这里'))).click();},cid);
+  await page.evaluate(id=>{Store.setChat(id,[]);window.__openPlace(id);const place=World.currentPlace(id);const buttons=[...document.querySelectorAll('#place-modal .place-btn')];(place.id==='home'?buttons[0]:buttons.find(b=>b.textContent.includes('他在这里'))).click();},cid);
   await page.waitForFunction(()=>document.querySelector('#screen-chat.active')&&document.getElementById('line-text').dataset.storyRole==='char'&&document.getElementById('line-text').textContent.length>0);
   await page.locator('#line-view').click();
   await page.waitForFunction(()=>__calls.some(c=>c.action==='minimax.tts'));
