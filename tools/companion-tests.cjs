@@ -65,6 +65,38 @@ async function run(engineName,engine,base){
  await test(engineName+':notification-permission-fixture',async()=>{const r=await page.evaluate(async()=>{const p=await Capacitor.Plugins.LocalNotifications.requestPermissions();let rejected=false;try{await Capacitor.Plugins.LocalNotifications.schedule({notifications:[{id:999,title:'验收',body:'夹具',schedule:{at:new Date(Date.now()+3000)}}]});}catch(e){rejected=true;}return {rejected,permission:p,scheduled:window.__calls.some(c=>c.action==='notifications.schedule')};});assert.equal(r.permission.display,'denied');assert.equal(r.scheduled,true);assert.equal(r.rejected,true);return 'Permission denied and scheduling rejected in native protocol fixture';});
  await test(engineName+':record-denied-recovery-fixture',async()=>{await page.evaluate(()=>CompanionFeatures.openChat('load'));await page.click('#micBtn');await page.waitForTimeout(50);assert.match(await page.locator('#toast').textContent(),/麦克风/);assert.equal(await page.evaluate(()=>CompanionFeatures.state.recording),false);});
  await test(engineName+':listen-import-indexeddb-native-playback-fixture',async()=>{await page.evaluate(()=>document.getElementById('listenEntry').click());const f=page.frameLocator('#listenFrame');await f.locator('.choices .choice').first().click();const buf=fs.readFileSync(path.join(web,'Companion/bgm/01_infer.mp3'));await f.locator('#fileInput').setInputFiles({name:'验收音频.mp3',mimeType:'audio/mpeg',buffer:buf});await f.locator('#tracks .track').first().waitFor({timeout:10000});await page.waitForTimeout(500);const frame=page.frames().find(f=>f.url().includes('listen.html'));await frame.waitForFunction(()=>document.getElementById('audio').readyState>=1,{},{timeout:15000});const info=await frame.evaluate(()=>({duration:document.getElementById('audio').duration,count:document.getElementById('trackCount').textContent}));assert.ok(info.duration>10);assert.match(info.count,/1/);await frame.evaluate(()=>document.getElementById('audio').pause());await page.screenshot({path:path.join(out,engineName+'-listen.png')});return info;});
+ await test(engineName+':listen-all-three-share-profile-with-individual-names',async()=>{
+   await page.evaluate(()=>{
+     window.__profileBeforeListen=localStorage.getItem('emptybox.daily.v3');
+     const r=IOSCompanion.readCanonical(),image=color=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><rect width="20" height="20" fill="'+color+'"/></svg>');
+     r.settings.profile.names={load:'听歌称呼 Load',zuo:'听歌称呼 左见',lin:'听歌称呼 林创'};
+     r.settings.companionProfile={...r.settings.companionProfile,avatar:image('purple'),charAvatars:{load:image('pink'),zj:image('red'),lc:image('blue')}};
+     localStorage.setItem('emptybox.daily.v3',JSON.stringify(r));
+   });
+   const f=page.frames().find(f=>f.url().includes('listen.html'));
+   for(const [id,name]of [['load','Load'],['zj','左见'],['lc','林创']]){
+     await f.click('#changeChar');await f.click('.choice[data-char='+id+']');
+     await f.waitForFunction(expected=>document.getElementById('meName').textContent===expected,'听歌称呼 '+name);
+     const expected=await page.evaluate(()=>IOSCompanion.readCanonical().settings.companionProfile);
+     assert.equal(await f.locator('#meAvatar').getAttribute('src'),expected.avatar);
+     assert.equal(await f.locator('#whoAvatar').getAttribute('src'),expected.charAvatars[id]);
+     assert.equal(await f.locator('.choice[data-char='+id+'] img').getAttribute('src'),expected.charAvatars[id]);
+     assert.equal(await f.locator('#whoName').textContent(),name);
+   }
+ });
+ await test(engineName+':listen-profile-refresh-removal-reopen-keeps-music',async()=>{
+   const f=page.frames().find(f=>f.url().includes('listen.html'));
+   const before=await f.evaluate(()=>({title:document.getElementById('songTitle').textContent,count:document.getElementById('trackCount').textContent}));
+   await page.evaluate(()=>{const r=IOSCompanion.readCanonical();r.settings.profile.names.lin='新的林创称呼';r.settings.companionProfile.avatar='';r.settings.companionProfile.charAvatars.lc='';localStorage.setItem('emptybox.daily.v3',JSON.stringify(r));});
+   await f.waitForFunction(()=>document.getElementById('meName').textContent==='新的林创称呼'&&document.getElementById('whoAvatar').getAttribute('src')==='full/lc_normal.webp');
+   assert.ok((await f.locator('#meAvatar').getAttribute('src')).startsWith('data:image/svg+xml;charset'));
+   assert.equal(await f.locator('#songTitle').textContent(),before.title);assert.equal(await f.locator('#trackCount').textContent(),before.count);
+   await f.click('#changeChar');await f.click('#gateBack');await page.evaluate(()=>document.getElementById('listenEntry').click());
+   await f.click('.choice[data-char=lc]');await f.waitForFunction(()=>document.getElementById('meName').textContent==='新的林创称呼');
+   await f.goto(f.url());await f.waitForFunction(()=>document.getElementById('meName').textContent==='听歌称呼 Load');
+   await f.click('.choice[data-char=lc]');await f.waitForFunction(()=>document.getElementById('meName').textContent==='新的林创称呼');
+   await page.evaluate(()=>localStorage.setItem('emptybox.daily.v3',window.__profileBeforeListen));
+ });
  await test(engineName+':netease-login-sync-my-favorites-native-fixture',async()=>{
    const frame=page.frames().find(f=>f.url().includes('listen.html'));await frame.click('#neteaseLogin');
    await frame.waitForFunction(()=>document.getElementById('neteaseStatus').textContent.includes('已同步'));

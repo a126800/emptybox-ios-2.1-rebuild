@@ -500,14 +500,30 @@
     }
   }
 
+  function renderListeningProfile() {
+    const custom = profile && profile.charAvatars && profile.charAvatars[char];
+    $("meAvatar").src = profile.avatar || ME_FALLBACK;
+    $("meName").textContent = String(profile.names?.[char] || profile.name || "你").trim() || "你";
+    $("meAvatar").alt = $("meName").textContent;
+    $("whoAvatar").alt = CHARACTERS[char].name;
+    $("whoAvatar").src = custom || CHARACTERS[char].img;
+    $("bgImg").src = custom || CHARACTERS[char].img;
+    document.querySelectorAll('.choice[data-char]').forEach(choice=>{
+      const id=choice.dataset.char,img=choice.querySelector('img');
+      if(img&&CHARACTERS[id]){img.onerror=()=>{img.onerror=null;img.src=CHARACTERS[id].img;};img.src=profile.charAvatars?.[id]||CHARACTERS[id].img;}
+    });
+  }
+  function refreshListeningProfile() {
+    if(embedded&&window.parent!==window){window.parent.postMessage({type:'listen-profile-request'},'*');return;}
+    try{profile=JSON.parse(localStorage.getItem('eb_profile_v1')||'{}')||{};}catch(_){profile={};}
+    renderListeningProfile();
+  }
   function setCharacter(next) {
     char = CHARACTERS[next] ? next : "load";
-    const custom = profile && profile.charAvatars && profile.charAvatars[char];
+    renderListeningProfile();
     $("whoName").textContent = CHARACTERS[char].name;
     $("pairName").textContent = CHARACTERS[char].name;
     $("listenChatName").textContent = CHARACTERS[char].name;
-    $("whoAvatar").src = custom || CHARACTERS[char].img;
-    $("bgImg").src = custom || CHARACTERS[char].img;
     setBubble(CHARACTERS[char].lines[0]);
     updateCover();
     updateListenLabel();
@@ -679,13 +695,20 @@
     }
   });
 
-  $("meAvatar").src = (profile && profile.avatar) || ME_FALLBACK;
-  $("meName").textContent = String((profile && profile.name) || "你").trim() || "你";
+  $("meAvatar").onerror=()=>{if(!$("meAvatar").src.startsWith('data:image/svg+xml'))$("meAvatar").src=ME_FALLBACK;};
+  for(const id of ['whoAvatar','bgImg'])$(id).onerror=()=>{const fallback=new URL(CHARACTERS[char].img,location.href).href;if($(id).src!==fallback)$(id).src=fallback;};
+  renderListeningProfile();
   window.addEventListener("message", (event) => {
+    if(event.source!==window.parent)return;
     const type = event && event.data && event.data.type;
+    if(type==='listen-profile'){
+      const incoming=event.data.profile;
+      if(incoming&&typeof incoming==='object'&&!Array.isArray(incoming)){profile=incoming;renderListeningProfile();}
+      return;
+    }
     if (type === "listen-toggle") togglePlay();
     if (type === "listen-pause") audio.pause();
-    if (type === "listen-state-request") postState(true);
+    if (type === "listen-state-request") {refreshListeningProfile();postState(true);}
     if (type === "listen-chat-reply") {
       const text = String((event.data && event.data.text) || "").trim();
       if (text) listenAddChat(text, "him");
@@ -694,6 +717,10 @@
       listenAddChat(String((event.data && event.data.text) || "他没有回你。"), "sys");
     }
   });
+  window.addEventListener('pageshow',refreshListeningProfile);
+  window.addEventListener('storage',e=>{if(e.key==='emptybox.daily.v3'||e.key==='eb_profile_v1'||e.key===null)refreshListeningProfile();});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshListeningProfile();});
+  refreshListeningProfile();
 
   const params = new URLSearchParams(location.search);
   if (params.get("char") && CHARACTERS[params.get("char")]) {

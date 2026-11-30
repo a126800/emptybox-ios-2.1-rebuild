@@ -8,6 +8,7 @@ def verify(path):
         info=plistlib.loads(z.read('Payload/EmptyBox.app/Info.plist'))
         assert info['CFBundleDisplayName']=='空盒子.伴侣', 'Incorrect app name'
         assert info['CFBundleShortVersionString']=='2.2.2', 'Incorrect patch version'
+        assert info['CFBundleVersion']=='9', 'Incorrect listening-profile fix build'
         assert info['CFBundleIdentifier']=='com.lily.emptybox.ios21', 'Save-data identity changed'
         assert info.get('CFBundleIcons'), 'Compiled icon missing'
         assert not any('/L188/' in n for n in z.namelist()), 'Removed 2.3 resources are still packaged'
@@ -16,6 +17,8 @@ def verify(path):
         companion=z.read('Payload/EmptyBox.app/Web/Companion/index.html').decode('utf-8')
         assert 'data-tab="moments"' not in companion and 'id="screen-moments"' not in companion, 'Removed Moments UI still packaged'
         assert 'neteaseLogin' in z.read('Payload/EmptyBox.app/Web/Companion/listen.html').decode('utf-8'), 'Music integration missing'
+        assert 'listen-profile-request' in z.read('Payload/EmptyBox.app/Web/Companion/listen.html').decode('utf-8'), 'Listening profile handshake missing'
+        assert '作者：川野  抖音号：83462624018 本软件为同人二创，无偿分享，禁止倒卖！！' in z.read('Payload/EmptyBox.app/Web/index.html').decode('utf-8'), 'Requested About text missing'
         assert z.read('Payload/EmptyBox.app/Web/Companion/ios-adapter.js')==z.read('Payload/EmptyBox.app/companion-adapter.js'), 'Bridge mirror mismatch'
         exe=z.read('Payload/EmptyBox.app/'+info['CFBundleExecutable'])
         magic,cpu,subtype,filetype,ncmds,size,flags,reserved=struct.unpack_from('<8I',exe)

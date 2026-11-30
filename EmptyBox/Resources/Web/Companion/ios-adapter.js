@@ -17,9 +17,19 @@
   }
   function write(data) { rawSet.call(localStorage,CANONICAL,JSON.stringify(data)); }
   function mapped(key) { return key.startsWith('eb_') || key.startsWith('emptybox_sleep'); }
+  // Share display fields only: the opaque music frame never receives API credentials.
+  function listeningProfile() {
+    const settings=read().settings||{},p=settings.companionProfile||{},names=settings.profile?.names||{};
+    return {name:p.name||names.load||'',avatar:p.avatar||'',
+      names:Object.fromEntries(Object.entries(IDS).map(([id,daily])=>[id,names[daily]??p.names?.[id]??p.name??''])),
+      charAvatars:Object.fromEntries(Object.entries(IDS).map(([id,daily])=>[id,p.charAvatars?.[id]??p.charAvatars?.[daily]??'']))};
+  }
+  function syncListeningProfile() {
+    document.getElementById('listenFrame')?.contentWindow?.postMessage({type:'listen-profile',profile:listeningProfile()},'*');
+  }
   function get(key) {
     const root=read(),settings=root.settings||{},extras=root.companion||{};
-    if(key==='eb_profile_v1')return {...(settings.companionProfile||{}),name:settings.companionProfile?.name||settings.profile?.names?.load||'',apiKey:settings.key||'',baseUrl:settings.base||'https://api.deepseek.com/v1',model:settings.model||'deepseek-chat',minimaxKey:Object.prototype.hasOwnProperty.call(settings,'minimaxKey')?settings.minimaxKey:(settings.companionProfile?.minimaxKey||''),voiceEnabled:Object.prototype.hasOwnProperty.call(settings,'voiceEnabled')?settings.voiceEnabled===true:settings.companionProfile?.voiceEnabled===true,minimaxRegion:settings.minimaxRegion||'cn',proactive:settings.proactive!==false,lockEnabled:false,lockApps:[],usageAccess:false};
+    if(key==='eb_profile_v1')return {...(settings.companionProfile||{}),...listeningProfile(),apiKey:settings.key||'',baseUrl:settings.base||'https://api.deepseek.com/v1',model:settings.model||'deepseek-chat',minimaxKey:Object.prototype.hasOwnProperty.call(settings,'minimaxKey')?settings.minimaxKey:(settings.companionProfile?.minimaxKey||''),voiceEnabled:Object.prototype.hasOwnProperty.call(settings,'voiceEnabled')?settings.voiceEnabled===true:settings.companionProfile?.voiceEnabled===true,minimaxRegion:settings.minimaxRegion||'cn',proactive:settings.proactive!==false,lockEnabled:false,lockApps:[],usageAccess:false};
     if(key==='eb_chats_v1')return Object.fromEntries(Object.entries(IDS).map(([id,old])=>[id,(root.chats?.[old]||[]).map(m=>({...m,role:m.role==='char'?'assistant':m.role}))]));
     if(key==='eb_memory_v1')return Object.fromEntries(Object.entries(IDS).map(([id,old])=>[id,{text:(root.memories?.[old]||[]).map(m=>m.t).join('\n')} ]));
     return extras[key]??null;
@@ -54,9 +64,10 @@
       }
     }else root.companion[key]=value;
     write(root);
+    if(key==='eb_profile_v1')syncListeningProfile();
   }
   Storage.prototype.getItem=function(key){if(this===localStorage&&mapped(String(key))){const value=get(String(key));return value==null?null:JSON.stringify(value);}return rawGet.call(this,key);};
-  Storage.prototype.setItem=function(key,value){if(this===localStorage&&mapped(String(key))){set(String(key),JSON.parse(value));return;}return rawSet.call(this,key,value);};
+  Storage.prototype.setItem=function(key,value){if(this===localStorage&&mapped(String(key))){set(String(key),JSON.parse(value));return;}const result=rawSet.call(this,key,value);if(this===localStorage&&key===CANONICAL)syncListeningProfile();return result;};
   Storage.prototype.removeItem=function(key){if(this===localStorage&&mapped(String(key))){set(String(key),null);return;}return rawRemove.call(this,key);};
 
   // file:// frames have opaque origins on real WKWebView. Never read parent properties.
@@ -72,6 +83,7 @@
       if(message.error)pending.reject(new Error(message.error));else pending.resolve(message.value);return;
     }
     const frame=document.getElementById('listenFrame');
+    if(message.type==='listen-profile-request'&&frame&&event.source===frame.contentWindow){syncListeningProfile();return;}
     if(message.type!=='emptybox-native-request'||!frame||event.source!==frame.contentWindow)return;
     const allowed=['netease.login','netease.account','netease.favorites','netease.logout','netease.play','media.import','media.command','media.state','http.request','idle'];
     if(!allowed.includes(message.action))return;
@@ -142,6 +154,14 @@
   document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))request('keyboard.focus',{focused:true}).catch(()=>{});});
   document.addEventListener('focusout',e=>{if(e.target.matches('input,textarea'))request('keyboard.focus',{focused:false}).catch(()=>{});});
   document.addEventListener('DOMContentLoaded',()=>{
+    const listeningFrame=document.getElementById('listenFrame');
+    if(listeningFrame){
+      listeningFrame.addEventListener('load',syncListeningProfile);syncListeningProfile();
+      window.addEventListener('storage',e=>{if(e.key===CANONICAL||e.key===null)syncListeningProfile();});
+      window.addEventListener('focus',syncListeningProfile);
+      window.addEventListener('pageshow',syncListeningProfile);
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncListeningProfile();});
+    }
     const unified=!!window.__UNIFIED_COMPANION_HOST__;document.documentElement.classList.toggle('unified-route',unified);document.body.classList.toggle('unified-route',unified);
     const appearance=read().settings||{},dark=appearance.appearance!=='light';
     document.documentElement.dataset.theme=appearance.appearance==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):(dark?'dark':'light');
