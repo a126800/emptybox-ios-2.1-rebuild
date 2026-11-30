@@ -500,17 +500,18 @@
     }
   }
 
+  function setProfileImage(image,source) {if(image.getAttribute('src')!==source)image.src=source;}
   function renderListeningProfile() {
     const custom = profile && profile.charAvatars && profile.charAvatars[char];
-    $("meAvatar").src = profile.avatar || ME_FALLBACK;
+    setProfileImage($("meAvatar"), profile.avatar || ME_FALLBACK);
     $("meName").textContent = String(profile.names?.[char] || profile.name || "你").trim() || "你";
     $("meAvatar").alt = $("meName").textContent;
     $("whoAvatar").alt = CHARACTERS[char].name;
-    $("whoAvatar").src = custom || CHARACTERS[char].img;
-    $("bgImg").src = custom || CHARACTERS[char].img;
+    setProfileImage($("whoAvatar"), custom || CHARACTERS[char].img);
+    setProfileImage($("bgImg"), custom || CHARACTERS[char].img);
     document.querySelectorAll('.choice[data-char]').forEach(choice=>{
       const id=choice.dataset.char,img=choice.querySelector('img');
-      if(img&&CHARACTERS[id]){img.onerror=()=>{img.onerror=null;img.src=CHARACTERS[id].img;};img.src=profile.charAvatars?.[id]||CHARACTERS[id].img;}
+      if(img&&CHARACTERS[id]){img.onerror=()=>{img.onerror=null;img.src=CHARACTERS[id].img;};setProfileImage(img,profile.charAvatars?.[id]||CHARACTERS[id].img);}
     });
   }
   function refreshListeningProfile() {
