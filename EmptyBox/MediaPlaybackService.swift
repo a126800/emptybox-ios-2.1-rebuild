@@ -39,7 +39,7 @@ final class MediaPlaybackService: NSObject, AVAudioPlayerDelegate {
                 guard let self=self,self.streaming?.currentItem === item else{return}
                 if item.status == .readyToPlay{
                     self.streamTimeout?.invalidate();self.streamTimeout=nil
-                    do{try AVAudioSession.sharedInstance().setCategory(.playback,mode:.default);try AVAudioSession.sharedInstance().setActive(true);av.play()
+                    do{try AudioPlaybackSession.activate();av.play()
                         let callback=self.streamCompletion;self.streamCompletion=nil;callback?(nil)
                         try self.update(["title":title,"playing":true,"duration":item.duration.seconds.isFinite ? item.duration.seconds:0])
                     }catch{let callback=self.streamCompletion;self.streamCompletion=nil;callback?(error.localizedDescription)}
@@ -67,7 +67,7 @@ final class MediaPlaybackService: NSObject, AVAudioPlayerDelegate {
     func command(_ values:[String:Any])throws{
         if let stream=streaming{
             switch values["command"] as? String ?? ""{
-            case "play":try AVAudioSession.sharedInstance().setCategory(.playback,mode:.default);try AVAudioSession.sharedInstance().setActive(true);stream.play()
+            case "play":try AudioPlaybackSession.activate();stream.play()
             case "pause":stream.pause()
             case "seek":let time=max(0,values["time"] as? Double ?? 0);stream.seek(to:CMTime(seconds:time,preferredTimescale:600))
             case "loop":streamLoop=values["enabled"] as? Bool ?? false
@@ -76,7 +76,7 @@ final class MediaPlaybackService: NSObject, AVAudioPlayerDelegate {
         }
         guard let player=player else{throw NSError(domain:"EmptyBox.Media",code:2,userInfo:[NSLocalizedDescriptionKey:"尚未导入可播放的音频"])}
         switch values["command"] as? String ?? ""{
-        case "play":try AVAudioSession.sharedInstance().setCategory(.playback,mode:.default);try AVAudioSession.sharedInstance().setActive(true);player.play()
+        case "play":try AudioPlaybackSession.activate();player.play()
         case "pause":player.pause()
         case "seek":player.currentTime=min(player.duration,max(0,values["time"] as? Double ?? 0))
         case "loop":player.numberOfLoops=(values["enabled"] as? Bool ?? false) ? -1 : 0
@@ -93,10 +93,8 @@ final class MediaPlaybackService: NSObject, AVAudioPlayerDelegate {
     }
     func audioPlayerDidFinishPlaying(_ player:AVAudioPlayer,successfully flag:Bool){publish(event:"ended")}
     func update(_ values:[String:Any])throws{
-        if values["playing"] as? Bool == true {
-            try AVAudioSession.sharedInstance().setCategory(.playback,mode:.default)
-            try AVAudioSession.sharedInstance().setActive(true)
-        }
+        // Metadata can arrive several times a second from WKWebView.
+        // Reconfiguring AVAudioSession here interrupts WebKit's active media process.
         MPNowPlayingInfoCenter.default().nowPlayingInfo=[MPMediaItemPropertyTitle:values["title"] as? String ?? "一起听歌",MPMediaItemPropertyArtist:values["character"] as? String ?? "空盒子",MPMediaItemPropertyPlaybackDuration:values["duration"] as? Double ?? 0,MPNowPlayingInfoPropertyElapsedPlaybackTime:values["elapsed"] as? Double ?? 0,MPNowPlayingInfoPropertyPlaybackRate:(values["playing"] as? Bool ?? false) ? 1.0 : 0.0]
     }
     func clear(){stopStream();timer?.invalidate();timer=nil;player?.stop();player=nil;MPNowPlayingInfoCenter.default().nowPlayingInfo=nil}

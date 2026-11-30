@@ -446,6 +446,8 @@ const AI = (() => {
       平静: 'neutral', 担心: 'worried', 忧虑: 'worried'
     };
     if (emotion && ALIAS[emotion]) emotion = ALIAS[emotion];
+    emotion = emotion || window.DialogueTags?.emotion(text);
+    text = window.DialogueTags ? DialogueTags.clean(text) : text;
     if (emotion) { const n = normalizeEmotion(emotion); if (n) emotion = n; }
     if (!emotion || EMOTIONS.indexOf(emotion) < 0) emotion = guessEmotion(text);
     return { text, emotion, cg };

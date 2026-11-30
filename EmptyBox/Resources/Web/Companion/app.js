@@ -335,7 +335,7 @@
     p.jealousy = p.jealousy === true;
     p.spriteFull = p.spriteFull === true;
     p.bgm = BGM_TRACKS.some((t) => t.id === p.bgm) ? String(p.bgm) : "";
-    p.bgmVolume = Math.max(0, Math.min(1, Number(p.bgmVolume) || 0.35));
+    p.bgmVolume = Math.max(0, Math.min(1, Number.isFinite(Number(p.bgmVolume)) ? Number(p.bgmVolume) : 0.35));
     p.background = p.background === true;
     p.backgroundBurst = p.backgroundBurst === true;
     p.chatBg = typeof p.chatBg === "string" && p.chatBg.indexOf("data:image/") === 0 &&
@@ -857,6 +857,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   const SILENT_AUDIO = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 
   function unlockAudio() {
+    if(window.IOSBridge)return; // Native audio does not need a silent WebKit unlock clip.
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (Ctx && !state.audioCtx) state.audioCtx = new Ctx();
@@ -873,6 +874,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   function primeAudio() {
+    if(window.IOSBridge)return;
     unlockAudio();
     try {
       if (!state.primeAudio) {
@@ -1951,7 +1953,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
       list.appendChild(btn);
     }
     const current = BGM_TRACKS.find((t) => t.id === state.profile.bgm);
-    $("musicNow").textContent = current ? "正在播放：" + current.name : "未选择";
+    $("musicNow").textContent = current ? ($("bgm").paused ? "已暂停：" : "正在播放：") + current.name : "未选择";
     $("bgmVolume").value = String(state.profile.bgmVolume);
     $("bgmToggle").textContent = $("bgm").paused ? "播放" : "暂停";
   }
@@ -1962,6 +1964,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     const audio = $("bgm");
     audio.src = "bgm/" + track.file;
     audio.volume = state.profile.bgmVolume;
+    audio.loop = true;
     audio.play().catch(() => toast("点击播放后再试一次"));
     state.profile.bgm = id;
     saveJSON(PROFILE_KEY, state.profile);
@@ -3255,7 +3258,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
         playBgm(BGM_TRACKS[0].id);
         return;
       }
-      if (audio.paused) audio.play().catch(() => {}); else audio.pause();
+      if (audio.paused) audio.play().catch(error => toast(error.message || "背景音乐播放失败，请重试")); else audio.pause();
       renderMusicPanel();
     });
     $("bgmVolume").addEventListener("input", (e) => {
@@ -3265,6 +3268,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     });
     $("bgm").addEventListener("play", () => { if (!$("musicPanel").hidden) renderMusicPanel(); });
     $("bgm").addEventListener("pause", () => { if (!$("musicPanel").hidden) renderMusicPanel(); });
+    $("bgm").addEventListener("native-error", event => {toast(String(event.detail || "背景音乐播放失败"));renderMusicPanel();});
     $("chatBgPick").addEventListener("click", () => $("chatBgInput").click());
     $("chatBgInput").addEventListener("change", (e) => {
       handleChatBgFile(e.target.files && e.target.files[0]);

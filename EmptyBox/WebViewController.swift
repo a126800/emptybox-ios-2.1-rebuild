@@ -18,6 +18,11 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private let seedSession=UUID().uuidString
     private var onCompanionClose: (([String:Any]?) -> Void)?
     private let recording = RecordingService()
+    private lazy var backgroundMusic:BackgroundMusicService={
+        let service=BackgroundMusicService()
+        service.progress={[weak self]state in self?.javascript(function:"window.__iosBgmState",value:state)}
+        return service
+    }()
     private lazy var media:MediaPlaybackService={
         let service=MediaPlaybackService()
         service.control={[weak self]action in self?.javascript(function:"window.__iosMediaControl",value:action)}
@@ -234,12 +239,16 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             guard let data=Data(base64Encoded:args["data"] as? String ?? ""),!data.isEmpty,data.count<=20_000_000 else{reply(id,error:"音频为空或超过20MB");return}
             do{
                 let player=try AVAudioPlayer(data:data);player.delegate=self
-                try AVAudioSession.sharedInstance().setCategory(.playback,mode:.spokenAudio)
-                try AVAudioSession.sharedInstance().setActive(true)
+                try AudioPlaybackSession.activate()
                 audio=player;voiceReplyID=id
                 guard player.prepareToPlay(),player.play() else{throw MiniMaxSpeech.failure("音频无法播放，请重新生成")}
             }catch{voiceReplyID=nil;audio=nil;reply(id,error:error.localizedDescription)}
         case "voice.stop": stopVoice();reply(id,result:true)
+        case "bgm.play":
+            do {reply(id,result:try backgroundMusic.play(file:args["file"] as? String ?? "",volume:args["volume"] as? Double ?? 0.35,loop:args["loop"] as? Bool ?? true))}
+            catch {reply(id,error:error.localizedDescription)}
+        case "bgm.command":
+            do {reply(id,result:try backgroundMusic.command(args))}catch{reply(id,error:error.localizedDescription)}
         case "notifications.status": NotificationService.authorization{allowed in self.reply(id,result:allowed)}
         case "notifications.schedule": NotificationService.schedule(args["notifications"] as? [[String:Any]] ?? []){error in self.reply(id,result:error == nil,error:error)}
         case "notifications.cancel":
@@ -347,8 +356,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         stopVoice()
         let text = args["text"] as? String ?? ""
         guard !text.isEmpty else { return }
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
-        try? AVAudioSession.sharedInstance().setActive(true)
+        try? AudioPlaybackSession.activate()
         if args["mode"] as? String == "deepseek", let url = URL(string: args["url"] as? String ?? ""), ["http", "https"].contains(url.scheme ?? "") {
             let generation = voiceGeneration
             var request = URLRequest(url: url, timeoutInterval: 30); request.httpMethod = "POST"

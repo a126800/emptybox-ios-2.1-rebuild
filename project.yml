@@ -37,7 +37,7 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         PRODUCT_NAME: EmptyBox
         MARKETING_VERSION: '2.2.2'
-        CURRENT_PROJECT_VERSION: '9'
+        CURRENT_PROJECT_VERSION: '10'
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     scheme:
       testTargets: [EmptyBoxTests, EmptyBoxUITests]

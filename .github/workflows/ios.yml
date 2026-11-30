@@ -67,5 +67,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "空盒子.伴侣 2.2.2 build 9 · 听歌资料同步修复" \
-            --notes "2.2.2 build 9: synchronize personal avatar, each character-specific nickname and custom character avatars through the actual opaque WKWebView listening frame. Refresh on opening, switching, returning and profile updates; clearing avatars restores defaults. Add requested author/About text. Existing NetEase integration and music caches retained. ARM64 iOS16+, ad-hoc for TrollStore. Browser fixtures and real simulator file-frame regressions executed in this run. Physical iPhone11/iOS16.6 installation remains untested."
+            --title "空盒子.伴侣 2.2.2 build 10 · BGM 与字幕修复" \
+            --notes "2.2.2 build 10: original build 9 UI retained. Independent native bundled BGM playback with looping and pause/resume. Progress metadata no longer changes the audio session. Internal emotion/action tags filtered in subtitles and history without rewriting saved conversations or removing normal English. Real audio progression and WKWebView regressions included. ARM64 iOS16+, ad-hoc for TrollStore. Physical iPhone11/iOS16.6 playback remains pending."

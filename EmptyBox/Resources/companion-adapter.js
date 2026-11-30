@@ -154,6 +154,23 @@
   document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))request('keyboard.focus',{focused:true}).catch(()=>{});});
   document.addEventListener('focusout',e=>{if(e.target.matches('input,textarea'))request('keyboard.focus',{focused:false}).catch(()=>{});});
   document.addEventListener('DOMContentLoaded',()=>{
+    // Keep the original BGM controls, but own playback in a dedicated native player.
+    const bgm=document.getElementById('bgm');
+    if(bgm&&window.IOSBridge){
+      const state={duration:0,elapsed:0,paused:true,volume:0.35,loop:true};
+      const apply=value=>{if(!value||typeof value!=='object')return;const paused=state.paused,previousDuration=state.duration;Object.assign(state,value);
+        if(value.error){bgm.dispatchEvent(new CustomEvent('native-error',{detail:value.error}));return;}
+        if(state.duration&&state.duration!==previousDuration)bgm.dispatchEvent(new Event('loadedmetadata'));
+        if(paused!==state.paused)bgm.dispatchEvent(new Event(state.paused?'pause':'play'));
+        bgm.dispatchEvent(new Event('timeupdate'));};
+      window.__iosBgmState=apply;
+      for(const key of ['duration','paused','readyState','ended'])Object.defineProperty(bgm,key,{configurable:true,get:()=>key==='readyState'?(state.duration?4:0):key==='ended'?false:state[key]});
+      Object.defineProperty(bgm,'currentTime',{configurable:true,get:()=>state.elapsed,set:time=>request('bgm.command',{command:'seek',time:Number(time)||0}).then(apply).catch(()=>{})});
+      Object.defineProperty(bgm,'volume',{configurable:true,get:()=>state.volume,set:volume=>{state.volume=Math.max(0,Math.min(1,Number(volume)||0));request('bgm.command',{command:'volume',volume:state.volume}).then(apply).catch(()=>{});}});
+      Object.defineProperty(bgm,'loop',{configurable:true,get:()=>state.loop,set:enabled=>{state.loop=!!enabled;request('bgm.command',{command:'loop',enabled:state.loop}).then(apply).catch(()=>{});}});
+      bgm.play=async()=>{const file=decodeURIComponent(new URL(bgm.getAttribute('src')||'',location.href).pathname.split('/').pop());apply(await request('bgm.play',{file,volume:state.volume,loop:state.loop}));};
+      bgm.pause=()=>{request('bgm.command',{command:'pause'}).then(apply).catch(error=>bgm.dispatchEvent(new CustomEvent('native-error',{detail:error.message})));};
+    }
     const listeningFrame=document.getElementById('listenFrame');
     if(listeningFrame){
       listeningFrame.addEventListener('load',syncListeningProfile);syncListeningProfile();
@@ -191,6 +208,7 @@
     if(!fullHeight)__iosKeyboard({layoutHeight:window.innerHeight,height:0});
     let lastMedia=0;
     document.querySelectorAll('audio').forEach(audio=>{
+      if(audio.id==='bgm')return; // Native BGM state is not listening-room metadata.
       const report=()=>{
         if(Date.now()-lastMedia<900&&!audio.paused)return;lastMedia=Date.now();
         const title=document.getElementById('songTitle')?.textContent||document.getElementById('musicNow')?.textContent||'空盒子音乐';

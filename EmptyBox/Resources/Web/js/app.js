@@ -325,7 +325,7 @@
         <div class="meta">
           <div class="name">${c.name}<em>${c.alias ? c.alias[0] : ''}</em></div>
           <div class="tagline">${c.tagline}</div>
-          <div class="last">${lastMsg ? escapeHtml(lastMsg.text).slice(0, 42) : (memN ? '已记住 ' + memN + ' 件关于你的事' : '还没有说过话')}</div>
+          <div class="last">${lastMsg ? escapeHtml(lastMsg.role==='user'?lastMsg.text:DialogueTags.clean(lastMsg.text)).slice(0, 42) : (memN ? '已记住 ' + memN + ' 件关于你的事' : '还没有说过话')}</div>
         </div>
         <div class="art"><img src="${avatar ? assetUrl(avatar) : ''}" alt="${c.name}" /></div>
         ${lastMsg ? '<span class="dot-badge"></span>' : ''}
@@ -1104,6 +1104,7 @@
 
   function showLine(m) {
     window.UnifiedUI?.stopSpeech();window.Voice?.stop?.();
+    if(m.role!=='user')m={...m,text:DialogueTags.clean(m.text),emotion:DialogueTags.emotion(m.text)||m.emotion};
     const c = C[current];
     const who = m.who || (m.role === 'user' ? '我' : (c ? c.name : ''));
     const speaker=Object.values(C).find(character=>character.name===who)||c;
@@ -1752,7 +1753,7 @@
           const who = m.who || (m.role === 'user' ? '我' : c.name);
           return '<div class="h-item ' + (m.role === 'user' ? 'user' : 'char') + '">' +
             '<div class="h-who">' + escapeHtml(who) + '</div>' +
-            '<div class="h-text">' + escapeHtml(m.text) + '</div></div>';
+            '<div class="h-text">' + escapeHtml(m.role==='user'?m.text:DialogueTags.clean(m.text)) + '</div></div>';
         }).join('')
       : '<div class="place-empty">还没有对话。</div>';
     el.modal.hidden = false;
