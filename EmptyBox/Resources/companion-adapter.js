@@ -157,19 +157,26 @@
     // Keep the original BGM controls, but own playback in a dedicated native player.
     const bgm=document.getElementById('bgm');
     if(bgm&&window.IOSBridge){
+      // The HTML element is only the existing UI facade, never a second audible player.
+      const htmlPause=HTMLMediaElement.prototype.pause;htmlPause.call(bgm);bgm.muted=true;
       const state={duration:0,elapsed:0,paused:true,volume:bgm.volume,loop:bgm.loop};
+      let queue=Promise.resolve(),revision=0,pending=false;
       const apply=value=>{if(!value||typeof value!=='object')return;const paused=state.paused,previousDuration=state.duration;Object.assign(state,value);
         if(value.error){bgm.dispatchEvent(new CustomEvent('native-error',{detail:value.error}));return;}
         if(state.duration&&state.duration!==previousDuration)bgm.dispatchEvent(new Event('loadedmetadata'));
         if(paused!==state.paused)bgm.dispatchEvent(new Event(state.paused?'pause':'play'));
         bgm.dispatchEvent(new Event('timeupdate'));};
-      window.__iosBgmState=apply;
+      const send=(action,args)=>{const token=++revision;pending=true;
+        const result=queue.then(()=>request(action,args));queue=result.catch(()=>{});
+        return result.then(value=>{if(token===revision){pending=false;apply(value);}return value;},error=>{if(token===revision){pending=false;bgm.dispatchEvent(new CustomEvent('native-error',{detail:error.message}));}throw error;});};
+      window.__iosBgmState=value=>{if(!pending)apply(value);};
       for(const key of ['duration','paused','readyState','ended'])Object.defineProperty(bgm,key,{configurable:true,get:()=>key==='readyState'?(state.duration?4:0):key==='ended'?false:state[key]});
-      Object.defineProperty(bgm,'currentTime',{configurable:true,get:()=>state.elapsed,set:time=>request('bgm.command',{command:'seek',time:Number(time)||0}).then(apply).catch(()=>{})});
-      Object.defineProperty(bgm,'volume',{configurable:true,get:()=>state.volume,set:volume=>{state.volume=Math.max(0,Math.min(1,Number(volume)||0));request('bgm.command',{command:'volume',volume:state.volume}).then(apply).catch(()=>{});}});
-      Object.defineProperty(bgm,'loop',{configurable:true,get:()=>state.loop,set:enabled=>{state.loop=!!enabled;request('bgm.command',{command:'loop',enabled:state.loop}).then(apply).catch(()=>{});}});
-      bgm.play=async()=>{const file=decodeURIComponent(new URL(bgm.getAttribute('src')||'',location.href).pathname.split('/').pop());apply(await request('bgm.play',{file,volume:state.volume,loop:state.loop}));};
-      bgm.pause=()=>{request('bgm.command',{command:'pause'}).then(apply).catch(error=>bgm.dispatchEvent(new CustomEvent('native-error',{detail:error.message})));};
+      Object.defineProperty(bgm,'currentTime',{configurable:true,get:()=>state.elapsed,set:time=>send('bgm.command',{command:'seek',time:Number(time)||0}).catch(()=>{})});
+      Object.defineProperty(bgm,'volume',{configurable:true,get:()=>state.volume,set:volume=>{state.volume=Math.max(0,Math.min(1,Number(volume)||0));send('bgm.command',{command:'volume',volume:state.volume}).catch(()=>{});}});
+      Object.defineProperty(bgm,'loop',{configurable:true,get:()=>state.loop,set:enabled=>{state.loop=!!enabled;send('bgm.command',{command:'loop',enabled:state.loop}).catch(()=>{});}});
+      bgm.play=()=>{htmlPause.call(bgm);const file=decodeURIComponent(new URL(bgm.getAttribute('src')||'',location.href).pathname.split('/').pop());apply({paused:false});return send('bgm.play',{file,volume:state.volume,loop:state.loop}).catch(error=>{apply({paused:true});throw error;});};
+      bgm.pause=()=>{htmlPause.call(bgm);apply({paused:true});send('bgm.command',{command:'pause'}).catch(()=>{});};
+      window.addEventListener('pagehide',()=>bgm.pause());
     }
     const listeningFrame=document.getElementById('listenFrame');
     if(listeningFrame){

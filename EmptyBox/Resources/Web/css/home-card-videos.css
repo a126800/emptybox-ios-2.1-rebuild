@@ -1,0 +1,10 @@
+/* Video is contained by the existing card, underneath its labels and tap targets. */
+.home .character-pair .card{isolation:isolate}
+.home .card .home-card-video{position:absolute;inset:0 0 0 auto;width:76%;height:100%;object-fit:cover;object-position:center 42%;pointer-events:none;opacity:0;z-index:0;transition:opacity .18s ease;filter:brightness(.85)}
+.home .card.card-video-playing .home-card-video{opacity:1}
+.home .card.card-video-present::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--ui-surface) 18%,rgba(24,22,32,.94) 40%,rgba(24,22,32,.16) 100%)}
+.home .card .meta,.home .card .art{z-index:2}
+.home .card .art{transition:opacity .18s ease}
+.home .card.card-video-playing .art{opacity:0}
+:root[data-theme=light] .home .card.card-video-present::before{background:linear-gradient(90deg,var(--ui-surface) 18%,rgba(255,255,255,.96) 40%,rgba(255,255,255,.22) 100%)}
+@media(prefers-reduced-motion:reduce){.home .card .home-card-video{display:none;transition:none}.home .card .art{transition:none;opacity:1}}

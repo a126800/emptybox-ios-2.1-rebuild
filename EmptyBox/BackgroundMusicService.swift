@@ -3,6 +3,7 @@ import AVFoundation
 
 /// Bundled game music has its own player, independent of TTS and listening-room tracks.
 final class BackgroundMusicService: NSObject, AVAudioPlayerDelegate {
+    private static weak var activeService: BackgroundMusicService?
     private var player: AVAudioPlayer?
     private var fileName: String?
     private var timer: Timer?
@@ -46,6 +47,8 @@ final class BackgroundMusicService: NSObject, AVAudioPlayerDelegate {
             guard next.prepareToPlay() else { throw Self.failure("背景音乐无法解码") }
             player=next;fileName=file
         }
+        if let active=Self.activeService,active !== self { active.pause() }
+        Self.activeService=self
         try AudioPlaybackSession.activate()
         player?.numberOfLoops=loop ? -1:0
         player?.volume=Float(min(1,max(0,volume)))
@@ -66,6 +69,7 @@ final class BackgroundMusicService: NSObject, AVAudioPlayerDelegate {
         publish();return snapshot
     }
     func pause(){wantsPlayback=false;player?.pause();publish()}
+    func stop(){wantsPlayback=false;timer?.invalidate();timer=nil;player?.stop();player=nil;fileName=nil;if Self.activeService === self { Self.activeService=nil };publish()}
     var snapshot:[String:Any]{["file":fileName ?? "","duration":player?.duration ?? 0,"elapsed":player?.currentTime ?? 0,"paused":!(player?.isPlaying ?? false),"volume":Double(player?.volume ?? 0.35),"loop":(player?.numberOfLoops ?? -1) == -1]}
     private func publish(error:String?=nil){var state=snapshot;if let error=error{state["error"]=error};progress?(state)}
     func audioPlayerDecodeErrorDidOccur(_ player:AVAudioPlayer,error:Error?){wantsPlayback=false;publish(error:error?.localizedDescription ?? "背景音乐解码失败")}

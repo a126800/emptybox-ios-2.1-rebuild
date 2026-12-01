@@ -313,6 +313,7 @@
     el.homeSub.textContent = greeting();
     el.homeFoot.textContent = ((Store.profile() || {}).route || '四周目') + ' · 第 ' + Store.dayIndex() + ' 天';
 
+    window.HomeCardVideos?.reset();
     el.cards.innerHTML = '';
     Object.values(C).forEach(c => {
       const avatar = A.chars[c.spriteSet] && A.chars[c.spriteSet].avatar;

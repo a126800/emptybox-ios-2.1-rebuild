@@ -3,6 +3,14 @@ import WebKit
 import AVFoundation
 import UserNotifications
 
+private final class WeakScriptMessageHandler: NSObject, WKScriptMessageHandler {
+    weak var target: WKScriptMessageHandler?
+    init(_ target: WKScriptMessageHandler) { self.target=target;super.init() }
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        target?.userContentController(controller,didReceive:message)
+    }
+}
+
 final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, AVSpeechSynthesizerDelegate, AVAudioPlayerDelegate, UIScrollViewDelegate {
     private(set) var webView: WKWebView!
     private let speech = AVSpeechSynthesizer()
@@ -10,6 +18,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private var audioTask: URLSessionDataTask?
     private var voiceGeneration = 0
     private var didLoadPage = false
+    private(set) var companionClosed = false
     private var pendingNotification:[AnyHashable:Any]?
     private let companionRoute: String?
     private let ephemeral:Bool
@@ -57,7 +66,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         config.mediaTypesRequiringUserActionForPlayback = []
         config.allowsInlineMediaPlayback = true
         let controller = WKUserContentController()
-        controller.add(self, name: "emptybox")
+        controller.add(WeakScriptMessageHandler(self), name: "emptybox")
         if companionRoute != nil {
             controller.addUserScript(WKUserScript(source:"window.__UNIFIED_COMPANION_HOST__=true;",injectionTime:.atDocumentStart,forMainFrameOnly:true))
         }
@@ -92,6 +101,23 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardHidden(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
         loadPage()
     }
+
+    // End the old screen's audio before another character can be opened.
+    func stopCompanionPlayback() {
+        companionClosed=true
+        backgroundMusic.stop();recording.cancel();stopVoice();media.clear()
+        webView?.evaluateJavaScript("document.querySelectorAll('audio,video').forEach(m=>{m.pause();m.removeAttribute('src');m.load();});")
+    }
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if companionRoute == nil { webView?.evaluateJavaScript("window.HomeCardVideos && window.HomeCardVideos.setCovered(false)") }
+    }
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        if companionRoute == nil { webView?.evaluateJavaScript("window.HomeCardVideos && window.HomeCardVideos.setCovered(true)") }
+        if companionRoute != nil && isBeingDismissed { stopCompanionPlayback() }
+    }
+    deinit { NotificationCenter.default.removeObserver(self) }
 
     private func publishAppearance(){
         let category=traitCollection.preferredContentSizeCategory
@@ -188,6 +214,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         guard message.frameInfo.isMainFrame, message.frameInfo.request.url?.isFileURL == true,
               let body = message.body as? [String: Any], let id = body["id"] as? String, let action = body["action"] as? String else { return }
         let args = body["args"] as? [String: Any] ?? [:]
+        guard !companionClosed else {reply(id,error:"页面已关闭，请返回主页重新进入");return}
         switch action {
         case "local.reply":
             guard let parent=presentingViewController as? WebViewController else{reply(id,error:"原有离线引擎不可用，请返回日常后重试");return}
@@ -214,7 +241,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             }
         case "companion.close":
             guard companionRoute != nil else{reply(id,error:"当前不是扩展页面");return}
-            recording.cancel();media.clear();UIApplication.shared.isIdleTimerDisabled=false
+            stopCompanionPlayback();UIApplication.shared.isIdleTimerDisabled=false
             let state=args["state"] as? [String:Any];let openSettings=args["openSettings"] as? Bool ?? false
             reply(id,result:true)
             let parent=self.presentingViewController as? WebViewController

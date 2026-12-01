@@ -20,7 +20,7 @@
     {
       "path": "EmptyBox/Resources/Web/index.html",
       "original_sha256": "d2e8bd9353e0d7302236b1e7aa4498e332df717f6436eaa335bb140e2d2aea7b",
-      "ios_sha256": "fc3dbbbba5aa9c77d6c114c9affd1cb82ae9df2884401239bb42dfcb7d0010f6"
+      "ios_sha256": "7005cb4783806e55006b70bab5db84df7a5f748771e0724f452734695b49107e"
     },
     {
       "path": "EmptyBox/Resources/Web/js/ai.js",
@@ -30,7 +30,7 @@
     {
       "path": "EmptyBox/Resources/Web/js/app.js",
       "original_sha256": "c80716873054741ab66392f328a9b824d95f8d8651d547fbaeddcce70c317dd4",
-      "ios_sha256": "bb2265c52a15899c3aae0df1199a52d5663d98b00cf4b87a93735380a8cbf933"
+      "ios_sha256": "e7588cb43522777cbe9e255078427f0825de90f2df4c40a3e6102b030424e1b9"
     },
     {
       "path": "EmptyBox/Resources/Web/js/engine.js",

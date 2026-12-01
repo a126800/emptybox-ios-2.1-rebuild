@@ -68,4 +68,77 @@ final class BackgroundMusicTests:XCTestCase {
         XCTAssertGreaterThan(state?["elapsed"] as? Double ?? 0,before+0.5)
         _ = try await controller.webView.evaluateJavaScript("document.getElementById('bgm').pause();")
     }
+    @MainActor func testPauseFreezesAllThreeDecodedTracksAndDoesNotResumeOnSessionActivation() async throws {
+        let music=BackgroundMusicService()
+        defer { music.stop() }
+        for file in ["01_infer.mp3","02_question.mp3","03_romantic.mp3"] {
+            _ = try music.play(file:file,volume:0.2)
+            try await Task.sleep(nanoseconds:800_000_000)
+            music.pause()
+            let paused=music.snapshot["elapsed"] as? Double ?? -1
+            XCTAssertGreaterThan(paused,0.2)
+            try AudioPlaybackSession.activate()
+            try await Task.sleep(nanoseconds:1_100_000_000)
+            XCTAssertTrue(music.snapshot["paused"] as? Bool ?? false)
+            XCTAssertEqual(music.snapshot["elapsed"] as? Double ?? -2,paused,accuracy:0.04)
+        }
+    }
+    @MainActor func testOnlyOneBackgroundMusicOwnerCanPlayAndClosedOwnerCannotRemainAudible() async throws {
+        let old=BackgroundMusicService(),next=BackgroundMusicService()
+        defer {old.stop();next.stop()}
+        _ = try old.play(file:"01_infer.mp3",volume:0.2)
+        try await Task.sleep(nanoseconds:600_000_000)
+        _ = try next.play(file:"02_question.mp3",volume:0.2)
+        let oldPosition=old.snapshot["elapsed"] as? Double ?? -1
+        next.pause()
+        let nextPosition=next.snapshot["elapsed"] as? Double ?? -1
+        try await Task.sleep(nanoseconds:1_100_000_000)
+        XCTAssertTrue(old.snapshot["paused"] as? Bool ?? false)
+        XCTAssertTrue(next.snapshot["paused"] as? Bool ?? false)
+        XCTAssertEqual(old.snapshot["elapsed"] as? Double ?? -2,oldPosition,accuracy:0.04)
+        XCTAssertEqual(next.snapshot["elapsed"] as? Double ?? -2,nextPosition,accuracy:0.04)
+        old.stop()
+        XCTAssertEqual(old.snapshot["duration"] as? Double,0)
+    }
+    @MainActor func testRealThreeCharacterPauseButtonFreezesPlaybackAndCloseReleasesController() async throws {
+        for character in ["load","zj","lc"] {
+            let seed:[String:Any]=["settings":["proactive":false,"profile":["onboarded":true,"names":["load":"测试"]],"companionProfile":["proactive":false,"proactiveCalls":false,"sleepReminder":false]]]
+            var controller:WebViewController?=WebViewController(companionRoute:"chat-"+character,seed:seed,ephemeral:true)
+            weak var released=controller
+            controller?.loadViewIfNeeded()
+            var ready=false
+            for _ in 0..<80 {
+                if (try? await controller!.webView.evaluateJavaScript("window.__companionRouteReady===true&&typeof window.__iosBgmState==='function'")) as? Bool == true {ready=true;break}
+                try await Task.sleep(nanoseconds:200_000_000)
+            }
+            XCTAssertTrue(ready,character)
+            _ = try await controller!.webView.evaluateJavaScript("document.getElementById('musicBtn').click();document.querySelector('#musicList .music-item').click();")
+            try await Task.sleep(nanoseconds:900_000_000)
+            _ = try await controller!.webView.evaluateJavaScript("document.getElementById('bgmToggle').click();")
+            try await Task.sleep(nanoseconds:300_000_000)
+            let position=try await controller!.webView.evaluateJavaScript("document.getElementById('bgm').currentTime") as? Double ?? -1
+            XCTAssertGreaterThan(position,0.1,character)
+            try await Task.sleep(nanoseconds:1_200_000_000)
+            let state=try await controller!.webView.evaluateJavaScript("({elapsed:document.getElementById('bgm').currentTime,paused:document.getElementById('bgm').paused,muted:document.getElementById('bgm').muted,label:document.getElementById('bgmToggle').textContent})") as? [String:Any]
+            XCTAssertTrue(state?["paused"] as? Bool ?? false,character)
+            XCTAssertTrue(state?["muted"] as? Bool ?? false,character)
+            XCTAssertEqual(state?["elapsed"] as? Double ?? -2,position,accuracy:0.04,character)
+            XCTAssertEqual(state?["label"] as? String,"播放")
+            _ = try await controller!.webView.evaluateJavaScript("document.getElementById('bgmToggle').click();")
+            try await Task.sleep(nanoseconds:650_000_000)
+            let resumed=try await controller!.webView.evaluateJavaScript("document.getElementById('bgm').currentTime") as? Double ?? 0
+            XCTAssertGreaterThan(resumed,position+0.15,character)
+            _ = try await controller!.webView.evaluateJavaScript("IOSCompanion.close();void 0;")
+            try await Task.sleep(nanoseconds:300_000_000)
+            XCTAssertTrue(controller!.companionClosed)
+            _ = try await controller!.webView.evaluateJavaScript("window.__closedBGMError='';IOSCompanion.request('bgm.play',{file:'01_infer.mp3'}).catch(e=>window.__closedBGMError=e.message);void 0;")
+            try await Task.sleep(nanoseconds:250_000_000)
+            let error=try await controller!.webView.evaluateJavaScript("window.__closedBGMError") as? String ?? ""
+            XCTAssertTrue(error.contains("页面已关闭"),error)
+            controller=nil
+            try await Task.sleep(nanoseconds:300_000_000)
+            XCTAssertNil(released,"Closed WKWebView must release its controller and players")
+        }
+    }
+
 }

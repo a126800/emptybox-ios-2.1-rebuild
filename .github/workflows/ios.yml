@@ -25,6 +25,7 @@ jobs:
       - name: Run daily, companion and new regression suites
         run: |
           export NODE_PATH="$PWD/.browser-tests/node_modules"
+          node tools/bgm-lifecycle-tests.cjs
           node tools/web-tests.cjs
           node tools/companion-tests.cjs
           node tools/unified-tests.cjs
@@ -67,5 +68,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "空盒子.伴侣 2.2.2 build 10 · BGM 与字幕修复" \
-            --notes "2.2.2 build 10: original build 9 UI retained. Independent native bundled BGM playback with looping and pause/resume. Progress metadata no longer changes the audio session. Internal emotion/action tags filtered in subtitles and history without rewriting saved conversations or removing normal English. Real audio progression and WKWebView regressions included. ARM64 iOS16+, ad-hoc for TrollStore. Physical iPhone11/iOS16.6 playback remains pending."
+            --title "空盒子.伴侣 2.2.2 build 11 · 音乐暂停修复与人物卡片视频" \
+            --notes "2.2.2 build 11: original UI retained. Character-card muted videos play sequentially after 3 seconds. Dismissed audio owners are released, pause ordering is serialized, and only one BGM owner can play. Independent native bundled BGM playback with looping and pause/resume. Progress metadata no longer changes the audio session. Internal emotion/action tags filtered in subtitles and history without rewriting saved conversations or removing normal English. Real audio progression and WKWebView regressions included. ARM64 iOS16+, ad-hoc for TrollStore. Physical iPhone11/iOS16.6 playback remains pending."

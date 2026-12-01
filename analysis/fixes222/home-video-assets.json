@@ -1,0 +1,29 @@
+[
+  {
+    "character": "load",
+    "source_filename": "6c18bb3fa813c936c6c42ca3aa60d340.mp4",
+    "bundled_path": "assets/home-video/load.mp4",
+    "bytes": 700060,
+    "sha256": "03b0716b4856baa1ce217db6b8e8e057864a83dee95c5ef8f29c4ea2a95b6aef",
+    "audio": "source track exists; playback must be muted",
+    "evidence": "actual decoded video frame; static mapping to supplied character order"
+  },
+  {
+    "character": "zuo",
+    "source_filename": "6f27109c4a22d34ac9ea44a269bc4483.mp4",
+    "bundled_path": "assets/home-video/zuo.mp4",
+    "bytes": 595165,
+    "sha256": "0f34056026c8bbbac2d75ed13488e79b94a14cd551dbb0f448cef2414a61490b",
+    "audio": "source track exists; playback must be muted",
+    "evidence": "actual decoded video frame; static mapping to supplied character order"
+  },
+  {
+    "character": "lin",
+    "source_filename": "799541058b827f219a0771b3794ed7dd.mp4",
+    "bundled_path": "assets/home-video/lin.mp4",
+    "bytes": 454103,
+    "sha256": "4d8b20f776a4b3999da571e577d5eabff9ba4239b14fe15970b5cd2989b1dd0e",
+    "audio": "source track exists; playback must be muted",
+    "evidence": "actual decoded video frame; static mapping to supplied character order"
+  }
+]

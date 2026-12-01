@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),http=require('http'),assert=require('assert/strict');
 const {webkit,chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),web=path.join(root,'EmptyBox/Resources/Web'),out=path.join(root,'analysis/ui221');fs.mkdirSync(out,{recursive:true});
-const mime={'.js':'application/javascript','.css':'text/css','.html':'text/html;charset=utf-8','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.json':'application/json','.webmanifest':'application/manifest+json'};
+const mime={'.js':'application/javascript','.css':'text/css','.html':'text/html;charset=utf-8','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.mp4':'video/mp4','.jpg':'image/jpeg','.json':'application/json','.webmanifest':'application/manifest+json'};
 const server=http.createServer((req,res)=>{const p=path.resolve(web,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!p.startsWith(web+path.sep)){res.writeHead(403).end();return;}fs.readFile(p,(e,b)=>{if(e){res.writeHead(404).end();return;}res.writeHead(200,{'content-type':mime[path.extname(p)]||'application/octet-stream'});res.end(b);});});
 const cases=[];async function test(n,fn){try{const detail=await fn();cases.push({name:n,status:'PASS',detail});console.log('PASS',n);}catch(e){cases.push({name:n,status:'FAIL',error:e.stack});throw e;}}
 async function run(name,engine,base){
@@ -26,6 +26,21 @@ async function run(name,engine,base){
  await context.addInitScript({path:path.join(root,'EmptyBox/Resources/ios-bridge.js')});
  try{
  await test(name+':old-voice-config-migrates-without-touching-saves',async()=>{await page.goto(base+'/index.html');await page.waitForFunction(()=>window.UnifiedUI&&document.querySelector('#screen-home.active'));const r=await page.evaluate(()=>({s:Store.settings(),root:Store.state}));assert.equal(r.s.minimaxKey,'old-minimax-fixture');assert.equal(r.s.voiceEnabled,true);assert.equal(r.root.chats.load[0].text,'原聊天保留');assert.equal(r.root.memories.load[0].t,'原记忆保留');assert.equal(r.root.unknown.keep,42);});
+ await test(name+':home-videos-wait-three-seconds-and-play-inside-corresponding-cards-in-order',async()=>{
+  await page.evaluate(()=>{window.__videoEvents=[];document.addEventListener('playing',e=>{if(e.target.matches('.home-card-video'))__videoEvents.push({character:e.target.dataset.character,at:performance.now(),src:e.target.currentSrc,count:document.querySelectorAll('.home-card-video[src]').length,muted:e.target.muted,inline:e.target.playsInline});},true);window.__videoStart=performance.now();HomeCardVideos.reset();});
+  await page.waitForTimeout(2200);assert.equal(await page.locator('.home-card-video[src]').count(),0);
+  await page.waitForFunction(()=>__videoEvents.length>=1,null,{timeout:10000});
+  let first=await page.evaluate(()=>__videoEvents[0]);assert.ok(first.at-(await page.evaluate(()=>__videoStart))>=2900);assert.equal(first.character,'load');
+  await page.waitForTimeout(1100);await page.screenshot({path:path.join(out,name+'-card-video-load.png')});
+  await page.waitForFunction(()=>__videoEvents.length>=4,null,{timeout:24000});
+  const sequence=await page.evaluate(()=>__videoEvents.slice(0,4));assert.deepEqual(sequence.map(x=>x.character),['load','zuo','lin','load']);assert.ok(sequence.every(x=>x.count===1&&x.muted&&x.inline));
+  for(const item of sequence)assert.ok(item.src.endsWith('/'+item.character+'.mp4'));
+  assert.equal(await page.locator('#cards .card[data-character=load] video').count(),1);
+  await page.evaluate(()=>HomeCardVideos.setCovered(true));assert.equal(await page.locator('.home-card-video[src]').count(),0);
+  await page.waitForTimeout(500);assert.equal(await page.locator('.home-card-video').count(),0);await page.evaluate(()=>HomeCardVideos.setCovered(false));
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(3200);assert.equal(await page.locator('.home-card-video').count(),0);await page.emulateMedia({reducedMotion:'no-preference'});
+  return {sequence,scope:'Real supplied MP4 decoding in browser; no physical iPhone claim'};
+ });
  await test(name+':one-home-direct-chat-and-four-task-entries',async()=>{assert.equal(await page.locator('#cards .card').count(),3);assert.equal(await page.locator('#activity-grid [data-route]').count(),4);assert.equal(await page.locator('.companion-entries').count(),0);await page.locator('#cards .card').first().click();await page.waitForTimeout(30);assert.equal(await page.evaluate(()=>__calls.filter(x=>x.action==='companion.open').at(-1).args.route),'chat-load');for(const route of ['group','date','listen','sleep']){await page.locator('[data-route='+route+']').click();await page.waitForTimeout(10);assert.equal(await page.evaluate(()=>__calls.filter(x=>x.action==='companion.open').at(-1).args.route),route);}});
  await test(name+':story-and-schedule-still-reachable',async()=>{await page.locator('.story-entry').first().click();assert.equal(await page.locator('#place-modal').isVisible(),true);await page.click('#place-close');});
  await test(name+':settings-retain-names-avatar-birthday-preferences',async()=>{await page.click('#btn-settings');await page.fill('#profile-name-load','新称呼');await page.fill('#profile-birthday','04-12');await page.fill('#set-key','Bearer fixture-chat');await page.fill('#set-minimax','Bearer fixture-voice');await page.selectOption('#set-voice-region','global');await page.fill('#set-model','fixture-model');await page.check('#profile-jealousy');await page.click('#save-unified-settings');const r=await page.evaluate(()=>Store.state);assert.equal(r.settings.key,'fixture-chat');assert.equal(r.settings.minimaxKey,'fixture-voice');assert.equal(r.settings.minimaxRegion,'global');assert.equal(r.settings.companionProfile.birthday,'04-12');assert.equal(r.settings.profile.names.load,'新称呼');assert.equal(r.settings.companionProfile.jealousy,true);assert.equal(r.unknown.keep,42);});
