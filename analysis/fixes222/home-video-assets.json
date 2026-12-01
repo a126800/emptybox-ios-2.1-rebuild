@@ -3,42 +3,51 @@
     "character": "load",
     "source_filename": "6c18bb3fa813c936c6c42ca3aa60d340.mp4",
     "bundled_path": "assets/home-video/load.mp4",
-    "bytes": 700060,
-    "sha256": "03b0716b4856baa1ce217db6b8e8e057864a83dee95c5ef8f29c4ea2a95b6aef",
-    "audio": "source track exists; playback must be muted",
+    "bytes": 636894,
+    "sha256": "4bd7e080207a91258dd54cdbc2ec54604fb231f2006c5fbf78db0b9fda9add67",
+    "audio": "Removed from bundled MP4; video H.264 stream copied without re-encoding",
     "evidence": "actual decoded video frame; static mapping to supplied character order",
     "poster": {
       "time_seconds": 1,
       "sha256": "4461804d50db26cb83caa50f0f1f88d8189bfa6624ea3866ac89da0b4688d981",
       "source": "Decoded real supplied video frame; not invented artwork"
-    }
+    },
+    "source_sha256": "03b0716b4856baa1ce217db6b8e8e057864a83dee95c5ef8f29c4ea2a95b6aef",
+    "source_bytes": 700060,
+    "compatibility": "MP4 faststart, only H.264 video track, no AAC audio session required"
   },
   {
     "character": "zuo",
     "source_filename": "6f27109c4a22d34ac9ea44a269bc4483.mp4",
     "bundled_path": "assets/home-video/zuo.mp4",
-    "bytes": 595165,
-    "sha256": "0f34056026c8bbbac2d75ed13488e79b94a14cd551dbb0f448cef2414a61490b",
-    "audio": "source track exists; playback must be muted",
+    "bytes": 529710,
+    "sha256": "04375e8a56647ca7e458861b3aed57460236fd27e29424de978572614a341a79",
+    "audio": "Removed from bundled MP4; video H.264 stream copied without re-encoding",
     "evidence": "actual decoded video frame; static mapping to supplied character order",
     "poster": {
       "time_seconds": 1,
       "sha256": "6fa7eafd2544f4a086a8e6750d15717075e5c246faff03205ec44c3ff09bbcd1",
       "source": "Decoded real supplied video frame; not invented artwork"
-    }
+    },
+    "source_sha256": "0f34056026c8bbbac2d75ed13488e79b94a14cd551dbb0f448cef2414a61490b",
+    "source_bytes": 595165,
+    "compatibility": "MP4 faststart, only H.264 video track, no AAC audio session required"
   },
   {
     "character": "lin",
     "source_filename": "799541058b827f219a0771b3794ed7dd.mp4",
     "bundled_path": "assets/home-video/lin.mp4",
-    "bytes": 454103,
-    "sha256": "4d8b20f776a4b3999da571e577d5eabff9ba4239b14fe15970b5cd2989b1dd0e",
-    "audio": "source track exists; playback must be muted",
+    "bytes": 391321,
+    "sha256": "ff1f0788dc832078dedb7f3f78d67a03df0bf323cd7a14bde871224866bcc025",
+    "audio": "Removed from bundled MP4; video H.264 stream copied without re-encoding",
     "evidence": "actual decoded video frame; static mapping to supplied character order",
     "poster": {
       "time_seconds": 1,
       "sha256": "2f112865adc08c929c33478c1f64d6db79c1cec5d3d2dd44dd6d4dc31dd0b839",
       "source": "Decoded real supplied video frame; not invented artwork"
-    }
+    },
+    "source_sha256": "4d8b20f776a4b3999da571e577d5eabff9ba4239b14fe15970b5cd2989b1dd0e",
+    "source_bytes": 454103,
+    "compatibility": "MP4 faststart, only H.264 video track, no AAC audio session required"
   }
 ]

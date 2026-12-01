@@ -27,7 +27,7 @@ async function run(name,engine,base){
  try{
  await test(name+':old-voice-config-migrates-without-touching-saves',async()=>{await page.goto(base+'/index.html');await page.waitForFunction(()=>window.UnifiedUI&&document.querySelector('#screen-home.active'));const r=await page.evaluate(()=>({s:Store.settings(),root:Store.state}));assert.equal(r.s.minimaxKey,'old-minimax-fixture');assert.equal(r.s.voiceEnabled,true);assert.equal(r.root.chats.load[0].text,'原聊天保留');assert.equal(r.root.memories.load[0].t,'原记忆保留');assert.equal(r.root.unknown.keep,42);});
  await test(name+':home-videos-wait-three-seconds-and-play-inside-corresponding-cards-in-order',async()=>{
-  await page.evaluate(()=>{window.__videoEvents=[];document.addEventListener('playing',e=>{if(e.target.matches('.home-card-video'))__videoEvents.push({character:e.target.dataset.character,at:performance.now(),src:e.target.currentSrc,count:document.querySelectorAll('.home-card-video[src]').length,muted:e.target.muted,inline:e.target.playsInline});},true);window.__videoStart=performance.now();HomeCardVideos.reset();});
+  await page.evaluate(()=>{window.__videoEvents=[];const seenVideos=new WeakSet();document.addEventListener('playing',e=>{if(e.target.matches('.home-card-video')&&!seenVideos.has(e.target)){seenVideos.add(e.target);__videoEvents.push({character:e.target.dataset.character,at:performance.now(),src:e.target.currentSrc,count:document.querySelectorAll('.home-card-video[src]').length,muted:e.target.muted,inline:e.target.playsInline});}},true);window.__videoStart=performance.now();HomeCardVideos.reset();});
   await page.waitForTimeout(2200);assert.equal(await page.locator('.home-card-video[src]').count(),0);
   await page.waitForFunction(()=>__videoEvents.length>=1,null,{timeout:10000});
   let first=await page.evaluate(()=>__videoEvents[0]);assert.ok(first.at-(await page.evaluate(()=>__videoStart))>=2900);assert.equal(first.character,'load');
@@ -38,33 +38,28 @@ async function run(name,engine,base){
   assert.equal(await page.locator('#cards .card[data-character=load] video').count(),1);
   await page.evaluate(()=>HomeCardVideos.setCovered(true));assert.equal(await page.locator('.home-card-video[src]').count(),0);
   await page.waitForTimeout(500);assert.equal(await page.locator('.home-card-video').count(),0);await page.evaluate(()=>HomeCardVideos.setCovered(false));
-  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(3200);assert.equal(await page.locator('.home-card-video').count(),0);await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.querySelector('.home-card-video')?.currentTime>.1,null,{timeout:7000});assert.equal(await page.locator('.home-card-video[src]').count(),1);await page.emulateMedia({reducedMotion:'no-preference'});
   return {sequence,scope:'Real supplied MP4 decoding in browser; no physical iPhone claim'};
  });
- await test(name+':card-videos-visible-and-user-playable-when-reduced-motion-or-autoplay-blocks',async()=>{
-  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(80);
-  assert.equal(await page.locator('#cards .card-video-control').count(),3,'Each card needs an explicit video playback control');
-  const preview=await page.evaluate(()=>Array.from(document.querySelectorAll('#cards .card-video-poster')).map(n=>({loaded:n.complete&&n.naturalWidth>0,display:getComputedStyle(n).display,opacity:getComputedStyle(n).opacity})));
-  assert.equal(preview.length,3);assert.ok(preview.every(x=>x.loaded&&x.display!=='none'&&Number(x.opacity)>0));
-  await page.waitForTimeout(3100);assert.equal(await page.locator('.home-card-video[src]').count(),0,'Reduced motion must not animate until explicitly requested');
-  await page.locator('[data-video-character=zuo]').click();await page.waitForFunction(()=>document.querySelector('.card-video-playing[data-character=zuo] video')?.currentTime>.2,null,{timeout:8000});
-  assert.equal(await page.locator('.home-card-video[src]').count(),1);await page.locator('[data-video-character=zuo]').click();await page.waitForTimeout(100);assert.equal(await page.locator('.home-card-video[src]').count(),0);
-  await page.evaluate(()=>{window.__realVideoPlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){return this.tagName==='VIDEO'?Promise.reject(new DOMException('Autoplay blocked fixture','NotAllowedError')):__realVideoPlay.call(this);};});
-  await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForFunction(()=>document.querySelector('.card-video-control[data-state=blocked]'),null,{timeout:7000});
-  const blocked=await page.locator('.card-video-control[data-state=blocked]').getAttribute('data-video-character');
-  await page.evaluate(()=>HTMLMediaElement.prototype.play=__realVideoPlay);
-  await page.locator('[data-video-character='+blocked+']').click();await page.waitForFunction(id=>document.querySelector('.card-video-playing[data-character='+id+'] video')?.currentTime>.2,blocked,{timeout:8000});
-  await page.screenshot({path:path.join(out,name+'-card-video-visible-recovery.png')});
-  await page.evaluate(()=>HomeCardVideos.setCovered(true));await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>HomeCardVideos.setCovered(false));
-  return 'Actual MP4 decode; reduced-motion explicit opt-in and intentionally rejected autoplay then user recovery';
+ await test(name+':single-settings-video-toggle-removes-card-buttons-and-persists-off-across-reload',async()=>{
+  assert.equal(await page.locator('#cards .card-video-control').count(),0,'No play/pause controls belong on character cards');
+  await page.click('#btn-settings');assert.equal(await page.locator('#ui-home-videos').isChecked(),true);
+  await page.uncheck('#ui-home-videos');assert.equal(await page.evaluate(()=>Store.settings().homeVideos),false);
+  await page.click('#btn-settings-back');await page.waitForTimeout(3300);assert.equal(await page.locator('.home-card-video,.card-video-poster').count(),0);
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.UnifiedUI&&document.querySelector('#screen-home.active'));await page.waitForTimeout(3200);assert.equal(await page.locator('.home-card-video,.card-video-poster').count(),0);
+  await page.click('#btn-settings');assert.equal(await page.locator('#ui-home-videos').isChecked(),false);
+  await page.check('#ui-home-videos');await page.emulateMedia({reducedMotion:'reduce'});await page.click('#btn-settings-back');
+  await page.waitForFunction(()=>document.querySelector('.card-video-playing[data-character=load] video')?.currentTime>.2,null,{timeout:8000});
+  assert.equal(await page.locator('#cards .card-video-control').count(),0);assert.equal(await page.locator('.home-card-video[src]').count(),1);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  return 'Actual persisted settings switch: off unloads all video layers; on autoplays, including Reduce Motion with simplified transitions';
  });
- await test(name+':cold-home-autostarts-without-test-reset-and-duplicate-native-resume-does-not-starve-delay',async()=>{
+ await test(name+':cold-home-autostarts-without-reset-and-duplicate-resume-does-not-delay',async()=>{
   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.HomeCardVideos&&document.querySelector('#screen-home.active'));
   for(let i=0;i<4;i++){await page.waitForTimeout(500);await page.evaluate(()=>HomeCardVideos.setCovered(false));}
   await page.waitForFunction(()=>document.querySelector('.card-video-playing[data-character=load] video')?.currentTime>.2,null,{timeout:6000});
-  assert.equal(await page.locator('#cards .card-video-control').count(),3);
-  await page.evaluate(()=>HomeCardVideos.setCovered(true));await page.waitForTimeout(100);assert.equal(await page.locator('.home-card-video[src]').count(),0);await page.evaluate(()=>HomeCardVideos.setCovered(false));
-  return 'Real cold load; no direct scheduler reset; repeated native resume signals cannot postpone playback indefinitely';
+  assert.equal(await page.locator('#cards .card-video-control').count(),0);
+  await page.evaluate(()=>HomeCardVideos.setCovered(true));assert.equal(await page.locator('.home-card-video[src]').count(),0);await page.evaluate(()=>HomeCardVideos.setCovered(false));
  });
  await test(name+':one-home-direct-chat-and-four-task-entries',async()=>{assert.equal(await page.locator('#cards .card').count(),3);assert.equal(await page.locator('#activity-grid [data-route]').count(),4);assert.equal(await page.locator('.companion-entries').count(),0);await page.locator('#cards .card').first().click();await page.waitForTimeout(30);assert.equal(await page.evaluate(()=>__calls.filter(x=>x.action==='companion.open').at(-1).args.route),'chat-load');for(const route of ['group','date','listen','sleep']){await page.locator('[data-route='+route+']').click();await page.waitForTimeout(10);assert.equal(await page.evaluate(()=>__calls.filter(x=>x.action==='companion.open').at(-1).args.route),route);}});
  await test(name+':story-and-schedule-still-reachable',async()=>{await page.locator('.story-entry').first().click();assert.equal(await page.locator('#place-modal').isVisible(),true);await page.click('#place-close');});

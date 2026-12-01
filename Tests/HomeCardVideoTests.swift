@@ -20,7 +20,7 @@ final class HomeCardVideoTests:XCTestCase {
         let setup="""
         if(!Store.profile().onboarded){document.getElementById('ob-name-load').value='视频回归';document.getElementById('ob-next1').click();document.getElementById('ob-next2').click();document.getElementById('ob-ai-off').click();document.getElementById('ob-done').click();}
         if(typeof window.__backHandler==='function')window.__backHandler();window.__cardVideoEvents=[];
-        document.addEventListener('playing',e=>{if(e.target.classList.contains('home-card-video'))__cardVideoEvents.push({character:e.target.dataset.character,at:performance.now(),count:document.querySelectorAll('.home-card-video[src]').length,muted:e.target.muted,inline:e.target.playsInline,width:e.target.videoWidth,duration:e.target.duration});},true);
+        window.__seenCardVideos=new WeakSet();document.addEventListener('playing',e=>{if(e.target.classList.contains('home-card-video')&&!__seenCardVideos.has(e.target)){__seenCardVideos.add(e.target);__cardVideoEvents.push({character:e.target.dataset.character,at:performance.now(),count:document.querySelectorAll('.home-card-video[src]').length,muted:e.target.muted,inline:e.target.playsInline,width:e.target.videoWidth,duration:e.target.duration});}},true);
         window.__cardVideoStart=performance.now();HomeCardVideos.reset();void 0;
         """
         _ = try await controller.webView.evaluateJavaScript(setup)
@@ -46,30 +46,42 @@ final class HomeCardVideoTests:XCTestCase {
         _ = try await controller.webView.evaluateJavaScript("HomeCardVideos.setCovered(true);void 0;")
         let countAfter=try await controller.webView.evaluateJavaScript("document.querySelectorAll('.home-card-video[src]').length") as? Int
         XCTAssertEqual(countAfter,0)
-        let posters=try await controller.webView.evaluateJavaScript("Array.from(document.querySelectorAll('.card-video-poster')).filter(p=>p.complete&&p.naturalWidth>0&&getComputedStyle(p).display!=='none').length") as? Int
-        XCTAssertEqual(posters,3,"All three cards must retain a real, visible video frame")
+
+        let controls=try await controller.webView.evaluateJavaScript("document.querySelectorAll('#cards .card-video-control').length") as? Int
+        XCTAssertEqual(controls,0,"User requested no play or pause buttons on character cards")
         _ = try await controller.webView.evaluateJavaScript("window.__originalCardVideoPlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){return this.tagName==='VIDEO'?Promise.reject(new DOMException('blocked regression fixture','NotAllowedError')):__originalCardVideoPlay.call(this);};HomeCardVideos.setCovered(false);HomeCardVideos.reset();void 0;")
         var blocked=false
         for _ in 0..<30 {
-            if (try await controller.webView.evaluateJavaScript("!!document.querySelector('.card-video-control[data-state=blocked]')")) as? Bool == true {blocked=true;break}
+            if (try await controller.webView.evaluateJavaScript("HomeCardVideos.snapshot().error.length>0")) as? Bool == true {blocked=true;break}
             try await Task.sleep(nanoseconds:200_000_000)
         }
-        XCTAssertTrue(blocked,"Denied autoplay must show a user recovery button instead of disappearing")
-        _ = try await controller.webView.evaluateJavaScript("HTMLMediaElement.prototype.play=window.__originalCardVideoPlay;void 0;")
-        for character in ["load","zuo","lin"] {
-            _ = try await controller.webView.evaluateJavaScript("document.querySelector('[data-video-character="+character+"]').click();void 0;")
-            var playing=false
-            for _ in 0..<30 {
-                if (try await controller.webView.evaluateJavaScript("(document.querySelector('.card-video-playing[data-character="+character+"] video')?.currentTime||0)>.2")) as? Bool == true {playing=true;break}
-                try await Task.sleep(nanoseconds:150_000_000)
-            }
-            XCTAssertTrue(playing,"Explicit card play must decode the actual bundled video: "+character)
-            let sources=try await controller.webView.evaluateJavaScript("document.querySelectorAll('.home-card-video[src]').length") as? Int
-            XCTAssertEqual(sources,1)
-            _ = try await controller.webView.evaluateJavaScript("document.querySelector('[data-video-character="+character+"]').click();void 0;")
-            let stopped=try await controller.webView.evaluateJavaScript("document.querySelectorAll('.home-card-video[src]').length") as? Int
-            XCTAssertEqual(stopped,0)
+        XCTAssertTrue(blocked,"Denied autoplay must be reported in Settings")
+        _ = try await controller.webView.evaluateJavaScript("HTMLMediaElement.prototype.play=window.__originalCardVideoPlay;document.getElementById('btn-settings').click();void 0;")
+        let error=try await controller.webView.evaluateJavaScript("document.getElementById('home-video-setting-status').textContent") as? String ?? ""
+        XCTAssertFalse(error.isEmpty,"Failure must remain visible in Settings")
+        _ = try await controller.webView.evaluateJavaScript("document.getElementById('ui-home-videos').checked=false;document.getElementById('ui-home-videos').dispatchEvent(new Event('change'));document.getElementById('btn-settings-back').click();void 0;")
+        try await Task.sleep(nanoseconds:3_300_000_000)
+        let disabled=try await controller.webView.evaluateJavaScript("({enabled:Store.settings().homeVideos,media:document.querySelectorAll('.home-card-video,.card-video-poster').length,avatar:getComputedStyle(document.querySelector('#cards .card .art')).opacity})") as? [String:Any]
+        XCTAssertEqual(disabled?["enabled"] as? Bool,false)
+        XCTAssertEqual(disabled?["media"] as? Int,0)
+        XCTAssertEqual(disabled?["avatar"] as? String,"1")
+        controller.webView.reload()
+        try await Task.sleep(nanoseconds:500_000_000)
+        var loaded=false
+        for _ in 0..<60 {
+            if (try? await controller.webView.evaluateJavaScript("typeof HomeCardVideos==='object'&&typeof UnifiedUI==='object'&&document.readyState==='complete'")) as? Bool == true {loaded=true;break}
+            try await Task.sleep(nanoseconds:200_000_000)
         }
+        XCTAssertTrue(loaded)
+        let persisted=try await controller.webView.evaluateJavaScript("Store.settings().homeVideos") as? Bool
+        XCTAssertEqual(persisted,false)
+        _ = try await controller.webView.evaluateJavaScript("document.getElementById('btn-settings').click();document.getElementById('ui-home-videos').checked=true;document.getElementById('ui-home-videos').dispatchEvent(new Event('change'));document.getElementById('btn-settings-back').click();void 0;")
+        var resumed=false
+        for _ in 0..<50 {
+            if (try await controller.webView.evaluateJavaScript("(document.querySelector('.card-video-playing[data-character=load] video')?.currentTime||0)>.2")) as? Bool == true {resumed=true;break}
+            try await Task.sleep(nanoseconds:150_000_000)
+        }
+        XCTAssertTrue(resumed,"Settings on must restart real decoded video without a card control")
         _ = try await controller.webView.evaluateJavaScript("HomeCardVideos.setCovered(true);void 0;")
 
     }

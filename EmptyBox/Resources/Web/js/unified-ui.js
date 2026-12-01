@@ -26,6 +26,8 @@
     $('profile-birthday').value=p.birthday||'';
     for(const key of ['proactiveCalls','sleepReminder','jealousy','spriteFull','background'])$('profile-'+key).checked=key==='proactiveCalls'||key==='sleepReminder'?p[key]!==false:!!p[key];
     for(const [key]of favorites)$('profile-favorite-'+key).value=p.loadFavorites?.[key]||'';
+    if($('ui-home-videos'))$('ui-home-videos').checked=prefs().homeVideos!==false;
+    if($('home-video-setting-status'))$('home-video-setting-status').textContent=window.HomeCardVideos?.snapshot().error||'';
     $('ui-appearance').value=prefs().appearance||'dark';$('ui-text-size').value=String(prefs().textScale||1);
     $('profile-avatar-preview').src=p.avatar||'icons/icon-192.png';
     for(const cid of Object.keys(voices))$('profile-avatar-'+cid+'-preview').src=p.charAvatars?.[cid]||'Companion/sprites/'+cid+'_normal.webp';
@@ -69,6 +71,13 @@
     body.insertBefore(behavior,$('voice-settings-group').nextSibling);
     const appearance=document.createElement('section');appearance.className='group';appearance.innerHTML='<h3>显示与阅读</h3><label>外观<select id="ui-appearance"><option value="dark">深色 · 原版氛围</option><option value="light">浅色</option><option value="system">跟随系统</option></select></label><label>文字大小<select id="ui-text-size"><option value="1">标准</option><option value="1.15">较大</option><option value="1.3">更大</option></select></label><p class="hint">同时跟随 iPhone 的文字大小设置，长内容可以滚动查看。</p>';
     body.insertBefore(appearance,behavior.nextSibling);
+    const homeVideo=document.createElement('div');homeVideo.innerHTML='<label class="toggle-row"><span>首页人物视频</span><input id="ui-home-videos" type="checkbox" aria-describedby="home-video-setting-hint"></label><p class="hint" id="home-video-setting-hint">开启后回到首页，3 秒后按 Load、左见、林创顺序静音循环；关闭后恢复原静态头像。</p><p class="hint" id="home-video-setting-status" role="status" aria-live="polite"></p>';
+    appearance.append(homeVideo);
+    $('ui-home-videos').checked=prefs().homeVideos!==false;
+    const videoStatus=()=>{const snapshot=window.HomeCardVideos?.snapshot();$('home-video-setting-status').textContent=snapshot?.error||'';};
+    $('ui-home-videos').onchange=()=>{Store.saveSettings({homeVideos:$('ui-home-videos').checked});save();document.dispatchEvent(new Event('home-video-setting'));videoStatus();};
+    document.addEventListener('home-video-state',videoStatus);
+
     $('ui-appearance').onchange=()=>{Store.saveSettings({appearance:$('ui-appearance').value});applyAppearance();save();};
     $('ui-text-size').onchange=()=>{Store.saveSettings({textScale:Number($('ui-text-size').value)});applyAppearance();save();};
     const foot=document.createElement('div');foot.className='settings-save';foot.innerHTML='<p id="settings-save-status" role="status" aria-live="polite"></p><button class="btn primary" id="save-unified-settings">保存设置</button>';

@@ -1,0 +1,41 @@
+[
+  {
+    "character": "load",
+    "original_sha256": "03b0716b4856baa1ce217db6b8e8e057864a83dee95c5ef8f29c4ea2a95b6aef",
+    "packaged_sha256": "4bd7e080207a91258dd54cdbc2ec54604fb231f2006c5fbf78db0b9fda9add67",
+    "mode": "lossless video stream copy; removed AAC track; faststart MP4",
+    "before_streams": [
+      "Stream #0:0[0x1](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 129 kb/s (default)",
+      "Stream #0:1[0x2](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1272x720 [SAR 1:1 DAR 53:30], 1343 kb/s, 23 fps, 23 tbr, 11776 tbn (default)"
+    ],
+    "after_streams": [
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1272x720 [SAR 1:1 DAR 53:30], 1343 kb/s, 23 fps, 23 tbr, 11776 tbn (default)"
+    ]
+  },
+  {
+    "character": "zuo",
+    "original_sha256": "0f34056026c8bbbac2d75ed13488e79b94a14cd551dbb0f448cef2414a61490b",
+    "packaged_sha256": "04375e8a56647ca7e458861b3aed57460236fd27e29424de978572614a341a79",
+    "mode": "lossless video stream copy; removed AAC track; faststart MP4",
+    "before_streams": [
+      "Stream #0:0[0x1](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 129 kb/s (default)",
+      "Stream #0:1[0x2](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1272x720 [SAR 1:1 DAR 53:30], 1079 kb/s, 23 fps, 23 tbr, 11776 tbn (default)"
+    ],
+    "after_streams": [
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1272x720 [SAR 1:1 DAR 53:30], 1079 kb/s, 23 fps, 23 tbr, 11776 tbn (default)"
+    ]
+  },
+  {
+    "character": "lin",
+    "original_sha256": "4d8b20f776a4b3999da571e577d5eabff9ba4239b14fe15970b5cd2989b1dd0e",
+    "packaged_sha256": "ff1f0788dc832078dedb7f3f78d67a03df0bf323cd7a14bde871224866bcc025",
+    "mode": "lossless video stream copy; removed AAC track; faststart MP4",
+    "before_streams": [
+      "Stream #0:0[0x1](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 129 kb/s (default)",
+      "Stream #0:1[0x2](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1272x720 [SAR 1:1 DAR 53:30], 833 kb/s, 23 fps, 23 tbr, 11776 tbn (default)"
+    ],
+    "after_streams": [
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1272x720 [SAR 1:1 DAR 53:30], 833 kb/s, 23 fps, 23 tbr, 11776 tbn (default)"
+    ]
+  }
+]

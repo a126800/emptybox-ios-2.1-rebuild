@@ -68,5 +68,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "空盒子.伴侣 2.2.2 build 12 · 人物卡片视频可见与点击播放修复" \
-            --notes "2.2.2 build 12: visible still previews and explicit play/pause controls in each existing character card. Sequential muted autoplay after 3 seconds remains. Reduced Motion preserves previews with explicit opt-in playback; rejected autoplay shows tap-to-play or retry instead of silently disappearing. Original BGM pause fix, chats, API, voice and saved data retained. Actual decoded video and denial/recovery tests included. ARM64 iOS16+, ad-hoc for TrollStore. Physical iPhone11/iOS16.6 verification pending."
+            --title "空盒子.伴侣 2.2.2 build 13 · 设置统一人物视频开关" \
+            --notes "2.2.2 build 13: a single persisted Home Character Videos switch under Settings / Display. No play or pause controls on cards. Off restores original avatars and unloads all video layers; on plays muted Load, Zuo and Lin videos sequentially after 3 seconds. Silent H.264 compatibility assets, visible previews, cold-start and settings persistence regressions. BGM pause, existing chats, APIs, speech and saves retained. ARM64 iOS16+, ad-hoc for TrollStore. Physical iPhone11/iOS16.6 verification pending."
