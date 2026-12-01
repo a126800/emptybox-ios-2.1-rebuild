@@ -46,5 +46,31 @@ final class HomeCardVideoTests:XCTestCase {
         _ = try await controller.webView.evaluateJavaScript("HomeCardVideos.setCovered(true);void 0;")
         let countAfter=try await controller.webView.evaluateJavaScript("document.querySelectorAll('.home-card-video[src]').length") as? Int
         XCTAssertEqual(countAfter,0)
+        let posters=try await controller.webView.evaluateJavaScript("Array.from(document.querySelectorAll('.card-video-poster')).filter(p=>p.complete&&p.naturalWidth>0&&getComputedStyle(p).display!=='none').length") as? Int
+        XCTAssertEqual(posters,3,"All three cards must retain a real, visible video frame")
+        _ = try await controller.webView.evaluateJavaScript("window.__originalCardVideoPlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){return this.tagName==='VIDEO'?Promise.reject(new DOMException('blocked regression fixture','NotAllowedError')):__originalCardVideoPlay.call(this);};HomeCardVideos.setCovered(false);HomeCardVideos.reset();void 0;")
+        var blocked=false
+        for _ in 0..<30 {
+            if (try await controller.webView.evaluateJavaScript("!!document.querySelector('.card-video-control[data-state=blocked]')")) as? Bool == true {blocked=true;break}
+            try await Task.sleep(nanoseconds:200_000_000)
+        }
+        XCTAssertTrue(blocked,"Denied autoplay must show a user recovery button instead of disappearing")
+        _ = try await controller.webView.evaluateJavaScript("HTMLMediaElement.prototype.play=window.__originalCardVideoPlay;void 0;")
+        for character in ["load","zuo","lin"] {
+            _ = try await controller.webView.evaluateJavaScript("document.querySelector('[data-video-character="+character+"]').click();void 0;")
+            var playing=false
+            for _ in 0..<30 {
+                if (try await controller.webView.evaluateJavaScript("(document.querySelector('.card-video-playing[data-character="+character+"] video')?.currentTime||0)>.2")) as? Bool == true {playing=true;break}
+                try await Task.sleep(nanoseconds:150_000_000)
+            }
+            XCTAssertTrue(playing,"Explicit card play must decode the actual bundled video: "+character)
+            let sources=try await controller.webView.evaluateJavaScript("document.querySelectorAll('.home-card-video[src]').length") as? Int
+            XCTAssertEqual(sources,1)
+            _ = try await controller.webView.evaluateJavaScript("document.querySelector('[data-video-character="+character+"]').click();void 0;")
+            let stopped=try await controller.webView.evaluateJavaScript("document.querySelectorAll('.home-card-video[src]').length") as? Int
+            XCTAssertEqual(stopped,0)
+        }
+        _ = try await controller.webView.evaluateJavaScript("HomeCardVideos.setCovered(true);void 0;")
+
     }
 }

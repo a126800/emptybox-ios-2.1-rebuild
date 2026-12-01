@@ -1,10 +1,15 @@
-/* Video is contained by the existing card, underneath its labels and tap targets. */
+/* Keep the existing cards and tap routes; show the supplied movie frame within each card. */
+.home .character-pair{position:relative}
 .home .character-pair .card{isolation:isolate}
-.home .card .home-card-video{position:absolute;inset:0 0 0 auto;width:76%;height:100%;object-fit:cover;object-position:center 42%;pointer-events:none;opacity:0;z-index:0;transition:opacity .18s ease;filter:brightness(.85)}
+.home .card .card-video-poster,.home .card .home-card-video{position:absolute;inset:0 0 0 auto;width:76%;height:100%;object-fit:cover;object-position:center 42%;pointer-events:none;z-index:0}
+.home .card .card-video-poster{opacity:.9}
+.home .card .home-card-video{opacity:0;transition:opacity .18s ease}
 .home .card.card-video-playing .home-card-video{opacity:1}
-.home .card.card-video-present::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--ui-surface) 18%,rgba(24,22,32,.94) 40%,rgba(24,22,32,.16) 100%)}
+.home .card.card-video-present::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--ui-surface) 12%,rgba(24,22,32,.92) 38%,rgba(24,22,32,.12) 100%)}
 .home .card .meta,.home .card .art{z-index:2}
-.home .card .art{transition:opacity .18s ease}
-.home .card.card-video-playing .art{opacity:0}
-:root[data-theme=light] .home .card.card-video-present::before{background:linear-gradient(90deg,var(--ui-surface) 18%,rgba(255,255,255,.96) 40%,rgba(255,255,255,.22) 100%)}
-@media(prefers-reduced-motion:reduce){.home .card .home-card-video{display:none;transition:none}.home .card .art{transition:none;opacity:1}}
+.home .card.card-video-present .art{opacity:0}
+.home .character-pair .card-video-control{position:absolute;top:8px;right:8px;z-index:3;min-width:82px;min-height:44px;padding:8px 10px;border:1px solid rgba(255,255,255,.32);border-radius:12px;background:rgba(20,18,28,.84);color:#fff;font-size:12px;line-height:1.3;cursor:pointer}
+.home .character-pair .card-video-control[data-state=blocked],.home .character-pair .card-video-control[data-state=error]{border-color:var(--ui-accent)}
+.home .character-pair .card-video-control:focus-visible{outline:3px solid var(--ui-accent);outline-offset:2px}
+:root[data-theme=light] .home .card.card-video-present::before{background:linear-gradient(90deg,var(--ui-surface) 12%,rgba(255,255,255,.94) 38%,rgba(255,255,255,.12) 100%)}
+@media(prefers-reduced-motion:reduce){.home .card .home-card-video{transition:none}}

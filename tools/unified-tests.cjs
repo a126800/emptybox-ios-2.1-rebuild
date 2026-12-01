@@ -41,6 +41,31 @@ async function run(name,engine,base){
   await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(3200);assert.equal(await page.locator('.home-card-video').count(),0);await page.emulateMedia({reducedMotion:'no-preference'});
   return {sequence,scope:'Real supplied MP4 decoding in browser; no physical iPhone claim'};
  });
+ await test(name+':card-videos-visible-and-user-playable-when-reduced-motion-or-autoplay-blocks',async()=>{
+  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(80);
+  assert.equal(await page.locator('#cards .card-video-control').count(),3,'Each card needs an explicit video playback control');
+  const preview=await page.evaluate(()=>Array.from(document.querySelectorAll('#cards .card-video-poster')).map(n=>({loaded:n.complete&&n.naturalWidth>0,display:getComputedStyle(n).display,opacity:getComputedStyle(n).opacity})));
+  assert.equal(preview.length,3);assert.ok(preview.every(x=>x.loaded&&x.display!=='none'&&Number(x.opacity)>0));
+  await page.waitForTimeout(3100);assert.equal(await page.locator('.home-card-video[src]').count(),0,'Reduced motion must not animate until explicitly requested');
+  await page.locator('[data-video-character=zuo]').click();await page.waitForFunction(()=>document.querySelector('.card-video-playing[data-character=zuo] video')?.currentTime>.2,null,{timeout:8000});
+  assert.equal(await page.locator('.home-card-video[src]').count(),1);await page.locator('[data-video-character=zuo]').click();await page.waitForTimeout(100);assert.equal(await page.locator('.home-card-video[src]').count(),0);
+  await page.evaluate(()=>{window.__realVideoPlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){return this.tagName==='VIDEO'?Promise.reject(new DOMException('Autoplay blocked fixture','NotAllowedError')):__realVideoPlay.call(this);};});
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForFunction(()=>document.querySelector('.card-video-control[data-state=blocked]'),null,{timeout:7000});
+  const blocked=await page.locator('.card-video-control[data-state=blocked]').getAttribute('data-video-character');
+  await page.evaluate(()=>HTMLMediaElement.prototype.play=__realVideoPlay);
+  await page.locator('[data-video-character='+blocked+']').click();await page.waitForFunction(id=>document.querySelector('.card-video-playing[data-character='+id+'] video')?.currentTime>.2,blocked,{timeout:8000});
+  await page.screenshot({path:path.join(out,name+'-card-video-visible-recovery.png')});
+  await page.evaluate(()=>HomeCardVideos.setCovered(true));await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>HomeCardVideos.setCovered(false));
+  return 'Actual MP4 decode; reduced-motion explicit opt-in and intentionally rejected autoplay then user recovery';
+ });
+ await test(name+':cold-home-autostarts-without-test-reset-and-duplicate-native-resume-does-not-starve-delay',async()=>{
+  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.HomeCardVideos&&document.querySelector('#screen-home.active'));
+  for(let i=0;i<4;i++){await page.waitForTimeout(500);await page.evaluate(()=>HomeCardVideos.setCovered(false));}
+  await page.waitForFunction(()=>document.querySelector('.card-video-playing[data-character=load] video')?.currentTime>.2,null,{timeout:6000});
+  assert.equal(await page.locator('#cards .card-video-control').count(),3);
+  await page.evaluate(()=>HomeCardVideos.setCovered(true));await page.waitForTimeout(100);assert.equal(await page.locator('.home-card-video[src]').count(),0);await page.evaluate(()=>HomeCardVideos.setCovered(false));
+  return 'Real cold load; no direct scheduler reset; repeated native resume signals cannot postpone playback indefinitely';
+ });
  await test(name+':one-home-direct-chat-and-four-task-entries',async()=>{assert.equal(await page.locator('#cards .card').count(),3);assert.equal(await page.locator('#activity-grid [data-route]').count(),4);assert.equal(await page.locator('.companion-entries').count(),0);await page.locator('#cards .card').first().click();await page.waitForTimeout(30);assert.equal(await page.evaluate(()=>__calls.filter(x=>x.action==='companion.open').at(-1).args.route),'chat-load');for(const route of ['group','date','listen','sleep']){await page.locator('[data-route='+route+']').click();await page.waitForTimeout(10);assert.equal(await page.evaluate(()=>__calls.filter(x=>x.action==='companion.open').at(-1).args.route),route);}});
  await test(name+':story-and-schedule-still-reachable',async()=>{await page.locator('.story-entry').first().click();assert.equal(await page.locator('#place-modal').isVisible(),true);await page.click('#place-close');});
  await test(name+':settings-retain-names-avatar-birthday-preferences',async()=>{await page.click('#btn-settings');await page.fill('#profile-name-load','新称呼');await page.fill('#profile-birthday','04-12');await page.fill('#set-key','Bearer fixture-chat');await page.fill('#set-minimax','Bearer fixture-voice');await page.selectOption('#set-voice-region','global');await page.fill('#set-model','fixture-model');await page.check('#profile-jealousy');await page.click('#save-unified-settings');const r=await page.evaluate(()=>Store.state);assert.equal(r.settings.key,'fixture-chat');assert.equal(r.settings.minimaxKey,'fixture-voice');assert.equal(r.settings.minimaxRegion,'global');assert.equal(r.settings.companionProfile.birthday,'04-12');assert.equal(r.settings.profile.names.load,'新称呼');assert.equal(r.settings.companionProfile.jealousy,true);assert.equal(r.unknown.keep,42);});

@@ -6,7 +6,12 @@
     "bytes": 700060,
     "sha256": "03b0716b4856baa1ce217db6b8e8e057864a83dee95c5ef8f29c4ea2a95b6aef",
     "audio": "source track exists; playback must be muted",
-    "evidence": "actual decoded video frame; static mapping to supplied character order"
+    "evidence": "actual decoded video frame; static mapping to supplied character order",
+    "poster": {
+      "time_seconds": 1,
+      "sha256": "4461804d50db26cb83caa50f0f1f88d8189bfa6624ea3866ac89da0b4688d981",
+      "source": "Decoded real supplied video frame; not invented artwork"
+    }
   },
   {
     "character": "zuo",
@@ -15,7 +20,12 @@
     "bytes": 595165,
     "sha256": "0f34056026c8bbbac2d75ed13488e79b94a14cd551dbb0f448cef2414a61490b",
     "audio": "source track exists; playback must be muted",
-    "evidence": "actual decoded video frame; static mapping to supplied character order"
+    "evidence": "actual decoded video frame; static mapping to supplied character order",
+    "poster": {
+      "time_seconds": 1,
+      "sha256": "6fa7eafd2544f4a086a8e6750d15717075e5c246faff03205ec44c3ff09bbcd1",
+      "source": "Decoded real supplied video frame; not invented artwork"
+    }
   },
   {
     "character": "lin",
@@ -24,6 +34,11 @@
     "bytes": 454103,
     "sha256": "4d8b20f776a4b3999da571e577d5eabff9ba4239b14fe15970b5cd2989b1dd0e",
     "audio": "source track exists; playback must be muted",
-    "evidence": "actual decoded video frame; static mapping to supplied character order"
+    "evidence": "actual decoded video frame; static mapping to supplied character order",
+    "poster": {
+      "time_seconds": 1,
+      "sha256": "2f112865adc08c929c33478c1f64d6db79c1cec5d3d2dd44dd6d4dc31dd0b839",
+      "source": "Decoded real supplied video frame; not invented artwork"
+    }
   }
 ]
