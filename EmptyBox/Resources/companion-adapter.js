@@ -157,7 +157,7 @@
     // Keep the original BGM controls, but own playback in a dedicated native player.
     const bgm=document.getElementById('bgm');
     if(bgm&&window.IOSBridge){
-      const state={duration:0,elapsed:0,paused:true,volume:0.35,loop:true};
+      const state={duration:0,elapsed:0,paused:true,volume:bgm.volume,loop:bgm.loop};
       const apply=value=>{if(!value||typeof value!=='object')return;const paused=state.paused,previousDuration=state.duration;Object.assign(state,value);
         if(value.error){bgm.dispatchEvent(new CustomEvent('native-error',{detail:value.error}));return;}
         if(state.duration&&state.duration!==previousDuration)bgm.dispatchEvent(new Event('loadedmetadata'));

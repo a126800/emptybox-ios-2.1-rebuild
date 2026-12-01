@@ -61,7 +61,7 @@ final class BackgroundMusicTests:XCTestCase {
         try await Task.sleep(nanoseconds:1_500_000_000)
         let before=try await controller.webView.evaluateJavaScript("document.getElementById('bgm').currentTime") as? Double ?? 0
         XCTAssertGreaterThan(before,0.3)
-        _ = try await controller.webView.evaluateJavaScript("IOSCompanion.request('voice.stop');for(let i=0;i<8;i++)IOSCompanion.request('media.state',{title:'回归',playing:true,elapsed:1});")
+        _ = try await controller.webView.evaluateJavaScript("IOSCompanion.request('voice.stop');for(let i=0;i<8;i++)IOSCompanion.request('media.state',{title:'回归',playing:true,elapsed:1});void 0;")
         try await Task.sleep(nanoseconds:1_500_000_000)
         let state=try await controller.webView.evaluateJavaScript("({elapsed:document.getElementById('bgm').currentTime,paused:document.getElementById('bgm').paused})") as? [String:Any]
         XCTAssertFalse(state?["paused"] as? Bool ?? true)
