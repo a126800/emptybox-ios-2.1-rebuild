@@ -21,3 +21,6 @@
 
 ## 验证边界
 Windows 可运行 JS 语法、资源哈希、浏览器真实 MP4 解码和界面回归。原生 Swift 编译、真实 AVAudioPlayer、file:// WKWebView 视频由 GitHub Actions macOS 执行，以本次最终成功日志为准。网络桥夹具不证明第三方服务成功；未执行 iPhone11／iOS16.6 实装或扬声器实测。
+
+## 首次云端回归发现的问题
+实际三人物暂停、暂停后的静止进度和页面对象释放已在 run 28 通过。最终流水线未通过：停止播放器后的空状态时长使用整数 0 导致 Swift Double 断言失败；新视频测试错误使用 window.Store 访问顶层 const Store，且首次引导尚无 __backHandler。修正数值状态为 Double、按真实 Store 绑定判断完成，并使用 UIWindowScene 的可见窗口重跑；没有将首次失败记为通过。

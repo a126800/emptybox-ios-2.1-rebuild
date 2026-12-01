@@ -70,7 +70,7 @@ final class BackgroundMusicService: NSObject, AVAudioPlayerDelegate {
     }
     func pause(){wantsPlayback=false;player?.pause();publish()}
     func stop(){wantsPlayback=false;timer?.invalidate();timer=nil;player?.stop();player=nil;fileName=nil;if Self.activeService === self { Self.activeService=nil };publish()}
-    var snapshot:[String:Any]{["file":fileName ?? "","duration":player?.duration ?? 0,"elapsed":player?.currentTime ?? 0,"paused":!(player?.isPlaying ?? false),"volume":Double(player?.volume ?? 0.35),"loop":(player?.numberOfLoops ?? -1) == -1]}
+    var snapshot:[String:Any]{["file":fileName ?? "","duration":player?.duration ?? 0.0,"elapsed":player?.currentTime ?? 0.0,"paused":!(player?.isPlaying ?? false),"volume":Double(player?.volume ?? 0.35),"loop":(player?.numberOfLoops ?? -1) == -1]}
     private func publish(error:String?=nil){var state=snapshot;if let error=error{state["error"]=error};progress?(state)}
     func audioPlayerDecodeErrorDidOccur(_ player:AVAudioPlayer,error:Error?){wantsPlayback=false;publish(error:error?.localizedDescription ?? "背景音乐解码失败")}
     func audioPlayerDidFinishPlaying(_ player:AVAudioPlayer,successfully flag:Bool){wantsPlayback=false;publish()}
