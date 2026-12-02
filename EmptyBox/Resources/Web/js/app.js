@@ -1099,7 +1099,7 @@
     const line=activeStoryLine;
     if(!line||line.spoken||line.role==='user')return Promise.resolve();
     line.spoken=true;
-    line.playback=Promise.resolve(window.UnifiedUI?.playStoryLine({id:line.id,cid:line.cid,text:line.text})).catch(error=>toast(error.message||'剧情配音失败'));
+    line.playback=Promise.resolve(window.UnifiedUI?.playStoryLine({id:line.id,cid:line.cid,text:line.text,prepared:line.prepared})).catch(error=>toast(error.message||'剧情配音失败'));
     return line.playback;
   }
 
@@ -1110,6 +1110,7 @@
     const who = m.who || (m.role === 'user' ? '我' : (c ? c.name : ''));
     const speaker=Object.values(C).find(character=>character.name===who)||c;
     activeStoryLine={id:++storyLineSerial,cid:speaker?.id||current,text:String(m.text||''),role:m.role,spoken:false};
+    if(m.role!=='user')activeStoryLine.prepared=window.UnifiedUI?.prepareStoryLine(activeStoryLine);
     el.lineText.dataset.storyLine=String(activeStoryLine.id);el.lineText.dataset.storyRole=m.role;el.lineText.dataset.storyCharacter=activeStoryLine.cid;
     el.lineWho.textContent = who;
     el.lineWho.style.display = who ? '' : 'none';

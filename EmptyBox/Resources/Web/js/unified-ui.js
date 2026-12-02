@@ -106,7 +106,7 @@
       if(token!==lastTest)return;await request('voice.play',{data:result.data});
     }finally{b.disabled=false;}
   }
-  function stopSpeech(){generation++;lastTest++;request('voice.stop').catch(()=>{});}
+  function stopSpeech(){generation++;lastTest++;storyPipeline.stop();request('voice.stop').catch(()=>{});}
   function storyMode(){return prefs().storyVoiceMode||(prefs().voiceEnabled?'japanese':prefs().voiceMode||'off');}
   async function playStoryLine(line){
     if(!line?.text?.trim())return;
@@ -114,20 +114,31 @@
     if(mode==='japanese'){
       if(!prefs().voiceEnabled)return;
       if(!cleanKey(prefs().minimaxKey))throw new Error('剧情日语配音需要在设置填写 MiniMax Key');
-      return speak(line.cid,line.text);
+      return speak(line.cid,line.text,line.prepared);
     }
     const character=window.CHARACTERS?.[line.cid];if(character)Voice.speak(character,line.text);
   }
-  async function speak(cid,text){
-    if(!prefs().voiceEnabled)return;const key=cleanKey(prefs().minimaxKey);if(!key)return;
-    const run=++generation,p=prefs(),id=characterIDs[cid]||cid||'load';
-    const url=ModelAPI.url(p.base);
-    if(!p.key)throw new Error('日文翻译需要模型 Key，请到设置填写');
-    const raw=await NativeHttp.post(url,JSON.stringify({'Content-Type':'application/json',Authorization:'Bearer '+cleanKey(p.key)}),JSON.stringify({model:p.model,messages:[{role:'system',content:'将台词翻译为自然日语，只输出译文，不解释。'},{role:'user',content:text}],temperature:.3,max_tokens:600}));
-    const json=JSON.parse(raw);if(json.error)throw new Error('日文翻译失败，请检查模型接口设置');const translated=json.choices?.[0]?.message?.content?.trim();if(!translated)throw new Error('翻译没有返回内容，请重试');if(run!==generation)return;
-    const audio=await request('minimax.tts',{key,region:p.minimaxRegion||'cn',text:translated,voice:voices[id]||voices.load,model:'speech-02-hd',speed:.95});if(run!==generation)return;await request('voice.play',{data:audio.data});
+  const storyPipeline=SpeechPipeline.create({
+    translate:async text=>{
+      const p=prefs();if(!p.key)throw new Error('日文翻译需要模型 Key，请到设置填写');
+      const raw=await NativeHttp.post(ModelAPI.url(p.base),JSON.stringify({'Content-Type':'application/json',Authorization:'Bearer '+cleanKey(p.key)}),JSON.stringify({model:p.model,messages:[{role:'system',content:'将台词翻译为自然日语，只输出译文，不解释。'},{role:'user',content:text}],temperature:.3,max_tokens:600}));
+      const json=JSON.parse(raw);if(json.error)throw new Error('日文翻译失败，请检查模型接口设置');
+      const translated=json.choices?.[0]?.message?.content?.trim();if(!translated)throw new Error('翻译没有返回内容，请重试');return translated;
+    },
+    synthesize:(cid,text)=>{const p=prefs(),id=characterIDs[cid]||cid||'load';return request('minimax.tts',{key:cleanKey(p.minimaxKey),region:p.minimaxRegion||'cn',text,voice:voices[id]||voices.load,model:'speech-02-hd',speed:.95});},
+    play:audio=>request('voice.play',{data:audio.data}),limit:24
+  });
+  function prepareStoryLine(line){
+    const p=prefs();if(!line?.text?.trim()||storyMode()!=='japanese'||!p.voiceEnabled||!cleanKey(p.minimaxKey))return null;
+    return storyPipeline.prepare(line.cid,[line.text],JSON.stringify([p.base,p.model,p.key,p.minimaxKey,p.minimaxRegion]));
   }
-  window.UnifiedUI={openRoute,openChat,refreshSettings,savePreferences,testVoice,speak,stopSpeech,storyMode,playStoryLine,applyAppearance,compressImage};
+  async function speak(cid,text,prepared=null){
+    if(!prefs().voiceEnabled||!cleanKey(prefs().minimaxKey))return;
+    const run=++generation,job=prepared||prepareStoryLine({cid,text});
+    if(job&&run===generation)await job.play();
+  }
+
+  window.UnifiedUI={openRoute,openChat,refreshSettings,savePreferences,testVoice,speak,stopSpeech,storyMode,playStoryLine,prepareStoryLine,applyAppearance,compressImage};
   $('activity-grid').addEventListener('click',e=>{const b=e.target.closest('[data-route]');if(b)openRoute(b.dataset.route);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeech();});
   window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyAppearance);

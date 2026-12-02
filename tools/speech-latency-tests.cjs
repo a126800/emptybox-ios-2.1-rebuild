@@ -1,0 +1,23 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
+const root=path.resolve(__dirname,'..'),file=path.join(root,'EmptyBox/Resources/Web/js/speech-pipeline.js');
+assert.ok(fs.existsSync(file),'Missing cancellable speech preparation pipeline');
+const scope={window:{},Map,Set,Promise,Array,String,Error};vm.runInNewContext(fs.readFileSync(file,'utf8'),scope);const create=scope.window.SpeechPipeline.create;
+const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return{promise,resolve,reject};};
+const tick=async()=>{for(let i=0;i<12;i++)await Promise.resolve();};
+(async()=>{
+ const events=[],translated=new Map(),audio=new Map(),playing=[];
+ const engine=create({translate:line=>{events.push('translate:'+line);const d=deferred();translated.set(line,d);return d.promise;},synthesize:(cid,line)=>{events.push('tts:'+line);const d=deferred();audio.set(line,d);return d.promise;},play:async(value,cid)=>{events.push('play:'+value);const d=deferred();playing.push(d);return d.promise;},limit:8});
+ const job=engine.prepare('load',['first','second','third'],'config-a');await tick();assert.ok(translated.has('first'));assert.ok(translated.has('second'));assert.equal(translated.has('third'),false,'Lookahead bounded to two lines');
+ translated.get('first').resolve('ja-first');await tick();audio.get('ja-first').resolve('audio-first');await tick();assert.equal(events.some(x=>x.startsWith('play:')),false,'Preparation must not start unsolicited audio');
+ const done=job.play();await tick();assert.ok(events.includes('play:audio-first'));assert.equal(translated.has('third'),false);
+ translated.get('second').resolve('ja-second');await tick();audio.get('ja-second').resolve('audio-second');await tick();assert.equal(playing.length,1,'Never overlap spoken clips');
+ playing[0].resolve();await tick();assert.ok(translated.has('third'));assert.ok(events.includes('play:audio-second'),'Next audio already ready when first finishes');
+ engine.stop();playing[1].resolve();translated.get('third').resolve('ja-third');await done;await tick();assert.equal(events.includes('tts:ja-third'),false,'Cancelled generation must not keep issuing paid synthesis');
+ let translateCount=0,ttsCount=0,plays=0;
+ const cached=create({translate:async line=>{translateCount++;return 'ja-'+line},synthesize:async(cid,line)=>{ttsCount++;return cid+line},play:async()=>{plays++},limit:8});
+ const a=cached.prepare('load',['same'],'key-a'),b=cached.prepare('load',['same'],'key-a');await b.play();await tick();assert.equal(translateCount,1);assert.equal(ttsCount,1);assert.equal(plays,1);
+ await cached.prepare('load',['same'],'key-b').play();assert.equal(translateCount,2,'Settings/credentials change invalidates cache');
+ const pending=deferred();let stale=0;const cancel=create({translate:()=>pending.promise,synthesize:async()=>{stale++;return ''},play:async()=>{stale++}});const old=cancel.prepare('lin',['old'],'c');const oldPlay=old.play();cancel.stop();pending.resolve('late');await oldPlay;assert.equal(stale,0);
+ const fail=create({translate:async()=>{throw new Error('fixture network')},synthesize:async()=>'',play:async()=>{}});const failed=fail.prepare('zj',['failure'],'x');await tick();await assert.rejects(failed.play(),/fixture network/);
+ console.log('PASS speech pipeline: two-line lookahead, explicit playback, sequential clips, cancellation, deduplication, cache isolation and errors');
+})().catch(e=>{console.error(e);process.exitCode=1});

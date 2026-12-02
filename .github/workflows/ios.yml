@@ -26,6 +26,7 @@ jobs:
         run: |
           export NODE_PATH="$PWD/.browser-tests/node_modules"
           node tools/bgm-lifecycle-tests.cjs
+          node tools/speech-latency-tests.cjs
           node tools/web-tests.cjs
           node tools/companion-tests.cjs
           node tools/unified-tests.cjs
@@ -68,5 +69,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "空盒子.伴侣 2.2.2 build 13 · 设置统一人物视频开关" \
-            --notes "2.2.2 build 13: a single persisted Home Character Videos switch under Settings / Display. No play or pause controls on cards. Off restores original avatars and unloads all video layers; on plays muted Load, Zuo and Lin videos sequentially after 3 seconds. Silent H.264 compatibility assets, visible previews, cold-start and settings persistence regressions. BGM pause, existing chats, APIs, speech and saves retained. ARM64 iOS16+, ad-hoc for TrollStore. Physical iPhone11/iOS16.6 verification pending."
+            --title "空盒子.伴侣 2.2.2 build 14 · 日语配音等待优化" \
+            --notes "2.2.2 build 14: prepare Japanese translation and speech during existing chat text reveal and story typewriter display. Bounded next-line lookahead, ordered playback, cancellation and memory-only deduplication. Existing MiniMax speech-02-hd, Japanese cast, sample rate and bitrate retained. No UI redesign; BGM pause, Settings-only video switch, chats, APIs and saved data retained. Fixture scheduling and actual WKWebView tests; physical iPhone11/iOS16.6 and live-provider latency remain pending."

@@ -551,8 +551,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
       const history = state.chats.load || (state.chats.load = []);
       history.push({ role: "assistant", text, ts: Date.now() });
       saveChats();
-      await animateAssistant(text);
-      speakReply("load", text);
+      await animateAndSpeak("load",text);
     } finally {
       state.lockReturnBusy = false;
     }
@@ -582,8 +581,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
       saveChats();
       saveJSON(META_KEY, state.meta);
       if (state.current === character && !$("screen-chat").hidden) {
-        await animateAssistant(text);
-        speakReply(character, text);
+        await animateAndSpeak(character,text);
       } else {
         state.unread[character] = (state.unread[character] || 0) + 1;
         renderHomeUnread();
@@ -854,6 +852,23 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   const ttsCache = new Map();
+  const voicePipeline=SpeechPipeline.create({
+    translate:async line=>(await translateLines([line]))[0],
+    synthesize:(character,line)=>ttsFetch(character,line),
+    play:(url,character)=>playUrl(url,character),limit:24
+  });
+  function prepareVoice(character,text){
+    if(!state.voiceOn||!state.profile.minimaxKey)return null;
+    let previous='';const seen=new Set(),lines=[];
+    for(let line of segmentsOf(text,character).filter(s=>!s.narrate).map(s=>dialogueOnlyForSpeech(s.text)).filter(Boolean)){
+      if(previous&&line.startsWith(previous))line=line.slice(previous.length).trim();
+      if(!line||line===previous||seen.has(line))continue;previous=line;seen.add(line);lines.push(line);
+    }
+    if(!lines.length)return null;
+    const p=state.profile,signature=JSON.stringify([p.baseUrl,p.model,p.apiKey,p.minimaxKey,p.minimaxRegion]);
+    return voicePipeline.prepare(character,lines,signature);
+  }
+
   const SILENT_AUDIO = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 
   function unlockAudio() {
@@ -887,6 +902,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   }
 
   function stopVoice() {
+    voicePipeline.stop();
     window.IOSCompanion?.request('voice.stop').catch(()=>{});
     state.voiceRun += 1;
     stopLipSync();
@@ -1001,7 +1017,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     if (ttsCache.has(cacheKey)) return ttsCache.get(cacheKey);
     if (window.IOSCompanion?.request) {
       const native = await IOSCompanion.request('minimax.tts',{key,text,voice,region:state.profile.minimaxRegion||'cn',model:'speech-02-hd',speed:character==='zj'?0.88:character==='lc'?0.90:0.95});
-      const url='data:audio/mpeg;base64,'+native.data;ttsCache.set(cacheKey,url);return url;
+      const url='data:audio/mpeg;base64,'+native.data;ttsCache.set(cacheKey,url);if(ttsCache.size>24)ttsCache.delete(ttsCache.keys().next().value);return url;
     }
     const res = await fetch("https://api.minimaxi.com/v1/t2a_v2", {
       method: "POST",
@@ -1076,35 +1092,17 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     });
   }
 
-  async function speakReply(character, text) {
+  async function speakReply(character, text, prepared=null) {
     if (!state.voiceOn || !state.profile.minimaxKey) return;
-    const run = ++state.voiceRun;
-    const segs = segmentsOf(text, character)
-      .filter((s) => !s.narrate)
-      .map((s) => dialogueOnlyForSpeech(s.text))
-      .filter(Boolean);
-    if (!segs.length) return;
-    try {
-      const jaLines = await translateLines(segs);
-      if (run !== state.voiceRun) return;
-      let previous = "";
-      const seen = new Set();
-      for (let line of jaLines) {
-        if (run !== state.voiceRun) return;
-        line = String(line || "").trim();
-        if (previous && line.startsWith(previous)) {
-          line = line.slice(previous.length).trim();
-        }
-        if (!line || line === previous || seen.has(line)) continue;
-        previous = line;
-        seen.add(line);
-        const url = await ttsFetch(character, line);
-        if (run !== state.voiceRun) return;
-        await playUrl(url, character);
-      }
-    } catch (err) {
-      toast(err.message || "日语配音失败");
-    }
+    ++state.voiceRun;
+    try {const job=prepared||prepareVoice(character,text);if(job)await job.play();}
+    catch(err){toast(err.message||"日语配音失败");}
+  }
+  async function animateAndSpeak(character,text){
+    // Preparation begins before the 700 ms-per-line reveal, rather than afterwards.
+    const prepared=prepareVoice(character,text),run=state.voiceRun;
+    await animateAssistant(text);
+    if(run===state.voiceRun&&state.current===character)void speakReply(character,text,prepared);
   }
 
   async function testVoice() {
@@ -2412,8 +2410,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
       typing.remove();
       history.push({ role: "assistant", text: reply, ts: Date.now() });
       saveChats();
-      await animateAssistant(reply);
-      speakReply(character, reply);
+      await animateAndSpeak(character,reply);
       maybeUpdateMemory(character);
       if (/记住|我叫|我的名字|我喜欢|我不喜欢|答应|约定|生日|讨厌/.test(userText)) {
         state.meta.lastMemory[character] = 0;

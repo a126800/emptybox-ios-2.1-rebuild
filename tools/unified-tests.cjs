@@ -118,7 +118,7 @@ async function run(name,engine,base){
   await page.evaluate(id=>{Store.setChat(id,[]);window.__openPlace(id);const place=World.currentPlace(id);const buttons=[...document.querySelectorAll('#place-modal .place-btn')];(place.id==='home'?buttons[0]:buttons.find(b=>b.textContent.includes('他在这里'))).click();},cid);
   await page.waitForFunction(()=>document.querySelector('#screen-chat.active')&&document.getElementById('line-text').dataset.storyRole==='char'&&document.getElementById('line-text').textContent.length>0);
   await page.locator('#line-view').click();
-  await page.waitForFunction(()=>__calls.some(c=>c.action==='minimax.tts'));
+  await page.waitForFunction(()=>__storyVoiceEvents.length>0&&__calls.some(c=>c.action==='voice.play'));
   const events=await page.evaluate(()=>__storyVoiceEvents);assert.ok(events.length>=1);const last=events.at(-1);assert.ok(last.text.length>0);assert.equal(last.cid,cid);
   const tts=await page.evaluate(()=>__calls.filter(c=>c.action==='minimax.tts').at(-1));assert.equal(tts.args.voice,voices[cid]);
   const translate=await page.evaluate(()=>__calls.filter(c=>c.action==='http').at(-1));assert.equal(translate.args.url,'https://story.fixture.invalid/v1/chat/completions');
@@ -129,6 +129,13 @@ async function run(name,engine,base){
  await page.click('#btn-settings');assert.equal(await page.inputValue('#ios-voice-mode'),'off');await page.selectOption('#ios-voice-mode','japanese');assert.equal(await page.evaluate(()=>Store.settings().storyVoiceMode),'japanese');
  return 'Real story UI -> completed-line trigger -> translation/TTS/playback protocol fixtures. Provider credentials not used.';
 });
+ await test(name+':story-speech-prepares-before-typewriter-completion-and-reuses-prepared-audio',async()=>{
+  await page.goto(base+'/index.html');await page.waitForFunction(()=>window.UnifiedUI);await page.evaluate(()=>{Store.saveSettings({voiceEnabled:true,minimaxKey:'prefetch-voice-fixture',key:'prefetch-model-fixture',storyVoiceMode:'japanese',proactive:false});window.__calls=[];window.__storyPlayed=[];const original=UnifiedUI.playStoryLine;UnifiedUI.playStoryLine=line=>{__storyPlayed.push(line.id);return original(line);};window.__openPlace('load');const place=World.currentPlace('load');const buttons=[...document.querySelectorAll('#place-modal .place-btn')];(place.id==='home'?buttons[0]:buttons.find(b=>b.textContent.includes('他在这里'))).click();});
+  await page.waitForFunction(()=>__calls.some(c=>c.action==='minimax.tts'));
+  const prepared=await page.evaluate(()=>({tts:__calls.filter(c=>c.action==='minimax.tts').length,playing:__storyPlayed.length,hint:document.getElementById('line-hint').hidden}));assert.equal(prepared.playing,0,'Translation/TTS must prepare before display completion but never speak early');assert.equal(prepared.hint,true);
+  await page.locator('#line-view').click();await page.waitForFunction(()=>__calls.some(c=>c.action==='voice.play'));
+  assert.equal(await page.evaluate(()=>__calls.filter(c=>c.action==='minimax.tts').length),prepared.tts,'Completion must reuse prepared audio');await page.evaluate(()=>window.__backHandler());return prepared;
+ });
  await test(name+':model-relay-path-discovery-select-and-error',async()=>{
  await page.goto(base+'/index.html');await page.waitForFunction(()=>window.UnifiedUI&&window.ModelAPI);await page.click('#btn-settings');
  const urls=await page.evaluate(()=>['https://relay.fixture.invalid','https://relay.fixture.invalid/','https://relay.fixture.invalid/v1','https://relay.fixture.invalid/v1/chat/completions','https://relay.fixture.invalid/chat/completions'].map(base=>({chat:ModelAPI.url(base),models:ModelAPI.url(base,'models')})));
