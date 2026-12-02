@@ -11,7 +11,13 @@ final class KeyboardUITests: XCTestCase {
             let app=XCUIApplication();app.terminate();app.launchArguments=["--ui-test-character","load"];app.launch()
             let daily=app.webViews["daily.web"]
             XCTAssertTrue(daily.buttons["返回"].firstMatch.waitForExistence(timeout:30));daily.buttons["返回"].firstMatch.tap()
-            let chat=daily.buttons["与"+name+"聊天"].firstMatch;XCTAssertTrue(chat.waitForExistence(timeout:20));chat.tap()
+            let chat=daily.buttons["与"+name+"聊天"].firstMatch
+            // WKWebView may omit lower, offscreen cards from its accessibility snapshot.
+            // Exercise the same real scroll a user needs before locating the third character.
+            if !chat.waitForExistence(timeout:5) { daily.swipeUp() }
+            XCTAssertTrue(chat.waitForExistence(timeout:20),app.debugDescription)
+            if !chat.isHittable { daily.swipeUp() }
+            XCTAssertTrue(chat.isHittable,app.debugDescription);chat.tap()
             let companion=app.webViews["companion.web"],input=companion.textViews.firstMatch
             XCTAssertTrue(input.waitForExistence(timeout:30));XCTAssertTrue(input.isHittable)
             XCTAssertLessThan(input.frame.maxY,app.frame.maxY-20);screenshot(name+"-small-composer-visible")
