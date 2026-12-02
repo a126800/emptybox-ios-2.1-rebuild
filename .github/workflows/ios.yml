@@ -20,7 +20,7 @@ jobs:
       - name: Install pinned browser test runtime
         run: |
           mkdir -p .browser-tests
-          npm install --prefix .browser-tests --no-save playwright@1.65.1
+          npm install --prefix .browser-tests --no-save --registry=https://registry.npmjs.org --fetch-timeout=60000 --fetch-retries=2 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=10000 playwright@1.65.1
           .browser-tests/node_modules/.bin/playwright install --with-deps webkit chromium
       - name: Run daily, companion and new regression suites
         run: |
