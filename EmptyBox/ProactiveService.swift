@@ -114,8 +114,8 @@ final class ProactiveService {
         let history = defaults.stringArray(forKey: "emptybox.sent") ?? []
         let legacySystem = "你就是《Empty Box 空盒子》里的 Load 本人。你的身份：\(persona)。你记得关于 \(name) 的事：\(memory)。现在没有人正在和你说话。你一个人在屋子里，可以想起她，也可以不想。规则：不要写「在吗」「你好」这种空话；不要重复你最近发过的内容；一次只说 1~2 句，像真人发微信；不要解释、不要加引号、不要写旁白。"
         let isCompanion=context["companion"] as? Bool ?? false
-        let system=isCompanion ? persona : legacySystem
-        let user = "现在是 \(DateFormatter.localizedString(from: Date(), dateStyle: .full, timeStyle: .short))。距离上次说话约 \(Int((Date().timeIntervalSince1970 * 1000 - lastChat) / 60000)) 分钟。\n你们最近聊过：\(recent)\n其他角色最近对话：\(others)\n你最近主动发给她的：\(history.joined(separator: "\n"))\n如果不想打扰她，只输出：SKIP；如果想找她，就写要发的那句话。"
+        let system = (isCompanion ? persona : legacySystem) + ConversationClock.context()
+        let user = "距离上次说话约 \(Int((Date().timeIntervalSince1970 * 1000 - lastChat) / 60000)) 分钟。\n你们最近聊过：\(recent)\n其他角色最近对话：\(others)\n你最近主动发给她的：\(history.joined(separator: "\n"))\n如果不想打扰她，只输出：SKIP；如果想找她，就写要发的那句话。"
         var payload: [String: Any] = ["model": context["model"] as? String ?? "deepseek-flash", "messages": [["role": "system", "content": system], ["role": "user", "content": user]], "temperature": 1.0, "max_tokens": 120, "stream": false]
         if base.contains("deepseek.com") { payload["thinking"] = ["type": "disabled"] }
         guard let bytes = try? JSONSerialization.data(withJSONObject: payload), let body = String(data: bytes, encoding: .utf8) else { completion(false); return nil }

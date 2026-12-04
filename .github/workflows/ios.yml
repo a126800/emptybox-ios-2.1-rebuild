@@ -27,6 +27,7 @@ jobs:
           export NODE_PATH="$PWD/.browser-tests/node_modules"
           node tools/bgm-lifecycle-tests.cjs
           node tools/speech-latency-tests.cjs
+          node tools/conversation-clock-tests.cjs
           node tools/web-tests.cjs
           node tools/companion-tests.cjs
           node tools/unified-tests.cjs
@@ -39,6 +40,7 @@ jobs:
             analysis/browser-tests/**
             analysis/v670/browser-tests/**
             analysis/ui221/**
+            analysis/fixes222/clock-build15/**
   build:
     needs: browser
     runs-on: macos-15
@@ -69,5 +71,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "空盒子.伴侣 2.2.2 build 14 · 日语配音等待优化" \
-            --notes "2.2.2 build 14: prepare Japanese translation and speech during existing chat text reveal and story typewriter display. Bounded next-line lookahead, ordered playback, cancellation and memory-only deduplication. Existing MiniMax speech-02-hd, Japanese cast, sample rate and bitrate retained. No UI redesign; BGM pause, Settings-only video switch, chats, APIs and saved data retained. Fixture scheduling and actual WKWebView tests; physical iPhone11/iOS16.6 and live-provider latency remain pending."
+            --title "空盒子.伴侣 2.2.2 build 15 · 角色时间一致性修复" \
+            --notes "2.2.2 build 15: add one fresh device-local date, weekday, 24-hour time, time zone and UTC offset to all three characters' chat, group, date, story, proactive and handoff model requests. Old messages, persona copy and stale persisted night state cannot override daylight/current-time cues; background requests use execution-time clock. Fixed-time WebKit/Chromium protocol tests cover every conversation path, date rollover, half-hour offsets and daylight-saving transitions. Existing UI, voices, API, saved chats and business behavior retained. Physical iPhone 11/iOS 16.6 and live-model adherence remain untested."

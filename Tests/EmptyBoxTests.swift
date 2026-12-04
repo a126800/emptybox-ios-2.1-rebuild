@@ -16,6 +16,7 @@ final class EmptyBoxTests: XCTestCase {
         XCTAssertEqual(files.filter { $0.hasSuffix(".webp") && !$0.hasPrefix("Companion/") }.count, 320)
         XCTAssertEqual(files.filter { $0.hasSuffix(".webp") && $0.hasPrefix("Companion/") }.count, 209)
         XCTAssertNotNil(Bundle.main.url(forResource: "ios-bridge", withExtension: "js"))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("js/conversation-clock.js").path))
     }
 
     @MainActor func testWKWebViewBootsOriginalApplication() throws {

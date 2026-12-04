@@ -382,12 +382,12 @@
 亲密：喜欢先靠近，亲、抱、牵手、把头靠在她肩上；看着她的眼睛问“你喜欢我吗？”“你会走吗？”；她答“喜欢”时会安静一下，像确认不是幻觉；答“不知道”时会笑，但眼神暗下去；她睡着后看她很久，她醒来时假装刚醒。
 写 Load 时，表层和中层可以同时存在；阴影只在被触发时出现，不要每轮黑化。`;
 
-  function systemPrompt(character) {
+  function systemPrompt(character, includeTime = true) {
     const c = CHARACTERS[character];
     const name = state.profile.name || "你";
     const playerFav = favoriteLine(state.profile.favorites);
     const loadFav = favoriteLine(state.profile.loadFavorites);
-    return `${c.persona}
+    return `${includeTime ? timeContext() : ""}${c.persona}
 ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
 
 【当前对话】
@@ -463,7 +463,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
       const mem = state.memory[character] && state.memory[character].text;
       if (mem) system += MEMORY_RULE + mem;
     }
-    system += timeContext() + usageContext(character) + listenContext(character);
+    system += usageContext(character) + listenContext(character);
     const messages = [{ role: "system", content: system }];
     for (const m of history.slice(BETA ? -50 : -16)) {
       if (m.role === "user" || m.role === "assistant") {
@@ -1451,13 +1451,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   };
 
   function timeContext() {
-    const now = new Date();
-    const week = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][now.getDay()];
-    const text = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" +
-      String(now.getDate()).padStart(2, "0") + " " +
-      String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-    return "\n【现在】" + text + " " + week +
-      "。你知道现在几点；太晚时可以自然地提醒她睡觉，但不要每句都报时。";
+    return window.ConversationClock.context();
   }
 
   function refreshUsageStatus() {
@@ -2060,7 +2054,8 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     const character = state.meta.lastChar || state.current || "load";
     const p = state.profile;
     const listening = state.listen && state.listen.playing && Number(state.listen.count) > 0;
-    let backgroundSystem = systemPrompt(character);
+    // Background execution adds its own fresh device time, not this saved time.
+    let backgroundSystem = systemPrompt(character, false);
     if (listening) {
       backgroundSystem += "\n【现在】她正和你一起听歌，歌名是《" +
         String(state.listen.title || "一首歌").slice(0, 80) +
@@ -3573,7 +3568,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
         body: JSON.stringify({
           model: state.profile.model,
           messages: [
-            { role: "system", content: "你只输出短选项，每行一个，不编号。" },
+            { role: "system", content: "你只输出短选项，每行一个，不编号。" + timeContext() },
             { role: "user", content: prompt },
           ],
           temperature: 0.9,
@@ -3610,7 +3605,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
         headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.profile.apiKey },
         body: JSON.stringify({
           model: state.profile.model,
-          messages: [{ role: "user", content: prompt }],
+          messages: [{ role: "system", content: timeContext() }, { role: "user", content: prompt }],
           temperature: 0.95,
           max_tokens: 100,
         }),
@@ -3711,7 +3706,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
       "。\n【约会规则】这是约会剧情，不是普通聊天；要有地点感、动作和氛围。" +
       "只写" + ch.name + "说的话和少量动作/旁白，不要替玩家行动或说话。" +
       "每次 1-3 句，短一点，留出互动空间。可以有吃醋、靠近、试探，但不要露骨性描写，不要威胁现实伤害。" +
-      "如果玩家做出选择，顺着选择发展，不要否定玩家的选择。";
+      "如果玩家做出选择，顺着选择发展，不要否定玩家的选择。" + timeContext();
     const messages = [{ role: "system", content: system }];
     for (const line of dateState.lines.slice(-14)) {
       if (line.role === "user") messages.push({ role: "user", content: line.text });

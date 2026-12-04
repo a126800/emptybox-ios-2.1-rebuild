@@ -28,18 +28,16 @@ const AI = (() => {
   }
 
   function timeBlock(c) {
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    const late = now.getHours() >= 23;
-    const night = Store.nightDone(c.id);
-    let s = `【现在】真实时间 ${hh}:${mm}，${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日（第 ${Store.dayIndex()} 天）。`;
-    if (night) {
+    const now = window.ConversationClock.snapshot();
+    const late = now.hour >= 23 || now.hour < 6;
+    const night = Store.state.day.key === now.date && Store.nightDone(c.id);
+    let s = window.ConversationClock.context(now) + `（相伴第 ${Store.dayIndex()} 天。）`;
+    if (night && late) {
       s += '你们今天已经道过晚安了。现在她/他很困，回复要短、困倦，不要再重复说晚安。';
     } else if (late) {
       s += '已经很晚了，但不要主动说「晚安」「早点睡」「该睡了」——只有她先说要睡，你才可以回应。';
     } else {
-      s += '现在还没到 23:00，一天还没结束。绝对不要说「晚安」「明天见」「该睡了」「去休息吧」这类收尾的话——无论聊多少次、聊多久都不行。';
+      s += '现在是白天或尚未到深夜。不要把以前的晚安状态当成现在很困；不要说「晚安」「明天见」「该睡了」「去休息吧」这类收尾的话。';
     }
     return s;
   }
@@ -482,6 +480,7 @@ const AI = (() => {
       `说话方式：${c.style.join('；')}`,
       `你记得：${c.memories.join('；')}`,
       Store.memories(c.id).length ? `你还记得关于她的事：${Store.memories(c.id).map(m => m.t).join('；')}` : '',
+      timeBlock(c),
       `对方叫「${c.callUser}」。${w.rules.slice(0, 3).join(' ')}`,
       ``,
       `我说：${userText || '（看着我，等我先开口）'}`,

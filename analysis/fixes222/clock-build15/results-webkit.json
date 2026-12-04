@@ -1,0 +1,106 @@
+{
+  "executedAt": "2026-12-04T03:42:54.817Z",
+  "cases": [
+    {
+      "name": "webkit:three-characters-small-and-full-chat-send-fresh-morning-payload",
+      "status": "PASS",
+      "detail": {
+        "requests": 9,
+        "clock": "【唯一当前时间基准｜设备本地时间】2026-12-04 周五 11:05（24小时制，上午；Asia/Shanghai，UTC+08:00）。",
+        "scope": "Actual UI sends with model protocol fixtures; model obedience not claimed"
+      }
+    },
+    {
+      "name": "webkit:group-request-has-the-same-clock",
+      "status": "PASS",
+      "detail": "【唯一当前时间基准｜设备本地时间】2026-12-04 周五 11:05（24小时制，上午；Asia/Shanghai，UTC+08:00）。"
+    },
+    {
+      "name": "webkit:three-date-replies-choices-and-events-use-the-current-clock",
+      "status": "PASS",
+      "detail": [
+        4,
+        5,
+        4
+      ]
+    },
+    {
+      "name": "webkit:request-refreshes-at-afternoon-and-midnight-without-reload",
+      "status": "PASS",
+      "detail": [
+        "【唯一当前时间基准｜设备本地时间】2026-12-04 周五 13:02（24小时制，下午；Asia/Shanghai，UTC+08:00）。",
+        "【唯一当前时间基准｜设备本地时间】2026-12-04 周五 23:59（24小时制，深夜；Asia/Shanghai，UTC+08:00）。",
+        "【唯一当前时间基准｜设备本地时间】2026-12-05 周六 00:00（24小时制，凌晨；Asia/Shanghai，UTC+08:00）。"
+      ]
+    },
+    {
+      "name": "webkit:story-three-characters-and-handoff-share-clock-without-stale-goodnight",
+      "status": "PASS",
+      "detail": [
+        "load",
+        "zuo",
+        "lin"
+      ]
+    },
+    {
+      "name": "webkit:no-uncaught-errors",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:device-time-zones-offsets-day-boundary-and-dst",
+      "status": "PASS",
+      "detail": [
+        [
+          "Asia/Shanghai",
+          "2026-12-04T03:05:00Z",
+          "2026-12-04",
+          "11:05",
+          "上午",
+          "UTC+08:00"
+        ],
+        [
+          "Asia/Tokyo",
+          "2026-12-04T03:05:00Z",
+          "2026-12-04",
+          "12:05",
+          "中午",
+          "UTC+09:00"
+        ],
+        [
+          "Asia/Kolkata",
+          "2026-12-04T18:35:00Z",
+          "2026-12-05",
+          "00:05",
+          "凌晨",
+          "UTC+05:30"
+        ],
+        [
+          "America/New_York",
+          "2026-11-01T05:30:00Z",
+          "2026-11-01",
+          "01:30",
+          "凌晨",
+          "UTC-04:00"
+        ],
+        [
+          "America/New_York",
+          "2026-11-01T06:30:00Z",
+          "2026-11-01",
+          "01:30",
+          "凌晨",
+          "UTC-05:00"
+        ],
+        [
+          "UTC",
+          "2026-12-04T15:05:00Z",
+          "2026-12-04",
+          "15:05",
+          "下午",
+          "UTC+00:00"
+        ]
+      ]
+    }
+  ],
+  "modelResponses": "EXPLICIT FIXTURES; actual outgoing payloads checked",
+  "physicalIPhone": "NOT EXECUTED"
+}
