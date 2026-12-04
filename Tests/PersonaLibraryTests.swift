@@ -24,6 +24,17 @@ final class PersonaLibraryTests: XCTestCase {
             try await Task.sleep(nanoseconds: 150_000_000)
         }
         XCTAssertTrue(ready); guard ready else { return }
+        let presetValue = try await controller.webView.evaluateJavaScript("PERSONA_PRESETS.map(p=>({id:p.id,content:p.content,characters:p.characters,cover:p.cover.startsWith('data:image/jpeg;base64,')}))")
+        let presets = try XCTUnwrap(presetValue as? [[String: Any]])
+        XCTAssertEqual(presets.count, 3)
+        for (id, role) in [("load-otome-meta-v1", "load"), ("zuo-rock-v1", "zuo"), ("lin-artist-v1", "lin")] {
+            let preset = try XCTUnwrap(presets.first { $0["id"] as? String == id })
+            let file = try XCTUnwrap(Bundle.main.resourceURL?.appendingPathComponent("Web/data/personas/\(id).txt"))
+            let original = try String(contentsOf: file, encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)
+            XCTAssertEqual(preset["content"] as? String, original)
+            XCTAssertEqual(preset["characters"] as? [String], [role])
+            XCTAssertEqual(preset["cover"] as? Bool, true)
+        }
         _ = try await controller.webView.evaluateJavaScript("PersonaSquare.open();void 0;")
         let squareOpen = try await controller.webView.evaluateJavaScript("document.getElementById('persona-square').open") as? Bool
         XCTAssertEqual(squareOpen, true)

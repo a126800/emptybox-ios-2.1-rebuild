@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-12-04T05:57:55.551Z",
+  "executedAt": "2026-12-04T06:12:46.945Z",
   "cases": [
     {
       "name": "webkit:supplied-hot-load-preset-full-text-cover-and-existing-home-actions",
@@ -10,6 +10,11 @@
       "name": "webkit:supplied-hot-zuo-preset-original-abbreviations-cover-and-role-isolation",
       "status": "PASS",
       "detail": "Full user text retained verbatim, supplied red-haired cover, only Zuo Jian affected"
+    },
+    {
+      "name": "webkit:supplied-hot-lin-preset-full-text-cover-and-role-isolation",
+      "status": "PASS",
+      "detail": "Full Lin text retained verbatim, actual blue-haired user cover decoded, only Lin affected and memories unchanged"
     },
     {
       "name": "webkit:create-cover-three-role-card-apply-and-edit-without-touching-memories",
@@ -91,6 +96,11 @@
       "name": "chromium:supplied-hot-zuo-preset-original-abbreviations-cover-and-role-isolation",
       "status": "PASS",
       "detail": "Full user text retained verbatim, supplied red-haired cover, only Zuo Jian affected"
+    },
+    {
+      "name": "chromium:supplied-hot-lin-preset-full-text-cover-and-role-isolation",
+      "status": "PASS",
+      "detail": "Full Lin text retained verbatim, actual blue-haired user cover decoded, only Lin affected and memories unchanged"
     },
     {
       "name": "chromium:create-cover-three-role-card-apply-and-edit-without-touching-memories",

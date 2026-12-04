@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import argparse, hashlib, json, plistlib, struct, zipfile
+import argparse, base64, hashlib, json, plistlib, struct, zipfile
 from pathlib import Path
 
 def verify(path):
@@ -15,8 +15,19 @@ def verify(path):
         for asset in ['Web/js/conversation-clock.js','Web/js/speech-pipeline.js','Web/js/unified-ui.js','Web/js/home-card-videos.js','Web/css/home-card-videos.css','Web/assets/home-video/load.mp4','Web/assets/home-video/zuo.mp4','Web/assets/home-video/lin.mp4','Web/js/dialogue-tags.js','Web/css/unified.css','Web/Companion/ios-adapter.js','netease-login.js']:
             assert 'Payload/EmptyBox.app/'+asset in z.namelist(),asset+' missing'
         companion=z.read('Payload/EmptyBox.app/Web/Companion/index.html').decode('utf-8')
-        for asset in ['Web/js/persona-library.js','Web/js/persona-square.js','Web/css/persona-square.css','Web/data/persona-presets.js','Web/data/personas/load-otome-meta-v1.txt','Web/data/personas/zuo-rock-v1.txt']:
+        for asset in ['Web/js/persona-library.js','Web/js/persona-square.js','Web/css/persona-square.css','Web/data/persona-presets.js','Web/data/personas/load-otome-meta-v1.txt','Web/data/personas/zuo-rock-v1.txt','Web/data/personas/lin-artist-v1.txt']:
             assert 'Payload/EmptyBox.app/'+asset in z.namelist(), asset+' missing'
+        catalog=z.read('Payload/EmptyBox.app/Web/data/persona-presets.js').decode('utf-8')
+        presets=json.loads(catalog.split('=',1)[1].strip().removesuffix(';'))
+        expected={'load-otome-meta-v1':['load'],'zuo-rock-v1':['zuo'],'lin-artist-v1':['lin']}
+        assert len(presets)==3 and {p['id'] for p in presets}==set(expected), 'Popular persona catalog mismatch'
+        for preset in presets:
+            original=z.read('Payload/EmptyBox.app/Web/data/personas/'+preset['id']+'.txt').decode('utf-8').strip()
+            assert preset['content']==original, preset['id']+' original text differs'
+            assert preset['characters']==expected[preset['id']], preset['id']+' role mapping differs'
+            assert preset['cover'].startswith('data:image/jpeg;base64,'), preset['id']+' cover missing'
+            cover=base64.b64decode(preset['cover'].split(',',1)[1],validate=True)
+            assert cover.startswith(bytes.fromhex('ffd8ff')) and cover.endswith(bytes.fromhex('ffd9')), preset['id']+' cover is not JPEG'
         assert 'persona-square-entry' in z.read('Payload/EmptyBox.app/Web/index.html').decode('utf-8'), 'Persona square entry missing'
         assert 'data-tab="moments"' not in companion and 'id="screen-moments"' not in companion, 'Removed Moments UI still packaged'
         assert 'neteaseLogin' in z.read('Payload/EmptyBox.app/Web/Companion/listen.html').decode('utf-8'), 'Music integration missing'
