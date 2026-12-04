@@ -2278,7 +2278,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
 
   function saveChats() { saveJSON(CHAT_KEY, state.chats); }
 
-  function messageEl(role, text, character, image, speaker) {
+  function messageRow(role, character, speaker) {
     const wrap = document.createElement("div");
     const actual = speaker || character;
     wrap.className = "msg " + (role === "user" ? "player" : "load");
@@ -2297,6 +2297,28 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
         : esc(who);
       wrap.innerHTML = `<div class="who">${whoHtml}</div><div class="bubble"></div>`;
     }
+    return wrap;
+  }
+
+  function segmentEl(seg) {
+    const line = document.createElement("div");
+    line.className = "line" + (seg.narrate ? " narrate" : "");
+    line.textContent = seg.text;
+    return line;
+  }
+
+  function messageEl(role, text, character, image, speaker) {
+    if (role !== "user") {
+      // Preserve the stored reply as one turn; each dialogue segment gets its own bubble.
+      const fragment = document.createDocumentFragment();
+      for (const seg of segmentsOf(text, speaker || character)) {
+        const row = messageRow(role, character, speaker);
+        row.querySelector(".bubble").appendChild(segmentEl(seg));
+        fragment.appendChild(row);
+      }
+      return fragment;
+    }
+    const wrap = messageRow(role, character, speaker);
     const bubble = wrap.querySelector(".bubble");
     if (role === "user") {
       if (image) {
@@ -2310,14 +2332,6 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
         const line = document.createElement("div");
         line.textContent = text;
         bubble.appendChild(line);
-      }
-    } else {
-      const segs = segmentsOf(text, actual);
-      for (const seg of segs) {
-        const p = document.createElement("div");
-        p.className = "line" + (seg.narrate ? " narrate" : "");
-        p.textContent = seg.text;
-        bubble.appendChild(p);
       }
     }
     return wrap;
@@ -2333,28 +2347,20 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
 
   async function animateAssistant(text) {
     const box = $("messages");
-    const el = document.createElement("div");
-    el.className = "msg load";
-    const ca = NEW_BETA && state.profile && state.profile.charAvatars && state.profile.charAvatars[state.current];
-    const who = ca
-      ? `<img class="avatar-mini" src="${ca}" alt="">`
-      : esc(CHARACTERS[state.current].name[0] || "L");
-    el.innerHTML = `<div class="who">${who}</div><div class="bubble"></div>`;
-    const bubble = el.querySelector(".bubble");
-    box.appendChild(el);
-    const segs = segmentsOf(text, state.current, state.lastPlayer);
+    const character = state.current;
+    const segs = segmentsOf(text, character, state.lastPlayer);
     const spoken = segs.filter((s) => !s.narrate);
     const emotions = spoken.map((s) => s.emotion).filter((e) => e && e !== "normal");
     const heldEmotion = emotions.length ? emotions[emotions.length - 1] : "normal";
     const heldAction = (spoken.find((s) => s.action) || {}).action || "";
-    setSprite(state.current, heldEmotion);
+    setSprite(character, heldEmotion);
     setAction(heldAction);
     $("sprite").classList.add("talking");
     for (const seg of segs) {
-      const p = document.createElement("div");
-      p.className = "line" + (seg.narrate ? " narrate" : "");
-      p.textContent = seg.text;
-      bubble.appendChild(p);
+      if (state.current !== character || $("screen-chat").hidden) break;
+      const row = messageRow("assistant", character);
+      row.querySelector(".bubble").appendChild(segmentEl(seg));
+      box.appendChild(row);
       box.scrollTop = box.scrollHeight;
       await sleep(700);
     }

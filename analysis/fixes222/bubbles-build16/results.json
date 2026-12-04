@@ -1,0 +1,57 @@
+{
+  "executedAt": "2026-12-04T04:57:16.070Z",
+  "cases": [
+    {
+      "name": "webkit:saved-three-character-replies-split-into-independent-bubbles-without-changing-history",
+      "status": "PASS",
+      "detail": "Original message records and user line breaks retained; 2 separate reply rows/avatars per character"
+    },
+    {
+      "name": "webkit:animated-three-character-replies-match-reopened-and-reloaded-history",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:whole-sentence-punctuation-and-player-multiline-remain-intact",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:narration-intruder-avatar-and-tags-retain-identity",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:full-small-modes-three-characters-preserve-split-bubbles",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:no-uncaught-errors",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:saved-three-character-replies-split-into-independent-bubbles-without-changing-history",
+      "status": "PASS",
+      "detail": "Original message records and user line breaks retained; 2 separate reply rows/avatars per character"
+    },
+    {
+      "name": "chromium:animated-three-character-replies-match-reopened-and-reloaded-history",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:whole-sentence-punctuation-and-player-multiline-remain-intact",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:narration-intruder-avatar-and-tags-retain-identity",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:full-small-modes-three-characters-preserve-split-bubbles",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:no-uncaught-errors",
+      "status": "PASS"
+    }
+  ],
+  "model": "EXPLICIT RESPONSE FIXTURES",
+  "physicalIPhone": "NOT EXECUTED"
+}
