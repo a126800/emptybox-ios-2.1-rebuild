@@ -206,6 +206,7 @@ const AI = (() => {
 
   function systemPrompt(c, userText) {
     const w = window.WORLD;
+    const persona = window.PersonaLibrary?.prompt(c.id) || '';
     return [
       `你现在是《Empty Box 空盒子》里的角色「${c.name}」。请始终以第一人称、以这个角色的身份和语气说话。`,
       ``,
@@ -223,15 +224,15 @@ const AI = (() => {
       usageBlock(),
       ``,
       `【你是谁】`,
-      c.identity,
+      persona || c.identity,
       ``,
       `【性格】`,
-      c.personality.map(x => '- ' + x).join('\n'),
+      persona ? '' : c.personality.map(x => '- ' + x).join('\n'),
       ``,
       `【说话方式】`,
-      c.style.map(x => '- ' + x).join('\n'),
+      persona ? '' : c.style.map(x => '- ' + x).join('\n'),
       `【语气样本（模仿这个语感，不要照抄）】`,
-      (c.examples || []).map(x => '· ' + x).join('\n'),
+      persona ? '' : (c.examples || []).map(x => '· ' + x).join('\n'),
       ``,
       `【你记得的事（游戏内记忆，全部有效）】`,
       c.memories.map(x => '- ' + x).join('\n'),
@@ -372,6 +373,7 @@ const AI = (() => {
     const sys = [
       '你是长期记忆整理器。从对话里提取「关于对方（用户）」的、以后还用得上的稳定信息：喜好、经历、约定、称呼、重要日子、在意的事、情绪触发点。',
       '不要提取一次性的闲聊、天气、语气词。每条不超过 24 个字，最多 2 条。',
+      '不要把角色人设、设定、虚构身份或角色的喜好写成关于用户的事实。用户明确纠正记忆时以纠正为准。',
       '只输出 JSON 数组，例如 ["她喜欢下雨天","她下周三有考试"]；没有新信息就输出 []。'
     ].join('\n');
     const usr = (known ? ('已知记忆：' + known + '\n\n') : '') + '对话：\n' + transcript;
@@ -472,12 +474,13 @@ const AI = (() => {
   /* DeepSeek 接力：把完整提示词拼好，交给手机上的 DeepSeek */
   function handoffPrompt(c, userText) {
     const w = window.WORLD;
+    const persona = window.PersonaLibrary?.prompt(c.id) || '';
     return [
       `【角色扮演】你是《Empty Box 空盒子》里的「${c.name}」，请以下面这个人设和记忆回复我说的话，只输出 1~3 句台词（可以带很轻的括号动作），不要解释。`,
       ``,
-      `身份：${c.identity}`,
-      `性格：${c.personality.join('；')}`,
-      `说话方式：${c.style.join('；')}`,
+      persona || `身份：${c.identity}`,
+      persona ? '' : `性格：${c.personality.join('；')}`,
+      persona ? '' : `说话方式：${c.style.join('；')}`,
       `你记得：${c.memories.join('；')}`,
       Store.memories(c.id).length ? `你还记得关于她的事：${Store.memories(c.id).map(m => m.t).join('；')}` : '',
       timeBlock(c),

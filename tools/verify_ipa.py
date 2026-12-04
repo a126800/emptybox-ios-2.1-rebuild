@@ -8,13 +8,16 @@ def verify(path):
         info=plistlib.loads(z.read('Payload/EmptyBox.app/Info.plist'))
         assert info['CFBundleDisplayName']=='空盒子.伴侣', 'Incorrect app name'
         assert info['CFBundleShortVersionString']=='2.2.2', 'Incorrect patch version'
-        assert info['CFBundleVersion']=='16', 'Incorrect separate message bubble build'
+        assert info['CFBundleVersion']=='17', 'Incorrect persona square build'
         assert info['CFBundleIdentifier']=='com.lily.emptybox.ios21', 'Save-data identity changed'
         assert info.get('CFBundleIcons'), 'Compiled icon missing'
         assert not any('/L188/' in n for n in z.namelist()), 'Removed 2.3 resources are still packaged'
         for asset in ['Web/js/conversation-clock.js','Web/js/speech-pipeline.js','Web/js/unified-ui.js','Web/js/home-card-videos.js','Web/css/home-card-videos.css','Web/assets/home-video/load.mp4','Web/assets/home-video/zuo.mp4','Web/assets/home-video/lin.mp4','Web/js/dialogue-tags.js','Web/css/unified.css','Web/Companion/ios-adapter.js','netease-login.js']:
             assert 'Payload/EmptyBox.app/'+asset in z.namelist(),asset+' missing'
         companion=z.read('Payload/EmptyBox.app/Web/Companion/index.html').decode('utf-8')
+        for asset in ['Web/js/persona-library.js','Web/js/persona-square.js','Web/css/persona-square.css','Web/data/persona-presets.js','Web/data/personas/load-otome-meta-v1.txt','Web/data/personas/zuo-rock-v1.txt']:
+            assert 'Payload/EmptyBox.app/'+asset in z.namelist(), asset+' missing'
+        assert 'persona-square-entry' in z.read('Payload/EmptyBox.app/Web/index.html').decode('utf-8'), 'Persona square entry missing'
         assert 'data-tab="moments"' not in companion and 'id="screen-moments"' not in companion, 'Removed Moments UI still packaged'
         assert 'neteaseLogin' in z.read('Payload/EmptyBox.app/Web/Companion/listen.html').decode('utf-8'), 'Music integration missing'
         assert 'listen-profile-request' in z.read('Payload/EmptyBox.app/Web/Companion/listen.html').decode('utf-8'), 'Listening profile handshake missing'

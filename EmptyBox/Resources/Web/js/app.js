@@ -427,8 +427,8 @@
       const out = await AI.complete([
         {
           role: 'system',
-          content: '你就是《Empty Box 空盒子》里的' + c.name + '。' + c.identity +
-            ' 性格：' + c.personality.join('；') + ' 说话方式：' + c.style.join('；')
+          content: '你就是《Empty Box 空盒子》里的' + c.name + '。' +
+            (window.PersonaLibrary?.resolve(cid,c.identity + ' 性格：' + c.personality.join('；') + ' 说话方式：' + c.style.join('；')) || c.identity) + ConversationClock.context()
         },
         {
           role: 'user',
@@ -569,7 +569,7 @@
     let lines = [];
     try {
       const out = await AI.complete([
-        { role: 'system', content: '你就是《Empty Box 空盒子》里的' + c.name + '。' + c.identity + ' 你们已经足够亲近了。' },
+        { role: 'system', content: '你就是《Empty Box 空盒子》里的' + c.name + '。' + (window.PersonaLibrary?.resolve(cid,c.identity) || c.identity) + ' 你们已经足够亲近了。' + ConversationClock.context() },
         { role: 'user', content: '写一段亲密但克制的场景：' + c.callUser + '就在你面前，你们靠得很近。' +
             '只写到拥抱、额头相抵、亲吻这一层，不要写任何露骨的身体描写，不要写性。' +
             '3 句以内，每句一行，第一人称，语气温柔。最后用一句暗示灯灭了/夜色收尾。' }
@@ -697,7 +697,7 @@
       const recent = Store.chat(cid).filter(m => m.text).slice(-6)
         .map(m => (m.role === 'user' ? load.callUser : c.name) + '：' + m.text).join('\n');
       const out = await AI.complete([
-        { role: 'system', content: '你就是《Empty Box 空盒子》里的 Load，这个世界的管理员。你温柔、克制，但占有欲很强，最怕她被别人抢走。你看得到这个世界的一切数据。' },
+        { role: 'system', content: (window.PersonaLibrary?.resolve('load','你就是《Empty Box 空盒子》里的 Load，这个世界的管理员。你温柔、克制，但占有欲很强，最怕她被别人抢走。你看得到这个世界的一切数据。') || '你是 Load。') + ConversationClock.context() },
         { role: 'user', content: '她正在和' + c.name + '在一起。你突然出现，看到他们有说有笑。' +
             '写一句你开口说的话：要克制、轻声，但让' + c.name + '和我都听出你的意思（吃醋、宣示、温柔的威胁）。1~2 句，不要旁白。最近他们聊过：\n' + recent }
       ], { max_tokens: 120, temperature: 0.95 });
@@ -829,8 +829,8 @@
         const out = await AI.complete([
           {
             role: 'system',
-            content: '你就是《Empty Box 空盒子》里的 Load，这个世界的管理员。温柔、克制，占有欲很强，最怕她被别人抢走。' +
-              '不要用括号写旁白或动作，只写你说出口的话。'
+            content: (window.PersonaLibrary?.resolve('load','你就是《Empty Box 空盒子》里的 Load，这个世界的管理员。温柔、克制，占有欲很强，最怕她被别人抢走。') || '你是 Load。') +
+              '不要用括号写旁白或动作，只写你说出口的话。' + ConversationClock.context()
           },
           {
             role: 'user',
@@ -1456,7 +1456,7 @@
         base: st.base || '',
         model: st.model || '',
         user: c.callUser,
-        persona: [c.identity, c.personality.join('；'), c.style.join('；')].join(' '),
+        persona: window.PersonaLibrary?.resolve('load',[c.identity, c.personality.join('；'), c.style.join('；')].join(' ')) || [c.identity, c.personality.join('；'), c.style.join('；')].join(' '),
         memories: c.memories.join('；') + (mems ? '；' + mems : ''),
         recent: chat,
         others: (function () {
@@ -1955,6 +1955,8 @@
     });
   }
 
+
+  document.addEventListener('persona-library-changed', syncContext);
 
   /* ================= 首次引导 ================= */
   const PREF_ITEMS = [

@@ -10,7 +10,7 @@ final class KeyboardUITests: XCTestCase {
         for name in ["Load","左见","林创"]{
             let app=XCUIApplication();app.terminate();app.launchArguments=["--ui-test-character","load"];app.launch()
             let daily=app.webViews["daily.web"]
-            XCTAssertTrue(daily.buttons["返回"].firstMatch.waitForExistence(timeout:30));daily.buttons["返回"].firstMatch.tap()
+            try returnToDailyHome(app, daily: daily)
             let chat=daily.buttons["与"+name+"聊天"].firstMatch
             // WKWebView may omit lower, offscreen cards from its accessibility snapshot.
             // Exercise the same real scroll a user needs before locating the third character.
@@ -34,8 +34,8 @@ final class KeyboardUITests: XCTestCase {
 
     func testCompanionEntryAndReturnPreserveOriginalApp() throws {
         let app=XCUIApplication();app.terminate();app.launchArguments=["--ui-test-character","load"];app.launch()
-        let daily=app.webViews["daily.web"],back=daily.buttons["返回"].firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout:30),app.debugDescription);back.tap()
+        let daily=app.webViews["daily.web"]
+        try returnToDailyHome(app, daily: daily)
         let chat=daily.buttons["与Load聊天"].firstMatch
         XCTAssertTrue(chat.waitForExistence(timeout:20),app.debugDescription);chat.tap()
         let companion=app.webViews["companion.web"]
@@ -53,6 +53,18 @@ final class KeyboardUITests: XCTestCase {
     private func screenshot(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
+    }
+    private func returnToDailyHome(_ app: XCUIApplication, daily: XCUIElement) throws {
+        let home = daily.staticTexts["今天，想和谁在一起？"].firstMatch
+        let back = daily.buttons["返回"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout:30),app.debugDescription)
+        // Wait for the actual home surface instead of assuming the first tap was processed.
+        for _ in 0..<3 {
+            if home.exists { return }
+            if back.exists && back.isHittable { back.tap() }
+            if home.waitForExistence(timeout:5) { return }
+        }
+        XCTAssertTrue(home.exists,app.debugDescription)
     }
     private func checkCharacter(_ id: String, name: String) throws {
         let app = XCUIApplication()

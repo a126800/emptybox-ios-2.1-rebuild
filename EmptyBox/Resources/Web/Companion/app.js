@@ -387,8 +387,9 @@
     const name = state.profile.name || "你";
     const playerFav = favoriteLine(state.profile.favorites);
     const loadFav = favoriteLine(state.profile.loadFavorites);
-    return `${includeTime ? timeContext() : ""}${c.persona}
-${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
+    const customPersona = window.PersonaLibrary?.prompt(character) || "";
+    return `${includeTime ? timeContext() : ""}${customPersona || c.persona}
+${!customPersona && character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
 
 【当前对话】
 - 正在和你说话的人叫：${name}。
@@ -820,7 +821,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
         messages: [
           {
             role: "system",
-            content: "你是" + CHARACTERS[character].name + "的长期记忆整理器。把对话整理成稳定、以后还有用的记忆：她的名字、喜好、雷点、生活细节、你们的重要约定、关系变化、她说过的重要话、你答应过的事。合并旧记忆，不要丢掉仍然重要的内容；不要写流水账，不要编造。用 16 条以内的短句，以“-”开头，只输出记忆条目。",
+            content: "你是" + CHARACTERS[character].name + "的长期记忆整理器。把对话整理成稳定、以后还有用的记忆：她的名字、喜好、雷点、生活细节、你们的重要约定、关系变化、她说过的重要话、你答应过的事。合并旧记忆，不要丢掉仍然重要的内容；不要写流水账，不要编造。角色人设、身份、性格和虚构背景不是关于用户的记忆；不要把这些设定当成用户事实。用 16 条以内的短句，以“-”开头，只输出记忆条目。",
           },
           {
             role: "user",
@@ -3574,7 +3575,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
         body: JSON.stringify({
           model: state.profile.model,
           messages: [
-            { role: "system", content: "你只输出短选项，每行一个，不编号。" + timeContext() },
+            { role: "system", content: "你只输出短选项，每行一个，不编号。" + timeContext() + (window.PersonaLibrary?.prompt(dateState.character) || "") },
             { role: "user", content: prompt },
           ],
           temperature: 0.9,
@@ -3611,7 +3612,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
         headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.profile.apiKey },
         body: JSON.stringify({
           model: state.profile.model,
-          messages: [{ role: "system", content: timeContext() }, { role: "user", content: prompt }],
+          messages: [{ role: "system", content: timeContext() + (window.PersonaLibrary?.prompt(dateState.character) || "") }, { role: "user", content: prompt }],
           temperature: 0.95,
           max_tokens: 100,
         }),
@@ -3707,7 +3708,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
   async function dateAI(userText) {
     if (!state.profile.apiKey || !dateState.place) return "";
     const ch = CHARACTERS[dateState.character];
-    const system = "你是《Empty Box: 空盒子》里的" + ch.name + "。" + (ch.persona || "") +
+    const system = "你是《Empty Box: 空盒子》里的" + ch.name + "。" + (window.PersonaLibrary?.resolve(dateState.character,ch.persona) || ch.persona || "") +
       "\n【现在】你正在和玩家约会，地点是" + dateState.place.name + "：" + dateState.place.desc +
       "。\n【约会规则】这是约会剧情，不是普通聊天；要有地点感、动作和氛围。" +
       "只写" + ch.name + "说的话和少量动作/旁白，不要替玩家行动或说话。" +
@@ -3845,9 +3846,9 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
       ? "玩家这句话主要是对【" + targetName + "】说的。" + targetName + "必须先回应；另外两个人要明显争风吃醋、插话、阴阳怪气，不要三个人和和气气地一起回答，要有修罗场感。"
       : "玩家这句话是对全群说的。三个人可以互相接话、抢话、吃醋；不要三个人同时客客气气地回复。";
     const system = "你们是《Empty Box: 空盒子》的三个角色，在一个三人聊天群里：\n" +
-      "Load：学生会长，温柔克制，话不多，偶尔吃醋。\n" +
-      "左见：红发主唱，嘴硬，爱逗人，吃醋时阴阳怪气。\n" +
-      "林创：画室里的蓝发青年，安静、慢热、说话简短。\n" +
+      (window.PersonaLibrary?.resolve("load","Load：学生会长，温柔克制，话不多，偶尔吃醋。") || "Load：学生会长，温柔克制，话不多，偶尔吃醋。") + "\n" +
+      (window.PersonaLibrary?.resolve("zj","左见：红发主唱，嘴硬，爱逗人，吃醋时阴阳怪气。") || "左见：红发主唱，嘴硬，爱逗人，吃醋时阴阳怪气。") + "\n" +
+      (window.PersonaLibrary?.resolve("lc","林创：画室里的蓝发青年，安静、慢热、说话简短。") || "林创：画室里的蓝发青年，安静、慢热、说话简短。") + "\n" +
       targetRule +
       "只让 2-3 个人发言，每条 1-2 句，符合各自人设；必须严格用【Load】、【左见】、【林创】开头，每人单独一行。" +
       "不要替玩家说话，不要写旁白，不要解释，不要三个人同时说一样的话。";
@@ -4000,6 +4001,7 @@ ${character === "load" && NEW_BETA ? LOAD_DEEP_PERSONA : ""}
     showTab("home");
   }
 
+  document.addEventListener('persona-library-changed', () => { syncBackgroundConfig(); });
   window.CompanionFeatures={state,showTab,openChat,openGroup,saveProfile,dateStart,dateSend,groupSend,
     resume:()=>importBackgroundPending(),snapshot:()=>({state,dateState,groupChat}),
     testConnection,askAI,ttsFetch,transcribeVoice,renderHome,stopVoice,playUrl,translateLines};

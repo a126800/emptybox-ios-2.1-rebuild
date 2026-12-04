@@ -345,6 +345,23 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         case "context": ProactiveService.shared.sync(args["json"] as? String ?? "{}"); reply(id, result: true)
         case "proactive": ProactiveService.shared.setEnabled(args["enabled"] as? Bool ?? true); reply(id, result: true)
         case "clipboard": UIPasteboard.general.string = args["text"] as? String ?? ""; reply(id, result: true)
+        case "persona.export":
+            do {
+                guard presentedViewController == nil else { reply(id, error: "请先关闭当前弹窗再导出"); return }
+                let data = try PersonaExport.data(from: args["text"] as? String ?? "")
+                let folder = FileManager.default.temporaryDirectory.appendingPathComponent("persona-" + UUID().uuidString, isDirectory: true)
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                let file = folder.appendingPathComponent("EmptyBox-persona.json")
+                try data.write(to: file, options: .atomic)
+                let share = UIActivityViewController(activityItems: [file], applicationActivities: nil)
+                share.popoverPresentationController?.sourceView = view
+                share.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
+                share.completionWithItemsHandler = { [weak self] _, completed, _, error in
+                    try? FileManager.default.removeItem(at: folder)
+                    self?.reply(id, result: ["shared": completed], error: error?.localizedDescription)
+                }
+                present(share, animated: true)
+            } catch { reply(id, error: error.localizedDescription) }
         case "keyboard.focus":
             chatInputFocused = args["focused"] as? Bool ?? false
             webView.scrollView.setContentOffset(.zero, animated: false)

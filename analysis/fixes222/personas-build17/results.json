@@ -1,0 +1,169 @@
+{
+  "executedAt": "2026-12-04T05:57:55.551Z",
+  "cases": [
+    {
+      "name": "webkit:supplied-hot-load-preset-full-text-cover-and-existing-home-actions",
+      "status": "PASS",
+      "detail": "User-supplied original text and supplied cover; only Load eligible, never auto-applied; full text reaches actual request body"
+    },
+    {
+      "name": "webkit:supplied-hot-zuo-preset-original-abbreviations-cover-and-role-isolation",
+      "status": "PASS",
+      "detail": "Full user text retained verbatim, supplied red-haired cover, only Zuo Jian affected"
+    },
+    {
+      "name": "webkit:create-cover-three-role-card-apply-and-edit-without-touching-memories",
+      "status": "PASS",
+      "detail": "Actual image upload compressed to a single embedded cover; applied edit updates all chosen roles"
+    },
+    {
+      "name": "webkit:export-allowlist-import-and-invalid-file-feedback",
+      "status": "PASS",
+      "detail": "Native share bridge fixture, real file import; no API key, memories or chat included"
+    },
+    {
+      "name": "webkit:independent-three-role-assignments-search-reload-and-memory-edits",
+      "status": "PASS",
+      "detail": "Separate role selection survives reload; memory edits do not overwrite personas"
+    },
+    {
+      "name": "webkit:real-daily-model-payloads-and-handoff-have-correct-persona-and-independent-memory",
+      "status": "PASS",
+      "detail": [
+        "load",
+        "zuo",
+        "lin"
+      ]
+    },
+    {
+      "name": "webkit:three-companion-payloads-group-date-and-background-use-selected-personas",
+      "status": "PASS",
+      "detail": "Captured actual production model request bodies, explicit responses only"
+    },
+    {
+      "name": "webkit:restore-delete-and-profile-save-do-not-remove-personas-or-memories",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:small-phone-dark-light-large-type-reduce-motion-and-return",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 320,
+          "theme": "dark",
+          "scroll": 320,
+          "body": 320
+        },
+        {
+          "width": 320,
+          "theme": "light",
+          "scroll": 320,
+          "body": 320
+        },
+        {
+          "width": 414,
+          "theme": "dark",
+          "scroll": 414,
+          "body": 414
+        },
+        {
+          "width": 414,
+          "theme": "light",
+          "scroll": 414,
+          "body": 414
+        }
+      ]
+    },
+    {
+      "name": "webkit:curated-hot-fixture-detail-copy-and-apply-without-fake-production-catalog",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:no-uncaught-errors",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:supplied-hot-load-preset-full-text-cover-and-existing-home-actions",
+      "status": "PASS",
+      "detail": "User-supplied original text and supplied cover; only Load eligible, never auto-applied; full text reaches actual request body"
+    },
+    {
+      "name": "chromium:supplied-hot-zuo-preset-original-abbreviations-cover-and-role-isolation",
+      "status": "PASS",
+      "detail": "Full user text retained verbatim, supplied red-haired cover, only Zuo Jian affected"
+    },
+    {
+      "name": "chromium:create-cover-three-role-card-apply-and-edit-without-touching-memories",
+      "status": "PASS",
+      "detail": "Actual image upload compressed to a single embedded cover; applied edit updates all chosen roles"
+    },
+    {
+      "name": "chromium:export-allowlist-import-and-invalid-file-feedback",
+      "status": "PASS",
+      "detail": "Native share bridge fixture, real file import; no API key, memories or chat included"
+    },
+    {
+      "name": "chromium:independent-three-role-assignments-search-reload-and-memory-edits",
+      "status": "PASS",
+      "detail": "Separate role selection survives reload; memory edits do not overwrite personas"
+    },
+    {
+      "name": "chromium:real-daily-model-payloads-and-handoff-have-correct-persona-and-independent-memory",
+      "status": "PASS",
+      "detail": [
+        "load",
+        "zuo",
+        "lin"
+      ]
+    },
+    {
+      "name": "chromium:three-companion-payloads-group-date-and-background-use-selected-personas",
+      "status": "PASS",
+      "detail": "Captured actual production model request bodies, explicit responses only"
+    },
+    {
+      "name": "chromium:restore-delete-and-profile-save-do-not-remove-personas-or-memories",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:small-phone-dark-light-large-type-reduce-motion-and-return",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 320,
+          "theme": "dark",
+          "scroll": 320,
+          "body": 320
+        },
+        {
+          "width": 320,
+          "theme": "light",
+          "scroll": 320,
+          "body": 320
+        },
+        {
+          "width": 414,
+          "theme": "dark",
+          "scroll": 414,
+          "body": 414
+        },
+        {
+          "width": 414,
+          "theme": "light",
+          "scroll": 414,
+          "body": 414
+        }
+      ]
+    },
+    {
+      "name": "chromium:curated-hot-fixture-detail-copy-and-apply-without-fake-production-catalog",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:no-uncaught-errors",
+      "status": "PASS"
+    }
+  ],
+  "network": "EXPLICIT MODEL AND NATIVE FIXTURES",
+  "physicalIPhone": "NOT EXECUTED"
+}
