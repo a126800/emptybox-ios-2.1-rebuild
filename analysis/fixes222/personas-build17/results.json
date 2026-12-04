@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-12-04T06:12:46.945Z",
+  "executedAt": "2026-12-04T06:32:07.387Z",
   "cases": [
     {
       "name": "webkit:supplied-hot-load-preset-full-text-cover-and-existing-home-actions",
@@ -14,7 +14,12 @@
     {
       "name": "webkit:supplied-hot-lin-preset-full-text-cover-and-role-isolation",
       "status": "PASS",
-      "detail": "Full Lin text retained verbatim, actual blue-haired user cover decoded, only Lin affected and memories unchanged"
+      "detail": "Full Lin text and native clipboard payload retained verbatim; supplied blue-haired cover, only Lin affected and memories unchanged"
+    },
+    {
+      "name": "webkit:paste-full-persona-preserves-newlines-selection-capacity-and-save",
+      "status": "PASS",
+      "detail": "Synthetic browser paste events exercise the actual editor handler, including 12k+ text, selection replacement, rejected overflow, save and cleanup; iOS long-press menu requires device verification"
     },
     {
       "name": "webkit:create-cover-three-role-card-apply-and-edit-without-touching-memories",
@@ -84,6 +89,177 @@
       "status": "PASS"
     },
     {
+      "name": "webkit:redesigned-list-detail-editor-small-screens-themes-and-keyboard-height",
+      "status": "PASS",
+      "detail": {
+        "measurements": [
+          {
+            "width": 320,
+            "theme": "dark",
+            "surface": "list",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "dark",
+            "surface": "detail",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "dark",
+            "surface": "editor",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "light",
+            "surface": "list",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "light",
+            "surface": "detail",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "light",
+            "surface": "editor",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 390,
+            "theme": "dark",
+            "surface": "list",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "dark",
+            "surface": "detail",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "dark",
+            "surface": "editor",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "light",
+            "surface": "list",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "light",
+            "surface": "detail",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "light",
+            "surface": "editor",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "dark",
+            "surface": "list",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "dark",
+            "surface": "detail",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "dark",
+            "surface": "editor",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "light",
+            "surface": "list",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "light",
+            "surface": "detail",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "light",
+            "surface": "editor",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          }
+        ],
+        "keyboard": "Injected native height callback, not physical iPhone keyboard"
+      }
+    },
+    {
       "name": "webkit:no-uncaught-errors",
       "status": "PASS"
     },
@@ -100,7 +276,12 @@
     {
       "name": "chromium:supplied-hot-lin-preset-full-text-cover-and-role-isolation",
       "status": "PASS",
-      "detail": "Full Lin text retained verbatim, actual blue-haired user cover decoded, only Lin affected and memories unchanged"
+      "detail": "Full Lin text and native clipboard payload retained verbatim; supplied blue-haired cover, only Lin affected and memories unchanged"
+    },
+    {
+      "name": "chromium:paste-full-persona-preserves-newlines-selection-capacity-and-save",
+      "status": "PASS",
+      "detail": "Synthetic browser paste events exercise the actual editor handler, including 12k+ text, selection replacement, rejected overflow, save and cleanup; iOS long-press menu requires device verification"
     },
     {
       "name": "chromium:create-cover-three-role-card-apply-and-edit-without-touching-memories",
@@ -168,6 +349,177 @@
     {
       "name": "chromium:curated-hot-fixture-detail-copy-and-apply-without-fake-production-catalog",
       "status": "PASS"
+    },
+    {
+      "name": "chromium:redesigned-list-detail-editor-small-screens-themes-and-keyboard-height",
+      "status": "PASS",
+      "detail": {
+        "measurements": [
+          {
+            "width": 320,
+            "theme": "dark",
+            "surface": "list",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "dark",
+            "surface": "detail",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "dark",
+            "surface": "editor",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "light",
+            "surface": "list",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "light",
+            "surface": "detail",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "light",
+            "surface": "editor",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 390,
+            "theme": "dark",
+            "surface": "list",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "dark",
+            "surface": "detail",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "dark",
+            "surface": "editor",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "light",
+            "surface": "list",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "light",
+            "surface": "detail",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "light",
+            "surface": "editor",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "dark",
+            "surface": "list",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "dark",
+            "surface": "detail",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "dark",
+            "surface": "editor",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "light",
+            "surface": "list",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "light",
+            "surface": "detail",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "light",
+            "surface": "editor",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          }
+        ],
+        "keyboard": "Injected native height callback, not physical iPhone keyboard"
+      }
     },
     {
       "name": "chromium:no-uncaught-errors",

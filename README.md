@@ -1,8 +1,10 @@
-# 空盒子.伴侣 2.2.1
+# 空盒子.伴侣 2.2.2 build 17
 
 基于 2.2.0 的界面整理和功能修复，保留 UIKit + Swift + WKWebView 架构、原角色/剧情资源、聊天、记忆、CG、存档和 Bundle ID。用户确认目标为 iPhone 11 / iOS 16.6；最低 iOS 16.0，arm64。
 
 ## 本版变化
+- 人设广场支持三份用户提供的热门人设及封面、自定义创建/编辑/删除、直接粘贴完整正文、单封面、按角色应用/恢复、JSON 导入导出。人设独立保存，不改动长期记忆和聊天。
+- 广场沿用主页与设置的紫灰视觉：单列图文卡片、前置应用区、全文复制、正文优先的编辑流程与固定保存栏；兼顾两主题、较大字号与小屏。
 - 唯一主页汇总三角色聊天、剧情与日程、群聊、约会、一起听歌、睡眠。
 - 唯一设置管理模型接口、MiniMax 配音、个人资料、头像、聊天背景、陪伴行为、主题字号。
 - 统一浅深色、安全区、表单与按钮层级；修复三角色键盘布局。
@@ -17,13 +19,15 @@
     bash scripts/build-ipa.sh
     bash scripts/test-ios.sh
 
-输出 dist/EmptyBox-2.2.1-iOS16-TrollStore.ipa，ad-hoc 签名，无开发者证书和描述文件；安装由设备上的 TrollStore 完成。Actions 仅在构建、校验和模拟器测试成功后发布 Release。
+输出 dist/EmptyBox-2.2.2-build17-iOS16-TrollStore.ipa，ad-hoc 签名，无开发者证书和描述文件；安装由设备上的 TrollStore 完成。Actions 仅在构建、校验和模拟器测试成功后发布 Release。
 
 网页回归（Node + Playwright，依赖单独安装）：
 
     node tools/web-tests.cjs
     node tools/companion-tests.cjs
     node tools/unified-tests.cjs
+    node tools/persona-library-tests.cjs
+    node tools/persona-square-tests.cjs
 
 ## 安装与数据
 先在现有应用中导出备份，再通过 TrollStore 覆盖安装，Bundle ID 保持 com.lily.emptybox.ios21。避免先卸载，以免丢失本地数据。首次使用可以不配置模型；在线对话、翻译与配音需在设置填写自己的服务配置。通知、录音、图片仅由对应操作触发。

@@ -38,6 +38,29 @@ final class PersonaLibraryTests: XCTestCase {
         _ = try await controller.webView.evaluateJavaScript("PersonaSquare.open();void 0;")
         let squareOpen = try await controller.webView.evaluateJavaScript("document.getElementById('persona-square').open") as? Bool
         XCTAssertEqual(squareOpen, true)
+        let editorScript = #"""
+        (function(){
+        document.getElementById('ps-new').click();
+        document.getElementById('ps-name').value='原生编辑验证';
+        const personaText='姓名：原生粘贴验证\n性格：安静温柔\n保留换行。';
+        const input=document.getElementById('ps-content');
+        const paste=new Event('paste',{bubbles:true,cancelable:true});
+        Object.defineProperty(paste,'clipboardData',{value:{getData:type=>type==='text/plain'?personaText:''}});
+        input.dispatchEvent(paste);
+        window.__nativePersonaEditor={value:input.value,count:document.getElementById('ps-content-count').textContent,footer:document.getElementById('ps-save').form.id};
+        document.getElementById('ps-save').click();
+        const saved=PersonaLibrary.read().items.find(card=>card.title==='原生编辑验证');
+        window.__nativePersonaEditor.saved=!!saved&&saved.content===personaText;
+        window.__nativePersonaEditor.notApplied=['load','zuo','lin'].every(cid=>PersonaLibrary.current(cid)===null);
+        PersonaLibrary.remove(saved.id);
+        return __nativePersonaEditor;
+        })();
+        """#
+        let editor = try await controller.webView.evaluateJavaScript(editorScript) as? [String: Any]
+        XCTAssertEqual(editor?["value"] as? String, "姓名：原生粘贴验证\n性格：安静温柔\n保留换行。")
+        XCTAssertEqual(editor?["footer"] as? String, "ps-form")
+        XCTAssertEqual(editor?["saved"] as? Bool, true)
+        XCTAssertEqual(editor?["notApplied"] as? Bool, true)
         _ = try await controller.webView.evaluateJavaScript("PersonaSquare.close();void 0;")
         let setup = #"""
         Store.state.memories={load:[{t:'原有真实记忆',ts:1}],zuo:[],lin:[]};Store.state.chats={load:[{role:'user',text:'原聊天',ts:2}],zuo:[],lin:[]};IOSBridge.flush();
