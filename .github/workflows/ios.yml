@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -18,6 +18,7 @@ jobs:
         with:
           node-version: '24'
       - name: Install pinned browser test runtime
+        timeout-minutes: 8
         run: |
           mkdir -p .browser-tests
           npm install --prefix .browser-tests --no-save --registry=https://registry.npmjs.org --fetch-timeout=60000 --fetch-retries=2 --fetch-retry-mintimeout=2000 --fetch-retry-maxtimeout=10000 playwright@1.65.1
