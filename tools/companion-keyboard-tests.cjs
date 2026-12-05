@@ -16,10 +16,11 @@ async function run(name,engine,base){
  const metrics=()=>page.evaluate(()=>{const rect=selector=>{const el=document.querySelector(selector),r=el.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom};};const sprite=document.getElementById('sprite'),style=getComputedStyle(sprite);return {stage:rect('.stage'),sprite:rect('#sprite'),composer:rect('.composer'),input:rect('#input'),transform:style.transform,fit:style.objectFit,scrollY,viewportTop:visualViewport.offsetTop,visible:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--companion-visible'))};});
  try{
   for(const [width,height]of [[414,896],[390,844],[320,568]])for(const cid of ['load','zj','lc']){
-   await page.setViewportSize({width,height});await page.goto(base+'/Companion/index.html#chat-'+cid);await page.waitForFunction(()=>window.__companionRouteReady);await page.emulateMedia({reducedMotion:'reduce'});
+   await page.setViewportSize({width,height});await page.goto(base+'/Companion/index.html?keyboard-case='+width+'-'+cid+'#chat-'+cid);await page.waitForFunction(()=>window.__companionRouteReady);await page.emulateMedia({reducedMotion:'reduce'});
+   assert.equal(await page.evaluate(()=>CompanionFeatures.state.current),cid,'The real route must open the requested character');
    for(const mode of ['small','full'])await test(name+':'+cid+'-'+width+'-'+mode+'-character-stationary-with-keyboard',async()=>{
     if(mode==='full')await page.click('#spriteMode');
-    await page.locator('#sprite').evaluate(im=>im.decode());await page.evaluate(height=>__iosKeyboard({layoutHeight:height,height:0}),height);const before=await metrics();
+    await page.locator('#sprite').evaluate(im=>im.decode());const imageSource=await page.locator('#sprite').getAttribute('src');assert.ok(imageSource.includes('/'+cid+'_')||imageSource.includes('/'+cid+'/'),'The requested artwork must be decoded: '+imageSource);await page.evaluate(height=>__iosKeyboard({layoutHeight:height,height:0}),height);const before=await metrics();
     assert.ok(before.sprite.y>=before.stage.y-1,'Character head is clipped even before typing: '+JSON.stringify(before));assert.equal(before.fit,'contain');
     await page.screenshot({path:path.join(out,name+'-'+cid+'-'+width+'-'+mode+'-before.png')});
     await page.locator('#input').focus();await page.fill('#input','输入时人物保持原位');

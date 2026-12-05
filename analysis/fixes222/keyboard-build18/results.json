@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-12-05T02:59:07.735Z",
+  "executedAt": "2026-12-05T03:37:15.603Z",
   "cases": [
     {
       "name": "webkit:load-414-small-character-stationary-with-keyboard",
@@ -4547,16 +4547,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 461,
+          "y": 475,
           "width": 304,
-          "height": 78,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 471,
+          "y": 485,
           "width": 128,
-          "height": 58,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -4625,16 +4625,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 461,
+          "y": 475,
           "width": 304,
-          "height": 78,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 471,
+          "y": 485,
           "width": 128,
-          "height": 58,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -4703,16 +4703,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 461,
+          "y": 475,
           "width": 304,
-          "height": 78,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 471,
+          "y": 485,
           "width": 128,
-          "height": 58,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -4781,16 +4781,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 461,
+          "y": 475,
           "width": 304,
-          "height": 78,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 471,
+          "y": 485,
           "width": 128,
-          "height": 58,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -5171,16 +5171,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 461,
+          "y": 475,
           "width": 304,
-          "height": 78,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 471,
+          "y": 485,
           "width": 128,
-          "height": 58,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -5249,16 +5249,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 461,
+          "y": 475,
           "width": 304,
-          "height": 78,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 471,
+          "y": 485,
           "width": 128,
-          "height": 58,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -5327,16 +5327,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 461,
+          "y": 475,
           "width": 304,
-          "height": 78,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 471,
+          "y": 485,
           "width": 128,
-          "height": 58,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -5405,16 +5405,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 461,
+          "y": 475,
           "width": 304,
-          "height": 78,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 471,
+          "y": 485,
           "width": 128,
-          "height": 58,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -10163,16 +10163,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 459,
+          "y": 475,
           "width": 304,
-          "height": 80,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 469,
+          "y": 485,
           "width": 128,
-          "height": 60,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -10241,16 +10241,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 459,
+          "y": 475,
           "width": 304,
-          "height": 80,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 469,
+          "y": 485,
           "width": 128,
-          "height": 60,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -10319,16 +10319,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 459,
+          "y": 475,
           "width": 304,
-          "height": 80,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 469,
+          "y": 485,
           "width": 128,
-          "height": 60,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -10397,16 +10397,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 459,
+          "y": 475,
           "width": 304,
-          "height": 80,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 469,
+          "y": 485,
           "width": 128,
-          "height": 60,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -10787,16 +10787,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 459,
+          "y": 475,
           "width": 304,
-          "height": 80,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 469,
+          "y": 485,
           "width": 128,
-          "height": 60,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -10865,16 +10865,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 459,
+          "y": 475,
           "width": 304,
-          "height": 80,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 469,
+          "y": 485,
           "width": 128,
-          "height": 60,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -10943,16 +10943,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 459,
+          "y": 475,
           "width": 304,
-          "height": 80,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 469,
+          "y": 485,
           "width": 128,
-          "height": 60,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
@@ -11021,16 +11021,16 @@
         },
         "composer": {
           "x": 8,
-          "y": 459,
+          "y": 475,
           "width": 304,
-          "height": 80,
+          "height": 64,
           "bottom": 539
         },
         "input": {
           "x": 122,
-          "y": 469,
+          "y": 485,
           "width": 128,
-          "height": 60,
+          "height": 44,
           "bottom": 529
         },
         "transform": "none",
