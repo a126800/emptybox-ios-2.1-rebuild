@@ -79,5 +79,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "空盒子.伴侣 2.2.2 build 19 · 关于文案精简" \
-            --notes "2.2.2 build 19: remove only the marked build-number suffix and fixed character-nickname sentence from About. Keep version 2.2.2, author, Douyin ID, fan-work notice and resource attribution. Retains build18 keyboard repair, persona square, chats, memories and bundle identity. Packaged HTML is checked for exact retained and removed text. Browser and native tests gate publication. Physical iPhone11/iOS16.6 installation remains untested."
+            --title "空盒子.伴侣 2.2.2 build 20 · 初始称呼提示更新" \
+            --notes "2.2.2 build 20: change only the Load onboarding placeholder example from Lily to me. Saved names, default naming behavior, other character examples and chat data are unchanged. Retains build19 About cleanup and build18 keyboard repair. Browser and native tests gate publication. Physical iPhone installation remains untested."
