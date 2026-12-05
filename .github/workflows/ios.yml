@@ -79,5 +79,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "空盒子.伴侣 2.2.2 build 18 · 输入时人物固定" \
-            --notes "2.2.2 build 18: fix keyboard-triggered upward character movement in all three companion chats. Keep small-stage dimensions independent of keyboard and contain artwork fully; only message space and composer adapt. Add accessible character labels, keyboard dismiss control and geometry regression checks across three phone sizes, three roles and small/full modes. Retains build17 persona square, full supplied popular presets, long-text paste, memories, chats, settings and bundle identity. Browser and native test gates remain enabled. Physical iPhone 11/iOS16.6 and third-party keyboard remain untested."
+            --title "空盒子.伴侣 2.2.2 build 19 · 关于文案精简" \
+            --notes "2.2.2 build 19: remove only the marked build-number suffix and fixed character-nickname sentence from About. Keep version 2.2.2, author, Douyin ID, fan-work notice and resource attribution. Retains build18 keyboard repair, persona square, chats, memories and bundle identity. Packaged HTML is checked for exact retained and removed text. Browser and native tests gate publication. Physical iPhone11/iOS16.6 installation remains untested."

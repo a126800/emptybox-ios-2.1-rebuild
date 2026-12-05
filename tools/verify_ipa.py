@@ -8,7 +8,7 @@ def verify(path):
         info=plistlib.loads(z.read('Payload/EmptyBox.app/Info.plist'))
         assert info['CFBundleDisplayName']=='空盒子.伴侣', 'Incorrect app name'
         assert info['CFBundleShortVersionString']=='2.2.2', 'Incorrect patch version'
-        assert info['CFBundleVersion']=='18', 'Incorrect keyboard repair build'
+        assert info['CFBundleVersion']=='19', 'Incorrect About text patch build'
         assert info['CFBundleIdentifier']=='com.lily.emptybox.ios21', 'Save-data identity changed'
         assert info.get('CFBundleIcons'), 'Compiled icon missing'
         assert not any('/L188/' in n for n in z.namelist()), 'Removed 2.3 resources are still packaged'
@@ -33,6 +33,10 @@ def verify(path):
         assert 'neteaseLogin' in z.read('Payload/EmptyBox.app/Web/Companion/listen.html').decode('utf-8'), 'Music integration missing'
         assert 'listen-profile-request' in z.read('Payload/EmptyBox.app/Web/Companion/listen.html').decode('utf-8'), 'Listening profile handshake missing'
         assert '作者：川野  抖音号：83462624018 本软件为同人二创，无偿分享，禁止倒卖！！' in z.read('Payload/EmptyBox.app/Web/index.html').decode('utf-8'), 'Requested About text missing'
+        about_html=z.read('Payload/EmptyBox.app/Web/index.html').decode('utf-8')
+        assert '<p class="app-version">版本 2.2.2</p>' in about_html, 'About version label mismatch'
+        assert '（构建' not in about_html and 'Load 会叫你 Lily，左见和林创会叫你川野。' not in about_html, 'Marked About text still present'
+        assert '角色、立绘与剧情来自《Empty Box 空盒子》。' in about_html, 'Resource attribution changed'
         assert z.read('Payload/EmptyBox.app/Web/Companion/ios-adapter.js')==z.read('Payload/EmptyBox.app/companion-adapter.js'), 'Bridge mirror mismatch'
         exe=z.read('Payload/EmptyBox.app/'+info['CFBundleExecutable'])
         magic,cpu,subtype,filetype,ncmds,size,flags,reserved=struct.unpack_from('<8I',exe)
