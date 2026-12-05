@@ -20,12 +20,28 @@ final class KeyboardUITests: XCTestCase {
             XCTAssertTrue(chat.isHittable,app.debugDescription);chat.tap()
             let companion=app.webViews["companion.web"],input=companion.textViews.firstMatch
             XCTAssertTrue(input.waitForExistence(timeout:30));XCTAssertTrue(input.isHittable)
+            let character=companion.images[name+"立绘"].firstMatch
+            XCTAssertTrue(character.waitForExistence(timeout:10),app.debugDescription)
+            let smallBefore=character.frame
+            input.tap();XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout:10));input.typeText("small keyboard test")
+            XCTAssertLessThan(abs(character.frame.minY-smallBefore.minY),3,"Small character moved when keyboard opened")
+            XCTAssertLessThan(abs(character.frame.height-smallBefore.height),3,"Small character resized when keyboard opened")
+            XCTAssertGreaterThanOrEqual(character.frame.minY,0,"Character head left the screen")
+            XCTAssertLessThanOrEqual(input.frame.maxY,app.keyboards.firstMatch.frame.minY+3)
+            screenshot(name+"-small-keyboard-character-fixed")
+            let done=companion.buttons["收起聊天键盘"].firstMatch
+            XCTAssertTrue(done.waitForExistence(timeout:5));done.tap()
+            let closed=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:app.keyboards.firstMatch)
+            XCTAssertEqual(XCTWaiter.wait(for:[closed],timeout:8),.completed)
             XCTAssertLessThan(input.frame.maxY,app.frame.maxY-20);screenshot(name+"-small-composer-visible")
             let mode=companion.buttons["切换人物全屏"].firstMatch
             XCTAssertTrue(mode.exists);mode.tap()
             let exit=companion.buttons["退出全屏"].firstMatch;XCTAssertTrue(exit.waitForExistence(timeout:10))
             XCTAssertTrue(input.isHittable);XCTAssertLessThan(input.frame.maxY,app.frame.maxY-20)
+            let fullBefore=character.frame
             input.tap();XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout:10));input.typeText("visible input")
+            XCTAssertLessThan(abs(character.frame.minY-fullBefore.minY),3,"Fullscreen character moved when keyboard opened")
+            XCTAssertLessThan(abs(character.frame.height-fullBefore.height),3,"Fullscreen character resized when keyboard opened")
             XCTAssertLessThanOrEqual(input.frame.maxY,app.keyboards.firstMatch.frame.minY+3)
             screenshot(name+"-fullscreen-keyboard-composer-visible")
             exit.tap();XCTAssertTrue(companion.buttons["返回主页"].firstMatch.waitForExistence(timeout:20));app.terminate()

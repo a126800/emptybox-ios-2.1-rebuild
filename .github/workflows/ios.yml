@@ -32,6 +32,7 @@ jobs:
           node tools/message-bubble-tests.cjs
           node tools/persona-library-tests.cjs
           node tools/persona-square-tests.cjs
+          node tools/companion-keyboard-tests.cjs
           node tools/web-tests.cjs
           node tools/companion-tests.cjs
           node tools/unified-tests.cjs
@@ -47,6 +48,7 @@ jobs:
             analysis/fixes222/clock-build15/**
             analysis/fixes222/bubbles-build16/**
             analysis/fixes222/personas-build17/**
+            analysis/fixes222/keyboard-build18/**
   build:
     needs: browser
     runs-on: macos-15
@@ -77,5 +79,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "空盒子.伴侣 2.2.2 build 17 · 人设广场与热门人设" \
-            --notes "2.2.2 build 17: app-matched lavender persona square with readable single-column cards, front-loaded apply controls, full-text copy, long-text paste and keyboard-safe editor; popular and custom tabs, search, single cover upload, create/edit/delete, per-character apply/restore and validated JSON import/native sharing. Includes user-supplied full Load, Zuo Jian and Lin texts with supplied covers; never auto-applied. Separate persona namespace preserves memories, conversations and settings. Online role prompts, group/date/background and handoff use selected personas; fixed offline/story scripts remain original. Retains time correction and independent reply bubbles. Full browser and native tests gate release. Physical iPhone 11/iOS 16.6 and live providers remain untested; no public upload server is claimed."
+            --title "空盒子.伴侣 2.2.2 build 18 · 输入时人物固定" \
+            --notes "2.2.2 build 18: fix keyboard-triggered upward character movement in all three companion chats. Keep small-stage dimensions independent of keyboard and contain artwork fully; only message space and composer adapt. Add accessible character labels, keyboard dismiss control and geometry regression checks across three phone sizes, three roles and small/full modes. Retains build17 persona square, full supplied popular presets, long-text paste, memories, chats, settings and bundle identity. Browser and native test gates remain enabled. Physical iPhone 11/iOS16.6 and third-party keyboard remain untested."

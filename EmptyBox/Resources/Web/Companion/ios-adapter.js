@@ -154,6 +154,16 @@
   document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))request('keyboard.focus',{focused:true}).catch(()=>{});});
   document.addEventListener('focusout',e=>{if(e.target.matches('input,textarea'))request('keyboard.focus',{focused:false}).catch(()=>{});});
   document.addEventListener('DOMContentLoaded',()=>{
+    const characterImage=document.getElementById('sprite'),characterName=document.getElementById('chatName');
+    if(characterImage&&characterName){
+      const labelCharacter=()=>{characterImage.alt=characterName.textContent.trim()+'立绘';};
+      new MutationObserver(labelCharacter).observe(characterName,{childList:true,subtree:true,characterData:true});labelCharacter();
+    }
+    if(window.__UNIFIED_COMPANION_HOST__&&document.getElementById('input')){
+      const done=document.createElement('button');done.id='companion-keyboard-done';done.type='button';done.textContent='完成';done.setAttribute('aria-label','收起聊天键盘');
+      done.addEventListener('pointerdown',event=>event.preventDefault());done.onclick=()=>document.activeElement?.blur();
+      document.querySelector('.topbar .top-actions')?.prepend(done);
+    }
     // Keep the original BGM controls, but own playback in a dedicated native player.
     const bgm=document.getElementById('bgm');
     if(bgm&&window.IOSBridge){

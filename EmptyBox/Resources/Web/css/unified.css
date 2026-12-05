@@ -72,16 +72,22 @@ html.unified-route,html.unified-route body{height:var(--companion-height,100vh);
 .unified-route #app{height:var(--companion-visible,100vh)!important;box-sizing:border-box;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)!important}
 .unified-route #screen-chat:not([hidden]){flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 .unified-route #screen-chat .chat-layout{height:100%!important;flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px}
-body.unified-route:not(.art-full):not(.sprite-full) #screen-chat .stage{position:relative;inset:auto;flex:0 0 auto;height:clamp(110px,24vh,210px)!important;min-height:0!important;max-height:none}
+/* The standing artwork owns a keyboard-independent frame. Only conversation space shrinks. */
+body.unified-route:not(.art-full):not(.sprite-full) #screen-chat .stage{position:relative;inset:auto;flex:0 0 auto;height:clamp(110px,calc(var(--companion-height,100svh) * .24),210px)!important;min-height:0!important;max-height:none}
+body.unified-route:not(.art-full):not(.sprite-full) #screen-chat .sprite{height:100%;width:100%;max-height:100%;max-width:100%;object-fit:contain;object-position:center bottom;transform:none}
 body.unified-route:not(.art-full):not(.sprite-full) #screen-chat .conversation{position:relative;flex:1 1 0;min-height:0;max-height:none;height:auto;padding-bottom:0;overflow:hidden}
 .unified-route #screen-chat .messages{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .unified-route #screen-chat .composer{flex:0 0 auto;position:relative;margin:0;box-sizing:border-box}
 .unified-route #screen-chat .conversation>.tiny{flex:0 0 auto;margin:4px 2px;font-size:10px;line-height:1.3}
 .unified-route #screen-chat .chat-head{flex:0 0 auto;padding:2px 2px 7px}
 .unified-route #screen-chat .chat-head h2{font-size:20px;margin:0}.unified-route #screen-chat .chat-head p{margin:4px 0}
-body.unified-route.companion-keyboard:not(.art-full):not(.sprite-full) #screen-chat .stage{height:clamp(70px,16vh,130px)!important}
-.unified-route.companion-keyboard #screen-chat .chat-head>div:first-child{display:none}
+.unified-route.companion-keyboard #screen-chat .chat-head{display:none}
 .unified-route.companion-keyboard #screen-chat .conversation>.tiny{display:none}
+.unified-route.companion-keyboard #screen-chat .chat-layout{gap:4px}
+.unified-route.companion-keyboard #screen-chat .messages{padding-top:0;padding-bottom:0}
+.unified-route.companion-keyboard #screen-chat .composer textarea{max-height:clamp(44px,calc(var(--companion-visible,100svh) * .15),100px)}
+#companion-keyboard-done{display:none;min-height:44px;padding:8px 10px;border:0;background:var(--ui-surface);color:var(--ui-accent);border-radius:12px;font:14px var(--ui-font)}
+.unified-route.companion-keyboard:has(#screen-chat:not([hidden])) #companion-keyboard-done{display:block}
 body.unified-route.art-full #app{height:var(--companion-height,100vh)!important;padding:0!important}
 body.unified-route.art-full #screen-chat{height:var(--companion-height,100vh)!important;box-sizing:border-box}
 body.unified-route.art-full #screen-chat .chat-layout{display:block;height:100%!important;position:relative}
@@ -95,4 +101,4 @@ body.unified-route.art-full .art-exit{top:calc(env(safe-area-inset-top) + 10px);
 body.unified-route.art-full.companion-keyboard #screen-chat .conversation{bottom:calc(var(--companion-height) - var(--companion-visible))!important;height:clamp(110px,calc(var(--companion-visible) * .45),300px)!important}
 body.unified-route.sprite-full:not(.art-full) #screen-chat .stage{height:100%!important;max-height:none!important;min-height:0}
 body.unified-route.sprite-full:not(.art-full) #screen-chat .conversation{position:absolute!important;bottom:0!important;height:55%;max-height:65%;background:linear-gradient(transparent,rgba(8,8,12,.8));box-sizing:border-box}
-@media(max-height:740px){body.unified-route:not(.art-full):not(.sprite-full) #screen-chat .stage{height:130px!important}.unified-route #screen-chat .chat-head p{display:none}.unified-route #screen-chat .chat-head h2{font-size:18px}.unified-route #screen-chat .chat-head .top-actions{padding-top:4px}}
+@media(max-height:740px){.unified-route #screen-chat .chat-head p{display:none}.unified-route #screen-chat .chat-head h2{font-size:18px}.unified-route #screen-chat .chat-head .top-actions{padding-top:4px}}
