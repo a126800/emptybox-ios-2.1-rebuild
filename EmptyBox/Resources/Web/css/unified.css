@@ -86,7 +86,7 @@ body.unified-route:not(.art-full):not(.sprite-full) #screen-chat .conversation{p
 .unified-route.companion-keyboard #screen-chat .chat-layout{gap:4px}
 .unified-route.companion-keyboard #screen-chat .messages{padding-top:0;padding-bottom:0}
 .unified-route.companion-keyboard #screen-chat .composer textarea{max-height:clamp(44px,calc(var(--companion-visible,100svh) * .15),100px)}
-#companion-keyboard-done{display:none;min-height:44px;padding:8px 10px;border:0;background:var(--ui-surface);color:var(--ui-accent);border-radius:12px;font:14px var(--ui-font)}
+#companion-keyboard-done{display:none;position:fixed;top:calc(env(safe-area-inset-top) + 18px);right:62px;box-sizing:border-box;width:44px;height:44px;min-height:44px;line-height:1;padding:0;border:0;background:var(--ui-surface);color:var(--ui-accent);border-radius:12px;font:14px var(--ui-font)}
 .unified-route.companion-keyboard:has(#screen-chat:not([hidden])) #companion-keyboard-done{display:block}
 body.unified-route.art-full #app{height:var(--companion-height,100vh)!important;padding:0!important}
 body.unified-route.art-full #screen-chat{height:var(--companion-height,100vh)!important;box-sizing:border-box}
