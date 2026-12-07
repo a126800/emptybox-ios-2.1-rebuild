@@ -1,9 +1,9 @@
-# 空盒子.伴侣 2.2.2 build 21
+# 空盒子.伴侣 2.2.2 build 22
 
 基于 2.2.0 的界面整理和功能修复，保留 UIKit + Swift + WKWebView 架构、原角色/剧情资源、聊天、记忆、CG、存档和 Bundle ID。用户确认目标为 iPhone 11 / iOS 16.6；最低 iOS 16.0，arm64。
 
 ## 本版变化
-- 新增「三人修罗场」：真实横屏同场、按角色人设顺序接话、选择单人/三个人插话、独立记录与取消调度、原 MiniMax 日语音色、七张专用背景和系统照片导入。
+- 新增「三人修罗场」：横竖屏单人立绘跟随发言者、按角色人设顺序接话、选择单人/三个人插话、独立记录与取消调度、原 MiniMax 日语音色、七张专用背景和系统照片导入。
 - 延续 build20 初始称呼提示、build19 关于页、build18 私聊键盘修复。新增验收记录见 analysis/three-person/ACCEPTANCE.md。
 - 修复三角色陪伴聊天输入时立绘上移：舞台固定为设备完整高度计算，立绘完整容纳。键盘仅调整消息与输入区，新增收起键盘入口；热门人设、聊天与记忆不变。
 - 人设广场支持三份用户提供的热门人设及封面、自定义创建/编辑/删除、直接粘贴完整正文、单封面、按角色应用/恢复、JSON 导入导出。人设独立保存，不改动长期记忆和聊天。
@@ -22,7 +22,7 @@
     bash scripts/build-ipa.sh
     bash scripts/test-ios.sh
 
-输出 dist/EmptyBox-2.2.2-build21-iOS16-TrollStore.ipa，ad-hoc 签名，无开发者证书和描述文件；安装由设备上的 TrollStore 完成。Actions 仅在构建、校验和模拟器测试成功后发布 Release。
+输出 dist/EmptyBox-2.2.2-build22-iOS16-TrollStore.ipa，ad-hoc 签名，无开发者证书和描述文件；安装由设备上的 TrollStore 完成。Actions 仅在构建、校验和模拟器测试成功后发布 Release。
 
 网页回归（Node + Playwright，依赖单独安装）：
 

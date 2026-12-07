@@ -1,5 +1,5 @@
 PASS webkit:entry native orientation and all transparent cast
-PASS webkit:all sizes reserve lower-artwork clearance with long subtitles and larger fonts
+PASS webkit:all sizes keep speaker artwork clear of side dialogue and controls
 PASS webkit:single selected character responds, actual callback starts glow
 PASS webkit:all target ordered replies and history contains public messages
 PASS webkit:backgrounds seven loaded, persist, no repeated chat or voice
@@ -8,9 +8,12 @@ PASS webkit:voice failure preserves text, retry does not regenerate
 PASS webkit:wrong character output rejected and no fabricated fallback
 PASS webkit:interjection discards late response; background stops automatic run
 PASS webkit:reduced motion disables animated image effect; leave restores portrait without changing old data
+PASS webkit:portrait matches immersive layout and switches only to actual speaker
+PASS webkit:portrait keyboard stable, small screens and larger text usable
+PASS webkit:portrait and landscape share one session and the same speaker stage
 PASS webkit:no JavaScript errors
 PASS chromium:entry native orientation and all transparent cast
-PASS chromium:all sizes reserve lower-artwork clearance with long subtitles and larger fonts
+PASS chromium:all sizes keep speaker artwork clear of side dialogue and controls
 PASS chromium:single selected character responds, actual callback starts glow
 PASS chromium:all target ordered replies and history contains public messages
 PASS chromium:backgrounds seven loaded, persist, no repeated chat or voice
@@ -19,4 +22,7 @@ PASS chromium:voice failure preserves text, retry does not regenerate
 PASS chromium:wrong character output rejected and no fabricated fallback
 PASS chromium:interjection discards late response; background stops automatic run
 PASS chromium:reduced motion disables animated image effect; leave restores portrait without changing old data
+PASS chromium:portrait matches immersive layout and switches only to actual speaker
+PASS chromium:portrait keyboard stable, small screens and larger text usable
+PASS chromium:portrait and landscape share one session and the same speaker stage
 PASS chromium:no JavaScript errors

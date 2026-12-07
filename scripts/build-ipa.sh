@@ -18,7 +18,7 @@ STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/Payload"
 ditto "$APP" "$STAGE/Payload/EmptyBox.app"
-OUT="$PWD/dist/EmptyBox-2.2.2-build21-iOS16-TrollStore.ipa"
+OUT="$PWD/dist/EmptyBox-2.2.2-build22-iOS16-TrollStore.ipa"
 if [ -f "$OUT" ]; then mv "$OUT" "$OUT.previous"; fi
 (cd "$STAGE" && /usr/bin/zip -qry "$OUT" Payload)
 python3 tools/verify_ipa.py "$OUT" --out dist/ipa-verification.json

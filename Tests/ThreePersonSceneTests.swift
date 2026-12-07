@@ -35,7 +35,7 @@ final class ThreePersonSceneTests: XCTestCase {
     @MainActor func testNativeVoiceStartCallbackMatchesActualPlayerAndStops() async throws {
         let controller=WebViewController(ephemeral:true);controller.loadViewIfNeeded()
         for _ in 0..<80 {
-            if (try? await controller.webView.evaluateJavaScript("typeof IOSBridge==='object'")) as? Bool == true {break}
+            if (try? await controller.webView.evaluateJavaScript("typeof ThreePersonScene==='object'")) as? Bool == true {break}
             try await Task.sleep(nanoseconds:150_000_000)
         }
         let url=try XCTUnwrap(Bundle.main.resourceURL?.appendingPathComponent("Web/Companion/bgm/01_infer.mp3"))

@@ -42,3 +42,82 @@ body.three-person-open{overflow:hidden!important}
 @media(max-width:700px){#tp-form{gap:5px}#three-person-scene #tp-targets button{padding:4px 6px;min-width:40px}#three-person-scene.tp-keyboard #tp-targets{display:none}}
 
 .tp-subtitle{max-height:var(--tp-subtitle-cap,66px)}
+
+/* Portrait keeps the existing immersive chat proportions; only the speaking actor is foregrounded. */
+#tp-portrait-name,#tp-menu,#tp-portrait-status{display:none}
+#three-person-scene[data-mode=portrait]{--tp-photo-shade:rgba(10,8,17,.12)}
+#three-person-scene[data-mode=portrait]::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(to bottom,var(--tp-photo-shade),transparent 28%,transparent 68%,rgba(10,8,17,.48))}
+#three-person-scene[data-mode=portrait] .tp-top{top:calc(env(safe-area-inset-top) + 12px);left:16px;right:16px;min-height:56px;gap:9px}
+#three-person-scene[data-mode=portrait] .tp-title{position:absolute;left:60px;right:110px;max-width:none;text-align:center;background:none;border:0;padding:0;pointer-events:none}
+#three-person-scene[data-mode=portrait] #tp-portrait-name{display:block;color:var(--ui-text);font-size:calc(18px * var(--text-scale));letter-spacing:2px;margin-bottom:3px}
+#three-person-scene[data-mode=portrait] #tp-title{font-size:calc(11px * var(--text-scale));font-weight:400;color:var(--ui-muted);letter-spacing:1px}
+#three-person-scene[data-mode=portrait] #tp-status{display:none}
+#three-person-scene[data-mode=portrait] .tp-top nav{width:100%;display:flex;justify-content:flex-end;align-items:center;gap:9px}
+#three-person-scene[data-mode=portrait] #tp-close{order:-1;margin-right:auto;font-size:27px;width:44px;padding:0}
+#three-person-scene[data-mode=portrait] #tp-history,#three-person-scene[data-mode=portrait] #tp-menu{display:block;width:44px;min-width:44px;font-size:20px;padding:0}
+#three-person-scene[data-mode=portrait] #tp-auto,#three-person-scene[data-mode=portrait] #tp-mode,#three-person-scene[data-mode=portrait] #tp-backgrounds{display:none}
+#three-person-scene[data-mode=portrait] .tp-top button{background:rgba(36,32,45,.65);border-color:var(--ui-line);border-radius:14px}
+#three-person-scene[data-mode=portrait] .tp-cast{left:6px;right:6px;top:calc(env(safe-area-inset-top) + 104px);bottom:calc(env(safe-area-inset-bottom) + 40px);display:block;z-index:1}
+#three-person-scene[data-mode=portrait] .tp-character{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity 240ms ease}
+#three-person-scene[data-mode=portrait] .tp-character.portrait-active{opacity:1;visibility:visible}
+#three-person-scene[data-mode=portrait] .tp-character img{width:100%;height:100%;object-fit:contain;object-position:center top}
+#three-person-scene[data-mode=portrait] .tp-character figcaption{display:none}
+#three-person-scene[data-mode=portrait] .tp-bottom{left:16px;right:16px;bottom:calc(var(--tp-height) - var(--tp-visible) + env(safe-area-inset-bottom) + 18px);gap:12px;max-height:calc(var(--tp-visible) - env(safe-area-inset-top) - 94px)}
+#three-person-scene[data-mode=portrait] .tp-subtitle{flex:0 1 auto;min-height:130px;height:clamp(130px,18vh,190px);max-height:clamp(150px,24vh,230px);background:rgba(15,12,23,.61);border:1px solid var(--ui-line);border-radius:22px;opacity:1;padding:19px 18px;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#three-person-scene[data-mode=portrait] #tp-name{text-align:center;font-size:calc(13px * var(--text-scale));font-weight:500;letter-spacing:2px;margin-bottom:14px}
+#three-person-scene[data-mode=portrait] #tp-line{text-align:center;max-height:calc(18vh - 50px);font-size:calc(16px * var(--text-scale));line-height:1.65;padding:0 2px}
+#three-person-scene[data-mode=portrait] #tp-form{flex-direction:column;background:none;border:0;padding:0;gap:12px}
+#three-person-scene[data-mode=portrait] .tp-target-row{width:100%;gap:7px;justify-content:center}
+#three-person-scene[data-mode=portrait] #tp-targets{width:100%;display:flex;gap:8px;justify-content:space-between;overflow:auto}
+#three-person-scene[data-mode=portrait] #tp-targets button{flex:1;padding:6px 8px;border-radius:22px;background:rgba(34,30,43,.74);min-height:38px;font-size:calc(12px * var(--text-scale));white-space:nowrap}
+#three-person-scene[data-mode=portrait] .tp-compose{width:100%;gap:10px;flex:none}
+#three-person-scene[data-mode=portrait] #tp-input{border-radius:27px;min-height:46px;height:46px;max-height:90px;background:rgba(10,8,17,.58);padding:11px 17px;border:1px solid var(--ui-line)}
+#three-person-scene[data-mode=portrait] #tp-send{min-width:48px;width:48px;height:48px;border-radius:50%;padding:0;font-size:23px;background:var(--ui-accent);color:var(--ui-bg);border:0;flex:none}
+#three-person-scene[data-mode=portrait] #tp-portrait-status{display:block;text-align:center;margin:0;color:var(--ui-muted);font-size:calc(10px * var(--text-scale));line-height:1.4}
+#three-person-scene[data-mode=portrait] #tp-error{background:var(--ui-surface);max-height:150px}
+#three-person-scene[data-mode=portrait] #tp-panel{left:12px;right:12px;width:calc(100% - 24px);max-height:calc(var(--tp-visible) - 45px);border-radius:22px}
+#three-person-scene[data-mode=portrait] .tp-background-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#three-person-scene[data-mode=portrait] #tp-panel-body>button{display:block;width:100%;margin:10px 0;text-align:left;padding:12px}
+#three-person-scene[data-mode=portrait].tp-keyboard .tp-title{display:block}
+#three-person-scene[data-mode=portrait].tp-keyboard .tp-bottom{gap:7px;max-height:calc(var(--tp-visible) - 110px)}
+#three-person-scene[data-mode=portrait].tp-keyboard .tp-subtitle{min-height:70px;height:100px;max-height:125px;padding:10px 14px;flex:0 1 auto}
+#three-person-scene[data-mode=portrait].tp-keyboard #tp-name{font-size:12px;margin-bottom:5px}
+#three-person-scene[data-mode=portrait].tp-keyboard #tp-line{max-height:62px;font-size:14px}
+#three-person-scene[data-mode=portrait].tp-keyboard #tp-form{padding:0;gap:7px}
+#three-person-scene[data-mode=portrait].tp-keyboard #tp-targets{display:flex}
+#three-person-scene[data-mode=portrait].tp-keyboard #tp-keyboard{font-size:11px;min-width:44px;padding:4px}
+#three-person-scene[data-mode=portrait].tp-keyboard #tp-portrait-status{display:none}
+:root[data-theme=light] #three-person-scene[data-mode=portrait] .tp-subtitle{background:rgba(255,252,255,.78)}
+:root[data-theme=light] #three-person-scene[data-mode=portrait] .tp-top button,:root[data-theme=light] #three-person-scene[data-mode=portrait] #tp-targets button{background:rgba(246,240,251,.86)}
+:root[data-theme=light] #three-person-scene[data-mode=portrait] #tp-input{background:rgba(255,252,255,.8)}
+@media(max-height:700px){#three-person-scene[data-mode=portrait] .tp-cast{top:calc(env(safe-area-inset-top) + 82px)}#three-person-scene[data-mode=portrait] .tp-bottom{gap:8px;bottom:calc(var(--tp-height) - var(--tp-visible) + env(safe-area-inset-bottom) + 12px)}#three-person-scene[data-mode=portrait] .tp-subtitle{height:130px;min-height:100px;padding:14px}#three-person-scene[data-mode=portrait] #tp-form{gap:8px}}
+@media(prefers-reduced-motion:reduce){#three-person-scene[data-mode=portrait] .tp-character{transition:none!important}}
+
+/* Both orientations now present one speaker, following the same actual-playback state. */
+#three-person-scene[data-mode=landscape] .tp-cast{left:calc(env(safe-area-inset-left) + 16px);right:calc(49% + 12px);top:18px;bottom:12px;display:block}
+#three-person-scene[data-mode=landscape] .tp-character{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity 240ms ease}
+#three-person-scene[data-mode=landscape] .tp-character.portrait-active{opacity:1;visibility:visible}
+#three-person-scene[data-mode=landscape] .tp-character img{object-fit:contain;object-position:center top}
+#three-person-scene[data-mode=landscape] .tp-character figcaption{top:auto;bottom:6px}
+#three-person-scene[data-mode=landscape] .tp-top{left:calc(51% + 10px);right:calc(env(safe-area-inset-right) + 12px);gap:6px;align-items:flex-start;top:calc(env(safe-area-inset-top) + 9px);flex-direction:column}
+#three-person-scene[data-mode=landscape] .tp-title{max-width:100%;padding:4px 9px}
+#three-person-scene[data-mode=landscape] .tp-top nav{width:100%;gap:4px;justify-content:space-between}
+#three-person-scene[data-mode=landscape] #tp-menu{display:none}
+#three-person-scene[data-mode=landscape] .tp-top nav button{padding:4px 6px;min-width:44px}
+#three-person-scene[data-mode=landscape] .tp-bottom{left:calc(51% + 10px);right:calc(env(safe-area-inset-right) + 12px);top:116px;bottom:calc(var(--tp-height) - var(--tp-visible) + env(safe-area-inset-bottom) + 9px);max-height:none;gap:8px}
+#three-person-scene[data-mode=landscape] .tp-subtitle{flex:1 1 auto;max-height:none;min-height:44px;overflow:auto;border-radius:18px;background:rgba(18,14,27,.68);padding:12px 14px}
+#three-person-scene[data-mode=landscape] #tp-line{max-height:none;text-align:left;overflow:visible;line-height:1.65}
+#three-person-scene[data-mode=landscape] #tp-name{margin-bottom:8px}
+#three-person-scene[data-mode=landscape] #tp-form{flex-direction:column;gap:6px;padding:7px}
+#three-person-scene[data-mode=landscape] .tp-target-row,#three-person-scene[data-mode=landscape] .tp-compose{width:100%}
+#three-person-scene[data-mode=landscape] #tp-targets{display:flex;gap:5px;flex:1}
+#three-person-scene[data-mode=landscape] #tp-targets button{flex:1;min-width:38px;padding:4px 6px}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-bottom{top:60px;overflow:auto;gap:3px;max-height:calc(var(--tp-visible) - 68px)}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-subtitle{flex:1 0 30px;min-height:30px;max-height:65px;padding:4px 8px}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-line{max-height:28px;overflow:auto}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-form{gap:3px;padding:3px}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-name{margin:0}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-targets{display:none}
+:root[data-theme=light] #three-person-scene[data-mode=landscape] .tp-subtitle{background:rgba(255,252,255,.8)}
+
+#three-person-scene[data-mode=portrait] #tp-portrait-status{min-height:32px;padding:5px 0;background:none;border:0;color:var(--ui-muted)}

@@ -8,12 +8,15 @@ def verify(path):
         info=plistlib.loads(z.read('Payload/EmptyBox.app/Info.plist'))
         assert info['CFBundleDisplayName']=='空盒子.伴侣', 'Incorrect app name'
         assert info['CFBundleShortVersionString']=='2.2.2', 'Incorrect patch version'
-        assert info['CFBundleVersion']=='20', 'Incorrect onboarding text patch build'
+        assert info['CFBundleVersion']=='22', 'Incorrect three-person portrait build'
         assert info['CFBundleIdentifier']=='com.lily.emptybox.ios21', 'Save-data identity changed'
         assert info.get('CFBundleIcons'), 'Compiled icon missing'
         assert not any('/L188/' in n for n in z.namelist()), 'Removed 2.3 resources are still packaged'
         for asset in ['Web/js/conversation-clock.js','Web/js/speech-pipeline.js','Web/js/unified-ui.js','Web/js/home-card-videos.js','Web/css/home-card-videos.css','Web/assets/home-video/load.mp4','Web/assets/home-video/zuo.mp4','Web/assets/home-video/lin.mp4','Web/js/dialogue-tags.js','Web/css/unified.css','Web/Companion/ios-adapter.js','netease-login.js']:
             assert 'Payload/EmptyBox.app/'+asset in z.namelist(),asset+' missing'
+        for asset in ['Web/js/three-person-session.js','Web/js/three-person-store.js','Web/js/three-person-services.js','Web/js/three-person-backgrounds.js','Web/js/three-person-view.js','Web/css/three-person.css']:
+            assert 'Payload/EmptyBox.app/'+asset in z.namelist(), asset+' missing'
+        assert sum('/assets/three-person/' in n and n.endswith('.webp') for n in z.namelist())==14
         companion=z.read('Payload/EmptyBox.app/Web/Companion/index.html').decode('utf-8')
         for asset in ['Web/js/persona-library.js','Web/js/persona-square.js','Web/css/persona-square.css','Web/data/persona-presets.js','Web/data/personas/load-otome-meta-v1.txt','Web/data/personas/zuo-rock-v1.txt','Web/data/personas/lin-artist-v1.txt']:
             assert 'Payload/EmptyBox.app/'+asset in z.namelist(), asset+' missing'
@@ -57,8 +60,8 @@ def verify(path):
         assert 'Payload/EmptyBox.app/Web/index.html' in z.namelist(), 'Web resources missing'
         assert 'Payload/EmptyBox.app/ios-bridge.js' in z.namelist(), 'iOS bridge missing'
         assert not any(n.endswith(('.dex','.so','.apk')) for n in z.namelist()), 'Android executable packaged as iOS'
-        images=sum(n.endswith('.webp') for n in z.namelist()); assert images==529
-        assert sum(n.endswith('.webp') and '/Companion/' not in n for n in z.namelist())==320
+        images=sum(n.endswith('.webp') for n in z.namelist()); assert images==543
+        assert sum(n.endswith('.webp') and '/Companion/' not in n and '/assets/three-person/' not in n for n in z.namelist())==320
         assert 'Payload/EmptyBox.app/companion-adapter.js' in z.namelist()
     return {'ipa':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'display_name':info['CFBundleDisplayName'],'version':info['CFBundleShortVersionString'],'architecture':'arm64','platform':'iOS device','minimum_ios':minimum,'bundle_id':info['CFBundleIdentifier'],'webp_images':images,'signature_load_command':signature,'compiled_app_icon':True,'removed_23_resources_absent':True,'moments_ui_absent':True,'trollstore_device_install':'NOT TESTED','iphone11_ios16_6_runtime':'NOT TESTED'}
 

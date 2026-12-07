@@ -1,4 +1,4 @@
-# 三人修罗场 · build 21 验收记录
+# 三人修罗场 · build 22 验收记录
 
 ## 基线与回滚
 - 用户提供的 ZIP SHA256：9c7975c7761890e6f238c09684a060a35c7c89e09b32ca85c7e93a1614b35494。
@@ -6,7 +6,7 @@
 - 原压缩包未改动。新功能位于 feature/three-person-scene；archive-snapshot 指向原始提交。无既有未提交修改被覆盖。Bundle ID、entitlements、最低 iOS16、build18 键盘修复与 build19/20 行为保留。
 
 ## 实际实现与复用
-- UIKit + WKWebView 保留。首页仅追加同风格入口；方向由 UIWindowScene 几何请求和控制器方向掩码管理。
+- UIKit + WKWebView 保留。首页追加横屏/竖屏入口，两种模式均只突出当前发言者的单人大立绘；方向由 UIWindowScene 几何请求和控制器方向掩码管理。
 - 原群聊拥有固定台词回退与多人混合响应，未替换它。新场景使用逐角色请求和严格 JSON characterId 校验，无本地台词回退。
 - canonical ID：load / zuo / lin；原陪伴模块：load / zj / lc；音色分别为 Japanese_IntellectualSenior / Japanese_SportyStudent / Japanese_InnocentBoy。
 - 使用 PersonaLibrary 当前人设、Store.profile、ConversationClock。每次只发送自己的长期记忆，不读取任何人的私聊原文，也不发送其他人的私密记忆。
@@ -15,7 +15,7 @@
 - 输入暂停后续安排；发送/暂停/历史/背景/退出/后台取消任务，epoch 和原生 URLSession 任务双重隔离。迟到结果不写记录、不发声。
 - MiniMax 使用现有官方鉴权与错误解析、翻译、SpeechPipeline 两句预取。新增 resumable 选项默认关闭，只有新场景开启，失败重试从未完成句子继续。
 - AVAudioPlayer 真正 play 成功后才发送 playing 回调；stopped 清除提示。背景音乐与一起听歌仅降音量，不调用恢复播放，因此手动暂停的声音不被重启。
-- 图片 alpha 轮廓 drop-shadow，240ms，统一品牌淡紫；Reduce Motion 使用静态姓名提示。三人始终单一当前说话者。
+- 图片 alpha 轮廓 drop-shadow，240ms，统一品牌淡紫；Reduce Motion 使用静态姓名提示。三人始终单一当前说话者；配音实际播放前不提前换立绘，文字模式与配音失败时跟随文本角色。
 - 七张原图实际读取、EXIF 校正、WebP 压缩及缩略图共约 1.06MB。PHPicker 导入自定义图至 Application Support，原子保存、最大12张、删除及坏文件错误处理。
 - 参考视频读取 38.64秒，8个关键帧，连续1～4秒解码89帧；未在生产页播放它，也未复制录屏浮层。
 - 按用户补充反馈，字幕/输入区让开原立绘腿部；原图本身终止于腿部，未虚构足部素材。键盘仅移动操作层。
@@ -23,16 +23,16 @@
 ## Windows 已执行
 - python tools/check_project.py：PASS，337原资源哈希校验，34份JavaScript语法，5份内联脚本，plist/entitlements/凭证扫描通过。
 - node tools/three-person-session-tests.cjs：12项 PASS，含显式启动、九次顺序、30次上限、单人/全体对象、迟到响应、输入、取消、重试、文字、存储失败。
-- node tools/three-person-web-tests.cjs：WebKit + Chromium 共22项 PASS，含4种横屏尺寸、1/1.3/1.7字号、立绘腿部留白、键盘、七背景、导入删除桥、串台拦截、配音失败、取消、旧记录隔离。
+- node tools/three-person-web-tests.cjs：WebKit + Chromium 共28项 PASS，含4种横屏尺寸、1/1.3/1.7字号、横屏左右分区、竖屏大立绘、键盘、七背景、导入删除桥、串台拦截、配音失败、取消、旧记录隔离。
 - 原有 speech-latency / conversation-clock / bgm-lifecycle / message-bubble / persona-library / persona-square / companion-keyboard / web / companion / unified 测试均执行并通过。
 - 旧图片总数断言因新增14张专用图从320增至334而更新；原320张独立哈希/数量验证不变，另验证专用14张。
 - 外部网络返回与原生桥在浏览器测试中为隔离夹具，绝不等同真实模型、MiniMax、系统照片选择器、iOS方向或真机测试。
 - 真实截图和 JSON 结果见本目录 browser/、scheduler-results.json、regression/、regression-results/。
 
 ## macOS 与设备
-- GitHub Actions：待本次 feature 分支运行实际结果补充。
+- GitHub Actions 47745256767：云端浏览器通过，macOS ARM64编译与ad-hoc签名通过；打包校验因旧脚本固定检查build20而失败，模拟器未执行。已更新校验脚本为build22与新增资源数量，再运行本次构建。
 - 新增 XCTest：资源、角色私密上下文隔离、真实本地音频播放事件、音乐降音不恢复、非法自定义图ID。
-- 新增 XCUITest：真实原生方向切换、三张立绘位置、原生键盘、退出恢复竖屏。
+- 新增 XCUITest：真实原生方向切换、当前立绘位置、原生键盘、退出恢复竖屏。
 - iPhone11 / iOS16.6 真机、TrollStore 覆盖安装：未执行，本机为 Windows，无已连接对应设备。
 - 真实模型服务、MiniMax 日语音频与额度：未执行，未找到或读取用户实际服务配置，未索取明文Key。
 
@@ -52,3 +52,9 @@
 13. 外部日语配音：未执行。
 14. Windows检查 PASS；macOS构建、模拟器独立记录；真机未执行。
 15. 夹具仅在 tools、Tests 和 UITests 中；生产页面不展示伪造结果。
+
+## 追加需求：统一横竖屏单人演出
+- 新视频 a3a75dad8aa245ab4514b58f62303f80.mp4 已读取：5.735秒、172帧，连续1～4秒89帧；仅参考切换效果。参考截图 c6cd3751-4834-4ae8-adae-27dff5a14e6b 已实际读取。
+- 用户最终要求覆盖最初“三人同时站场”：横屏也改为只显示当前发言者，左侧大立绘、右侧字幕及输入；竖屏采用顶部姓名/场景时间、单人大立绘、半透明字幕、对象按钮、圆角输入和发送。
+- 三人仍参与同一公共会话，按实际发言切换角色；横竖切换不新建会话、不重复请求、不重播旧音频。
+- 七背景、自定义导入、旧人设、记忆、所有配音设置和其他功能不变。
