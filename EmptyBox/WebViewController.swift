@@ -169,6 +169,12 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         super.viewDidLayoutSubviews()
         if didLoadPage { publishKeyboardGeometry() }
     }
+    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to:size,with:coordinator)
+        coordinator.animate(alongsideTransition:nil) { [weak self] _ in
+            self?.publishKeyboardGeometry()
+        }
+    }
     @objc private func keyboardChanged(_ notification: Notification) {
         keyboardScreen = notification.object as? UIScreen ?? view.window?.screen
         keyboardScreenFrame = (notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue ?? .zero
@@ -192,9 +198,20 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         let guideActive = hasKeyboard && guide.height > view.safeAreaInsets.bottom + 1 && guideInWeb.minY > 0
         let top = hasKeyboard ? min(webView.bounds.height, max(0, guideActive ? guideInWeb.minY : sceneFrame.minY)) : webView.bounds.height
         javascript(function: "window.__iosKeyboard", value: ["layoutHeight": view.bounds.height, "layoutWidth": view.bounds.width, "height": overlap.isFinite ? max(0, overlap) : 0,
-            "sceneLayoutHeight": webView.bounds.height, "sceneKeyboardTop": top,
+            "sceneLayoutHeight": webView.bounds.height, "sceneLayoutWidth": webView.bounds.width, "sceneKeyboardTop": top,
             "sceneConvertedTop": sceneFrame.minY.isFinite ? sceneFrame.minY : webView.bounds.height,
             "sceneGuideTop": guideInWeb.minY, "sceneGuideActive": guideActive])
+    }
+    private func completeSceneOrientation(_ id:String,epoch:Int,landscape:Bool,attempt:Int) {
+        guard epoch == sceneOrientationEpoch else { reply(id,error:"方向请求已被更新");return }
+        view.layoutIfNeeded()
+        let size=webView.bounds.size
+        if size.width > 0 && size.height > 0 && (landscape ? size.width > size.height : size.height > size.width) {
+            publishKeyboardGeometry()
+            reply(id,result:["layoutHeight":size.height,"layoutWidth":size.width,"sceneLayoutHeight":size.height,"sceneLayoutWidth":size.width,"sceneKeyboardTop":size.height,"height":0])
+        } else if attempt < 40 {
+            DispatchQueue.main.asyncAfter(deadline:.now()+0.05) { [weak self] in self?.completeSceneOrientation(id,epoch:epoch,landscape:landscape,attempt:attempt+1) }
+        } else { reply(id,error:"屏幕方向未完成切换，请重新进入"); }
     }
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         // Prevent automatic root-page panning; nested HTML panels remain scrollable.
@@ -315,7 +332,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                 self.sceneLandscape=false; self.setNeedsUpdateOfSupportedInterfaceOrientations()
                 self.javascript(function:"window.__threePersonOrientationError",value:error.localizedDescription)
             }
-            reply(id,result:true)
+            completeSceneOrientation(id,epoch:orientationEpoch,landscape:active,attempt:0)
         case "minimax.tts":
             do {
                 let req=try MiniMaxSpeech.request(args)

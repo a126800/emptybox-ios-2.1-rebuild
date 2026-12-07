@@ -8,13 +8,13 @@ def verify(path):
         info=plistlib.loads(z.read('Payload/EmptyBox.app/Info.plist'))
         assert info['CFBundleDisplayName']=='空盒子.伴侣', 'Incorrect app name'
         assert info['CFBundleShortVersionString']=='2.2.2', 'Incorrect patch version'
-        assert info['CFBundleVersion']=='26', 'Incorrect three-person portrait build'
+        assert info['CFBundleVersion']=='27', 'Incorrect three-person portrait build'
         assert info['CFBundleIdentifier']=='com.lily.emptybox.ios21', 'Save-data identity changed'
         assert info.get('CFBundleIcons'), 'Compiled icon missing'
         assert not any('/L188/' in n for n in z.namelist()), 'Removed 2.3 resources are still packaged'
         for asset in ['Web/js/conversation-clock.js','Web/js/speech-pipeline.js','Web/js/unified-ui.js','Web/js/home-card-videos.js','Web/css/home-card-videos.css','Web/assets/home-video/load.mp4','Web/assets/home-video/zuo.mp4','Web/assets/home-video/lin.mp4','Web/js/dialogue-tags.js','Web/css/unified.css','Web/Companion/ios-adapter.js','netease-login.js']:
             assert 'Payload/EmptyBox.app/'+asset in z.namelist(),asset+' missing'
-        for asset in ['Web/js/three-person-session.js','Web/js/three-person-store.js','Web/js/three-person-services.js','Web/js/three-person-backgrounds.js','Web/js/three-person-view.js','Web/css/three-person.css']:
+        for asset in ['Web/js/three-person-content.js','Web/js/three-person-actors.js','Web/js/three-person-panels.js','Web/js/three-person-session.js','Web/js/three-person-store.js','Web/js/three-person-services.js','Web/js/three-person-backgrounds.js','Web/js/three-person-view.js','Web/css/three-person.css']:
             assert 'Payload/EmptyBox.app/'+asset in z.namelist(), asset+' missing'
         assert sum('/assets/three-person/' in n and n.endswith('.webp') for n in z.namelist())==14
         companion=z.read('Payload/EmptyBox.app/Web/Companion/index.html').decode('utf-8')

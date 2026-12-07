@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const C=require('../EmptyBox/Resources/Web/js/three-person-content.js');let count=0;function test(name,fn){fn();console.log('PASS',name);count++;}
+test('valid plain single-character text survives without JSON',()=>assert.equal(C.parse('……夜还长。明天，记得来图书馆。','load').text,'……夜还长。明天，记得来图书馆。'));
+test('fenced JSON exact stable identity',()=>{const fence=String.fromCharCode(96).repeat(3);assert.equal(C.parse(fence+'json\n{"characterId":"zuo","text":"我在。","emotion":"笑"}\n'+fence,'zuo').emotion,'smile');});
+test('one speaker labels removed and emotion retained',()=>assert.deepEqual(C.parse('[左见|开心] 我在。\n左见：你继续。','zuo'),{characterId:'zuo',text:'我在。\n你继续。',emotion:'happy'}));
+test('optional unambiguous text-only object accepted',()=>assert.equal(C.parse('{"text":"好呀。"}','lin').characterId,'lin'));
+test('explicit wrong ID rejected',()=>assert.throws(()=>C.parse('{"characterId":"lin","text":"wrong"}','load'),/不匹配/));
+test('multiple character bodies rejected',()=>{for(const text of ['Load：好。\n左见：不。','【Load】好。【林创】不。','[Load|笑]好。[左见|笑]不。'])assert.throws(()=>C.parse(text,'load'));});
+test('truncated JSON is never displayed as dialogue',()=>assert.throws(()=>C.parse('{"characterId":"load","text":"hi','load'),/不完整/));
+test('thinking block hidden but real response preserved',()=>assert.equal(C.parse('<think>internal</think>我回来了。','lin').text,'我回来了。'));
+test('multi-object array rejected',()=>assert.throws(()=>C.parse('[{"text":"a"},{"text":"b"}]','load')));
+test('sentence punctuation, newline and quoted ending preserved',()=>assert.deepEqual(C.sentences('第一句。\n“第二句！”\n第三句'),['第一句。','“第二句！”','第三句']));
+test('public memory summarizer uses supplied public messages only',()=>{const text=JSON.stringify(C.publicMemoryContext('旧约定',[{role:'user',target:'lin',text:'周末见'},{role:'character',characterId:'lin',text:'好。'}]));assert.ok(text.includes('周末见')&&text.includes('旧约定'));assert.throws(()=>C.publicMemoryContext('',[]));});
+test('legacy scene and private settings survive isolated writes and failed save',()=>{let fail=false;const state={settings:{key:'fixture'},chats:{load:[{text:'private'}]},memories:{load:[{t:'secret'}]},threePersonScene:{version:1,background:'sakura',current:{id:'old',messages:[{text:'public'}]},archives:[]}};const original=JSON.stringify({settings:state.settings,chats:state.chats,memories:state.memories});const context={window:{},Store:{state,touch(){}},crypto:{randomUUID:()=> 'fixture-id'},localStorage:{setItem(){if(fail)throw Error('disk full');}}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../EmptyBox/Resources/Web/js/three-person-store.js'),'utf8'),context);const S=context.window.ThreePersonStore;S.memory('只在公开场景知道');S.outfit('load','home');S.reading('manual',1.5);assert.equal(S.read().current.id,'old');assert.equal(S.read().publicMemory.text,'只在公开场景知道');assert.equal(JSON.stringify({settings:state.settings,chats:state.chats,memories:state.memories}),original);fail=true;assert.throws(()=>S.memory('lost'));assert.equal(S.read().publicMemory.text,'只在公开场景知道');});
+console.log('TOTAL',count,'PASS');

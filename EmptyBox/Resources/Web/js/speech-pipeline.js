@@ -35,7 +35,7 @@
             const result=await schedule(i);if(active!==job||result.cancelled)return;
             if(result.error)throw result.error;
             schedule(i+1);
-            await play(result.audio,character);
+            await play(result.audio,character,job.lines[i],i);
             if(resumable)job.cursor=i+1;
           }
         })();if(resumable)job.playback=job.playback.catch(error=>{job.playback=null;throw error;});return job.playback;

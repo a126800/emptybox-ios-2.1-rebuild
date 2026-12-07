@@ -32,7 +32,7 @@
  const targetSelect=document.createElement('select');targetSelect.id='tp-target-select';targetSelect.setAttribute('aria-label','选择发言对象');for(const [id,name] of [['all','三个人'],['load','Load'],['zuo','左见'],['lin','林创']]){const option=document.createElement('option');option.value=id;option.textContent=name;targetSelect.append(option);}scene.querySelector('.tp-compose').prepend(targetSelect);
  document.body.appendChild(scene);
  const modal=document.createElement('dialog');modal.id='tp-panel';modal.setAttribute('aria-labelledby','tp-panel-title');modal.innerHTML='<header><h2 id="tp-panel-title"></h2><button id="tp-panel-close" aria-label="关闭面板">返回场景</button></header><div id="tp-panel-body"></div>';scene.appendChild(modal);
- let session=null,opened=false,opening=false,backgroundSerial=0,displayed=null,previousScreen=null,draftTimer=null,lastFocus=null,mode='landscape',focusCharacter='load',backgroundName='樱花河岸小路',modeChanging=false,lastKeyboard=null,clockTimer=null,switchTimer=null;
+ let session=null,opened=false,opening=false,closing=false,lifecycle=0,backgroundSerial=0,displayed=null,previousScreen=null,draftTimer=null,lastFocus=null,mode='landscape',focusCharacter='load',backgroundName='樱花河岸小路',modeChanging=false,lastKeyboard=null,clockTimer=null,switchTimer=null;
  function focusActor(cid){
   if(!S.CAST[cid])return;
   const changed=focusCharacter!==cid;focusCharacter=cid;
@@ -48,7 +48,7 @@
   portraitName.textContent=S.CAST[cid].name;scene.style.setProperty('--tp-name-color',CHARACTERS[cid]?.color||'var(--accent-2)');
  }
  function clock(){const time=ConversationClock.snapshot().time;$('tp-title').textContent=backgroundName+' · '+time;}
- function appearanceMode(){scene.dataset.mode=mode;modeButton.textContent=mode==='portrait'?'横屏':'竖屏';const isPortrait=mode==='portrait';$('tp-close').textContent='‹';$('tp-close').setAttribute('aria-label',isPortrait?'退出修罗场':'结束修罗场');$('tp-history').textContent='☰';$('tp-history').setAttribute('aria-label','修罗场历史');$('tp-send').setAttribute('aria-label','发送');for(const node of scene.querySelectorAll('.tp-character')){const cid=node.dataset.character;const wanted=isPortrait?S.CAST[cid].portrait:S.CAST[cid].sprite;if(node.querySelector('img').getAttribute('src')!==wanted)node.querySelector('img').src=wanted;}focusActor(focusCharacter);clock();}
+ function appearanceMode(){scene.dataset.mode=mode;modeButton.textContent=mode==='portrait'?'横屏':'竖屏';const isPortrait=mode==='portrait';$('tp-close').textContent='‹';$('tp-close').setAttribute('aria-label',isPortrait?'退出修罗场':'结束修罗场');$('tp-history').textContent='☰';$('tp-history').setAttribute('aria-label','修罗场历史');$('tp-send').setAttribute('aria-label','发送');focusActor(focusCharacter);clock();}
  const labels={idle:'等待开始',generating:'正在生成回复',waiting:'文字已到达 · 等待日语配音',playing:'正在说话',paused:'已暂停',failed:'此步骤失败',ended:'本场已结束'};
  function notice(text){$('tp-status').textContent=text;$('tp-portrait-status').textContent=text;if(modal.open){let feedback=$('tp-panel-feedback');if(!feedback){feedback=document.createElement('p');feedback.id='tp-panel-feedback';feedback.setAttribute('role','status');$('tp-panel-body').prepend(feedback);}feedback.textContent=text;}}
  function render(snapshot){
@@ -56,13 +56,15 @@
   $('tp-auto').textContent=active?'暂停':session?.data.messages.length||snapshot.queue.length?'继续':'开始自主对话';
   $('tp-auto').disabled=snapshot.state==='failed';$('tp-auto').setAttribute('aria-label',active?'暂停自主对话':'开始或继续，最多三轮');
   $('tp-status').textContent=(snapshot.typing?'输入中 · 暂停安排下一人':labels[snapshot.state])+' · 自主 '+Math.floor(snapshot.autoCount/3)+'/10 轮'+(snapshot.voiceOff?' · 文字模式':'');
-  if(snapshot.speaker)focusActor(snapshot.speaker);
+  if(snapshot.speaker)focusActor(snapshot.speaker);ThreePersonActors.resume();ThreePersonActors.talking(snapshot.speaker);
   $('tp-portrait-status').textContent=(active?'Ⅱ 暂停':'▷ '+(snapshot.queue.length?'继续':'开始三轮对话'))+' · '+(snapshot.failure?'本步失败，可重试':snapshot.typing?'输入中，暂停安排下一人':snapshot.voiceOff?'文字模式':'三人修罗场');
   for(const node of scene.querySelectorAll('.tp-character')){const speaking=node.dataset.character===snapshot.speaker;node.classList.toggle('speaking',speaking);node.setAttribute('aria-label',S.CAST[node.dataset.character].name+(speaking?'，正在说话':node.dataset.stagePosition==='front'?'，当前前景':'，在场倾听'));}
-  $('tp-error').hidden=!snapshot.failure;$('tp-text-mode').hidden=snapshot.failure?.step!=='speech';$('tp-error-text').textContent=snapshot.failure?.message||'';
+  nextLine.hidden=!snapshot.canAdvance;for(const row of transcript.querySelectorAll('[data-reading=true]')){if(!snapshot.line||row.dataset.messageId!==snapshot.line.messageId){const message=session?.data.messages.find(x=>x.id===row.dataset.messageId);if(message)row.querySelector('p').textContent=message.text;delete row.dataset.reading;if(transcript.dataset.reading!=='true')requestAnimationFrame(()=>{transcript.scrollTop=transcript.scrollHeight;});}}$('tp-error').hidden=!snapshot.failure;$('tp-text-mode').hidden=snapshot.failure?.step!=='speech';$('tp-error-text').textContent=snapshot.failure?.message||'';
   if(snapshot.failure?.step==='speech'&&displayed){$('tp-name').textContent=S.CAST[displayed.characterId].name+' · 配音失败，文字可读';focusActor(displayed.characterId);}
  }
- function showMessage(message){appendTranscript(message);displayed=message;$('tp-name').style.color=message.role==='character'?(CHARACTERS[message.characterId]?.color||'var(--accent-2)'):'var(--ui-muted)';$('tp-name').textContent=message.role==='user'?'你 → '+(S.CAST[message.target]?.name||'三个人'):S.CAST[message.characterId].name;$('tp-line').textContent=message.text;$('tp-line').scrollTop=0;if(message.role==='character'&&(!S.voiceEnabled()||session?.voiceOff))focusActor(message.characterId);}
+ function showMessage(message){appendTranscript(message);displayed=message;if(message.role==='character')ThreePersonActors.mood(message.characterId,message.emotion||'neutral').catch(e=>notice(e.message));$('tp-name').style.color=message.role==='character'?(CHARACTERS[message.characterId]?.color||'var(--accent-2)'):'var(--ui-muted)';$('tp-name').textContent=message.role==='user'?'你 → '+(S.CAST[message.target]?.name||'三个人'):S.CAST[message.characterId].name;$('tp-line').textContent=message.text;$('tp-line').scrollTop=0;if(message.role==='character'&&(!S.voiceEnabled()||session?.voiceOff))focusActor(message.characterId);}
+ const nextLine=document.createElement('button');nextLine.id='tp-next-line';nextLine.type='button';nextLine.hidden=true;nextLine.textContent='下一句';nextLine.onclick=()=>session?.advance();subtitle.append(nextLine);
+ function showLine(line){if(!opened)return;$('tp-name').textContent=S.CAST[line.characterId].name+' · '+(line.index+1)+'/'+line.count;$('tp-line').textContent=line.text;$('tp-line').scrollTop=0;const row=[...transcript.children].find(x=>x.dataset.messageId===line.messageId);if(row){row.querySelector('p').textContent=line.text;row.dataset.reading='true';if(transcript.dataset.reading!=='true')requestAnimationFrame(()=>{transcript.scrollTop=transcript.scrollHeight;});}nextLine.hidden=!session?.manualWake;}
  function appendTranscript(message){
   if([...transcript.children].some(node=>node.dataset.messageId===message.id))return;
   const nearBottom=transcript.dataset.reading!=='true';
@@ -79,25 +81,28 @@
  function persistDraft(){if(!session)return;session.data.draft=$('tp-input').value;try{storage.save(session.data);}catch(error){notice(error.message);}}
  async function applyBackground(id,persist=true){const token=++backgroundSerial,item=await bg.get(id);const image=new Image();image.src=item.url;await image.decode();if(token!==backgroundSerial||!opened)return;const layer=$('tp-background');layer.style.opacity='0';await new Promise(resolve=>setTimeout(resolve,120));if(token!==backgroundSerial||!opened)return;if(persist)storage.background(id);layer.style.backgroundImage='url("'+item.url+'")';layer.style.opacity='1';backgroundName=item.name;clock();}
  async function open(requestedMode='landscape'){
-  if(opened||opening)return;opening=true;mode=requestedMode==='portrait'?'portrait':'landscape';focusCharacter='load';appearanceMode();
+  if(opened||opening||closing)return;session=null;opening=true;const run=++lifecycle;lastKeyboard=null;mode=requestedMode==='portrait'?'portrait':'landscape';focusCharacter='load';appearanceMode();
   try{
    const data=storage.open();previousScreen=document.querySelector('.screen.active');previousScreen?.setAttribute('inert','');HomeCardVideos?.setCovered(true);UnifiedUI.stopSpeech();
-   await Promise.all([...scene.querySelectorAll('.tp-character img')].map(img=>img.decode()));
-   await request('scene.orientation',{active:mode==='landscape',scene:true});opened=true;scene.hidden=false;document.body.classList.add('three-person-open');
-   session=new ThreePersonSession.Session({generate:S.generate,speak:S.speak,cancel:S.cancel,stopSpeech:S.stopSpeech,save:storage.save,voiceEnabled:S.voiceEnabled,change:render,message:showMessage,notice},data);
+   await ThreePersonActors.mount(scene);
+   const geometry=await request('scene.orientation',{active:mode==='landscape',scene:true});if(run!==lifecycle)return;
+   if(geometry&&typeof geometry==='object')lastKeyboard=geometry;
+   opened=true;scene.hidden=false;document.body.classList.add('three-person-open');
+   session=new ThreePersonSession.Session({generate:S.generate,speak:S.speak,cancel:S.cancel,stopSpeech:S.stopSpeech,save:storage.save,voiceEnabled:S.voiceEnabled,reading:()=>storage.read().reading,line:showLine,change:render,message:showMessage,notice},data);
    $('tp-input').value=data.draft||'';restoreTranscript(data.messages);target(data.target||'all');if(data.messages.length)showMessage(data.messages[data.messages.length-1]);else{$('tp-name').textContent='三人修罗场';$('tp-line').textContent='主动开始三轮对话，或选择对象说一句话。';}
-   clockTimer=setInterval(clock,30000);layout();try{await applyBackground(storage.read().background||'sakura',false);}catch(error){await applyBackground('sakura');notice('上次背景不可用，已恢复樱花河岸。'+error.message);}
+   clockTimer=setInterval(clock,30000);layout();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(opened)layout();}));try{await applyBackground(storage.read().background||'sakura',false);}catch(error){await applyBackground('sakura');notice('上次背景不可用，已恢复樱花河岸。'+error.message);}
    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(opened)scene.classList.add('tp-ready');}));$('tp-portrait-status').focus({preventScroll:true});
   }catch(error){notice(error.message);IOSBridge.toast(error.message);await close(false);}finally{opening=false;}
  }
  async function close(end=true){
+  if(closing)return;closing=true;lifecycle++;ThreePersonActors.stop();
   clearTimeout(draftTimer);clearTimeout(switchTimer);scene.classList.remove('tp-ready','tp-switching');clearInterval(clockTimer);clockTimer=null;persistDraft();try{if(session){if(end)session.end();else session.pause('已离开场景');}}catch(error){IOSBridge.toast(error.message);}
-  opened=false;opening=false;backgroundSerial++;if(modal.open)modal.close();document.activeElement?.blur();scene.hidden=true;document.body.classList.remove('three-person-open');previousScreen?.removeAttribute('inert');
-  try{await request('scene.orientation',{active:false,scene:false});}catch(error){IOSBridge.toast('恢复竖屏失败：'+error.message);}HomeCardVideos?.setCovered(false);entry.focus({preventScroll:true});
+  opened=false;opening=false;backgroundSerial++;if(modal.open)modal.close();document.activeElement?.blur();scene.hidden=true;ThreePersonActors.stop();nextLine.hidden=true;document.body.classList.remove('three-person-open');previousScreen?.removeAttribute('inert');
+  try{await request('scene.orientation',{active:false,scene:false});}catch(error){IOSBridge.toast('恢复竖屏失败：'+error.message);}HomeCardVideos?.setCovered(false);entry.focus({preventScroll:true});lastKeyboard=null;closing=false;
  }
  function panel(title){session.pause('面板已打开 · 返回后点击继续');document.activeElement?.blur();lastFocus=document.activeElement;$('tp-panel-title').textContent=title;$('tp-panel-body').replaceChildren();modal.showModal();return $('tp-panel-body');}
- function closePanel(){modal.close();lastFocus?.focus?.({preventScroll:true});}
- function button(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>Promise.resolve(fn()).catch(e=>notice(e.message));return b;}
+ function closePanel(){S.cancel();modal.close();lastFocus?.focus?.({preventScroll:true});}
+ function button(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>Promise.resolve().then(fn).catch(e=>notice(e.message));return b;}
  function history(){const body=panel('本场与最近四场历史'),state=storage.read();for(const data of [session.data,...state.archives]){const h=document.createElement('h3');h.textContent=new Date(data.createdAt).toLocaleString()+(data.id===session.data.id?' · 本场':'');body.append(h);if(!data.messages.length){const p=document.createElement('p');p.textContent='尚未发言';body.append(p);}for(const msg of data.messages){const row=document.createElement('article'),who=document.createElement('strong'),text=document.createElement('p');who.textContent=msg.role==='user'?'你 → '+(S.CAST[msg.target]?.name||'三个人'):S.CAST[msg.characterId]?.name||'未知角色';text.textContent=msg.text;row.append(who,text);body.append(row);}}}
  async function backgrounds(){
   const body=panel('场景背景');const info=document.createElement('p');info.textContent='仅更换本场画面，不改变设备时间。';body.append(info);
@@ -107,10 +112,11 @@
   try{await fill();}catch(error){notice(error.message);const p=document.createElement('p');p.textContent=error.message;body.append(p);}
  }
  function layout(snapshot){
-  if(!opened)return;
   if(snapshot)lastKeyboard=snapshot;
-  const geometry=snapshot||lastKeyboard;
-  const full=Number(geometry?.sceneLayoutHeight)||Number(geometry?.layoutHeight)||Number(getComputedStyle(document.documentElement).getPropertyValue('--ios-layout-height').replace('px',''))||innerHeight;
+  if(!opened)return;
+  let geometry=snapshot||lastKeyboard;
+  const width=Number(geometry?.sceneLayoutWidth||geometry?.layoutWidth);if(width&&Math.abs(width-innerWidth)>4)geometry=null;
+  const full=Number(geometry?.sceneLayoutHeight)||Number(geometry?.layoutHeight)||document.documentElement.clientHeight||innerHeight;
   const exactTop=Number(geometry?.sceneKeyboardTop);
   const keyboard=Number.isFinite(exactTop)?full-Math.max(0,Math.min(full,exactTop)):Math.max(0,Math.min(full,Number(geometry?.height)||0));
   scene.style.setProperty('--tp-height',full+'px');scene.style.setProperty('--tp-visible',Math.max(100,full-keyboard)+'px');scene.classList.toggle('tp-keyboard',keyboard>0);
@@ -125,20 +131,21 @@
  window.__threePersonOrientationError=message=>{if(opened){IOSBridge.toast('屏幕方向切换失败：'+message);close(false);}};
  async function switchMode(){
   if(!opened||modeChanging)return;modeChanging=true;const old=mode;const wanted=mode==='portrait'?'landscape':'portrait';persistDraft();session.pause('已切换显示模式；点击继续接话');document.activeElement?.blur();if(modal.open)modal.close();
-  try{await request('scene.orientation',{active:wanted==='landscape',scene:true});mode=wanted;const state=storage.read();state.mode=mode;storage.write(state);appearanceMode();layout();requestAnimationFrame(()=>{transcript.scrollTop=transcript.scrollHeight;});}
+  try{lastKeyboard=null;const geometry=await request('scene.orientation',{active:wanted==='landscape',scene:true});if(geometry&&typeof geometry==='object')lastKeyboard=geometry;mode=wanted;const state=storage.read();state.mode=mode;storage.write(state);appearanceMode();layout();requestAnimationFrame(()=>{transcript.scrollTop=transcript.scrollHeight;});}
   catch(error){mode=old;appearanceMode();notice('方向切换失败：'+error.message);}finally{modeChanging=false;}
  }
+ const settingsPanels=ThreePersonPanels.create({panel,button,notice,session:()=>session});
  function sceneMenu(){const body=panel('三人修罗场');const info=document.createElement('p');info.textContent='三人始终在场，发言者平滑切换到前景，另外两人在身后倾听。横竖屏共用聊天与配音，切换后点击继续。';body.append(info);
-  body.append(button(session.queue.length?'继续对话':'开始三轮自主对话',()=>{closePanel();$('tp-auto').click();}),button('查看历史',()=>{closePanel();history();}),button('切换背景',()=>{closePanel();return backgrounds();}),button(mode==='portrait'?'切换横屏跟随发言者':'切换竖屏跟随发言者',switchMode),button('本场使用文字模式',()=>{closePanel();session.textMode();}),button('结束本场并返回',()=>close()));
+  body.append(button('表情与服装',settingsPanels.wardrobe),button('分句阅读',settingsPanels.reading),button('独立公共记忆',settingsPanels.memory),button(session.queue.length?'继续对话':'开始三轮自主对话',()=>{closePanel();$('tp-auto').click();}),button('查看历史',()=>{closePanel();history();}),button('切换背景',()=>{closePanel();return backgrounds();}),button(mode==='portrait'?'切换横屏跟随发言者':'切换竖屏跟随发言者',switchMode),button('本场使用文字模式',()=>{closePanel();session.textMode();}),button('结束本场并返回',()=>close()));
  }
  entry.onclick=()=>open('landscape');portraitEntry.onclick=()=>open('portrait');modeButton.onclick=switchMode;menuButton.onclick=sceneMenu;$('tp-auto').onclick=()=>{if(!session)return;document.activeElement?.blur();session.setTyping(false);if(['generating','waiting','playing'].includes(session.state))session.pause();else session.begin();};
- $('tp-close').onclick=()=>close();$('tp-history').onclick=history;$('tp-backgrounds').onclick=()=>backgrounds().catch(e=>notice(e.message));$('tp-panel-close').onclick=closePanel;modal.addEventListener('cancel',e=>{e.preventDefault();closePanel();});
+ $('tp-close').onclick=()=>close();$('tp-history').onclick=history;$('tp-backgrounds').onclick=()=>backgrounds().catch(e=>notice(e.message));$('tp-panel-close').onclick=closePanel;modal.addEventListener('close',()=>S.cancel());modal.addEventListener('cancel',e=>{e.preventDefault();closePanel();});
  targetSelect.onchange=()=>target(targetSelect.value);$('tp-targets').onclick=e=>{const node=e.target.closest('[data-target]');if(node)target(node.dataset.target);};$('tp-keyboard').addEventListener('pointerdown',event=>event.preventDefault());$('tp-keyboard').onclick=()=>$('tp-input').blur();
  $('tp-input').onfocus=()=>{session?.setTyping(true);request('keyboard.focus',{focused:true}).catch(()=>{});};$('tp-input').onblur=()=>{session?.setTyping(false);request('keyboard.focus',{focused:false}).catch(()=>{});};
  $('tp-input').oninput=()=>{$('tp-input').style.height='auto';$('tp-input').style.height=Math.min(76,$('tp-input').scrollHeight)+'px';clearTimeout(draftTimer);draftTimer=setTimeout(persistDraft,150);};
  $('tp-form').onsubmit=e=>{e.preventDefault();if(!session)return;try{if(session.send($('tp-input').value,session.data.target)){$('tp-input').value='';persistDraft();$('tp-input').blur();}}catch(error){notice(error.message);}};
  $('tp-retry').onclick=()=>session?.retry();$('tp-text-mode').onclick=()=>session?.textMode();
- function backgrounded(){if(opened){persistDraft();session?.pause('已进入后台或被系统打断；返回后点击继续');}}
+ function backgrounded(){ThreePersonActors.stop();if(opened){persistDraft();session?.pause('已进入后台或被系统打断；返回后点击继续');}}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)backgrounded();});window.addEventListener('pagehide',backgrounded);
  window.ThreePersonScene=Object.freeze({open,close,backgrounded,leavePage:()=>{if(opened)close(false);},snapshot:()=>session?{mode,focusCharacter,...session.snapshot(),data:JSON.parse(JSON.stringify(session.data))}:null});
 })();

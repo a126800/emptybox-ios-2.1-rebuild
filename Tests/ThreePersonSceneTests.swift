@@ -64,6 +64,33 @@ final class ThreePersonSceneTests: XCTestCase {
         XCTAssertTrue(music.snapshot["paused"] as? Bool ?? false)
         XCTAssertEqual(music.snapshot["elapsed"] as? Double ?? -1,position,accuracy:0.05)
     }
+    @MainActor func testNativeWebResponseCompatibilityAndIndependentPublicMemory() async throws {
+        let controller=WebViewController(ephemeral:true);controller.loadViewIfNeeded()
+        for _ in 0..<100 {
+            if (try? await controller.webView.evaluateJavaScript("typeof ThreePersonActors==='object'")) as? Bool == true {break}
+            try await Task.sleep(nanoseconds:100_000_000)
+        }
+        let result=try await controller.webView.evaluateJavaScript(#"""
+        (()=>{
+          const plain=ThreePersonContent.parse('明天记得来图书馆。','load');
+          let rejected=false;try{ThreePersonContent.parse('{"characterId":"lin","text":"wrong"}','load');}catch(_){rejected=true;}
+          Store.state.memories={load:[{t:'PRIVATE_NATIVE_MEMORY'}]};
+          ThreePersonStore.memory('公开约定：周末河边见');ThreePersonStore.outfit('load','home');ThreePersonStore.reading('manual',1.5);
+          const isolated=ThreePersonStore.read(),prompt=ThreePersonServices.context('lin',[])[0].content;
+          return {plain:plain.text,rejected,publicText:isolated.publicMemory.text,outfit:isolated.outfits.load,mode:isolated.reading.mode,privateMemory:Store.state.memories.load[0].t,shared:prompt.includes('周末河边见'),leaked:prompt.includes('PRIVATE_NATIVE_MEMORY')};
+        })()
+        """#) as? [String:Any]
+        XCTAssertEqual(result?["plain"] as? String,"明天记得来图书馆。")
+        XCTAssertEqual(result?["rejected"] as? Bool,true)
+        XCTAssertEqual(result?["publicText"] as? String,"公开约定：周末河边见")
+        XCTAssertEqual(result?["outfit"] as? String,"home")
+        XCTAssertEqual(result?["mode"] as? String,"manual")
+        XCTAssertEqual(result?["privateMemory"] as? String,"PRIVATE_NATIVE_MEMORY")
+        XCTAssertEqual(result?["shared"] as? Bool,true);XCTAssertEqual(result?["leaked"] as? Bool,false)
+        let paths=try await controller.webView.evaluateJavaScript("Object.values(ThreePersonActors.catalog).flatMap(list=>list.flatMap(item=>Object.values(item.moods).flatMap(pair=>[item.folder+pair.closed+'.webp',item.folder+pair.open+'.webp'])))") as? [String]
+        let root=try XCTUnwrap(Bundle.main.resourceURL?.appendingPathComponent("Web"))
+        for path in Set(try XCTUnwrap(paths)) {XCTAssertTrue(FileManager.default.fileExists(atPath:root.appendingPathComponent(path).path),path)}
+    }
     func testSceneBackgroundsRejectInvalidIdentifiers() {
         XCTAssertThrowsError(try SceneBackgroundStore.image("../../Info.plist"))
         XCTAssertThrowsError(try SceneBackgroundStore.remove("sakura"))

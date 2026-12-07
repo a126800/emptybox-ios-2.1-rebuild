@@ -4,6 +4,30 @@ final class ThreePersonUITests: XCTestCase {
     override func setUpWithError() throws {continueAfterFailure=false}
     func testLandscapeStageKeyboardAndReturnToPortrait() throws { try checkScene(portraitMode:false) }
     func testPortraitStageKeyboardAndReturnToPortrait() throws { try checkScene(portraitMode:true) }
+    func testRepeatedLandscapeAndPortraitEntryAlwaysFillsScreen() throws {
+        let app=XCUIApplication();app.launchArguments=["--ui-test-character","load"];app.launch();defer{app.terminate()}
+        let web=app.webViews["daily.web"],back=web.buttons["返回"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout:30));back.tap()
+        for portraitMode in [false,true,false,true] {
+            let entry=web.buttons[portraitMode ? "三人修罗场 竖屏" : "三人修罗场 横屏"].firstMatch
+            for _ in 0..<6 {if entry.exists && entry.isHittable {break};web.swipeUp()}
+            XCTAssertTrue(entry.waitForExistence(timeout:10));entry.tap()
+            let input=web.textViews["对场景中的角色说话"].firstMatch
+            XCTAssertTrue(input.waitForExistence(timeout:12))
+            let settled=XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in portraitMode ? app.frame.height>app.frame.width : app.frame.width>app.frame.height },object:app)
+            XCTAssertEqual(XCTWaiter.wait(for:[settled],timeout:10),.completed)
+            for name in ["Load","左见","林创"] {
+                let actor=web.images[name+"立绘"].firstMatch
+                XCTAssertTrue(actor.exists)
+                XCTAssertLessThan(abs(actor.frame.maxY-app.frame.maxY),3,"Reentry must not retain previous landscape height")
+            }
+            XCTAssertFalse(web.buttons["三人修罗场 横屏"].firstMatch.exists,"Underlying home must not remain visible behind a half-height scene")
+            let image=XCTAttachment(screenshot:XCUIScreen.main.screenshot());image.name=portraitMode ? "reentry-portrait-full-height" : "reentry-landscape-full-height";image.lifetime = .keepAlways;add(image)
+            web.buttons[portraitMode ? "退出修罗场" : "结束修罗场"].firstMatch.tap()
+            let restored=XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in app.frame.height>app.frame.width },object:app)
+            XCTAssertEqual(XCTWaiter.wait(for:[restored],timeout:10),.completed)
+        }
+    }
     private func checkScene(portraitMode:Bool) throws {
         let app=XCUIApplication();app.launchArguments=["--ui-test-character","load"];app.launch()
         defer{app.terminate()}
