@@ -2,18 +2,20 @@ import XCTest
 
 final class ThreePersonUITests: XCTestCase {
     override func setUpWithError() throws {continueAfterFailure=false}
-    func testLandscapeStageKeyboardAndReturnToPortrait() throws {
+    func testLandscapeStageKeyboardAndReturnToPortrait() throws { try checkScene(portraitMode:false) }
+    func testPortraitStageKeyboardAndReturnToPortrait() throws { try checkScene(portraitMode:true) }
+    private func checkScene(portraitMode:Bool) throws {
         let app=XCUIApplication();app.launchArguments=["--ui-test-character","load"];app.launch()
         defer{app.terminate()}
         let web=app.webViews["daily.web"]
         let back=web.buttons["返回"].firstMatch
         XCTAssertTrue(back.waitForExistence(timeout:30));back.tap()
-        let entry=web.buttons.matching(NSPredicate(format:"label CONTAINS %@","三人修罗场")).firstMatch
+        let entry=web.buttons[portraitMode ? "三人修罗场 竖屏" : "三人修罗场 横屏"].firstMatch
         for _ in 0..<6 {if entry.exists&&entry.isHittable{break};web.swipeUp()}
         XCTAssertTrue(entry.waitForExistence(timeout:10));entry.tap()
         let input=web.textViews["对场景中的角色说话"].firstMatch
         XCTAssertTrue(input.waitForExistence(timeout:15))
-        let landscape=XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in app.frame.width > app.frame.height },object:app)
+        let landscape=XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in portraitMode ? app.frame.height > app.frame.width : app.frame.width > app.frame.height },object:app)
         XCTAssertEqual(XCTWaiter.wait(for:[landscape],timeout:12),.completed)
         for name in ["Load","左见","林创"] {
             let present=web.images[name+"立绘"].firstMatch
@@ -24,13 +26,13 @@ final class ThreePersonUITests: XCTestCase {
         XCTAssertTrue(actor.exists)
         let original=actor.frame
         XCTAssertGreaterThanOrEqual(original.minY,0)
-        XCTAssertLessThanOrEqual(original.maxX,input.frame.minX+5)
-        let before=XCTAttachment(screenshot:XCUIScreen.main.screenshot());before.name="three-person-native-landscape";before.lifetime = .keepAlways;add(before)
+        if !portraitMode { XCTAssertLessThanOrEqual(original.maxX,input.frame.minX+5) }
+        let before=XCTAttachment(screenshot:XCUIScreen.main.screenshot());before.name=portraitMode ? "three-person-native-portrait" : "three-person-native-landscape";before.lifetime = .keepAlways;add(before)
         input.tap();XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout:10));input.typeText("keyboard\nmultiline")
         let current=actor.frame
         XCTAssertLessThan(abs(current.minY-original.minY),3)
         XCTAssertLessThan(abs(current.height-original.height),3)
-        let keyboardShot=XCTAttachment(screenshot:XCUIScreen.main.screenshot());keyboardShot.name="three-person-native-grounded-keyboard";keyboardShot.lifetime = .keepAlways;add(keyboardShot)
+        let keyboardShot=XCTAttachment(screenshot:XCUIScreen.main.screenshot());keyboardShot.name=portraitMode ? "three-person-native-portrait-keyboard" : "three-person-native-landscape-keyboard";keyboardShot.lifetime = .keepAlways;add(keyboardShot)
         print("SCENE_NATIVE_GAP input=\(input.frame) keyboard=\(app.keyboards.firstMatch.frame) app=\(app.frame)")
         XCTAssertLessThanOrEqual(input.frame.maxY,app.keyboards.firstMatch.frame.minY+3)
         XCTAssertLessThan(app.keyboards.firstMatch.frame.minY-input.frame.maxY,16,"Composer must dock closely above the keyboard")
@@ -42,7 +44,7 @@ final class ThreePersonUITests: XCTestCase {
         let dismissed=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:app.keyboards.firstMatch)
         XCTAssertEqual(XCTWaiter.wait(for:[dismissed],timeout:8),.completed)
         XCTAssertTrue(input.exists,"Hiding the keyboard must not dismiss the scene")
-        XCTAssertGreaterThan(app.frame.width,app.frame.height,"Hiding the keyboard must not change orientation")
+        XCTAssertTrue(portraitMode ? app.frame.height>app.frame.width : app.frame.width>app.frame.height,"Hiding the keyboard must not change orientation")
         let close=web.buttons.matching(NSPredicate(format:"identifier == %@ OR label == %@ OR label == %@","tp-close","结束修罗场","退出修罗场")).firstMatch
         XCTAssertTrue(close.waitForExistence(timeout:8),app.debugDescription);close.tap()
         let portrait=XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in app.frame.height > app.frame.width },object:app)

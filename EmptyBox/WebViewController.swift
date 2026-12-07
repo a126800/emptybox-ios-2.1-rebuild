@@ -3,6 +3,13 @@ import WebKit
 import AVFoundation
 import UserNotifications
 
+// Use UIKit's public inputAccessoryView hook only while the scene owns input.
+// The scene already provides dismiss/target controls, so WebKit's extra form toolbar is redundant.
+private final class SceneWebView: WKWebView {
+    var sceneInputActive = false
+    override var inputAccessoryView: UIView? { sceneInputActive ? nil : super.inputAccessoryView }
+}
+
 private final class WeakScriptMessageHandler: NSObject, WKScriptMessageHandler {
     weak var target: WKScriptMessageHandler?
     init(_ target: WKScriptMessageHandler) { self.target=target;super.init() }
@@ -94,7 +101,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
 
         }
 
-        webView = WKWebView(frame: .zero, configuration: config)
+        webView = SceneWebView(frame: .zero, configuration: config)
         webView.accessibilityIdentifier=companionRoute == nil ? "daily.web" : "companion.web"
         webView.navigationDelegate = self; webView.uiDelegate = self
         webView.isOpaque = false; webView.backgroundColor = view.backgroundColor
@@ -273,7 +280,14 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                 if openSettings { parent?.javascript(function:"window.__iosOpenSettings",value:NSNull()) }
             }
         case "scene.geometry":
-            if keyboardTestCharacter != nil, let data=try? JSONSerialization.data(withJSONObject:args,options:[.sortedKeys]),let text=String(data:data,encoding:.utf8) { NSLog("SCENE_GEOMETRY %@",text) }
+            if keyboardTestCharacter != nil, let data=try? JSONSerialization.data(withJSONObject:args,options:[.sortedKeys]),let text=String(data:data,encoding:.utf8) {
+                NSLog("SCENE_GEOMETRY %@",text)
+                let path=FileManager.default.temporaryDirectory.appendingPathComponent("three-person-geometry.jsonl")
+                if let line=(text+"\n").data(using:.utf8) {
+                    if !FileManager.default.fileExists(atPath:path.path) { try? Data().write(to:path) }
+                    if let handle=try? FileHandle(forWritingTo:path) { defer{try? handle.close()};try? handle.seekToEnd();try? handle.write(contentsOf:line) }
+                }
+            }
             reply(id,result:true)
         case "scene.cancel": cancelSceneTasks(); reply(id,result:true)
         case "scene.background.list":
@@ -290,6 +304,10 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             let active=args["active"] as? Bool ?? false
             sceneOrientationEpoch += 1;let orientationEpoch=sceneOrientationEpoch
             sceneLandscape=active
+            if let sceneWeb=webView as? SceneWebView {
+                sceneWeb.sceneInputActive=args["scene"] as? Bool ?? active
+                sceneWeb.reloadInputViews()
+            }
             setNeedsUpdateOfSupportedInterfaceOrientations()
             guard let scene=view.window?.windowScene else { sceneLandscape=false; reply(id,error:"场景尚未连接屏幕，请重试"); return }
             scene.requestGeometryUpdate(.iOS(interfaceOrientations:active ? .landscapeRight : .portrait)) { error in

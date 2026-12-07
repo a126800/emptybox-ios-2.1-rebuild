@@ -24,4 +24,9 @@ if ! xcrun xcresulttool export attachments --path build/iOS-Tests.xcresult --out
   echo 'Attachment export was unavailable; raw screenshots remain in the xcresult bundle.'
 fi
 
+# Diagnostic file is generated only by an explicit UI-test launch, never production.
+APP_DATA=$(xcrun simctl get_app_container "$DEVICE" com.lily.emptybox.ios21 data 2>/dev/null || true)
+if [ -n "$APP_DATA" ] && [ -f "$APP_DATA/tmp/three-person-geometry.jsonl" ]; then
+  cp "$APP_DATA/tmp/three-person-geometry.jsonl" build/logs/three-person-geometry.jsonl
+fi
 exit "$TEST_STATUS"
