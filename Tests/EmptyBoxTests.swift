@@ -22,7 +22,7 @@ final class EmptyBoxTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("index.html").path))
         XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("js/engine.js").path))
         let files = try FileManager.default.subpathsOfDirectory(atPath: root.path)
-        XCTAssertEqual(files.filter { $0.hasSuffix(".webp") && !$0.hasPrefix("Companion/") }.count, 320)
+        XCTAssertEqual(files.filter { $0.hasSuffix(".webp") && !$0.hasPrefix("Companion/") && !$0.hasPrefix("assets/three-person/") }.count, 320)
         XCTAssertEqual(files.filter { $0.hasSuffix(".webp") && $0.hasPrefix("Companion/") }.count, 209)
         XCTAssertNotNil(Bundle.main.url(forResource: "ios-bridge", withExtension: "js"))
         XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("js/conversation-clock.js").path))

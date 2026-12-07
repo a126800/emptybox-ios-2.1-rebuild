@@ -1,0 +1,11 @@
+{
+  "error": "Expected values to be strictly equal:\n\n334 !== 320\n",
+  "errors": [],
+  "state": {
+    "active": [
+      "screen-home"
+    ],
+    "error": "",
+    "toast": ""
+  }
+}

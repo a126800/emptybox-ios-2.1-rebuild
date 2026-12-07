@@ -14,8 +14,14 @@ final class MediaPlaybackService: NSObject, AVAudioPlayerDelegate {
     private var streamTimeout:Timer?
     private var streamLoop=false
     private var timer:Timer?
+    private var sceneObserver:NSObjectProtocol?
+    private var sceneDucked=false
     override init(){
         super.init()
+        sceneObserver=NotificationCenter.default.addObserver(forName:AudioPlaybackSession.sceneSpeechChanged,object:nil,queue:.main){[weak self] note in
+            guard let self=self else{return};self.sceneDucked=note.userInfo?["active"] as? Bool ?? false
+            self.player?.volume=self.sceneDucked ? 0.2:1;self.streaming?.volume=self.sceneDucked ? 0.2:1
+        }
         let center=MPRemoteCommandCenter.shared()
         for(command,name)in [(center.playCommand,"play"),(center.pauseCommand,"pause"),(center.togglePlayPauseCommand,"toggle"),(center.nextTrackCommand,"next"),(center.previousTrackCommand,"previous")]{
             let target=command.addTarget{[weak self]_ in DispatchQueue.main.async{self?.control?(name)};return .success}
@@ -26,14 +32,14 @@ final class MediaPlaybackService: NSObject, AVAudioPlayerDelegate {
         stopStream();timer?.invalidate();player?.stop()
         let item=try AVAudioPlayer(data:data);item.delegate=self
         guard item.prepareToPlay() else{throw NSError(domain:"EmptyBox.Media",code:1,userInfo:[NSLocalizedDescriptionKey:"音频格式无法解码"])}
-        player=item
+        player=item;item.volume=sceneDucked ? 0.2:1
         timer=Timer.scheduledTimer(withTimeInterval:0.3,repeats:true){[weak self]_ in self?.publish()}
         publish();return["duration":item.duration,"bytes":data.count]
     }
     func stream(url:URL,title:String,completion:@escaping(String?)->Void){
         clear();streamCompletion=completion
         let item=AVPlayerItem(url:url)
-        let av=AVPlayer(playerItem:item);streaming=av
+        let av=AVPlayer(playerItem:item);streaming=av;av.volume=sceneDucked ? 0.2:1
         observation=item.observe(\.status,options:[.new,.initial]){[weak self]item,_ in
             DispatchQueue.main.async{
                 guard let self=self,self.streaming?.currentItem === item else{return}
@@ -98,5 +104,5 @@ final class MediaPlaybackService: NSObject, AVAudioPlayerDelegate {
         MPNowPlayingInfoCenter.default().nowPlayingInfo=[MPMediaItemPropertyTitle:values["title"] as? String ?? "一起听歌",MPMediaItemPropertyArtist:values["character"] as? String ?? "空盒子",MPMediaItemPropertyPlaybackDuration:values["duration"] as? Double ?? 0,MPNowPlayingInfoPropertyElapsedPlaybackTime:values["elapsed"] as? Double ?? 0,MPNowPlayingInfoPropertyPlaybackRate:(values["playing"] as? Bool ?? false) ? 1.0 : 0.0]
     }
     func clear(){stopStream();timer?.invalidate();timer=nil;player?.stop();player=nil;MPNowPlayingInfoCenter.default().nowPlayingInfo=nil}
-    deinit{timer?.invalidate();streamTimeout?.invalidate();streaming?.pause();if let token=streamEnd{NotificationCenter.default.removeObserver(token)};for(command,target)in targets{command.removeTarget(target)}}
+    deinit{if let observer=sceneObserver{NotificationCenter.default.removeObserver(observer)};timer?.invalidate();streamTimeout?.invalidate();streaming?.pause();if let token=streamEnd{NotificationCenter.default.removeObserver(token)};for(command,target)in targets{command.removeTarget(target)}}
 }

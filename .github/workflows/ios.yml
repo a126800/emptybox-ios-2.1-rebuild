@@ -26,6 +26,8 @@ jobs:
       - name: Run daily, companion and new regression suites
         run: |
           export NODE_PATH="$PWD/.browser-tests/node_modules"
+          node tools/three-person-session-tests.cjs
+          node tools/three-person-web-tests.cjs
           node tools/bgm-lifecycle-tests.cjs
           node tools/speech-latency-tests.cjs
           node tools/conversation-clock-tests.cjs
@@ -42,6 +44,7 @@ jobs:
         with:
           name: EmptyBox-browser-evidence
           path: |
+            analysis/three-person/**
             analysis/browser-tests/**
             analysis/v670/browser-tests/**
             analysis/ui221/**
@@ -73,11 +76,11 @@ jobs:
             build/iOS-Tests.xcresult
           if-no-files-found: warn
       - name: Publish verified build
-        if: success()
+        if: success() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "空盒子.伴侣 2.2.2 build 20 · 初始称呼提示更新" \
-            --notes "2.2.2 build 20: change only the Load onboarding placeholder example from Lily to me. Saved names, default naming behavior, other character examples and chat data are unchanged. Retains build19 About cleanup and build18 keyboard repair. Browser and native tests gate publication. Physical iPhone installation remains untested."
+            --title "空盒子.伴侣 2.2.2 build 21 · 三人修罗场" \
+            --notes "2.2.2 build 21: Add the opt-in three-character landscape scene, isolated public session, cancellable ordered AI replies, existing Japanese voices, seven supplied backgrounds, photo imports and playback-synced lavender indicators. Keeps build20 naming, build19 About and build18 keyboard fixes. Browser and native tests gate publication; physical iPhone/TrollStore and actual external provider calls require separate verification."

@@ -1,0 +1,12 @@
+PASS explicit start, ordered nine replies and shared preceding content
+PASS automatic dialogue bounded at 30 character turns
+PASS selected single target is the only responder
+PASS all-target send yields ordered three-person replies
+PASS late generated reply after interjection is discarded
+PASS typing lets current speech finish, then pauses before next generation
+PASS pause invalidates playback and late start callback
+PASS generation retry repeats only failed step and keeps successful messages
+PASS speech retry does not regenerate or duplicate stored text
+PASS end prevents late callbacks, duplicate clicks and future requests
+PASS text-mode speaker follows displayed text and clears after pause
+PASS save failure does not erase prior public history

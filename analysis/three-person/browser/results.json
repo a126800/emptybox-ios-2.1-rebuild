@@ -1,0 +1,95 @@
+{
+  "executedAt": "2026-12-07T03:51:22.871Z",
+  "platform": "win32",
+  "fixture": "native bridge and network fixtures; not actual provider or native orientation",
+  "cases": [
+    {
+      "name": "webkit:entry native orientation and all transparent cast",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:all sizes reserve lower-artwork clearance with long subtitles and larger fonts",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:single selected character responds, actual callback starts glow",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:all target ordered replies and history contains public messages",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:backgrounds seven loaded, persist, no repeated chat or voice",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:keyboard keeps cast fixed; multiline and large text remain scrollable",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:voice failure preserves text, retry does not regenerate",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:wrong character output rejected and no fabricated fallback",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:interjection discards late response; background stops automatic run",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:reduced motion disables animated image effect; leave restores portrait without changing old data",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:no JavaScript errors",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:entry native orientation and all transparent cast",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:all sizes reserve lower-artwork clearance with long subtitles and larger fonts",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:single selected character responds, actual callback starts glow",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:all target ordered replies and history contains public messages",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:backgrounds seven loaded, persist, no repeated chat or voice",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:keyboard keeps cast fixed; multiline and large text remain scrollable",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:voice failure preserves text, retry does not regenerate",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:wrong character output rejected and no fabricated fallback",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:interjection discards late response; background stops automatic run",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:reduced motion disables animated image effect; leave restores portrait without changing old data",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:no JavaScript errors",
+      "status": "PASS"
+    }
+  ]
+}

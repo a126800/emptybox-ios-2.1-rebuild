@@ -38,7 +38,8 @@ def main():
     assert info['UIRequiredDeviceCapabilities']==['arm64']
     assert info['BGTaskSchedulerPermittedIdentifiers']==['com.lily.emptybox.ios21.refresh']
     assert 'await window.NativeHttp.post' in (web/'js/ai.js').read_text(encoding='utf-8')
-    assert len([p for p in web.rglob('*.webp') if 'Companion' not in p.relative_to(web).parts])==320
+    assert len([p for p in web.rglob('*.webp') if 'Companion' not in p.relative_to(web).parts and 'three-person' not in p.relative_to(web).parts])==320
+    assert len(list((web/'assets/three-person').glob('*.webp')))==14
     assert len(list((web/'Companion').rglob('*.webp')))==209
     assert len(list((web/'Companion').rglob('*.mp3')))==30
     assert (root/'EmptyBox/Resources/companion-adapter.js').exists()

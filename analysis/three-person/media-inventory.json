@@ -1,0 +1,114 @@
+{
+  "backgrounds": [
+    {
+      "name": "樱花河岸小路",
+      "source": "D:/Tencent Files/2010916078/nt_qq/nt_data/Pic/2026-12/Ori/1c4d7ef5e6f7b98e41df988cd7ea135d.png",
+      "exists": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "07e4f0a35f1705fb072c231a42ee476128055c097d3fa9bc328df9df77a57f1e",
+      "id": "sakura",
+      "resource": "assets/three-person/sakura.webp",
+      "compressedBytes": 313920
+    },
+    {
+      "name": "住宅门口·黄昏",
+      "source": "C:/Users/Lenovo/AppData/Local/Temp/codex-clipboard-1db0ad69-5b5a-408d-b952-105f83870be6.png",
+      "exists": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "a21a92fc38dfb0da0a913c0c83911a2d74f3a0ee74ca180333ed0ec2e23fb149",
+      "id": "door-dusk",
+      "resource": "assets/three-person/door-dusk.webp",
+      "compressedBytes": 243698
+    },
+    {
+      "name": "街道·夕阳",
+      "source": "C:/Users/Lenovo/AppData/Local/Temp/codex-clipboard-111132b1-2225-4eee-a98a-2cb6a96f6345.png",
+      "exists": true,
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "sha256": "c34b12c9b2644b821a3803896287e9745cb0b34f130f2b50fdc880d1bad8d23d",
+      "id": "street-sunset",
+      "resource": "assets/three-person/street-sunset.webp",
+      "compressedBytes": 87590
+    },
+    {
+      "name": "街道·夜幕",
+      "source": "C:/Users/Lenovo/AppData/Local/Temp/codex-clipboard-fdd379a0-655c-4dd0-92c5-0ba919c697be.png",
+      "exists": true,
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "sha256": "134473fd171316968665fe8568beb3df09164b1d5b2063771783c0318cdb2150",
+      "id": "street-night",
+      "resource": "assets/three-person/street-night.webp",
+      "compressedBytes": 92410
+    },
+    {
+      "name": "画室",
+      "source": "C:/Users/Lenovo/AppData/Local/Temp/codex-clipboard-da769bc0-df63-4f5b-b85c-eb3458828c20.png",
+      "exists": true,
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "sha256": "5bdb12c33dfc65a0fa5c38128bd38f95dffa8a9aa9ceb4c0159ae69a0f6f6707",
+      "id": "studio",
+      "resource": "assets/three-person/studio.webp",
+      "compressedBytes": 140254
+    },
+    {
+      "name": "校园连廊",
+      "source": "C:/Users/Lenovo/AppData/Local/Temp/codex-clipboard-4924d5cb-689b-4684-a102-f385fe4f4e13.png",
+      "exists": true,
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "sha256": "e0e7fec8014ab70465f82c172544a0274a676f7e779971d282f447fc77b3d66f",
+      "id": "corridor",
+      "resource": "assets/three-person/corridor.webp",
+      "compressedBytes": 86870
+    },
+    {
+      "name": "住宅门口·夜晚",
+      "source": "C:/Users/Lenovo/AppData/Local/Temp/codex-clipboard-c545676e-5de2-4612-935e-87daffa542e9.png",
+      "exists": true,
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "sha256": "c2eda0399be5f6a49e27d92238817f0eac78e7578bd9d5f18bdddb45ba1c66b5",
+      "id": "door-night",
+      "resource": "assets/three-person/door-night.webp",
+      "compressedBytes": 52586
+    }
+  ],
+  "video": {
+    "exists": true,
+    "opened": true,
+    "fps": 29.99454100647666,
+    "frames": 1159.0,
+    "seconds": 38.64036458333333,
+    "size": [
+      1560.0,
+      720.0
+    ],
+    "continuous_1_to_4s_decoded_frames": 89
+  }
+}

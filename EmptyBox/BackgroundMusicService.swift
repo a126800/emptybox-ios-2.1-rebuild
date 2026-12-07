@@ -9,11 +9,17 @@ final class BackgroundMusicService: NSObject, AVAudioPlayerDelegate {
     private var timer: Timer?
     private var observers: [NSObjectProtocol] = []
     private var wantsPlayback = false
+    private var sceneDucked = false
+    private var userVolume: Float = 0.35
     var progress: (([String:Any]) -> Void)?
 
     override init() {
         super.init()
         let center=NotificationCenter.default
+        observers.append(center.addObserver(forName:AudioPlaybackSession.sceneSpeechChanged,object:nil,queue:.main){[weak self] note in
+            guard let self=self else{return};self.sceneDucked=note.userInfo?["active"] as? Bool ?? false
+            self.player?.volume=self.userVolume * (self.sceneDucked ? 0.2:1)
+        })
         observers.append(center.addObserver(forName:AVAudioSession.interruptionNotification,object:nil,queue:.main){[weak self] note in
             guard let self=self,let raw=note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
                   let type=AVAudioSession.InterruptionType(rawValue:raw) else{return}
@@ -51,7 +57,7 @@ final class BackgroundMusicService: NSObject, AVAudioPlayerDelegate {
         Self.activeService=self
         try AudioPlaybackSession.activate()
         player?.numberOfLoops=loop ? -1:0
-        player?.volume=Float(min(1,max(0,volume)))
+        userVolume=Float(min(1,max(0,volume)));player?.volume=userVolume * (sceneDucked ? 0.2:1)
         guard player?.play() == true else { throw Self.failure("背景音乐启动失败，请重试") }
         wantsPlayback=true
         if timer == nil { timer=Timer.scheduledTimer(withTimeInterval:0.5,repeats:true){[weak self]_ in self?.publish()} }
@@ -61,7 +67,7 @@ final class BackgroundMusicService: NSObject, AVAudioPlayerDelegate {
     @discardableResult func command(_ args:[String:Any]) throws -> [String:Any] {
         switch args["command"] as? String ?? "" {
         case "pause":pause()
-        case "volume":player?.volume=Float(min(1,max(0,args["volume"] as? Double ?? 0.35)))
+        case "volume":userVolume=Float(min(1,max(0,args["volume"] as? Double ?? 0.35)));player?.volume=userVolume * (sceneDucked ? 0.2:1)
         case "seek":if let player=player { player.currentTime=min(player.duration,max(0,args["time"] as? Double ?? 0)) }
         case "loop":player?.numberOfLoops=(args["enabled"] as? Bool ?? true) ? -1:0
         default:throw Self.failure("未支持的背景音乐操作")
@@ -70,7 +76,7 @@ final class BackgroundMusicService: NSObject, AVAudioPlayerDelegate {
     }
     func pause(){wantsPlayback=false;player?.pause();publish()}
     func stop(){wantsPlayback=false;timer?.invalidate();timer=nil;player?.stop();player=nil;fileName=nil;if Self.activeService === self { Self.activeService=nil };publish()}
-    var snapshot:[String:Any]{["file":fileName ?? "","duration":player?.duration ?? 0.0,"elapsed":player?.currentTime ?? 0.0,"paused":!(player?.isPlaying ?? false),"volume":Double(player?.volume ?? 0.35),"loop":(player?.numberOfLoops ?? -1) == -1]}
+    var snapshot:[String:Any]{["file":fileName ?? "","duration":player?.duration ?? 0.0,"elapsed":player?.currentTime ?? 0.0,"paused":!(player?.isPlaying ?? false),"volume":Double(userVolume),"loop":(player?.numberOfLoops ?? -1) == -1]}
     private func publish(error:String?=nil){var state=snapshot;if let error=error{state["error"]=error};progress?(state)}
     func audioPlayerDecodeErrorDidOccur(_ player:AVAudioPlayer,error:Error?){wantsPlayback=false;publish(error:error?.localizedDescription ?? "背景音乐解码失败")}
     func audioPlayerDidFinishPlaying(_ player:AVAudioPlayer,successfully flag:Bool){wantsPlayback=false;publish()}

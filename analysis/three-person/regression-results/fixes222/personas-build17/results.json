@@ -1,0 +1,531 @@
+{
+  "executedAt": "2026-12-07T03:43:48.060Z",
+  "cases": [
+    {
+      "name": "webkit:supplied-hot-load-preset-full-text-cover-and-existing-home-actions",
+      "status": "PASS",
+      "detail": "User-supplied original text and supplied cover; only Load eligible, never auto-applied; full text reaches actual request body"
+    },
+    {
+      "name": "webkit:supplied-hot-zuo-preset-original-abbreviations-cover-and-role-isolation",
+      "status": "PASS",
+      "detail": "Full user text retained verbatim, supplied red-haired cover, only Zuo Jian affected"
+    },
+    {
+      "name": "webkit:supplied-hot-lin-preset-full-text-cover-and-role-isolation",
+      "status": "PASS",
+      "detail": "Full Lin text and native clipboard payload retained verbatim; supplied blue-haired cover, only Lin affected and memories unchanged"
+    },
+    {
+      "name": "webkit:paste-full-persona-preserves-newlines-selection-capacity-and-save",
+      "status": "PASS",
+      "detail": "Synthetic browser paste events exercise the actual editor handler, including 12k+ text, selection replacement, rejected overflow, save and cleanup; iOS long-press menu requires device verification"
+    },
+    {
+      "name": "webkit:create-cover-three-role-card-apply-and-edit-without-touching-memories",
+      "status": "PASS",
+      "detail": "Actual image upload compressed to a single embedded cover; applied edit updates all chosen roles"
+    },
+    {
+      "name": "webkit:export-allowlist-import-and-invalid-file-feedback",
+      "status": "PASS",
+      "detail": "Native share bridge fixture, real file import; no API key, memories or chat included"
+    },
+    {
+      "name": "webkit:independent-three-role-assignments-search-reload-and-memory-edits",
+      "status": "PASS",
+      "detail": "Separate role selection survives reload; memory edits do not overwrite personas"
+    },
+    {
+      "name": "webkit:real-daily-model-payloads-and-handoff-have-correct-persona-and-independent-memory",
+      "status": "PASS",
+      "detail": [
+        "load",
+        "zuo",
+        "lin"
+      ]
+    },
+    {
+      "name": "webkit:three-companion-payloads-group-date-and-background-use-selected-personas",
+      "status": "PASS",
+      "detail": "Captured actual production model request bodies, explicit responses only"
+    },
+    {
+      "name": "webkit:restore-delete-and-profile-save-do-not-remove-personas-or-memories",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:small-phone-dark-light-large-type-reduce-motion-and-return",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 320,
+          "theme": "dark",
+          "scroll": 320,
+          "body": 320
+        },
+        {
+          "width": 320,
+          "theme": "light",
+          "scroll": 320,
+          "body": 320
+        },
+        {
+          "width": 414,
+          "theme": "dark",
+          "scroll": 414,
+          "body": 414
+        },
+        {
+          "width": 414,
+          "theme": "light",
+          "scroll": 414,
+          "body": 414
+        }
+      ]
+    },
+    {
+      "name": "webkit:curated-hot-fixture-detail-copy-and-apply-without-fake-production-catalog",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:redesigned-list-detail-editor-small-screens-themes-and-keyboard-height",
+      "status": "PASS",
+      "detail": {
+        "measurements": [
+          {
+            "width": 320,
+            "theme": "dark",
+            "surface": "list",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "dark",
+            "surface": "detail",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "dark",
+            "surface": "editor",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "light",
+            "surface": "list",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "light",
+            "surface": "detail",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "light",
+            "surface": "editor",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 390,
+            "theme": "dark",
+            "surface": "list",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "dark",
+            "surface": "detail",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "dark",
+            "surface": "editor",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "light",
+            "surface": "list",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "light",
+            "surface": "detail",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "light",
+            "surface": "editor",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "dark",
+            "surface": "list",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "dark",
+            "surface": "detail",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "dark",
+            "surface": "editor",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "light",
+            "surface": "list",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "light",
+            "surface": "detail",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "light",
+            "surface": "editor",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          }
+        ],
+        "keyboard": "Injected native height callback, not physical iPhone keyboard"
+      }
+    },
+    {
+      "name": "webkit:no-uncaught-errors",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:supplied-hot-load-preset-full-text-cover-and-existing-home-actions",
+      "status": "PASS",
+      "detail": "User-supplied original text and supplied cover; only Load eligible, never auto-applied; full text reaches actual request body"
+    },
+    {
+      "name": "chromium:supplied-hot-zuo-preset-original-abbreviations-cover-and-role-isolation",
+      "status": "PASS",
+      "detail": "Full user text retained verbatim, supplied red-haired cover, only Zuo Jian affected"
+    },
+    {
+      "name": "chromium:supplied-hot-lin-preset-full-text-cover-and-role-isolation",
+      "status": "PASS",
+      "detail": "Full Lin text and native clipboard payload retained verbatim; supplied blue-haired cover, only Lin affected and memories unchanged"
+    },
+    {
+      "name": "chromium:paste-full-persona-preserves-newlines-selection-capacity-and-save",
+      "status": "PASS",
+      "detail": "Synthetic browser paste events exercise the actual editor handler, including 12k+ text, selection replacement, rejected overflow, save and cleanup; iOS long-press menu requires device verification"
+    },
+    {
+      "name": "chromium:create-cover-three-role-card-apply-and-edit-without-touching-memories",
+      "status": "PASS",
+      "detail": "Actual image upload compressed to a single embedded cover; applied edit updates all chosen roles"
+    },
+    {
+      "name": "chromium:export-allowlist-import-and-invalid-file-feedback",
+      "status": "PASS",
+      "detail": "Native share bridge fixture, real file import; no API key, memories or chat included"
+    },
+    {
+      "name": "chromium:independent-three-role-assignments-search-reload-and-memory-edits",
+      "status": "PASS",
+      "detail": "Separate role selection survives reload; memory edits do not overwrite personas"
+    },
+    {
+      "name": "chromium:real-daily-model-payloads-and-handoff-have-correct-persona-and-independent-memory",
+      "status": "PASS",
+      "detail": [
+        "load",
+        "zuo",
+        "lin"
+      ]
+    },
+    {
+      "name": "chromium:three-companion-payloads-group-date-and-background-use-selected-personas",
+      "status": "PASS",
+      "detail": "Captured actual production model request bodies, explicit responses only"
+    },
+    {
+      "name": "chromium:restore-delete-and-profile-save-do-not-remove-personas-or-memories",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:small-phone-dark-light-large-type-reduce-motion-and-return",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 320,
+          "theme": "dark",
+          "scroll": 320,
+          "body": 320
+        },
+        {
+          "width": 320,
+          "theme": "light",
+          "scroll": 320,
+          "body": 320
+        },
+        {
+          "width": 414,
+          "theme": "dark",
+          "scroll": 414,
+          "body": 414
+        },
+        {
+          "width": 414,
+          "theme": "light",
+          "scroll": 414,
+          "body": 414
+        }
+      ]
+    },
+    {
+      "name": "chromium:curated-hot-fixture-detail-copy-and-apply-without-fake-production-catalog",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:redesigned-list-detail-editor-small-screens-themes-and-keyboard-height",
+      "status": "PASS",
+      "detail": {
+        "measurements": [
+          {
+            "width": 320,
+            "theme": "dark",
+            "surface": "list",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "dark",
+            "surface": "detail",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "dark",
+            "surface": "editor",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "light",
+            "surface": "list",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "light",
+            "surface": "detail",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 320,
+            "theme": "light",
+            "surface": "editor",
+            "scroll": 320,
+            "body": 320,
+            "top": 0,
+            "bottom": 568
+          },
+          {
+            "width": 390,
+            "theme": "dark",
+            "surface": "list",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "dark",
+            "surface": "detail",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "dark",
+            "surface": "editor",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "light",
+            "surface": "list",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "light",
+            "surface": "detail",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 390,
+            "theme": "light",
+            "surface": "editor",
+            "scroll": 390,
+            "body": 390,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "dark",
+            "surface": "list",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "dark",
+            "surface": "detail",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "dark",
+            "surface": "editor",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "light",
+            "surface": "list",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "light",
+            "surface": "detail",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          },
+          {
+            "width": 414,
+            "theme": "light",
+            "surface": "editor",
+            "scroll": 414,
+            "body": 414,
+            "top": 0,
+            "bottom": 844
+          }
+        ],
+        "keyboard": "Injected native height callback, not physical iPhone keyboard"
+      }
+    },
+    {
+      "name": "chromium:no-uncaught-errors",
+      "status": "PASS"
+    }
+  ],
+  "network": "EXPLICIT MODEL AND NATIVE FIXTURES",
+  "physicalIPhone": "NOT EXECUTED"
+}

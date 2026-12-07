@@ -1,0 +1,71 @@
+import XCTest
+import WebKit
+import AVFoundation
+@testable import EmptyBox
+
+final class ThreePersonSceneTests: XCTestCase {
+    @MainActor func testSceneResourcesAndPrivateContextSeparation() async throws {
+        let controller=WebViewController(ephemeral:true);controller.loadViewIfNeeded()
+        var ready=false
+        for _ in 0..<80 {
+            if (try? await controller.webView.evaluateJavaScript("typeof window.ThreePersonScene==='object'")) as? Bool == true {ready=true;break}
+            try await Task.sleep(nanoseconds:150_000_000)
+        }
+        XCTAssertTrue(ready);guard ready else{return}
+        let result=try await controller.webView.evaluateJavaScript(#"""
+        (()=>{
+          Store.saveSettings({profile:{onboarded:true,names:{load:'姓名甲',zuo:'姓名乙',lin:'姓名丙'},prefs:[]}});
+          Store.state.chats={load:[{role:'user',text:'PRIVATE_TRANSCRIPT'}]};
+          Store.state.memories={load:[{t:'LOAD_PRIVATE'}],zuo:[{t:'ZUO_PRIVATE'}],lin:[{t:'LIN_PRIVATE'}]};
+          return Object.fromEntries(['load','zuo','lin'].map(id=>[id,ThreePersonServices.context(id,[{role:'user',target:'all',text:'PUBLIC_TOPIC'}]).map(x=>x.content).join('\n')]));
+        })()
+        """#) as? [String:String]
+        for (id,marker) in [("load","LOAD_PRIVATE"),("zuo","ZUO_PRIVATE"),("lin","LIN_PRIVATE")] {
+            let prompt=try XCTUnwrap(result?[id]);XCTAssertTrue(prompt.contains(marker));XCTAssertTrue(prompt.contains("PUBLIC_TOPIC"));XCTAssertFalse(prompt.contains("PRIVATE_TRANSCRIPT"))
+            for other in ["LOAD_PRIVATE","ZUO_PRIVATE","LIN_PRIVATE"] where other != marker {XCTAssertFalse(prompt.contains(other))}
+        }
+        let root=try XCTUnwrap(Bundle.main.resourceURL?.appendingPathComponent("Web"))
+        for id in ["sakura","door-dusk","street-sunset","street-night","studio","corridor","door-night"] {
+            for suffix in [".webp","-thumb.webp"] {
+                let url=root.appendingPathComponent("assets/three-person/"+id+suffix)
+                XCTAssertGreaterThan(try Data(contentsOf:url).count,1000)
+            }
+        }
+    }
+    @MainActor func testNativeVoiceStartCallbackMatchesActualPlayerAndStops() async throws {
+        let controller=WebViewController(ephemeral:true);controller.loadViewIfNeeded()
+        for _ in 0..<80 {
+            if (try? await controller.webView.evaluateJavaScript("typeof IOSBridge==='object'")) as? Bool == true {break}
+            try await Task.sleep(nanoseconds:150_000_000)
+        }
+        let url=try XCTUnwrap(Bundle.main.resourceURL?.appendingPathComponent("Web/Companion/bgm/01_infer.mp3"))
+        let bytes=try Data(contentsOf:url).base64EncodedString()
+        let payload=try JSONSerialization.data(withJSONObject:["data":bytes,"scene":true,"token":"native-fixture","characterId":"zuo"])
+        let json=try XCTUnwrap(String(data:payload,encoding:.utf8))
+        _ = try await controller.webView.evaluateJavaScript("window.__nativeSceneEvents=[];window.__iosVoiceState=s=>__nativeSceneEvents.push(s);IOSBridge.request('voice.play',"+json+").then(x=>window.__nativeSceneDone=x);void 0;")
+        try await Task.sleep(nanoseconds:500_000_000)
+        let events=try await controller.webView.evaluateJavaScript("__nativeSceneEvents") as? [[String:Any]]
+        XCTAssertEqual(events?.first?["state"] as? String,"playing")
+        XCTAssertEqual(events?.first?["token"] as? String,"native-fixture")
+        XCTAssertEqual(events?.first?["characterId"] as? String,"zuo")
+        _ = try await controller.webView.evaluateJavaScript("IOSBridge.request('voice.stop');void 0;")
+        try await Task.sleep(nanoseconds:100_000_000)
+        let end=try await controller.webView.evaluateJavaScript("__nativeSceneEvents.at(-1)") as? [String:Any]
+        XCTAssertEqual(end?["state"] as? String,"stopped")
+    }
+    @MainActor func testDuckingNeverResumesManuallyPausedMusic() async throws {
+        let music=BackgroundMusicService();defer{music.stop()}
+        _ = try music.play(file:"01_infer.mp3",volume:0.23)
+        AudioPlaybackSession.sceneSpeech(true)
+        XCTAssertEqual(music.snapshot["volume"] as? Double ?? 0,0.23,accuracy:0.001)
+        music.pause();let position=music.snapshot["elapsed"] as? Double ?? 0
+        AudioPlaybackSession.sceneSpeech(false)
+        try await Task.sleep(nanoseconds:250_000_000)
+        XCTAssertTrue(music.snapshot["paused"] as? Bool ?? false)
+        XCTAssertEqual(music.snapshot["elapsed"] as? Double ?? -1,position,accuracy:0.05)
+    }
+    func testSceneBackgroundsRejectInvalidIdentifiers() {
+        XCTAssertThrowsError(try SceneBackgroundStore.image("../../Info.plist"))
+        XCTAssertThrowsError(try SceneBackgroundStore.remove("sakura"))
+    }
+}

@@ -118,16 +118,21 @@
     }
     const character=window.CHARACTERS?.[line.cid];if(character)Voice.speak(character,line.text);
   }
-  const storyPipeline=SpeechPipeline.create({
-    translate:async text=>{
+  const speechServices={
+    translate:async (text,options={})=>{
       const p=prefs();if(!p.key)throw new Error('日文翻译需要模型 Key，请到设置填写');
-      const raw=await NativeHttp.post(ModelAPI.url(p.base),JSON.stringify({'Content-Type':'application/json',Authorization:'Bearer '+cleanKey(p.key)}),JSON.stringify({model:p.model,messages:[{role:'system',content:'将台词翻译为自然日语，只输出译文，不解释。'},{role:'user',content:text}],temperature:.3,max_tokens:600}));
+      const raw=await NativeHttp.post(ModelAPI.url(p.base),JSON.stringify({'Content-Type':'application/json',Authorization:'Bearer '+cleanKey(p.key)}),JSON.stringify({model:p.model,messages:[{role:'system',content:'将台词翻译为自然日语，只输出译文，不解释。'},{role:'user',content:text}],temperature:.3,max_tokens:600}),options);
       const json=JSON.parse(raw);if(json.error)throw new Error('日文翻译失败，请检查模型接口设置');
       const translated=json.choices?.[0]?.message?.content?.trim();if(!translated)throw new Error('翻译没有返回内容，请重试');return translated;
     },
-    synthesize:(cid,text)=>{const p=prefs(),id=characterIDs[cid]||cid||'load';return request('minimax.tts',{key:cleanKey(p.minimaxKey),region:p.minimaxRegion||'cn',text,voice:voices[id]||voices.load,model:'speech-02-hd',speed:.95});},
-    play:audio=>request('voice.play',{data:audio.data}),limit:24
-  });
+    synthesize:(cid,text,options={})=>{
+      const p=prefs(),id=characterIDs[cid]||cid;
+      if(!Object.prototype.hasOwnProperty.call(voices,id))throw new Error('配音角色映射无效');
+      const cp=p.companionProfile||{},voice=options.perCharacter?(cp.voices?.[id]||voices[id]):voices[id];
+      return request('minimax.tts',{key:cleanKey(p.minimaxKey),region:p.minimaxRegion||'cn',text,voice,model:'speech-02-hd',speed:options.perCharacter?(id==='zj'?.88:id==='lc'?.90:.95):.95,...(options.scope?{scope:options.scope}:{})});
+    }
+  };
+  const storyPipeline=SpeechPipeline.create({...speechServices,play:audio=>request('voice.play',{data:audio.data}),limit:24});
   function prepareStoryLine(line){
     const p=prefs();if(!line?.text?.trim()||storyMode()!=='japanese'||!p.voiceEnabled||!cleanKey(p.minimaxKey))return null;
     return storyPipeline.prepare(line.cid,[line.text],JSON.stringify([p.base,p.model,p.key,p.minimaxKey,p.minimaxRegion]));
@@ -138,7 +143,7 @@
     if(job&&run===generation)await job.play();
   }
 
-  window.UnifiedUI={openRoute,openChat,refreshSettings,savePreferences,testVoice,speak,stopSpeech,storyMode,playStoryLine,prepareStoryLine,applyAppearance,compressImage};
+  window.UnifiedUI={speechServices,openRoute,openChat,refreshSettings,savePreferences,testVoice,speak,stopSpeech,storyMode,playStoryLine,prepareStoryLine,applyAppearance,compressImage};
   $('activity-grid').addEventListener('click',e=>{const b=e.target.closest('[data-route]');if(b)openRoute(b.dataset.route);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeech();});
   window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyAppearance);

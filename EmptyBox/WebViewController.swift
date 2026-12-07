@@ -38,6 +38,14 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         service.progress={[weak self]state in self?.javascript(function:"window.__iosNativeAudio",value:state)}
         return service
     }()
+    private let sceneBackgrounds = SceneBackgroundStore()
+    private var sceneTasks: [String:URLSessionDataTask] = [:]
+    private var sceneEpoch = 0
+    private var sceneLandscape = false
+    private var sceneOrientationEpoch = 0
+    private var sceneVoiceToken: String?
+    private var sceneVoiceCharacter: String?
+    private var sceneDucking = false
     private var landscapeAllowed = false
     private var statusHidden = false
     init(companionRoute: String? = nil, seed: [String:Any]? = nil, ephemeral:Bool = false, onClose: (([String:Any]?) -> Void)? = nil) {
@@ -45,7 +53,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         super.init(nibName:nil,bundle:nil)
     }
     required init?(coder:NSCoder){fatalError("Use programmatic initialization")}
-    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { landscapeAllowed ? .allButUpsideDown : .portrait }
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { sceneLandscape ? .landscape : (landscapeAllowed ? .allButUpsideDown : .portrait) }
     override var prefersStatusBarHidden: Bool { statusHidden }
 
     private var chatInputFocused = false
@@ -114,6 +122,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     }
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        if presentedViewController == nil { webView?.evaluateJavaScript("window.ThreePersonScene && window.ThreePersonScene.leavePage()") }
         if companionRoute == nil { webView?.evaluateJavaScript("window.HomeCardVideos && window.HomeCardVideos.setCovered(true)") }
         if companionRoute != nil && isBeingDismissed { stopCompanionPlayback() }
     }
@@ -182,7 +191,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         present(alert, animated: true)
     }
 
-    @objc private func backgrounded() { recording.cancel();stopVoice();webView?.evaluateJavaScript("window.IOSCompanion ? window.IOSCompanion.flush() : (window.IOSBridge && window.IOSBridge.flush())") }
+    @objc private func backgrounded() { cancelSceneTasks();webView?.evaluateJavaScript("window.ThreePersonScene && window.ThreePersonScene.backgrounded()");recording.cancel();stopVoice();webView?.evaluateJavaScript("window.IOSCompanion ? window.IOSCompanion.flush() : (window.IOSBridge && window.IOSBridge.flush())") }
     @objc private func resumed() {
         guard didLoadPage else { return }
         if companionRoute != nil { webView.evaluateJavaScript("window.CompanionFeatures && window.CompanionFeatures.resume()",completionHandler:nil);return }
@@ -249,17 +258,46 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                 self.onCompanionClose?(state)
                 if openSettings { parent?.javascript(function:"window.__iosOpenSettings",value:NSNull()) }
             }
+        case "scene.cancel": cancelSceneTasks(); reply(id,result:true)
+        case "scene.background.list":
+            do { reply(id,result:try SceneBackgroundStore.list()) } catch { reply(id,error:error.localizedDescription) }
+        case "scene.background.image":
+            do { reply(id,result:try SceneBackgroundStore.image(args["id"] as? String ?? "")) } catch { reply(id,error:error.localizedDescription) }
+        case "scene.background.remove":
+            do { try SceneBackgroundStore.remove(args["id"] as? String ?? ""); reply(id,result:true) } catch { reply(id,error:error.localizedDescription) }
+        case "scene.background.import":
+            sceneBackgrounds.choose(from:self) { result in
+                switch result { case .success(let value): self.reply(id,result:value); case .failure(let error): self.reply(id,error:error.localizedDescription) }
+            }
+        case "scene.orientation":
+            let active=args["active"] as? Bool ?? false
+            sceneOrientationEpoch += 1;let orientationEpoch=sceneOrientationEpoch
+            sceneLandscape=active
+            setNeedsUpdateOfSupportedInterfaceOrientations()
+            guard let scene=view.window?.windowScene else { sceneLandscape=false; reply(id,error:"场景尚未连接屏幕，请重试"); return }
+            scene.requestGeometryUpdate(.iOS(interfaceOrientations:active ? .landscapeRight : .portrait)) { error in
+                guard orientationEpoch == self.sceneOrientationEpoch else { return }
+                self.sceneLandscape=false; self.setNeedsUpdateOfSupportedInterfaceOrientations()
+                self.javascript(function:"window.__threePersonOrientationError",value:error.localizedDescription)
+            }
+            reply(id,result:true)
         case "minimax.tts":
             do {
                 let req=try MiniMaxSpeech.request(args)
-                URLSession.shared.dataTask(with:req){data,response,error in
+                let scoped=args["scope"] as? String == "three-person", epoch=self.sceneEpoch
+                let task=URLSession.shared.dataTask(with:req){data,response,error in
+                    DispatchQueue.main.async {
+                    if scoped { self.sceneTasks.removeValue(forKey:id) }
+                    guard !scoped || epoch == self.sceneEpoch else { return }
                     if let error=error{self.reply(id,error:error.localizedDescription);return}
                     do{
                         guard let response=response as? HTTPURLResponse else{throw MiniMaxSpeech.failure("MiniMax 没有返回 HTTP 响应")}
                         let audio=try MiniMaxSpeech.audio(data ?? Data(),status:response.statusCode)
                         self.reply(id,result:["data":audio.base64EncodedString(),"type":"audio/mpeg","bytes":audio.count])
                     }catch{self.reply(id,error:error.localizedDescription)}
-                }.resume()
+                    }
+                }
+                if scoped { sceneTasks[id]=task };task.resume()
             }catch{reply(id,error:error.localizedDescription)}
         case "voice.play":
             stopVoice()
@@ -268,8 +306,15 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                 let player=try AVAudioPlayer(data:data);player.delegate=self
                 try AudioPlaybackSession.activate()
                 audio=player;voiceReplyID=id
+                if args["scene"] as? Bool == true {
+                    sceneVoiceToken=args["token"] as? String;sceneVoiceCharacter=args["characterId"] as? String
+                    sceneDucking=true;AudioPlaybackSession.sceneSpeech(true)
+                }
                 guard player.prepareToPlay(),player.play() else{throw MiniMaxSpeech.failure("音频无法播放，请重新生成")}
-            }catch{voiceReplyID=nil;audio=nil;reply(id,error:error.localizedDescription)}
+                if let token=sceneVoiceToken,let cid=sceneVoiceCharacter {
+                    javascript(function:"window.__iosVoiceState",value:["state":"playing","token":token,"characterId":cid])
+                }
+            }catch{voiceReplyID=nil;audio=nil;finishSceneVoice();reply(id,error:error.localizedDescription)}
         case "voice.stop": stopVoice();reply(id,result:true)
         case "bgm.play":
             do {reply(id,result:try backgroundMusic.play(file:args["file"] as? String ?? "",volume:args["volume"] as? Double ?? 0.35,loop:args["loop"] as? Bool ?? true))}
@@ -329,6 +374,17 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             reply(id,result:true)
 
         case "http":
+            if args["scope"] as? String == "three-person" {
+                let epoch=sceneEpoch
+                let task=HTTPClient.post(url:args["url"] as? String ?? "",headers:args["headers"] as? [String:String] ?? [:],body:args["body"] as? String ?? "") { result in
+                    DispatchQueue.main.async {
+                        self.sceneTasks.removeValue(forKey:id)
+                        guard epoch == self.sceneEpoch else { return }
+                        switch result { case .success(let value): self.reply(id,result:value); case .failure(let error): self.reply(id,error:error.localizedDescription) }
+                    }
+                }
+                if let task=task { sceneTasks[id]=task };return
+            }
             HTTPClient.post(url: args["url"] as? String ?? "", headers: args["headers"] as? [String: String] ?? [:], body: args["body"] as? String ?? "{}") { result in
                 switch result {
                 case .success(let value): self.reply(id, result: value)
@@ -384,14 +440,27 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         }
     }
 
+    private func cancelSceneTasks() {
+        sceneEpoch += 1
+        let pending=sceneTasks;sceneTasks.removeAll()
+        for (id,task) in pending { task.cancel();reply(id,error:"场景请求已取消") }
+    }
+    private func finishSceneVoice() {
+        if let token=sceneVoiceToken,let cid=sceneVoiceCharacter { javascript(function:"window.__iosVoiceState",value:["state":"stopped","token":token,"characterId":cid]) }
+        sceneVoiceToken=nil;sceneVoiceCharacter=nil
+        if sceneDucking { sceneDucking=false;AudioPlaybackSession.sceneSpeech(false) }
+    }
     func audioPlayerDidFinishPlaying(_ player:AVAudioPlayer,successfully flag:Bool){
+        guard audio === player else { return };finishSceneVoice()
         if let id=voiceReplyID{voiceReplyID=nil;reply(id,result:flag,error:flag ? nil:"音频播放未完成")}
         audio=nil
     }
     func audioPlayerDecodeErrorDidOccur(_ player:AVAudioPlayer,error:Error?){
+        guard audio === player else { return };finishSceneVoice()
         if let id=voiceReplyID{voiceReplyID=nil;reply(id,error:error?.localizedDescription ?? "音频解码失败")};audio=nil
     }
     private func stopVoice() {
+        finishSceneVoice()
         if let id=voiceReplyID{voiceReplyID=nil;reply(id,result:["cancelled":true])}
         voiceGeneration += 1; audioTask?.cancel(); audioTask = nil
         speech.stopSpeaking(at: .immediate); audio?.stop(); audio = nil

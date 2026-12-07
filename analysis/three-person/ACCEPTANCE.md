@@ -1,0 +1,54 @@
+# 三人修罗场 · build 21 验收记录
+
+## 基线与回滚
+- 用户提供的 ZIP SHA256：9c7975c7761890e6f238c09684a060a35c7c89e09b32ca85c7e93a1614b35494。
+- ZIP 没有 .git；实际 project.yml 为 2.2.2 build 20，README 的 build18 已过期。解压后与远程 main 的 ce50cb9dd8cc78893a87eeeb86143cc4de33b628 一致。
+- 原压缩包未改动。新功能位于 feature/three-person-scene；archive-snapshot 指向原始提交。无既有未提交修改被覆盖。Bundle ID、entitlements、最低 iOS16、build18 键盘修复与 build19/20 行为保留。
+
+## 实际实现与复用
+- UIKit + WKWebView 保留。首页仅追加同风格入口；方向由 UIWindowScene 几何请求和控制器方向掩码管理。
+- 原群聊拥有固定台词回退与多人混合响应，未替换它。新场景使用逐角色请求和严格 JSON characterId 校验，无本地台词回退。
+- canonical ID：load / zuo / lin；原陪伴模块：load / zj / lc；音色分别为 Japanese_IntellectualSenior / Japanese_SportyStudent / Japanese_InnocentBoy。
+- 使用 PersonaLibrary 当前人设、Store.profile、ConversationClock。每次只发送自己的长期记忆，不读取任何人的私聊原文，也不发送其他人的私密记忆。
+- 独立 threePersonScene 命名空间和会话 ID，当前 300 条；提示上下文最近 24 条且最多 18000 字符；保留最近四场历史。原群聊与私聊不写入。
+- 主动开始，每次最多三轮（9 次），单场自动总上限十轮（30 次）。单人发言仅所选角色回复；三人目标按 Load→左见→林创串行回复。
+- 输入暂停后续安排；发送/暂停/历史/背景/退出/后台取消任务，epoch 和原生 URLSession 任务双重隔离。迟到结果不写记录、不发声。
+- MiniMax 使用现有官方鉴权与错误解析、翻译、SpeechPipeline 两句预取。新增 resumable 选项默认关闭，只有新场景开启，失败重试从未完成句子继续。
+- AVAudioPlayer 真正 play 成功后才发送 playing 回调；stopped 清除提示。背景音乐与一起听歌仅降音量，不调用恢复播放，因此手动暂停的声音不被重启。
+- 图片 alpha 轮廓 drop-shadow，240ms，统一品牌淡紫；Reduce Motion 使用静态姓名提示。三人始终单一当前说话者。
+- 七张原图实际读取、EXIF 校正、WebP 压缩及缩略图共约 1.06MB。PHPicker 导入自定义图至 Application Support，原子保存、最大12张、删除及坏文件错误处理。
+- 参考视频读取 38.64秒，8个关键帧，连续1～4秒解码89帧；未在生产页播放它，也未复制录屏浮层。
+- 按用户补充反馈，字幕/输入区让开原立绘腿部；原图本身终止于腿部，未虚构足部素材。键盘仅移动操作层。
+
+## Windows 已执行
+- python tools/check_project.py：PASS，337原资源哈希校验，34份JavaScript语法，5份内联脚本，plist/entitlements/凭证扫描通过。
+- node tools/three-person-session-tests.cjs：12项 PASS，含显式启动、九次顺序、30次上限、单人/全体对象、迟到响应、输入、取消、重试、文字、存储失败。
+- node tools/three-person-web-tests.cjs：WebKit + Chromium 共22项 PASS，含4种横屏尺寸、1/1.3/1.7字号、立绘腿部留白、键盘、七背景、导入删除桥、串台拦截、配音失败、取消、旧记录隔离。
+- 原有 speech-latency / conversation-clock / bgm-lifecycle / message-bubble / persona-library / persona-square / companion-keyboard / web / companion / unified 测试均执行并通过。
+- 旧图片总数断言因新增14张专用图从320增至334而更新；原320张独立哈希/数量验证不变，另验证专用14张。
+- 外部网络返回与原生桥在浏览器测试中为隔离夹具，绝不等同真实模型、MiniMax、系统照片选择器、iOS方向或真机测试。
+- 真实截图和 JSON 结果见本目录 browser/、scheduler-results.json、regression/、regression-results/。
+
+## macOS 与设备
+- GitHub Actions：待本次 feature 分支运行实际结果补充。
+- 新增 XCTest：资源、角色私密上下文隔离、真实本地音频播放事件、音乐降音不恢复、非法自定义图ID。
+- 新增 XCUITest：真实原生方向切换、三张立绘位置、原生键盘、退出恢复竖屏。
+- iPhone11 / iOS16.6 真机、TrollStore 覆盖安装：未执行，本机为 Windows，无已连接对应设备。
+- 真实模型服务、MiniMax 日语音频与额度：未执行，未找到或读取用户实际服务配置，未索取明文Key。
+
+## 验收逐项
+1. 首页进入/退出和方向：浏览器桥 PASS；原生 XCUITest 待云端。
+2. 同场透明立绘与腿部可见：双引擎 PASS；设备待验证。
+3. 姓名/当前人设/称呼/音色映射：双引擎 PASS；真实服务听辨待验证。
+4. 三人接话与单人/三人目标：调度+业务桥 PASS；真实服务待验证。
+5. 柔和紫轮廓/唯一发言者/Reduce Motion：代码+浏览器 PASS；设备待验证。
+6. 配音开关/文本/轮次：调度+桥 PASS；真实配音待验证。
+7. 插话/暂停/继续/结束/离开/后台取消：调度+桥 PASS。
+8. 七图与自定义导入持久化删除：七图真实解码 PASS；原生照片选择器实机未执行。
+9. 背景不重置会话不重复请求：双引擎 PASS。
+10. 横屏键盘/多行/长文/字号：双引擎 PASS；原生键盘测试待云端。
+11. 模型格式/网络/配音/保存失败：夹具 PASS；真实断网与服务错误未执行。
+12. 私聊/设置/人设/记忆/音乐/主页视频：原有回归 PASS。
+13. 外部日语配音：未执行。
+14. Windows检查 PASS；macOS构建、模拟器独立记录；真机未执行。
+15. 夹具仅在 tools、Tests 和 UITests 中；生产页面不展示伪造结果。

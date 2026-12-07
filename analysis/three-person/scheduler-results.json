@@ -1,0 +1,55 @@
+{
+  "executedAt": "2026-12-07T03:51:06.619Z",
+  "platform": "win32",
+  "isolatedFixtures": true,
+  "cases": [
+    {
+      "name": "explicit start, ordered nine replies and shared preceding content",
+      "status": "PASS"
+    },
+    {
+      "name": "automatic dialogue bounded at 30 character turns",
+      "status": "PASS"
+    },
+    {
+      "name": "selected single target is the only responder",
+      "status": "PASS"
+    },
+    {
+      "name": "all-target send yields ordered three-person replies",
+      "status": "PASS"
+    },
+    {
+      "name": "late generated reply after interjection is discarded",
+      "status": "PASS"
+    },
+    {
+      "name": "typing lets current speech finish, then pauses before next generation",
+      "status": "PASS"
+    },
+    {
+      "name": "pause invalidates playback and late start callback",
+      "status": "PASS"
+    },
+    {
+      "name": "generation retry repeats only failed step and keeps successful messages",
+      "status": "PASS"
+    },
+    {
+      "name": "speech retry does not regenerate or duplicate stored text",
+      "status": "PASS"
+    },
+    {
+      "name": "end prevents late callbacks, duplicate clicks and future requests",
+      "status": "PASS"
+    },
+    {
+      "name": "text-mode speaker follows displayed text and clears after pause",
+      "status": "PASS"
+    },
+    {
+      "name": "save failure does not erase prior public history",
+      "status": "PASS"
+    }
+  ]
+}

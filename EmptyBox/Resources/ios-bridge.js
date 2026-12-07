@@ -11,7 +11,7 @@
       const native = window.webkit?.messageHandlers?.emptybox;
       if (!native) { reject(new Error('此功能需要 iOS 应用原生桥接')); return; }
       const id = String(++serial);
-      const timer = setTimeout(() => { pending.delete(id); reject(new Error('原生请求超时')); }, ['http','http.request','minimax.tts'].includes(action) ? 190000 : action==='voice.play' ? 240000 : ['netease.login','persona.export'].includes(action) ? 900000 : action==='netease.favorites' ? 180000 : action==='netease.play' ? 65000 : 35000);
+      const timer = setTimeout(() => { pending.delete(id); reject(new Error('原生请求超时')); }, ['http','http.request','minimax.tts'].includes(action) ? 190000 : action==='voice.play' ? 240000 : ['netease.login','persona.export','scene.background.import'].includes(action) ? 900000 : action==='netease.favorites' ? 180000 : action==='netease.play' ? 65000 : 35000);
       pending.set(id, { resolve, reject, timer });
       try { native.postMessage({ id, action, args }); }
       catch (error) { clearTimeout(timer); pending.delete(id); reject(error); }
@@ -61,8 +61,8 @@
   };
   window.__iosOpenSettings=()=>window.__dailyOpenSettings?.();
   window.NativeHttp = {
-    async post(url, headers, body) {
-      const response = await request('http', { url, headers: JSON.parse(headers), body });
+    async post(url, headers, body, options = {}) {
+      const response = await request('http', { url, headers: JSON.parse(headers), body, ...(options.scope ? {scope:options.scope} : {}) });
       if (response.status >= 200 && response.status < 300) return response.text;
       let detail = response.text;
       try { const data = JSON.parse(detail); detail = data.error && (data.error.message || data.error) || detail; } catch (_) {}
