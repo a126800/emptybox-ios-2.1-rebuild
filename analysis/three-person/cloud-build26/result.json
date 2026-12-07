@@ -1,0 +1,47 @@
+{
+  "run": 47813080903,
+  "sourceCommit": "6d1d76f9176848b0389f662766aec2e2bfeed278",
+  "conclusion": "success",
+  "version": "2.2.2",
+  "build": 26,
+  "nativeUnitTests": 44,
+  "nativeUITests": 7,
+  "failures": 0,
+  "simulator": "iPhone 16 Pro",
+  "runtime": "iOS 18.5",
+  "xcode": "16.4",
+  "nativeComposerGapPoints": {
+    "landscape": 9,
+    "portrait": 8
+  },
+  "schedulerTests": 12,
+  "sceneBrowserTests": 34,
+  "browserEngines": [
+    "WebKit",
+    "Chromium"
+  ],
+  "ipa": {
+    "ipa": "EmptyBox-2.2.2-build26-iOS16-TrollStore.ipa",
+    "bytes": 117169498,
+    "sha256": "9712d0450cdd033d4f17c081ad29a8c9f4366bae1f4ff8c558d7cb364c7acc4b",
+    "display_name": "空盒子.伴侣",
+    "version": "2.2.2",
+    "architecture": "arm64",
+    "platform": "iOS device",
+    "minimum_ios": "16.0.0",
+    "bundle_id": "com.lily.emptybox.ios21",
+    "webp_images": 543,
+    "signature_load_command": true,
+    "compiled_app_icon": true,
+    "removed_23_resources_absent": true,
+    "moments_ui_absent": true,
+    "trollstore_device_install": "NOT TESTED",
+    "iphone11_ios16_6_runtime": "NOT TESTED"
+  },
+  "ipaWebSourcesMatchLocal": true,
+  "notExecuted": [
+    "Physical iPhone 11 / iOS 16.6",
+    "TrollStore installation and save migration on physical device",
+    "Real external model API and MiniMax calls"
+  ]
+}

@@ -1,0 +1,12 @@
+browser	Run daily, companion and new regression suites	2026-12-07T11:45:55.0942346Z PASS webkit:reference landscape panel shows actual public history and preserves sharp cast
+browser	Run daily, companion and new regression suites	2026-12-07T11:46:10.5020704Z PASS chromium:reference landscape panel shows actual public history and preserves sharp cast
+build	Test WKWebView on iOS Simulator	2026-12-07T12:01:46.4239250Z 	 Executed 7 tests, with 0 failures (0 unexpected) in 40.444 (40.451) seconds
+build	Test WKWebView on iOS Simulator	2026-12-07T12:02:09.0045080Z 	 Executed 7 tests, with 0 failures (0 unexpected) in 20.615 (20.617) seconds
+build	Test WKWebView on iOS Simulator	2026-12-07T12:02:51.5573320Z 	 Executed 7 tests, with 0 failures (0 unexpected) in 1.913 (1.917) seconds
+build	Test WKWebView on iOS Simulator	2026-12-07T12:02:58.2544200Z 	 Executed 44 tests, with 0 failures (0 unexpected) in 113.504 (113.689) seconds
+build	Test WKWebView on iOS Simulator	2026-12-07T12:02:58.4986380Z 	 Executed 44 tests, with 0 failures (0 unexpected) in 113.504 (113.696) seconds
+build	Test WKWebView on iOS Simulator	2026-12-07T12:07:22.9060640Z SCENE_NATIVE_GAP input=(489.0, 168.0, 204.0, 44.0) keyboard=(75.0, 221.0, 724.0, 179.0) app=(0.0, 0.0, 874.0, 402.0)
+build	Test WKWebView on iOS Simulator	2026-12-07T12:07:51.5781920Z SCENE_NATIVE_GAP input=(60.0, 535.0, 274.0, 40.0) keyboard=(0.0, 583.0, 402.0, 233.0) app=(0.0, 0.0, 402.0, 874.0)
+build	Test WKWebView on iOS Simulator	2026-12-07T12:07:59.7414270Z 	 Executed 7 tests, with 0 failures (0 unexpected) in 278.305 (278.316) seconds
+build	Test WKWebView on iOS Simulator	2026-12-07T12:07:59.7802780Z 	 Executed 7 tests, with 0 failures (0 unexpected) in 278.305 (278.318) seconds
+build	Test WKWebView on iOS Simulator	2026-12-07T12:08:01.1552040Z ** TEST SUCCEEDED **

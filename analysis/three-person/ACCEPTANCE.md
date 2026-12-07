@@ -98,6 +98,8 @@
 ## build26 最终真实结果
 - GitHub Actions 47813080903（6d1d76f9176848b0389f662766aec2e2bfeed278）：SUCCESS；浏览器及全部原有回归、macOS15 ARM64编译、ad-hoc签名、IPA资源和版本校验均通过。
 - Xcode16.4，iPhone16 Pro / iOS18.5模拟器：44项XCTest、7项XCUITest，0失败。三人横屏和竖屏分别验证进入、原生方向、三人贴底、键盘前后舞台不动、收起键盘不退出、最终返回竖屏。
-- 原生输入框底边到系统键盘上沿：横屏9pt，竖屏8pt；原80pt问题已消失。真实截图见cloud-build26/three-person-native-landscape-keyboard.png及portrait-keyboard.png。
+- 原生输入框底边到系统键盘上沿：横屏9pt，竖屏8pt；原80pt问题已消失。完整真实截图与日志位于源码同级的build26-验证资料/cloud-build26/，含three-person-native-landscape-keyboard.png与three-person-native-portrait-keyboard.png。
 - 本地再次验证IPA：117169498字节；SHA256 9712d0450cdd033d4f17c081ad29a8c9f4366bae1f4ff8c558d7cb364c7acc4b。Bundle ID com.lily.emptybox.ios21，arm64，最低iOS16.0；包内本次JS/CSS与当前源码逐字节一致。
 - iPhone11/iOS16.6真机、TrollStore覆盖安装及真实外部模型/MiniMax调用：未执行；模拟器与夹具结果不等同这些外部验证。
+
+- 最新完整浏览器截图/动画测量和原生截图统一存放于源码同级build26-验证资料/；source/analysis/three-person/browser/保留此前各阶段历史证据，不作为build26当前视觉预览。build26真实结果以cloud-build26/result.json与同级验证资料为准。
