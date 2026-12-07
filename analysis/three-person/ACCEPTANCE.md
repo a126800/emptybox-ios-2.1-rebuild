@@ -80,3 +80,8 @@
 - Windows双引擎32项场景检查，新增每帧底部误差、transform动画实测、三人常驻、图片src不重载和输入条键盘间隙验证；正式生产数据与测试夹具隔离。
 - 源码目录在本轮处理中被外部移除；从GitHub已验证的2d6d19d恢复，没有修改原始ZIP，重新应用本轮修复并再次检查。build23成功云端记录为47755424471；build24另列结果，未混用。
 - 待执行：build24 macOS构建与原生模拟器测试。真实iPhone11/iOS16.6与TrollStore安装、真实外部模型/MiniMax仍未执行。
+
+## 原生键盘实测修复（build25）
+- build24 Actions 47784161139：浏览器回归、ARM64编译打包及44项XCTest通过；新增原生输入条贴边断言发现80pt间隙，因此未标记整体成功。
+- 新增scene专用屏幕坐标转换与UIKeyboardLayoutGuide几何，原私聊桥字段保持原行为；keyboardDidChangeFrame完成后再次同步，避免will回调携带动画中间几何。
+- 保留真实键盘间隙<16pt断言；增加失败时也导出截图和scene几何日志。待build25实际运行结果。

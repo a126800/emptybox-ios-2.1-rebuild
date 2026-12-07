@@ -95,11 +95,16 @@
   if(!opened)return;
   if(snapshot)lastKeyboard=snapshot;
   const geometry=snapshot||lastKeyboard;
-  const full=Number(geometry?.layoutHeight)||Number(getComputedStyle(document.documentElement).getPropertyValue('--ios-layout-height').replace('px',''))||innerHeight;
-  const keyboard=Math.max(0,Math.min(full,Number(geometry?.height)||0));
+  const full=Number(geometry?.sceneLayoutHeight)||Number(geometry?.layoutHeight)||Number(getComputedStyle(document.documentElement).getPropertyValue('--ios-layout-height').replace('px',''))||innerHeight;
+  const exactTop=Number(geometry?.sceneKeyboardTop);
+  const keyboard=Number.isFinite(exactTop)?full-Math.max(0,Math.min(full,exactTop)):Math.max(0,Math.min(full,Number(geometry?.height)||0));
   scene.style.setProperty('--tp-height',full+'px');scene.style.setProperty('--tp-visible',Math.max(100,full-keyboard)+'px');scene.classList.toggle('tp-keyboard',keyboard>0);
   const done=$('tp-keyboard');if(mode==='landscape')scene.querySelector('.tp-compose').insertBefore(done,$('tp-send'));else scene.querySelector('.tp-target-row').append(done);
   done.textContent=mode==='landscape'?'⌄':'收起键盘';window.scrollTo(0,0);
+  if(window.__EMPTYBOX_UI_TEST__)requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   const rect=selector=>{const r=scene.querySelector(selector).getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom};};
+   request('scene.geometry',{mode,geometry,full,keyboard,innerHeight,viewport:{height:visualViewport?.height,top:visualViewport?.offsetTop},scene:scene.getBoundingClientRect().toJSON(),bottom:rect('.tp-bottom'),compose:rect('.tp-compose'),input:rect('#tp-input'),keyboardClass:scene.classList.contains('tp-keyboard'),computedBottom:getComputedStyle($('tp-bottom')).bottom,computedTop:getComputedStyle($('tp-bottom')).top}).catch(()=>{});
+  }));
  }
  const previousKeyboard=window.__iosKeyboard;window.__iosKeyboard=value=>{previousKeyboard?.(value);layout(value);};window.addEventListener('resize',()=>layout());
  window.__threePersonOrientationError=message=>{if(opened){IOSBridge.toast('屏幕方向切换失败：'+message);close(false);}};

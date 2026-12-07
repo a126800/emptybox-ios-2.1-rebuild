@@ -58,6 +58,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
 
     private var chatInputFocused = false
     private var keyboardScreenFrame = CGRect.zero
+    private weak var keyboardScreen: UIScreen?
     private var keyboardTestCharacter: String? {
         let args = ProcessInfo.processInfo.arguments
         guard let i = args.firstIndex(of: "--ui-test-character"), args.indices.contains(i + 1), ["load", "zuo", "lin"].contains(args[i + 1]) else { return nil }
@@ -107,6 +108,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         NotificationCenter.default.addObserver(self, selector: #selector(backgrounded), name: UIApplication.willResignActiveNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardChanged(_:)), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardHidden(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardChanged(_:)), name: UIResponder.keyboardDidChangeFrameNotification, object: nil)
         loadPage()
     }
 
@@ -161,6 +163,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         if didLoadPage { publishKeyboardGeometry() }
     }
     @objc private func keyboardChanged(_ notification: Notification) {
+        keyboardScreen = notification.object as? UIScreen ?? view.window?.screen
         keyboardScreenFrame = (notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue ?? .zero
         publishKeyboardGeometry()
     }
@@ -173,7 +176,18 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         guard didLoadPage, webView != nil else { return }
         let frame = view.convert(keyboardScreenFrame, from: nil)
         let overlap = keyboardScreenFrame.isEmpty ? CGFloat.zero : view.bounds.intersection(frame).height
-        javascript(function: "window.__iosKeyboard", value: ["layoutHeight": view.bounds.height, "layoutWidth": view.bounds.width, "height": overlap.isFinite ? max(0, overlap) : 0])
+        // Existing private-chat fields stay intact; scene fields use explicit screen-space conversion.
+        let screen = keyboardScreen ?? view.window?.screen ?? UIScreen.main
+        let sceneFrame = screen.coordinateSpace.convert(keyboardScreenFrame, to: webView)
+        let guide = view.keyboardLayoutGuide.layoutFrame
+        let guideInWeb = webView.convert(guide, from: view)
+        let hasKeyboard = !keyboardScreenFrame.isEmpty && sceneFrame.intersects(webView.bounds) && sceneFrame.minY < webView.bounds.maxY - 1
+        let guideActive = hasKeyboard && guide.height > view.safeAreaInsets.bottom + 1 && guideInWeb.minY > 0
+        let top = hasKeyboard ? min(webView.bounds.height, max(0, guideActive ? guideInWeb.minY : sceneFrame.minY)) : webView.bounds.height
+        javascript(function: "window.__iosKeyboard", value: ["layoutHeight": view.bounds.height, "layoutWidth": view.bounds.width, "height": overlap.isFinite ? max(0, overlap) : 0,
+            "sceneLayoutHeight": webView.bounds.height, "sceneKeyboardTop": top,
+            "sceneConvertedTop": sceneFrame.minY.isFinite ? sceneFrame.minY : webView.bounds.height,
+            "sceneGuideTop": guideInWeb.minY, "sceneGuideActive": guideActive])
     }
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         // Prevent automatic root-page panning; nested HTML panels remain scrollable.
@@ -258,6 +272,9 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                 self.onCompanionClose?(state)
                 if openSettings { parent?.javascript(function:"window.__iosOpenSettings",value:NSNull()) }
             }
+        case "scene.geometry":
+            if keyboardTestCharacter != nil, let data=try? JSONSerialization.data(withJSONObject:args,options:[.sortedKeys]),let text=String(data:data,encoding:.utf8) { NSLog("SCENE_GEOMETRY %@",text) }
+            reply(id,result:true)
         case "scene.cancel": cancelSceneTasks(); reply(id,result:true)
         case "scene.background.list":
             do { reply(id,result:try SceneBackgroundStore.list()) } catch { reply(id,error:error.localizedDescription) }

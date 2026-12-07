@@ -1,4 +1,4 @@
-# 空盒子.伴侣 2.2.2 build 24
+# 空盒子.伴侣 2.2.2 build 25
 
 基于 2.2.0 的界面整理和功能修复，保留 UIKit + Swift + WKWebView 架构、原角色/剧情资源、聊天、记忆、CG、存档和 Bundle ID。用户确认目标为 iPhone 11 / iOS 16.6；最低 iOS 16.0，arm64。
 
@@ -22,7 +22,7 @@
     bash scripts/build-ipa.sh
     bash scripts/test-ios.sh
 
-输出 dist/EmptyBox-2.2.2-build24-iOS16-TrollStore.ipa，ad-hoc 签名，无开发者证书和描述文件；安装由设备上的 TrollStore 完成。Actions 仅在构建、校验和模拟器测试成功后发布 Release。
+输出 dist/EmptyBox-2.2.2-build25-iOS16-TrollStore.ipa，ad-hoc 签名，无开发者证书和描述文件；安装由设备上的 TrollStore 完成。Actions 仅在构建、校验和模拟器测试成功后发布 Release。
 
 网页回归（Node + Playwright，依赖单独安装）：
 
