@@ -26,8 +26,14 @@ final class ThreePersonUITests: XCTestCase {
         XCTAssertLessThan(abs(current.minY-original.minY),3)
         XCTAssertLessThan(abs(current.height-original.height),3)
         XCTAssertLessThanOrEqual(input.frame.maxY,app.keyboards.firstMatch.frame.minY+3)
-        web.buttons["收起键盘"].firstMatch.tap()
-        web.buttons["结束修罗场"].firstMatch.tap()
+        let done=web.buttons["收起键盘"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout:5));done.tap()
+        let dismissed=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:app.keyboards.firstMatch)
+        XCTAssertEqual(XCTWaiter.wait(for:[dismissed],timeout:8),.completed)
+        XCTAssertTrue(input.exists,"Hiding the keyboard must not dismiss the scene")
+        XCTAssertGreaterThan(app.frame.width,app.frame.height,"Hiding the keyboard must not change orientation")
+        let close=web.buttons.matching(NSPredicate(format:"identifier == %@ OR label == %@ OR label == %@","tp-close","结束修罗场","退出修罗场")).firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout:8),app.debugDescription);close.tap()
         let portrait=XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in app.frame.height > app.frame.width },object:app)
         XCTAssertEqual(XCTWaiter.wait(for:[portrait],timeout:12),.completed)
     }

@@ -1,0 +1,38 @@
+{
+  "oldFrame": {
+    "borderRadius": "18px",
+    "backgroundColor": "rgba(10, 8, 16, 0.58)",
+    "borderTopColor": "rgba(255, 255, 255, 0.14)"
+  },
+  "newFrame": {
+    "borderRadius": "18px",
+    "backgroundColor": "rgba(10, 8, 16, 0.58)",
+    "borderTopColor": "rgba(255, 255, 255, 0.14)"
+  },
+  "oldText": {
+    "fontSize": "16px",
+    "lineHeight": "30.4px"
+  },
+  "newText": {
+    "fontSize": "16px",
+    "lineHeight": "30.4px"
+  },
+  "oldButton": {
+    "borderRadius": "13px",
+    "backgroundColor": "rgba(255, 255, 255, 0.05)",
+    "borderTopColor": "rgb(57, 50, 67)"
+  },
+  "newButton": {
+    "borderRadius": "13px",
+    "backgroundColor": "rgba(255, 255, 255, 0.05)",
+    "borderTopColor": "rgb(57, 50, 67)"
+  },
+  "font": {
+    "fontFamily": "-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif"
+  },
+  "sceneFont": {
+    "fontFamily": "-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif"
+  },
+  "send": "M3 11.5 21 4l-7.5 18-2.2-7.3L3 11.5z",
+  "oldSend": "M3 11.5 21 4l-7.5 18-2.2-7.3L3 11.5z"
+}

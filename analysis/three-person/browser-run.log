@@ -10,6 +10,7 @@ PASS webkit:interjection discards late response; background stops automatic run
 PASS webkit:reduced motion disables animated image effect; leave restores portrait without changing old data
 PASS webkit:portrait matches immersive layout and switches only to actual speaker
 PASS webkit:portrait keyboard stable, small screens and larger text usable
+PASS webkit:scene reuses existing chat UI typography, frame and controls
 PASS webkit:portrait and landscape share one session and the same speaker stage
 PASS webkit:no JavaScript errors
 PASS chromium:entry native orientation and all transparent cast
@@ -24,5 +25,6 @@ PASS chromium:interjection discards late response; background stops automatic ru
 PASS chromium:reduced motion disables animated image effect; leave restores portrait without changing old data
 PASS chromium:portrait matches immersive layout and switches only to actual speaker
 PASS chromium:portrait keyboard stable, small screens and larger text usable
+PASS chromium:scene reuses existing chat UI typography, frame and controls
 PASS chromium:portrait and landscape share one session and the same speaker stage
 PASS chromium:no JavaScript errors

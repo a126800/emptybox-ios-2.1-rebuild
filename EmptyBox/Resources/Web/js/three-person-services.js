@@ -1,7 +1,7 @@
 /* Reuse canonical personas, clock, model endpoint and the existing Japanese speech chain. */
 (() => {
  'use strict';
- const CAST=Object.freeze({zuo:{name:'左见',asset:'zj',sprite:'assets/chars/zuo/xf_normal.webp',portrait:'assets/chars/zuo/xf_normal.webp'},load:{name:'Load',asset:'load',sprite:'assets/chars/load/normal.webp',portrait:'assets/chars/load/normal.webp'},lin:{name:'林创',asset:'lc',sprite:'assets/chars/lin/normal.webp',portrait:'assets/chars/lin/normal.webp'}});
+ const CAST=Object.freeze({zuo:{name:'左见',asset:'zj',sprite:'assets/chars/zuo/xf_normal.webp',portrait:'assets/chars/zuo/xf_normal.webp'},load:{name:'Load',asset:'load',sprite:'assets/chars/load/normal.webp',portrait:'assets/chars/load/normal.webp'},lin:{name:'林创',asset:'lc',sprite:'assets/chars/lin_side/neutral.webp',portrait:'assets/chars/lin_side/neutral.webp'}});
  let scope=0,playSerial=0,activePlay=null,pipeline=null,preparedMessage=null;
  const request=(action,args={})=>IOSBridge.request(action,args);
  function cancel(){scope++;request('scene.cancel').catch(()=>{});}

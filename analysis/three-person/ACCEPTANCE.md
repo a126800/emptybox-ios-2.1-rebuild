@@ -1,4 +1,4 @@
-# 三人修罗场 · build 22 验收记录
+# 三人修罗场 · build 23 验收记录
 
 ## 基线与回滚
 - 用户提供的 ZIP SHA256：9c7975c7761890e6f238c09684a060a35c7c89e09b32ca85c7e93a1614b35494。
@@ -23,7 +23,7 @@
 ## Windows 已执行
 - python tools/check_project.py：PASS，337原资源哈希校验，34份JavaScript语法，5份内联脚本，plist/entitlements/凭证扫描通过。
 - node tools/three-person-session-tests.cjs：12项 PASS，含显式启动、九次顺序、30次上限、单人/全体对象、迟到响应、输入、取消、重试、文字、存储失败。
-- node tools/three-person-web-tests.cjs：WebKit + Chromium 共28项 PASS，含4种横屏尺寸、1/1.3/1.7字号、横屏左右分区、竖屏大立绘、键盘、七背景、导入删除桥、串台拦截、配音失败、取消、旧记录隔离。
+- node tools/three-person-web-tests.cjs：WebKit + Chromium 共30项 PASS，含4种横屏尺寸、1/1.3/1.7字号、横屏左右分区、竖屏大立绘、键盘、七背景、导入删除桥、串台拦截、配音失败、取消、旧记录隔离。
 - 原有 speech-latency / conversation-clock / bgm-lifecycle / message-bubble / persona-library / persona-square / companion-keyboard / web / companion / unified 测试均执行并通过。
 - 旧图片总数断言因新增14张专用图从320增至334而更新；原320张独立哈希/数量验证不变，另验证专用14张。
 - 外部网络返回与原生桥在浏览器测试中为隔离夹具，绝不等同真实模型、MiniMax、系统照片选择器、iOS方向或真机测试。
@@ -58,3 +58,13 @@
 - 用户最终要求覆盖最初“三人同时站场”：横屏也改为只显示当前发言者，左侧大立绘、右侧字幕及输入；竖屏采用顶部姓名/场景时间、单人大立绘、半透明字幕、对象按钮、圆角输入和发送。
 - 三人仍参与同一公共会话，按实际发言切换角色；横竖切换不新建会话、不重复请求、不重播旧音频。
 - 七背景、自定义导入、旧人设、记忆、所有配音设置和其他功能不变。
+
+## 视觉统一修复
+- 直接复用原聊天页 stage-top / who / icon-btn / line-view / who-tag / text / chips / chip / composer / composer-mode / send 样式结构。
+- 实测对比原页面：台词框18px圆角、rgba(10,8,16,.58)衬底、相同边框；16px字体/30.4px行高；顶栏13px圆角/相同半透明背景；完全相同字体族与SVG发送图形。结果写入 browser/*-ui-parity.json。
+- 竖屏立绘按原88%页面高度，背景采用原饱和度与亮度；林创选用项目已有的抱臂姿态，对应参考截图，不补画、不替换角色。
+- 横屏采用同一顶栏、台词框、输入控件，仅将立绘与对话分为左右，以免遮挡腿部。多余操作收于设置菜单。
+
+## 云端构建实测进展
+- 47749334569（build22）：Ubuntu全部浏览器回归通过；macOS ARM64编译、签名及IPA资源/版本校验通过；XCTest通过。XCUITest在“收起键盘”后场景退出，退出按钮未找到而失败，未作为已完成发布。
+- 已修正收键盘按钮在pointerdown失焦引发的移动点击问题，增加“收键盘仍在场景且横屏”的明确断言，再执行build23验证。
