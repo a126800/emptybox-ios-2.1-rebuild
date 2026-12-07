@@ -1,13 +1,15 @@
 /* Three-person scene reuses the existing daily chat primitives and unified theme tokens. */
 body.three-person-open{overflow:hidden!important}
-#three-person-scene{--tp-height:100vh;--tp-visible:var(--tp-height);--tp-name-color:var(--accent-2);--tp-glow:var(--accent-2);position:fixed;inset:0;z-index:300;width:100%;height:var(--tp-height);background:var(--ui-bg);color:var(--ui-text);font-family:var(--ui-font);isolation:isolate;overflow:hidden}
+#three-person-scene{--tp-height:100vh;--tp-visible:var(--tp-height);--tp-name-color:var(--accent-2);--tp-glow:var(--accent-2);--tp-switch-duration:420ms;--tp-switch-ease:cubic-bezier(.22,.68,.2,1);position:fixed;inset:0;z-index:300;width:100%;height:var(--tp-height);background:var(--ui-bg);color:var(--ui-text);font-family:var(--ui-font);isolation:isolate;overflow:hidden}
 #tp-background{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.9) brightness(.62);transition:opacity 240ms ease}
 #three-person-scene::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,7,13,.35),transparent 30%,transparent 62%,rgba(8,7,13,.8))}
-/* Decoded images stay mounted. Only opacity changes when actual speech changes speaker. */
+/* Three predecoded layers, bottom-anchored GPU transforms; no frame-by-frame image work. */
 .tp-cast{position:absolute;z-index:1;pointer-events:none}
-.tp-character{position:absolute;inset:0;width:100%;height:100%;margin:0;min-width:0;min-height:0;opacity:0;visibility:hidden;transition:opacity 240ms ease}
-.tp-character.portrait-active{opacity:1;visibility:visible}
-.tp-character img{display:block;width:100%;height:100%;object-fit:contain;object-position:center top;filter:none;transition:filter 240ms ease;user-select:none}
+.tp-character{position:absolute;inset:auto 0 0;width:100%;height:100%;margin:0;opacity:1;visibility:visible;transform-origin:center bottom;transition:transform var(--tp-switch-duration) var(--tp-switch-ease),opacity var(--tp-switch-duration) ease}
+.tp-character[data-stage-position=front]{z-index:3;opacity:1;transform:translateX(0) scale(1)}
+.tp-character[data-stage-position=back-left]{z-index:1;opacity:.85;transform:translateX(-35%) scale(.52)}
+.tp-character[data-stage-position=back-right]{z-index:1;opacity:.85;transform:translateX(35%) scale(.52)}
+.tp-character img{position:absolute;bottom:0;left:50%;display:block;width:auto;height:100%;max-width:none;object-fit:contain;object-position:center bottom;transform:translateX(-50%);filter:none;transition:filter 240ms ease;user-select:none}
 .tp-character.speaking img{filter:drop-shadow(0 0 4px var(--tp-glow)) drop-shadow(0 0 1px var(--tp-glow))}
 .tp-character figcaption{display:none}
 #three-person-scene .tp-top{z-index:4;inset:0 0 auto;padding:calc(env(safe-area-inset-top) + 10px) 14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:72px}
@@ -53,12 +55,12 @@ body.three-person-open{overflow:hidden!important}
 .tp-background-grid button[aria-pressed=true]{border-color:var(--ui-accent)!important;color:var(--ui-accent)!important}
 /* Portrait inherits the same 88%-height actor and bottom dialogue rhythm as the existing scene. */
 #three-person-scene[data-mode=portrait] .tp-cast{left:0;right:0;top:calc(var(--tp-height) * .12);height:calc(var(--tp-height) * .88);bottom:auto}
-#three-person-scene[data-mode=portrait] .tp-character img{max-width:100%;margin:auto}
+#three-person-scene[data-mode=portrait] .tp-character img{max-width:none;margin:0}
 #three-person-scene[data-mode=portrait] .tp-bottom{left:14px;right:14px;bottom:calc(var(--tp-height) - var(--tp-visible) + env(safe-area-inset-bottom) + 26px);max-height:calc(var(--tp-visible) - env(safe-area-inset-top) - 90px)}
 #three-person-scene[data-mode=portrait] .tp-subtitle{height:clamp(132px,16.5vh,166px);min-height:132px}
 #three-person-scene[data-mode=portrait] .tp-background-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* Landscape adapts the same controls to a side panel while keeping the actor clear. */
-#three-person-scene[data-mode=landscape] .tp-cast{left:calc(env(safe-area-inset-left) + 12px);right:calc(50% + 6px);top:76px;bottom:10px}
+#three-person-scene[data-mode=landscape] .tp-cast{left:calc(env(safe-area-inset-left) + 12px);right:calc(50% + 6px);top:76px;bottom:0}
 #three-person-scene[data-mode=landscape] .tp-bottom{left:calc(50% + 14px);right:calc(env(safe-area-inset-right) + 14px);top:88px;bottom:calc(var(--tp-height) - var(--tp-visible) + env(safe-area-inset-bottom) + 10px);max-height:none}
 #three-person-scene[data-mode=landscape] .tp-subtitle{height:auto;flex:1 1 auto;min-height:40px}
 #three-person-scene[data-mode=landscape] #tp-portrait-status{display:block;max-height:28px}
@@ -68,17 +70,20 @@ body.three-person-open{overflow:hidden!important}
 #three-person-scene.tp-keyboard #tp-input{min-height:40px;height:40px!important;max-height:40px}
 #three-person-scene.tp-keyboard #tp-portrait-status{display:none}
 #three-person-scene.tp-keyboard #tp-targets{padding-bottom:0}
-#three-person-scene[data-mode=portrait].tp-keyboard .tp-bottom{bottom:calc(var(--tp-height) - var(--tp-visible) + 8px);max-height:calc(var(--tp-visible) - env(safe-area-inset-top) - 90px)}
+#three-person-scene[data-mode=portrait].tp-keyboard .tp-bottom{bottom:calc(var(--tp-height) - var(--tp-visible) + 4px);max-height:calc(var(--tp-visible) - env(safe-area-inset-top) - 90px)}
 #three-person-scene[data-mode=portrait].tp-keyboard .tp-subtitle{flex:0 1 auto;height:clamp(64px,17vh,140px);min-height:64px;padding:10px 12px!important;margin-bottom:3px!important;gap:5px}
-#three-person-scene[data-mode=landscape].tp-keyboard .tp-bottom{top:66px;bottom:calc(var(--tp-height) - var(--tp-visible) + 5px);max-height:calc(var(--tp-visible) - 70px)}
-#three-person-scene[data-mode=landscape].tp-keyboard .tp-subtitle{flex:0 0 32px;min-height:32px;max-height:32px;padding:3px 7px!important;margin:0!important;gap:2px;flex-direction:row;align-items:center}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-bottom{top:auto;bottom:calc(var(--tp-height) - var(--tp-visible) + 4px);max-height:calc(var(--tp-visible) - env(safe-area-inset-top) - 66px);overflow:visible;gap:5px}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-subtitle{flex:0 1 auto;height:clamp(30px,calc(var(--tp-visible) - 124px),62px);min-height:30px;max-height:62px;padding:4px 9px!important;margin:0!important;gap:5px;flex-direction:row;align-items:center}
 #three-person-scene[data-mode=landscape].tp-keyboard #tp-name{font-size:11px;letter-spacing:0;white-space:nowrap}
 #three-person-scene[data-mode=landscape].tp-keyboard #tp-line{font-size:12px;max-width:none;line-height:1.4;text-align:left}
 #three-person-scene[data-mode=landscape].tp-keyboard #tp-form{gap:2px}
-#three-person-scene[data-mode=landscape].tp-keyboard .tp-target-row{justify-content:flex-end}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-target-row{display:none}
 #three-person-scene[data-mode=landscape].tp-keyboard #tp-targets{display:none}
-#three-person-scene[data-mode=landscape].tp-keyboard #tp-keyboard{position:absolute;top:0;right:0;min-height:32px;padding:3px 7px;z-index:8}
-#three-person-scene[data-mode=landscape].tp-keyboard .tp-compose{padding-top:0}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-keyboard{position:static;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;font-size:20px;z-index:8}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-compose{padding:0;gap:6px}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-more{display:none}
+#three-person-scene[data-mode=landscape].tp-keyboard #tp-input{min-height:44px;height:44px!important;max-height:44px}
+#three-person-scene[data-mode=landscape].tp-keyboard .tp-line-hint{display:none}
 :root[data-theme=light] #tp-background{filter:saturate(.9) brightness(.85)}
 :root[data-theme=light] #three-person-scene::before{background:linear-gradient(180deg,rgba(246,243,250,.25),transparent 45%,rgba(246,243,250,.5))}
 :root[data-theme=light] #three-person-scene .tp-subtitle{background:rgba(255,252,255,.78)!important;border-color:var(--ui-line)!important;box-shadow:0 10px 30px rgba(36,24,52,.12)!important}
@@ -87,3 +92,14 @@ body.three-person-open{overflow:hidden!important}
 :root[data-theme=light] #three-person-scene #tp-targets button{background:var(--ui-raised);border-color:var(--ui-line)}
 @media(max-height:720px){#three-person-scene[data-mode=portrait] .tp-cast{top:calc(var(--tp-height) * .14);height:calc(var(--tp-height) * .86)}#three-person-scene[data-mode=portrait] .tp-bottom{bottom:calc(var(--tp-height) - var(--tp-visible) + env(safe-area-inset-bottom) + 14px)}#three-person-scene[data-mode=portrait] .tp-subtitle{min-height:112px;height:132px}}
 @media(prefers-reduced-motion:reduce){#three-person-scene *,#three-person-scene *::before,#three-person-scene *::after{transition:none!important;animation:none!important}.tp-character.speaking img{filter:none!important}.tp-character.speaking .tp-speaking-label{display:inline}#three-person-scene #tp-name{font-weight:600}}
+
+/* All actors share one physical floor; keyboard and safe-area offsets affect controls only. */
+#three-person-scene[data-mode=landscape] .tp-character[data-stage-position=back-left]{transform:translateX(-33%) scale(.58)}
+#three-person-scene[data-mode=landscape] .tp-character[data-stage-position=back-right]{transform:translateX(33%) scale(.58)}
+#three-person-scene.tp-switching .tp-character{will-change:transform,opacity}
+#three-person-scene:not(.tp-ready) .tp-character{transition:none!important}
+
+#three-person-scene[data-mode=portrait] .tp-character[data-stage-position=front]{transform:translateX(0) scale(.86)}
+
+#three-person-scene[data-mode=portrait] .tp-cast{top:calc(env(safe-area-inset-top) + 76px);height:calc(var(--tp-height) - env(safe-area-inset-top) - 76px);bottom:0}
+#three-person-scene[data-mode=portrait] .tp-character[data-stage-position=front]{transform:translateX(0) scale(.9)}

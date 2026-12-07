@@ -15,6 +15,11 @@ final class ThreePersonUITests: XCTestCase {
         XCTAssertTrue(input.waitForExistence(timeout:15))
         let landscape=XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in app.frame.width > app.frame.height },object:app)
         XCTAssertEqual(XCTWaiter.wait(for:[landscape],timeout:12),.completed)
+        for name in ["Load","左见","林创"] {
+            let present=web.images[name+"立绘"].firstMatch
+            XCTAssertTrue(present.waitForExistence(timeout:5),"All three actors must remain in the scene")
+            XCTAssertLessThan(abs(present.frame.maxY-app.frame.maxY),3,"Actor artwork must meet the physical bottom: \(name)")
+        }
         let actor=web.images["Load立绘"].firstMatch
         XCTAssertTrue(actor.exists)
         let original=actor.frame
@@ -26,6 +31,11 @@ final class ThreePersonUITests: XCTestCase {
         XCTAssertLessThan(abs(current.minY-original.minY),3)
         XCTAssertLessThan(abs(current.height-original.height),3)
         XCTAssertLessThanOrEqual(input.frame.maxY,app.keyboards.firstMatch.frame.minY+3)
+        XCTAssertLessThan(app.keyboards.firstMatch.frame.minY-input.frame.maxY,16,"Composer must dock closely above the keyboard")
+        for name in ["Load","左见","林创"] {
+            XCTAssertLessThan(abs(web.images[name+"立绘"].firstMatch.frame.maxY-app.frame.maxY),3,"Keyboard must not lift actor artwork")
+        }
+        let keyboardShot=XCTAttachment(screenshot:XCUIScreen.main.screenshot());keyboardShot.name="three-person-native-grounded-keyboard";keyboardShot.lifetime = .keepAlways;add(keyboardShot)
         let done=web.buttons["收起键盘"].firstMatch
         XCTAssertTrue(done.waitForExistence(timeout:5));done.tap()
         let dismissed=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:app.keyboards.firstMatch)

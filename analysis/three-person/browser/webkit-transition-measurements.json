@@ -1,0 +1,4088 @@
+[
+  {
+    "orientation": "portrait",
+    "target": "zuo",
+    "initial": [
+      {
+        "cid": "zuo",
+        "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp",
+        "rect": {
+          "x": -37.219993591308594,
+          "y": 469.6000061035156,
+          "width": 198.41250610351562,
+          "height": 426.3999938964844,
+          "top": 469.6000061035156,
+          "right": 161.19251251220703,
+          "bottom": 896,
+          "left": -37.219993591308594
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      },
+      {
+        "cid": "load",
+        "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp",
+        "rect": {
+          "x": 66.1500015258789,
+          "y": 158,
+          "width": 281.91094970703125,
+          "height": 738,
+          "top": 158,
+          "right": 348.06095123291016,
+          "bottom": 896,
+          "left": 66.1500015258789
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      },
+      {
+        "cid": "lin",
+        "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp",
+        "rect": {
+          "x": 226.3199920654297,
+          "y": 469.6000061035156,
+          "width": 251.2899932861328,
+          "height": 426.3999938964844,
+          "top": 469.6000061035156,
+          "right": 477.6099853515625,
+          "bottom": 896,
+          "left": 226.3199920654297
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      }
+    ],
+    "samples": [
+      {
+        "ms": 41,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -11.879112243652344,
+            "height": 535.58447265625,
+            "bottom": 896,
+            "opacity": 0.865914,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 36.21537780761719,
+            "height": 628.8155517578125,
+            "bottom": 896.0000305175781,
+            "opacity": 0.984086,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 86,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 9.135635375976562,
+            "height": 626.1292114257812,
+            "bottom": 896,
+            "opacity": 0.899186,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 11.39112663269043,
+            "height": 538.2708129882812,
+            "bottom": 896,
+            "opacity": 0.950814,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 109,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 16.01637840270996,
+            "height": 655.7757568359375,
+            "bottom": 895.9999847412109,
+            "opacity": 0.917475,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 3.2630653381347656,
+            "height": 508.6242370605469,
+            "bottom": 896,
+            "opacity": 0.932525,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 144,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 22.966724395751953,
+            "height": 685.7222290039062,
+            "bottom": 896,
+            "opacity": 0.94132,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": -4.947239875793457,
+            "height": 478.6777648925781,
+            "bottom": 896,
+            "opacity": 0.90868,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 170,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 26.39561653137207,
+            "height": 700.4960327148438,
+            "bottom": 895.9999847412109,
+            "opacity": 0.95536,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": -8.997697830200195,
+            "height": 463.9039611816406,
+            "bottom": 896,
+            "opacity": 0.89464,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 197,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 28.973703384399414,
+            "height": 711.6040649414062,
+            "bottom": 896,
+            "opacity": 0.967036,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": -12.04312801361084,
+            "height": 452.7959289550781,
+            "bottom": 896,
+            "opacity": 0.882964,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 225,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 30.919055938720703,
+            "height": 719.98583984375,
+            "bottom": 895.9999694824219,
+            "opacity": 0.976569,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": -14.341134071350098,
+            "height": 444.41412353515625,
+            "bottom": 896,
+            "opacity": 0.873431,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 257,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 32.50374984741211,
+            "height": 726.813720703125,
+            "bottom": 896,
+            "opacity": 0.984874,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": -16.21310806274414,
+            "height": 437.5862731933594,
+            "bottom": 896,
+            "opacity": 0.865126,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 289,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 33.597957611083984,
+            "height": 731.5282592773438,
+            "bottom": 896,
+            "opacity": 0.990956,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": -17.505674362182617,
+            "height": 432.8717346191406,
+            "bottom": 896,
+            "opacity": 0.859044,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 318,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 34.274688720703125,
+            "height": 734.4440307617188,
+            "bottom": 896,
+            "opacity": 0.994899,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": -18.30506706237793,
+            "height": 429.9559631347656,
+            "bottom": 896,
+            "opacity": 0.855101,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 351,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 34.75487518310547,
+            "height": 736.5130004882812,
+            "bottom": 896.0000152587891,
+            "opacity": 0.997811,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": -18.872314453125,
+            "height": 427.88702392578125,
+            "bottom": 896,
+            "opacity": 0.852189,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 385,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 35.02981185913086,
+            "height": 737.6975708007812,
+            "bottom": 895.9999847412109,
+            "opacity": 0.999543,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": -19.197086334228516,
+            "height": 426.7024230957031,
+            "bottom": 896,
+            "opacity": 0.850457,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 418,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 35.099998474121094,
+            "height": 738,
+            "bottom": 896,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": -19.279993057250977,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 461,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 35.099998474121094,
+            "height": 738,
+            "bottom": 896,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": -19.279993057250977,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 491,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 35.099998474121094,
+            "height": 738,
+            "bottom": 896,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": -19.279993057250977,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      }
+    ],
+    "height": 896
+  },
+  {
+    "orientation": "portrait",
+    "target": "lin",
+    "initial": [
+      {
+        "cid": "zuo",
+        "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp",
+        "rect": {
+          "x": 33.49369812011719,
+          "y": 164.92095947265625,
+          "width": 340.185791015625,
+          "height": 731.0790405273438,
+          "top": 164.92095947265625,
+          "right": 373.6794891357422,
+          "bottom": 896,
+          "left": 33.49369812011719
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      },
+      {
+        "cid": "load",
+        "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp",
+        "rect": {
+          "x": -12.843241691589355,
+          "y": 469.6000061035156,
+          "width": 162.8818817138672,
+          "height": 426.3999938964844,
+          "top": 469.6000061035156,
+          "right": 150.03864002227783,
+          "bottom": 896,
+          "left": -12.843241691589355
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      },
+      {
+        "cid": "lin",
+        "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp",
+        "rect": {
+          "x": 221.06332397460938,
+          "y": 462.6790466308594,
+          "width": 255.36871337890625,
+          "height": 433.3209533691406,
+          "top": 462.6790466308594,
+          "right": 476.4320373535156,
+          "bottom": 896,
+          "left": 221.06332397460938
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      }
+    ],
+    "samples": [
+      {
+        "ms": 56,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 0.6837731003761292,
+            "height": 589.7132568359375,
+            "bottom": 896,
+            "opacity": 0.972911,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 118.63236999511719,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 113.69156646728516,
+            "height": 574.686767578125,
+            "bottom": 896.0000305175781,
+            "opacity": 0.877089,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 103,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -17.099916458129883,
+            "height": 513.0899658203125,
+            "bottom": 895.9999694824219,
+            "opacity": 0.935595,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 189.8949737548828,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 55.493770599365234,
+            "height": 651.3099975585938,
+            "bottom": 895.9999847412109,
+            "opacity": 0.914405,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 164,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -28.057832717895508,
+            "height": 465.87640380859375,
+            "bottom": 896,
+            "opacity": 0.896609,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 233.80540466308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 19.633577346801758,
+            "height": 698.5235595703125,
+            "bottom": 895.9999694824219,
+            "opacity": 0.953391,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 213,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -32.41411590576172,
+            "height": 447.1067810058594,
+            "bottom": 896,
+            "opacity": 0.876568,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 251.2618865966797,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 5.377458572387695,
+            "height": 717.293212890625,
+            "bottom": 896,
+            "opacity": 0.973432,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 256,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -34.66454315185547,
+            "height": 437.41046142578125,
+            "bottom": 896,
+            "opacity": 0.864905,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 260.27984619140625,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": -1.987198829650879,
+            "height": 726.989501953125,
+            "bottom": 895.9999694824219,
+            "opacity": 0.985095,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 297,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -35.98103713989258,
+            "height": 431.7382507324219,
+            "bottom": 896,
+            "opacity": 0.857531,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 265.55523681640625,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": -6.295439720153809,
+            "height": 732.6617431640625,
+            "bottom": 895.9999847412109,
+            "opacity": 0.992469,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 332,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -36.6506233215332,
+            "height": 428.8532409667969,
+            "bottom": 896,
+            "opacity": 0.853563,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 268.2384033203125,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": -8.486693382263184,
+            "height": 735.5467529296875,
+            "bottom": 895.9999847412109,
+            "opacity": 0.996437,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 367,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.052696228027344,
+            "height": 427.1208801269531,
+            "bottom": 896,
+            "opacity": 0.851076,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 269.84954833984375,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": -9.802478790283203,
+            "height": 737.2791137695312,
+            "bottom": 895.9999847412109,
+            "opacity": 0.998924,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 397,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.199520111083984,
+            "height": 426.4881896972656,
+            "bottom": 896,
+            "opacity": 0.850134,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 270.4379577636719,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": -10.283010482788086,
+            "height": 737.9118041992188,
+            "bottom": 896,
+            "opacity": 0.999866,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 430,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 270.5199890136719,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": -10.350000381469727,
+            "height": 738,
+            "bottom": 896,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 474,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 270.5199890136719,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": -10.350000381469727,
+            "height": 738,
+            "bottom": 896,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 505,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 270.5199890136719,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": -10.350000381469727,
+            "height": 738,
+            "bottom": 896,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      }
+    ],
+    "height": 896
+  },
+  {
+    "orientation": "portrait",
+    "target": "load",
+    "initial": [
+      {
+        "cid": "zuo",
+        "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp",
+        "rect": {
+          "x": -37.219993591308594,
+          "y": 469.6000061035156,
+          "width": 198.41250610351562,
+          "height": 426.3999938964844,
+          "top": 469.6000061035156,
+          "right": 161.19251251220703,
+          "bottom": 896,
+          "left": -37.219993591308594
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      },
+      {
+        "cid": "load",
+        "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp",
+        "rect": {
+          "x": 270.5199890136719,
+          "y": 469.6000061035156,
+          "width": 162.88186645507812,
+          "height": 426.3999938964844,
+          "top": 469.6000061035156,
+          "right": 433.40185546875,
+          "bottom": 896,
+          "left": 270.5199890136719
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      },
+      {
+        "cid": "lin",
+        "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp",
+        "rect": {
+          "x": -10.350000381469727,
+          "y": 158,
+          "width": 434.9250183105469,
+          "height": 738,
+          "top": 158,
+          "right": 424.57501792907715,
+          "bottom": 896,
+          "left": -10.350000381469727
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      }
+    ],
+    "samples": [
+      {
+        "ms": 56,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 177.5572967529297,
+            "height": 568.138916015625,
+            "bottom": 896.0000305175781,
+            "opacity": 0.874942,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 97.30514526367188,
+            "height": 596.2611083984375,
+            "bottom": 896,
+            "opacity": 0.975058,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 94,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 132.8984375,
+            "height": 636.2296142578125,
+            "bottom": 896,
+            "opacity": 0.904881,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 149.02220153808594,
+            "height": 528.17041015625,
+            "bottom": 896.0000305175781,
+            "opacity": 0.945119,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 118,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 114.70604705810547,
+            "height": 663.96728515625,
+            "bottom": 895.9999847412109,
+            "opacity": 0.923423,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 170.08982849121094,
+            "height": 500.4327087402344,
+            "bottom": 896,
+            "opacity": 0.926577,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 142,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 102.23638916015625,
+            "height": 682.9796142578125,
+            "bottom": 896.0000152587891,
+            "opacity": 0.938888,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 184.5302734375,
+            "height": 481.42041015625,
+            "bottom": 896,
+            "opacity": 0.911112,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 169,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 91.38676452636719,
+            "height": 699.5218505859375,
+            "bottom": 895.9999847412109,
+            "opacity": 0.954383,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 197.0946502685547,
+            "height": 464.8781433105469,
+            "bottom": 896,
+            "opacity": 0.895617,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 198,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 83.4623794555664,
+            "height": 711.6040649414062,
+            "bottom": 896,
+            "opacity": 0.967036,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 206.2714385986328,
+            "height": 452.7959289550781,
+            "bottom": 896,
+            "opacity": 0.882964,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 228,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 77.63508605957031,
+            "height": 720.4888305664062,
+            "bottom": 895.9999847412109,
+            "opacity": 0.977163,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 213.0197296142578,
+            "height": 443.9111633300781,
+            "bottom": 896,
+            "opacity": 0.872837,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 260,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 73.25749206542969,
+            "height": 727.163330078125,
+            "bottom": 896.0000152587891,
+            "opacity": 0.985314,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 218.08917236328125,
+            "height": 437.2366943359375,
+            "bottom": 896,
+            "opacity": 0.864686,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 291,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 70.31598663330078,
+            "height": 731.648193359375,
+            "bottom": 896.0000152587891,
+            "opacity": 0.991115,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 221.49559020996094,
+            "height": 432.7518310546875,
+            "bottom": 896,
+            "opacity": 0.858885,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 321,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 68.37622833251953,
+            "height": 734.605712890625,
+            "bottom": 896,
+            "opacity": 0.995122,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 223.74191284179688,
+            "height": 429.7942810058594,
+            "bottom": 896,
+            "opacity": 0.854878,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 355,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 67.03221893310547,
+            "height": 736.6549072265625,
+            "bottom": 896.0000152587891,
+            "opacity": 0.998015,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 225.29833984375,
+            "height": 427.7451171875,
+            "bottom": 896,
+            "opacity": 0.851985,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 382,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 66.40510559082031,
+            "height": 737.6110229492188,
+            "bottom": 895.9999847412109,
+            "opacity": 0.999414,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.02456665039062,
+            "height": 426.7889709472656,
+            "bottom": 896,
+            "opacity": 0.850586,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 413,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 66.15311431884766,
+            "height": 737.9952392578125,
+            "bottom": 895.9999847412109,
+            "opacity": 0.999993,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.31639099121094,
+            "height": 426.4047546386719,
+            "bottom": 896,
+            "opacity": 0.850007,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 447,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 66.1500015258789,
+            "height": 738,
+            "bottom": 896,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 482,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 66.1500015258789,
+            "height": 738,
+            "bottom": 896,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 510,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": -37.219993591308594,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 66.1500015258789,
+            "height": 738,
+            "bottom": 896,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 226.3199920654297,
+            "height": 426.3999938964844,
+            "bottom": 896,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      }
+    ],
+    "height": 896
+  },
+  {
+    "orientation": "landscape",
+    "target": "zuo",
+    "initial": [
+      {
+        "cid": "zuo",
+        "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp",
+        "rect": {
+          "x": 41.832427978515625,
+          "y": 215.62547302246094,
+          "width": 92.3094482421875,
+          "height": 198.37452697753906,
+          "top": 215.62547302246094,
+          "right": 134.14187622070312,
+          "bottom": 414,
+          "left": 41.832427978515625
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      },
+      {
+        "cid": "load",
+        "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp",
+        "rect": {
+          "x": 160.21029663085938,
+          "y": 80.51734924316406,
+          "width": 127.38381958007812,
+          "height": 333.482666015625,
+          "top": 80.51734924316406,
+          "right": 287.5941162109375,
+          "bottom": 414.00001525878906,
+          "left": 160.21029663085938
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      },
+      {
+        "cid": "lin",
+        "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp",
+        "rect": {
+          "x": 311.7644348144531,
+          "y": 218.759521484375,
+          "width": 115.05755615234375,
+          "height": 195.240478515625,
+          "top": 218.759521484375,
+          "right": 426.8219909667969,
+          "bottom": 414,
+          "left": 311.7644348144531
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      }
+    ],
+    "samples": [
+      {
+        "ms": 43,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 80.98916625976562,
+            "height": 249.62982177734375,
+            "bottom": 414,
+            "opacity": 0.868312,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 118.90506744384766,
+            "height": 283.0286560058594,
+            "bottom": 414,
+            "opacity": 0.981688,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.4496765136719,
+            "height": 195.67855834960938,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 72,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 102.3919906616211,
+            "height": 277.6456298828125,
+            "bottom": 413.99998474121094,
+            "opacity": 0.889425,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 96.32789611816406,
+            "height": 255.4508056640625,
+            "bottom": 414,
+            "opacity": 0.960575,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.3273010253906,
+            "height": 195.84886169433594,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 88,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 111.3988265991211,
+            "height": 289.43536376953125,
+            "bottom": 413.99998474121094,
+            "opacity": 0.902448,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 86.8268814086914,
+            "height": 243.8453826904297,
+            "bottom": 414,
+            "opacity": 0.947552,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.2791442871094,
+            "height": 195.91592407226562,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 104,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 118.54944610595703,
+            "height": 298.79541015625,
+            "bottom": 414.00001525878906,
+            "opacity": 0.915178,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 79.28389739990234,
+            "height": 234.63169860839844,
+            "bottom": 414,
+            "opacity": 0.934822,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.24267578125,
+            "height": 195.96669006347656,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 134,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 128.22491455078125,
+            "height": 311.4603576660156,
+            "bottom": 414,
+            "opacity": 0.936379,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 69.07756042480469,
+            "height": 222.16473388671875,
+            "bottom": 414,
+            "opacity": 0.913621,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.2014465332031,
+            "height": 196.0240478515625,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 149,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 131.76185607910156,
+            "height": 316.09014892578125,
+            "bottom": 414,
+            "opacity": 0.945397,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 65.34654998779297,
+            "height": 217.60733032226562,
+            "bottom": 414,
+            "opacity": 0.904603,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.1923828125,
+            "height": 196.0366668701172,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 165,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 134.67938232421875,
+            "height": 319.90911865234375,
+            "bottom": 414,
+            "opacity": 0.953391,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 62.26893997192383,
+            "height": 213.8480682373047,
+            "bottom": 414,
+            "opacity": 0.896609,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 179,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 137.10540771484375,
+            "height": 323.0847473144531,
+            "bottom": 414.00000762939453,
+            "opacity": 0.960444,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 59.70979690551758,
+            "height": 210.7220916748047,
+            "bottom": 414,
+            "opacity": 0.889556,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 195,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 139.2588348388672,
+            "height": 325.90350341796875,
+            "bottom": 413.99999237060547,
+            "opacity": 0.967036,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 57.43821716308594,
+            "height": 207.94737243652344,
+            "bottom": 414,
+            "opacity": 0.882964,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 225,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 142.369384765625,
+            "height": 329.97515869140625,
+            "bottom": 414.00000762939453,
+            "opacity": 0.977163,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 54.157005310058594,
+            "height": 203.93939208984375,
+            "bottom": 414,
+            "opacity": 0.872837,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 241,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 143.64364624023438,
+            "height": 331.6431579589844,
+            "bottom": 414.00000762939453,
+            "opacity": 0.981544,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 52.81281280517578,
+            "height": 202.29747009277344,
+            "bottom": 414,
+            "opacity": 0.868456,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 257,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 144.7061004638672,
+            "height": 333.03387451171875,
+            "bottom": 414.00001525878906,
+            "opacity": 0.985314,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 51.69206237792969,
+            "height": 200.92849731445312,
+            "bottom": 414,
+            "opacity": 0.864686,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 273,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 145.58885192871094,
+            "height": 334.18939208984375,
+            "bottom": 414.00001525878906,
+            "opacity": 0.988539,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 50.7608642578125,
+            "height": 199.79104614257812,
+            "bottom": 414,
+            "opacity": 0.861461,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 288,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 146.2762451171875,
+            "height": 335.0891418457031,
+            "bottom": 414,
+            "opacity": 0.991115,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 50.0357780456543,
+            "height": 198.9053497314453,
+            "bottom": 414,
+            "opacity": 0.858885,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 304,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 146.87985229492188,
+            "height": 335.8792724609375,
+            "bottom": 414.00001525878906,
+            "opacity": 0.99343,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 49.3990592956543,
+            "height": 198.12757873535156,
+            "bottom": 414,
+            "opacity": 0.85657,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 320,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 147.36663818359375,
+            "height": 336.5164489746094,
+            "bottom": 413.99999237060547,
+            "opacity": 0.99534,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 48.88554382324219,
+            "height": 197.50035095214844,
+            "bottom": 414,
+            "opacity": 0.85466,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 337,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 147.77191162109375,
+            "height": 337.0469665527344,
+            "bottom": 414.00000762939453,
+            "opacity": 0.996965,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 48.45803451538086,
+            "height": 196.9781494140625,
+            "bottom": 414,
+            "opacity": 0.853035,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 351,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 148.02908325195312,
+            "height": 337.3835754394531,
+            "bottom": 414,
+            "opacity": 0.998015,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 48.186763763427734,
+            "height": 196.64678955078125,
+            "bottom": 414,
+            "opacity": 0.851985,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 367,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 148.24761962890625,
+            "height": 337.6696472167969,
+            "bottom": 414,
+            "opacity": 0.998924,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 47.95623016357422,
+            "height": 196.3651885986328,
+            "bottom": 414,
+            "opacity": 0.851076,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 383,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 148.3941192626953,
+            "height": 337.8614196777344,
+            "bottom": 414.00000762939453,
+            "opacity": 0.999543,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 47.801700592041016,
+            "height": 196.17642211914062,
+            "bottom": 414,
+            "opacity": 0.850457,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 398,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 148.4727020263672,
+            "height": 337.9642639160156,
+            "bottom": 413.99999237060547,
+            "opacity": 0.999881,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 47.718788146972656,
+            "height": 196.07516479492188,
+            "bottom": 414,
+            "opacity": 0.850119,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 414,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 148.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 47.690006256103516,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 430,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 148.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 47.690006256103516,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 445,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 148.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 47.690006256103516,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 460,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 148.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 47.690006256103516,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 475,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 148.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 47.690006256103516,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 491,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 148.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 47.690006256103516,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      }
+    ],
+    "height": 414
+  },
+  {
+    "orientation": "landscape",
+    "target": "lin",
+    "initial": [
+      {
+        "cid": "zuo",
+        "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp",
+        "rect": {
+          "x": 148.5,
+          "y": 76,
+          "width": 157.28125,
+          "height": 338,
+          "top": 76,
+          "right": 305.78125,
+          "bottom": 414,
+          "left": 148.5
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      },
+      {
+        "cid": "load",
+        "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp",
+        "rect": {
+          "x": 47.690006256103516,
+          "y": 217.9600067138672,
+          "width": 74.88343811035156,
+          "height": 196.0399932861328,
+          "top": 217.9600067138672,
+          "right": 122.57344436645508,
+          "bottom": 414,
+          "left": 47.690006256103516
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      },
+      {
+        "cid": "lin",
+        "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp",
+        "rect": {
+          "x": 311.19000244140625,
+          "y": 217.9600067138672,
+          "width": 115.52874755859375,
+          "height": 196.0399932861328,
+          "top": 217.9600067138672,
+          "right": 426.71875,
+          "bottom": 414,
+          "left": 311.19000244140625
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      }
+    ],
+    "samples": [
+      {
+        "ms": 40,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 112.02716064453125,
+            "height": 290.4677734375,
+            "bottom": 413.99998474121094,
+            "opacity": 0.985226,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 142.71424865722656,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 249.68540954589844,
+            "height": 243.57220458984375,
+            "bottom": 414,
+            "opacity": 0.864774,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 85,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 79.75426483154297,
+            "height": 248.40902709960938,
+            "bottom": 414,
+            "opacity": 0.952448,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 226.79620361328125,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 195.26321411132812,
+            "height": 285.6309814453125,
+            "bottom": 414.00001525878906,
+            "opacity": 0.897552,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 132,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 61.1580810546875,
+            "height": 224.174072265625,
+            "bottom": 414,
+            "opacity": 0.916864,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 275.24566650390625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 163.9042510986328,
+            "height": 309.8659362792969,
+            "bottom": 414,
+            "opacity": 0.933136,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 179,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 51.398014068603516,
+            "height": 211.45452880859375,
+            "bottom": 414,
+            "opacity": 0.890896,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 300.6739501953125,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 147.4457244873047,
+            "height": 322.58544921875,
+            "bottom": 413.99998474121094,
+            "opacity": 0.959104,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 225,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 45.956851959228516,
+            "height": 204.3634796142578,
+            "bottom": 414,
+            "opacity": 0.873732,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 314.8500671386719,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 138.2702178955078,
+            "height": 329.676513671875,
+            "bottom": 413.99999237060547,
+            "opacity": 0.976268,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 254,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 43.733551025390625,
+            "height": 201.46603393554688,
+            "bottom": 414,
+            "opacity": 0.866032,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 320.64251708984375,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 134.52105712890625,
+            "height": 332.573974609375,
+            "bottom": 414.00001525878906,
+            "opacity": 0.983968,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 268,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 42.89689636230469,
+            "height": 200.3756866455078,
+            "bottom": 414,
+            "opacity": 0.863009,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 322.8222961425781,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 133.11019897460938,
+            "height": 333.664306640625,
+            "bottom": 414,
+            "opacity": 0.986991,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 283,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 42.140872955322266,
+            "height": 199.3904266357422,
+            "bottom": 414,
+            "opacity": 0.860208,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 324.7919921875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 131.83529663085938,
+            "height": 334.6495666503906,
+            "bottom": 413.99999237060547,
+            "opacity": 0.989792,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 304,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 41.326881408691406,
+            "height": 198.32962036132812,
+            "bottom": 414,
+            "opacity": 0.857109,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 326.9127197265625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 130.46266174316406,
+            "height": 335.71038818359375,
+            "bottom": 414,
+            "opacity": 0.992891,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 320,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 40.813106536865234,
+            "height": 197.6600341796875,
+            "bottom": 414,
+            "opacity": 0.855101,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 328.25128173828125,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 129.5962677001953,
+            "height": 336.37994384765625,
+            "bottom": 413.99998474121094,
+            "opacity": 0.994899,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 349,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 40.124507904052734,
+            "height": 196.7626495361328,
+            "bottom": 414,
+            "opacity": 0.852331,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 330.0453186035156,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 128.43508911132812,
+            "height": 337.27734375,
+            "bottom": 414,
+            "opacity": 0.997669,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 365,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.89495849609375,
+            "height": 196.4635009765625,
+            "bottom": 414,
+            "opacity": 0.851382,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 330.6433410644531,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 128.04798889160156,
+            "height": 337.57647705078125,
+            "bottom": 413.99998474121094,
+            "opacity": 0.998618,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 382,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.71417236328125,
+            "height": 196.22789001464844,
+            "bottom": 414,
+            "opacity": 0.850621,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 331.1143798828125,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 127.74313354492188,
+            "height": 337.8121032714844,
+            "bottom": 414,
+            "opacity": 0.99938,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 396,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.617454528808594,
+            "height": 196.1018524169922,
+            "bottom": 414,
+            "opacity": 0.850206,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 331.3663635253906,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 127.58003234863281,
+            "height": 337.9381408691406,
+            "bottom": 413.99999237060547,
+            "opacity": 0.999794,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 411,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.573753356933594,
+            "height": 196.04489135742188,
+            "bottom": 414,
+            "opacity": 0.850016,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 331.480224609375,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 127.5063247680664,
+            "height": 337.9951171875,
+            "bottom": 414.00000762939453,
+            "opacity": 0.999984,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 426,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 331.489990234375,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 127.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 441,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 331.489990234375,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 127.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 456,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 331.489990234375,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 127.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 472,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 331.489990234375,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 127.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 487,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 331.489990234375,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 127.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 502,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 331.489990234375,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 127.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      }
+    ],
+    "height": 414
+  },
+  {
+    "orientation": "landscape",
+    "target": "load",
+    "initial": [
+      {
+        "cid": "zuo",
+        "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp",
+        "rect": {
+          "x": 39.57000732421875,
+          "y": 217.9600067138672,
+          "width": 91.22312927246094,
+          "height": 196.0399932861328,
+          "top": 217.9600067138672,
+          "right": 130.7931365966797,
+          "bottom": 414,
+          "left": 39.57000732421875
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      },
+      {
+        "cid": "load",
+        "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp",
+        "rect": {
+          "x": 328.99267578125,
+          "y": 215.86212158203125,
+          "width": 75.684814453125,
+          "height": 198.13787841796875,
+          "top": 215.86212158203125,
+          "right": 404.677490234375,
+          "bottom": 414,
+          "left": 328.99267578125
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      },
+      {
+        "cid": "lin",
+        "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp",
+        "rect": {
+          "x": 130.2145538330078,
+          "y": 78.0978775024414,
+          "width": 197.9512176513672,
+          "height": 335.9021301269531,
+          "top": 78.0978775024414,
+          "right": 328.165771484375,
+          "bottom": 414.00000762939453,
+          "left": 130.2145538330078
+        },
+        "duration": "0.42s, 0.42s",
+        "properties": "transform, opacity"
+      }
+    ],
+    "samples": [
+      {
+        "ms": 41,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 270.968017578125,
+            "height": 246.88148498535156,
+            "bottom": 414,
+            "opacity": 0.866499,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 193.28665161132812,
+            "height": 287.15850830078125,
+            "bottom": 413.99999237060547,
+            "opacity": 0.983501,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 68,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 238.94091796875,
+            "height": 273.78582763671875,
+            "bottom": 414,
+            "opacity": 0.885444,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 228.0996856689453,
+            "height": 260.254150390625,
+            "bottom": 413.99998474121094,
+            "opacity": 0.964557,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 88,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 220.75494384765625,
+            "height": 289.06292724609375,
+            "bottom": 413.99998474121094,
+            "opacity": 0.901634,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 247.86761474609375,
+            "height": 244.97705078125,
+            "bottom": 414,
+            "opacity": 0.948366,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 104,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 209.5145721435547,
+            "height": 298.50543212890625,
+            "bottom": 414.00000762939453,
+            "opacity": 0.914405,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 260.08575439453125,
+            "height": 235.53457641601562,
+            "bottom": 414,
+            "opacity": 0.935595,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 120,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 200.6124267578125,
+            "height": 305.9836730957031,
+            "bottom": 414.00000762939453,
+            "opacity": 0.926292,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 269.76226806640625,
+            "height": 228.05633544921875,
+            "bottom": 414,
+            "opacity": 0.923708,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 134,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 194.31317138671875,
+            "height": 311.2753601074219,
+            "bottom": 414.00000762939453,
+            "opacity": 0.93574,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 276.6094970703125,
+            "height": 222.7646484375,
+            "bottom": 414,
+            "opacity": 0.91426,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 150,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 188.76158142089844,
+            "height": 315.93896484375,
+            "bottom": 414,
+            "opacity": 0.944828,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 282.64398193359375,
+            "height": 218.10104370117188,
+            "bottom": 414,
+            "opacity": 0.905172,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 166,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 183.6368865966797,
+            "height": 320.24395751953125,
+            "bottom": 413.99999237060547,
+            "opacity": 0.953889,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 288.2144775390625,
+            "height": 213.79603576660156,
+            "bottom": 414,
+            "opacity": 0.896111,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 181,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 179.92379760742188,
+            "height": 323.3631591796875,
+            "bottom": 414.00000762939453,
+            "opacity": 0.960883,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 292.25054931640625,
+            "height": 210.67684936523438,
+            "bottom": 414,
+            "opacity": 0.889117,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 200,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 176.25596618652344,
+            "height": 326.4443054199219,
+            "bottom": 414,
+            "opacity": 0.968173,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 296.2374267578125,
+            "height": 207.595703125,
+            "bottom": 414,
+            "opacity": 0.881827,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 229,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 171.59902954101562,
+            "height": 330.35638427734375,
+            "bottom": 414.00001525878906,
+            "opacity": 0.978034,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 301.2994689941406,
+            "height": 203.68362426757812,
+            "bottom": 414,
+            "opacity": 0.871966,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 244,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 169.80032348632812,
+            "height": 331.86737060546875,
+            "bottom": 414.00000762939453,
+            "opacity": 0.982047,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 303.254638671875,
+            "height": 202.17263793945312,
+            "bottom": 414,
+            "opacity": 0.867953,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 259,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 168.28390502929688,
+            "height": 333.1412353515625,
+            "bottom": 414,
+            "opacity": 0.985531,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 304.9029846191406,
+            "height": 200.8987579345703,
+            "bottom": 414,
+            "opacity": 0.864469,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 274,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 167.0095977783203,
+            "height": 334.21173095703125,
+            "bottom": 414.00001525878906,
+            "opacity": 0.988539,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 306.28814697265625,
+            "height": 199.82827758789062,
+            "bottom": 414,
+            "opacity": 0.861461,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 290,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 165.88055419921875,
+            "height": 335.16015625,
+            "bottom": 413.99999237060547,
+            "opacity": 0.991272,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 307.515380859375,
+            "height": 198.8798370361328,
+            "bottom": 414,
+            "opacity": 0.858728,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 306,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 164.9575653076172,
+            "height": 335.9355163574219,
+            "bottom": 413.99999237060547,
+            "opacity": 0.993561,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 308.5186462402344,
+            "height": 198.10447692871094,
+            "bottom": 414,
+            "opacity": 0.856439,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 322,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 164.21400451660156,
+            "height": 336.5601501464844,
+            "bottom": 414.00000762939453,
+            "opacity": 0.995447,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 309.326904296875,
+            "height": 197.4798583984375,
+            "bottom": 414,
+            "opacity": 0.854553,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 338,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 163.6278533935547,
+            "height": 337.05255126953125,
+            "bottom": 414.00000762939453,
+            "opacity": 0.996965,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 309.9640197753906,
+            "height": 196.98745727539062,
+            "bottom": 414,
+            "opacity": 0.853035,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 354,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 163.18063354492188,
+            "height": 337.42822265625,
+            "bottom": 413.99998474121094,
+            "opacity": 0.998146,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 310.4501647949219,
+            "height": 196.61175537109375,
+            "bottom": 414,
+            "opacity": 0.851854,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 369,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 162.87362670898438,
+            "height": 337.6861267089844,
+            "bottom": 413.99999237060547,
+            "opacity": 0.998971,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 310.78387451171875,
+            "height": 196.35386657714844,
+            "bottom": 414,
+            "opacity": 0.851029,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 384,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 162.67515563964844,
+            "height": 337.8528747558594,
+            "bottom": 414.00000762939453,
+            "opacity": 0.999513,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 310.9996032714844,
+            "height": 196.1871337890625,
+            "bottom": 414,
+            "opacity": 0.850487,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 400,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 162.5422821044922,
+            "height": 337.9644775390625,
+            "bottom": 413.99999237060547,
+            "opacity": 0.999881,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.14404296875,
+            "height": 196.0755157470703,
+            "bottom": 414,
+            "opacity": 0.850119,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 416,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 162.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 445,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 162.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 475,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 162.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      },
+      {
+        "ms": 491,
+        "rows": [
+          {
+            "cid": "zuo",
+            "x": 39.57000732421875,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/zuo/xf_normal.webp"
+          },
+          {
+            "cid": "load",
+            "x": 162.5,
+            "height": 338,
+            "bottom": 414,
+            "opacity": 1,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/load/normal.webp"
+          },
+          {
+            "cid": "lin",
+            "x": 311.19000244140625,
+            "height": 196.0399932861328,
+            "bottom": 414,
+            "opacity": 0.85,
+            "visibility": "visible",
+            "src": "http://127.0.0.1:59426/assets/chars/lin_side/neutral.webp"
+          }
+        ]
+      }
+    ],
+    "height": 414
+  }
+]

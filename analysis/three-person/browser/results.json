@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-12-07T05:12:15.838Z",
+  "executedAt": "2026-12-07T08:27:06.964Z",
   "platform": "win32",
   "fixture": "native bridge and network fixtures; not actual provider or native orientation",
   "cases": [
@@ -8,7 +8,7 @@
       "status": "PASS"
     },
     {
-      "name": "webkit:all sizes keep speaker artwork clear of side dialogue and controls",
+      "name": "webkit:all actors stay present and bottom-anchored across landscape sizes",
       "status": "PASS"
     },
     {
@@ -60,6 +60,10 @@
       "status": "PASS"
     },
     {
+      "name": "webkit:speaker exchanges animate compositor transforms with all actors grounded and no asset reload",
+      "status": "PASS"
+    },
+    {
       "name": "webkit:no JavaScript errors",
       "status": "PASS"
     },
@@ -68,7 +72,7 @@
       "status": "PASS"
     },
     {
-      "name": "chromium:all sizes keep speaker artwork clear of side dialogue and controls",
+      "name": "chromium:all actors stay present and bottom-anchored across landscape sizes",
       "status": "PASS"
     },
     {
@@ -117,6 +121,10 @@
     },
     {
       "name": "chromium:portrait and landscape share one session and the same speaker stage",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:speaker exchanges animate compositor transforms with all actors grounded and no asset reload",
       "status": "PASS"
     },
     {

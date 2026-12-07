@@ -1,5 +1,5 @@
 PASS webkit:entry native orientation and all transparent cast
-PASS webkit:all sizes keep speaker artwork clear of side dialogue and controls
+PASS webkit:all actors stay present and bottom-anchored across landscape sizes
 PASS webkit:single selected character responds, actual callback starts glow
 PASS webkit:all target ordered replies and history contains public messages
 PASS webkit:backgrounds seven loaded, persist, no repeated chat or voice
@@ -12,9 +12,10 @@ PASS webkit:portrait matches immersive layout and switches only to actual speake
 PASS webkit:portrait keyboard stable, small screens and larger text usable
 PASS webkit:scene reuses existing chat UI typography, frame and controls
 PASS webkit:portrait and landscape share one session and the same speaker stage
+PASS webkit:speaker exchanges animate compositor transforms with all actors grounded and no asset reload
 PASS webkit:no JavaScript errors
 PASS chromium:entry native orientation and all transparent cast
-PASS chromium:all sizes keep speaker artwork clear of side dialogue and controls
+PASS chromium:all actors stay present and bottom-anchored across landscape sizes
 PASS chromium:single selected character responds, actual callback starts glow
 PASS chromium:all target ordered replies and history contains public messages
 PASS chromium:backgrounds seven loaded, persist, no repeated chat or voice
@@ -27,4 +28,5 @@ PASS chromium:portrait matches immersive layout and switches only to actual spea
 PASS chromium:portrait keyboard stable, small screens and larger text usable
 PASS chromium:scene reuses existing chat UI typography, frame and controls
 PASS chromium:portrait and landscape share one session and the same speaker stage
+PASS chromium:speaker exchanges animate compositor transforms with all actors grounded and no asset reload
 PASS chromium:no JavaScript errors
