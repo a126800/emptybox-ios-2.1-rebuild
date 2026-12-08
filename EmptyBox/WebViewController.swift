@@ -29,6 +29,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private var pendingNotification:[AnyHashable:Any]?
     private let companionRoute: String?
     private let ephemeral:Bool
+    private let suppliedStateStore:DurableStateStore?
+    private lazy var statePersistence:DurableStateStore = suppliedStateStore ?? ((ephemeral || keyboardTestCharacter != nil) ? DurableStateStore(directory:FileManager.default.temporaryDirectory.appendingPathComponent("state-test-"+UUID().uuidString)) : .shared)
     private var voiceReplyID:String?
     private var seedState: [String:Any]?
     private let seedSession=UUID().uuidString
@@ -55,8 +57,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private var sceneDucking = false
     private var landscapeAllowed = false
     private var statusHidden = false
-    init(companionRoute: String? = nil, seed: [String:Any]? = nil, ephemeral:Bool = false, onClose: (([String:Any]?) -> Void)? = nil) {
-        self.companionRoute=companionRoute;self.seedState=seed;self.ephemeral=ephemeral;self.onCompanionClose=onClose
+    init(companionRoute: String? = nil, seed: [String:Any]? = nil, ephemeral:Bool = false, stateStore:DurableStateStore? = nil, onClose: (([String:Any]?) -> Void)? = nil) {
+        self.companionRoute=companionRoute;self.seedState=seed;self.ephemeral=ephemeral;self.suppliedStateStore=stateStore;self.onCompanionClose=onClose
         super.init(nibName:nil,bundle:nil)
     }
     required init?(coder:NSCoder){fatalError("Use programmatic initialization")}
@@ -89,6 +91,9 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         if keyboardTestCharacter != nil {
             let testSetup = "window.__EMPTYBOX_UI_TEST__=true;window.__LEGACY_MODE__=true;window.__LEGACY_PROFILE__={onboarded:true,names:{load:'测试',zuo:'测试',lin:'测试'},prefs:[],ai:false,route:'囚禁线'};"
             controller.addUserScript(WKUserScript(source: testSetup, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        if let url = Bundle.main.url(forResource:"durable-storage",withExtension:"js"),let source=try? String(contentsOf:url,encoding:.utf8) {
+            controller.addUserScript(WKUserScript(source:"window.__EMPTYBOX_DURABLE_STORAGE__=true;"+source,injectionTime:.atDocumentStart,forMainFrameOnly:true))
         }
         if let url = Bundle.main.url(forResource: "ios-bridge", withExtension: "js"), let source = try? String(contentsOf: url, encoding: .utf8) {
             controller.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -229,9 +234,10 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         present(alert, animated: true)
     }
 
-    @objc private func backgrounded() { cancelSceneTasks();webView?.evaluateJavaScript("window.ThreePersonScene && window.ThreePersonScene.backgrounded()");recording.cancel();stopVoice();webView?.evaluateJavaScript("window.IOSCompanion ? window.IOSCompanion.flush() : (window.IOSBridge && window.IOSBridge.flush())") }
+    @objc private func backgrounded() { cancelSceneTasks();webView?.evaluateJavaScript("window.EmptyBoxPersistence?.suspend();window.ThreePersonScene && window.ThreePersonScene.backgrounded()");recording.cancel();stopVoice();webView?.evaluateJavaScript("window.IOSCompanion ? window.IOSCompanion.flush() : (window.IOSBridge && window.IOSBridge.flush())") }
     @objc private func resumed() {
         guard didLoadPage else { return }
+        webView.evaluateJavaScript("window.EmptyBoxPersistence?.resume();void 0;")
         if companionRoute != nil { webView.evaluateJavaScript("window.CompanionFeatures && window.CompanionFeatures.resume()",completionHandler:nil);return }
         NotificationService.authorization { allowed in
             let snapshot: [String: Any] = ["notifications": allowed, "pending": ProactiveService.shared.takePending()]
@@ -263,6 +269,27 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         let args = body["args"] as? [String: Any] ?? [:]
         guard !companionClosed else {reply(id,error:"页面已关闭，请返回主页重新进入");return}
         switch action {
+        case "state.flush":
+            guard args["key"] as? String == "emptybox.daily.v3",let value=args["value"] as? String,let revision=args["expectedRevision"] as? String else {reply(id,error:"存档格式错误");return}
+            do {let saved=try statePersistence.write(value,expectedRevision:revision);reply(id,result:["revision":saved.revision])}
+            catch {reply(id,error:error.localizedDescription)}
+        case "state.export":
+            do {
+                guard presentedViewController == nil else {reply(id,error:"请先关闭当前弹窗再导出");return}
+                guard let value=try statePersistence.read().value else {reply(id,error:"当前没有已保存的存档");return}
+                let folder=FileManager.default.temporaryDirectory.appendingPathComponent("state-export-"+UUID().uuidString,isDirectory:true)
+                try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+                let file=folder.appendingPathComponent("EmptyBox-local-backup.json")
+                try Data(value.utf8).write(to:file,options:[.atomic,.completeFileProtectionUntilFirstUserAuthentication])
+                let share=UIActivityViewController(activityItems:[file],applicationActivities:nil)
+                share.popoverPresentationController?.sourceView=view
+                share.popoverPresentationController?.sourceRect=CGRect(x:view.bounds.midX,y:view.bounds.midY,width:1,height:1)
+                share.completionWithItemsHandler={ [weak self] _,completed,_,error in
+                    try? FileManager.default.removeItem(at:folder)
+                    self?.reply(id,result:["shared":completed],error:error?.localizedDescription)
+                }
+                present(share,animated:true)
+            }catch{reply(id,error:error.localizedDescription)}
         case "local.reply":
             guard let parent=presentingViewController as? WebViewController else{reply(id,error:"原有离线引擎不可用，请返回日常后重试");return}
             let map=["load":"load","zj":"zuo","lc":"lin"]
@@ -278,11 +305,12 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             }
         case "companion.open":
             guard companionRoute == nil,presentedViewController == nil else{reply(id,error:"扩展页面已经打开");return}
-            webView.evaluateJavaScript("IOSBridge.flush();JSON.parse(localStorage.getItem('emptybox.daily.v3')||'{}')"){value,error in
+            webView.evaluateJavaScript("if(!IOSBridge.flush())throw Error('存档未完成，请重试后再切换页面');window.__companionOwnsState=true;JSON.parse(localStorage.getItem('emptybox.daily.v3')||'{}')"){value,error in
                 guard error == nil else{self.reply(id,error:error?.localizedDescription);return}
-                let child=WebViewController(companionRoute:args["route"] as? String ?? "home",seed:value as? [String:Any],ephemeral:self.keyboardTestCharacter != nil || self.ephemeral){state in
+                let child=WebViewController(companionRoute:args["route"] as? String ?? "home",seed:value as? [String:Any],ephemeral:self.keyboardTestCharacter != nil || self.ephemeral,stateStore:self.statePersistence){state in
                     UIApplication.shared.isIdleTimerDisabled=false
                     if let state=state { self.javascript(function:"window.__iosImportState",value:state) }
+                    else { self.webView.evaluateJavaScript("window.__companionOwnsState=false;void 0;") }
                 }
                 child.modalPresentationStyle = .fullScreen;self.present(child,animated:true);self.reply(id,result:true)
             }
@@ -553,6 +581,32 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         if url.isFileURL || url.absoluteString == "about:blank" { decisionHandler(.allow); return }
         decisionHandler(.cancel)
         if navigationAction.navigationType == .linkActivated { openURL(url.absoluteString, id: "navigation") }
+    }
+    func webView(_ webView:WKWebView,runJavaScriptTextInputPanelWithPrompt prompt:String,defaultText:String?,initiatedByFrame frame:WKFrameInfo,completionHandler:@escaping (String?)->Void) {
+        let prefix="emptybox-state-v1:"
+        if prompt == prefix {
+            var answer:[String:Any]
+            do {
+                guard !companionClosed,frame.isMainFrame,let url=frame.request.url,url.isFileURL,
+                      let webRoot=Bundle.main.resourceURL?.appendingPathComponent("Web").standardizedFileURL.path,
+                      url.standardizedFileURL.path.hasPrefix(webRoot+"/"),
+                      let bytes=defaultText?.data(using:.utf8),
+                      let command=try JSONSerialization.jsonObject(with:bytes) as? [String:Any],command["key"] as? String == "emptybox.daily.v3"
+                else {throw NSError(domain:"EmptyBoxState",code:2,userInfo:[NSLocalizedDescriptionKey:"存档请求不属于当前应用页面。"])}
+                let snapshot:DurableStateStore.Snapshot
+                if command["op"] as? String == "read" {snapshot=try statePersistence.read()}
+                else if command["op"] as? String == "write",let value=command["value"] as? String,let revision=command["expectedRevision"] as? String {snapshot=try statePersistence.write(value,expectedRevision:revision)}
+                else {throw NSError(domain:"EmptyBoxState",code:3,userInfo:[NSLocalizedDescriptionKey:"存档操作格式错误。"])}
+                answer=["ok":true,"value":snapshot.value as Any? ?? NSNull(),"revision":snapshot.revision,"recovered":snapshot.recovered]
+            } catch {answer=["ok":false,"error":error.localizedDescription]}
+            let data=try? JSONSerialization.data(withJSONObject:answer)
+            completionHandler(data.flatMap{String(data:$0,encoding:.utf8)});return
+        }
+        let alert=UIAlertController(title:"空盒子",message:prompt,preferredStyle:.alert)
+        alert.addTextField{$0.text=defaultText}
+        alert.addAction(UIAlertAction(title:"取消",style:.cancel){_ in completionHandler(nil)})
+        alert.addAction(UIAlertAction(title:"确定",style:.default){_ in completionHandler(alert.textFields?.first?.text)})
+        present(alert,animated:true)
     }
     func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
         let alert = UIAlertController(title: "空盒子", message: message, preferredStyle: .alert)

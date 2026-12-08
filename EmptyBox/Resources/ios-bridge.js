@@ -11,7 +11,7 @@
       const native = window.webkit?.messageHandlers?.emptybox;
       if (!native) { reject(new Error('此功能需要 iOS 应用原生桥接')); return; }
       const id = String(++serial);
-      const timer = setTimeout(() => { pending.delete(id); reject(new Error('原生请求超时')); }, ['http','http.request','minimax.tts'].includes(action) ? 190000 : action==='voice.play' ? 240000 : ['netease.login','persona.export','scene.background.import'].includes(action) ? 900000 : action==='netease.favorites' ? 180000 : action==='netease.play' ? 65000 : 35000);
+      const timer = setTimeout(() => { pending.delete(id); reject(new Error('原生请求超时')); }, ['http','http.request','minimax.tts'].includes(action) ? 190000 : action==='voice.play' ? 240000 : ['netease.login','persona.export','state.export','scene.background.import'].includes(action) ? 900000 : action==='netease.favorites' ? 180000 : action==='netease.play' ? 65000 : 35000);
       pending.set(id, { resolve, reject, timer });
       try { native.postMessage({ id, action, args }); }
       catch (error) { clearTimeout(timer); pending.delete(id); reject(error); }
@@ -29,12 +29,14 @@
     clearTimeout(toast.timer); toast.timer = setTimeout(() => { el.hidden = true; }, 4500);
   }
   function flush() {
+    if(window.__companionOwnsState)return false;
     try {
       if (typeof Store !== 'undefined') {
-        localStorage.setItem('emptybox.daily.v3', JSON.stringify(Store.state));
+        if(Store.flush){if(Store.flush()===false)return false;}else localStorage.setItem('emptybox.daily.v3', JSON.stringify(Store.state));
         notify('proactive', { enabled: Store.settings().proactive !== false });
       }
-    } catch (error) { toast('存档失败：' + error.message); }
+      return true;
+    } catch (error) { window.EmptyBoxPersistence?.report(error.message);toast('存档未完成：' + error.message);return false; }
   }
   function renderStatus() {
     const usage = document.getElementById('perm-status');
@@ -48,10 +50,12 @@
   window.__iosImportState = imported => {
     try {
       if (!imported || typeof imported !== 'object') return;
+      window.__companionOwnsState=false;
+      window.EmptyBoxPersistence?.refresh();
       const state=Store.state;
       Object.keys(state).forEach(key=>delete state[key]);Object.assign(state,imported);
       localStorage.setItem('emptybox.daily.v3',JSON.stringify(state));
-      Store.touch();if(window.__backHandler)window.__backHandler();
+      if(Store.flush)Store.flush();else Store.touch();if(window.__backHandler)window.__backHandler();
       document.dispatchEvent(new Event('visibilitychange'));
     }catch(error){toast('同步扩展数据失败：'+error.message);}
   };

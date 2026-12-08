@@ -57,25 +57,38 @@ const Store = (() => {
   state.visits = state.visits || {};
   state.day = Object.assign({ key: '', index: 1, night: {} }, state.day || {});
 
-  let timer = null;
-  function persist() {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-    }, 120);
+  let timer = null, retry = 0;
+  function failure(error) {
+    if(window.EmptyBoxPersistence)window.EmptyBoxPersistence.report(error.message);
+    else window.IOSBridge?.toast('存档未完成：'+error.message+'，当前内容仍保留，请重试保存');
   }
+  function flush() {
+    clearTimeout(timer);
+    timer = null;
+    if(window.__companionOwnsState)return false;
+    try { localStorage.setItem(KEY, JSON.stringify(state));retry=0;return !window.EmptyBoxPersistence?.snapshot().pending; }
+    catch(error){failure(error);if(retry<3){retry++;timer=setTimeout(()=>{try{flush();}catch(_){}},retry*1500);}throw error;}
+  }
+  function persist(immediate=false) {
+    clearTimeout(timer);
+    if(immediate){try{flush();}catch(_){}return;}
+    timer=setTimeout(()=>{try{flush();}catch(_){}},120);
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){try{flush();}catch(_){}}});
+  window.addEventListener('pagehide',()=>{try{flush();}catch(_){}});
 
   const norm = (s) => String(s || '').replace(/[\s，。！？、,.!?~…·"'“”‘’]/g, '');
 
   return {
     get state() { return state; },
+    flush,
     touch() { persist(); },
     settings() { return state.settings; },
     saveSettings(patch) { Object.assign(state.settings, patch); persist(); },
     profile() { return state.settings.profile || (state.settings.profile = { onboarded: false, names: {}, prefs: [], ai: false }); },
     chat(id) { return state.chats[id] || (state.chats[id] = []); },
-    push(id, msg) { state.chats[id] = state.chats[id] || []; state.chats[id].push(msg); persist(); },
-    setChat(id, list) { state.chats[id] = list; persist(); },
+    push(id, msg) { state.chats[id] = state.chats[id] || []; state.chats[id].push(msg); persist(true); },
+    setChat(id, list) { state.chats[id] = list; persist(true); },
     count(id) { return (state.chats[id] || []).length; },
     clearAll() { state.chats = {}; state.visits = {}; persist(); },
     clearChat(id) { state.chats[id] = []; persist(); },
@@ -100,9 +113,8 @@ const Store = (() => {
         seen.add(k);
         arr.push({ t, ts: Date.now(), auto: true });
         added++;
-        if (arr.length >= 400) arr.shift();
       }
-      if (added) persist();
+      if (added) persist(true);
       return added;
     },
     removeMemory(id, index) {

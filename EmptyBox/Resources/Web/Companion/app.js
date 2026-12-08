@@ -284,7 +284,7 @@
     } catch (e) { return fallback; }
   }
   function saveJSON(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { if(window.EmptyBoxPersistence)EmptyBoxPersistence.report(e.message);else toast('存档未完成：'+e.message); }
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({

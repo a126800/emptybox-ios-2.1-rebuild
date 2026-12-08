@@ -6,7 +6,7 @@
   const favorites=[['book','书'],['food','食物'],['fruit','水果'],['animal','动物'],['sport','运动'],['weather','天气'],['hobby','无聊时喜欢做'],['wish','愿望']];
   const profile=()=>Store.settings().companionProfile||{};
   let generation=0,lastTest=0;
-  function save(){IOSBridge.flush();}
+  function save(){if(IOSBridge.flush()===false)throw new Error('存档尚未成功，请使用提示中的重试，不要退出当前页面');}
   function openRoute(route){save();return request('companion.open',{route}).catch(e=>IOSBridge.toast(e.message));}
   function openChat(cid){return openRoute('chat-'+(characterIDs[cid]||'load'));}
   function cleanKey(value){return ModelAPI.cleanKey(value);}
@@ -64,6 +64,11 @@
     select.onchange=()=>{if(!select.value)return;modelField.value=select.value;Store.saveSettings({model:select.value});save();status.textContent='已选择：'+select.value;};
     $('btn-test').addEventListener('click',event=>{try{Store.saveSettings({base:$('set-base').value.trim(),key:cleanKey($('set-key').value),model:modelField.value.trim()});}catch(error){event.stopImmediatePropagation();status.textContent=error.message;}},true);
     const body=$('unified-settings-body'),personal=document.createElement('section');personal.className='group';personal.id='personal-settings';
+    const storage=document.createElement('section');storage.className='group';storage.id='local-save-settings';storage.innerHTML='<h3>本机存档</h3><p class="hint">聊天和记忆保存在手机内，不会因模型上下文限制自动删除旧记录。原生存档保留校验与恢复副本，仍需足够的手机可用空间。</p><p id="local-save-status" role="status" aria-live="polite"></p><div class="row"><button type="button" class="btn" id="retry-local-save">立即保存</button><button type="button" class="btn" id="export-local-save">导出存档备份</button></div><p class="hint">备份包含聊天、记忆及模型设置，请保存到自己的文件中。</p>';body.prepend(storage);
+    const storageStatus=$('local-save-status');
+    function refreshSaveStatus(){const state=window.EmptyBoxPersistence?.snapshot();storageStatus.textContent=state?.error?'尚未保存：'+state.error:state?.pending?'正在保存到本机…':state?.native?'存档位置：本机应用文件 · 已启用恢复副本':'存档位置：网页本地存储';}
+    $('retry-local-save').onclick=async()=>{try{Store.flush();await window.EmptyBoxPersistence?.whenSaved();refreshSaveStatus();}catch(error){storageStatus.textContent='保存未完成：'+error.message;}};
+    $('export-local-save').onclick=async()=>{const b=$('export-local-save');b.disabled=true;try{Store.flush();await window.EmptyBoxPersistence?.whenSaved();const result=await request('state.export');storageStatus.textContent=result?.shared?'已通过系统分享面板导出存档':'已取消导出，存档未修改';}catch(error){storageStatus.textContent='导出未完成：'+error.message;}finally{b.disabled=false;}};refreshSaveStatus();
     personal.innerHTML='<h3>个人资料与称呼</h3><p class="hint">一份资料用于聊天、群聊和陪伴，原聊天与记忆保留。</p>'+['load','zuo','lin'].map((id,i)=>'<label>'+['Load','左见','林创'][i]+' 对你的称呼<input id="profile-name-'+id+'" maxlength="40" autocomplete="nickname"></label>').join('')+'<label>生日（可选）<input id="profile-birthday" placeholder="MM-DD" maxlength="5" inputmode="numeric"></label><div class="avatar-editor"><img id="profile-avatar-preview" alt="我的头像"><label class="btn">选择头像<input id="profile-avatar" type="file" accept="image/*" hidden></label><button class="btn ghost" id="profile-remove-avatar">移除头像</button></div><details><summary>角色头像与 Load 的喜好</summary>'+Object.keys(voices).map((cid,i)=>'<div class="avatar-editor"><img id="profile-avatar-'+cid+'-preview" alt="'+['Load','左见','林创'][i]+'头像"><label class="btn">更换'+['Load','左见','林创'][i]+'头像<input id="profile-avatar-'+cid+'" type="file" accept="image/*" hidden></label><button class="btn ghost" data-remove-avatar="'+cid+'">移除</button></div>').join('')+favorites.map(([key,label])=>'<label>'+label+'<input id="profile-favorite-'+key+'" maxlength="80"></label>').join('')+'</details>';
     body.insertBefore(personal,body.firstChild);
     const behavior=document.createElement('section');behavior.className='group';behavior.id='behavior-settings';

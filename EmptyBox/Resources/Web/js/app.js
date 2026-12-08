@@ -800,7 +800,6 @@
         if (m) {
           const item = kind + '：' + m[1];
           if (!mem[cid].some(x => x.t === item)) mem[cid].push({ t: item, ts: Date.now() });
-          while (mem[cid].length > 400) mem[cid].shift();
         }
       }
       if (Store.touch) Store.touch();

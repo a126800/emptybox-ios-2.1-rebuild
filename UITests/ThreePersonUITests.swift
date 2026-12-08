@@ -48,7 +48,8 @@ final class ThreePersonUITests: XCTestCase {
                     if !save.isHittable {web.swipeUp()};XCTAssertTrue(save.isHittable);save.tap()
                 }
                 let shot=XCTAttachment(screenshot:XCUIScreen.main.screenshot());shot.name=(portraitMode ? "portrait-" : "landscape-")+name;shot.lifetime = .keepAlways;add(shot)
-                web.buttons["返回场景"].firstMatch.tap()
+                let closePanel=web.buttons["关闭面板"].firstMatch
+                XCTAssertTrue(closePanel.waitForExistence(timeout:6));closePanel.tap()
             }
             web.buttons[portraitMode ? "退出修罗场" : "结束修罗场"].firstMatch.tap()
             let restored=XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in app.frame.height>app.frame.width },object:app)

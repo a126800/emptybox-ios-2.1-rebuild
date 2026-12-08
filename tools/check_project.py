@@ -18,6 +18,7 @@ def main():
     scripts=sorted(web.rglob('*.js'))+[root/'EmptyBox/Resources/ios-bridge.js']
     scripts.append(root/'EmptyBox/Resources/companion-adapter.js')
     scripts.append(root/'EmptyBox/Resources/netease-login.js')
+    scripts.append(root/'EmptyBox/Resources/durable-storage.js')
     inline_checked=0
     for file in web.rglob('*.html'):
         for attributes,source in re.findall(r'<script\b([^>]*)>([\s\S]*?)</script\s*>',file.read_text(encoding='utf-8'),re.I):

@@ -26,6 +26,8 @@ targets:
         buildPhase: resources
       - path: EmptyBox/Resources/ios-bridge.js
         buildPhase: resources
+      - path: EmptyBox/Resources/durable-storage.js
+        buildPhase: resources
       - path: EmptyBox/Resources/companion-adapter.js
         buildPhase: resources
       - path: EmptyBox/Resources/netease-login.js
@@ -37,7 +39,7 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         PRODUCT_NAME: EmptyBox
         MARKETING_VERSION: '2.2.2'
-        CURRENT_PROJECT_VERSION: '28'
+        CURRENT_PROJECT_VERSION: '29'
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     scheme:
       testTargets: [EmptyBoxTests, EmptyBoxUITests]

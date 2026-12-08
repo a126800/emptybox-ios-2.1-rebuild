@@ -9,13 +9,14 @@
   const rawGet = Storage.prototype.getItem, rawSet = Storage.prototype.setItem, rawRemove = Storage.prototype.removeItem;
   const CANONICAL = 'emptybox.daily.v3';
   const IDS = {load:'load',zj:'zuo',lc:'lin'};
-  const read = () => { try{return JSON.parse(rawGet.call(localStorage,CANONICAL)||'{}');}catch(_){return {};} };
+  let pendingRoot=null;
+  const read = () => { if(pendingRoot)return pendingRoot;try{return JSON.parse(rawGet.call(localStorage,CANONICAL)||'{}');}catch(_){return {};} };
   const session=window.__legacySeedSession||'browser-session';
   if (window.__legacySeed&&rawGet.call(sessionStorage,'emptybox.seed.session')!==session){
     rawSet.call(localStorage,CANONICAL,JSON.stringify(window.__legacySeed));
     rawSet.call(sessionStorage,'emptybox.seed.session',session);
   }
-  function write(data) { rawSet.call(localStorage,CANONICAL,JSON.stringify(data)); }
+  function write(data) { try{rawSet.call(localStorage,CANONICAL,JSON.stringify(data));pendingRoot=null;}catch(error){pendingRoot=data;window.EmptyBoxPersistence?.report(error.message);throw error;} }
   function mapped(key) { return key.startsWith('eb_') || key.startsWith('emptybox_sleep'); }
   // Share display fields only: the opaque music frame never receives API credentials.
   function listeningProfile() {
@@ -106,10 +107,10 @@
     return new Response([204,205,304].includes(response.status)?null:binary,{status:response.status,headers:response.headers||{}});
   };
   window.IOSCompanion={
-    request,readCanonical:read,flush:()=>write(read()),
+    request,readCanonical:read,flush:()=>write(read()),retrySave:()=>write(read()),
     clearChat(character){const root=read();root.chats ||= {};root.chats[IDS[character]||character]=[];write(root);},
-    async close(){await request('companion.close',{state:read()});},
-    async openSettings(){await request('companion.close',{state:read(),openSettings:true});},
+    async close(){write(read());await window.EmptyBoxPersistence?.whenSaved();await request('companion.close',{state:read()});},
+    async openSettings(){write(read());await window.EmptyBoxPersistence?.whenSaved();await request('companion.close',{state:read(),openSettings:true});},
     async recordStart(){return request('record.start');},
     async recordStop(){const result=await request('record.stop');return new Blob([Uint8Array.from(atob(result.data),c=>c.charCodeAt(0))],{type:'audio/wav'});},
     async recordCancel(){return request('record.cancel');},
