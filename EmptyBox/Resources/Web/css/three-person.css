@@ -9,8 +9,12 @@ body.three-person-open{overflow:hidden!important}
 .tp-character[data-stage-position=front]{z-index:3;opacity:1;transform:translateX(0) scale(1)}
 .tp-character[data-stage-position=back-left]{z-index:1;opacity:.85;transform:translateX(-35%) scale(.52)}
 .tp-character[data-stage-position=back-right]{z-index:1;opacity:.85;transform:translateX(35%) scale(.52)}
-.tp-character img{position:absolute;bottom:0;left:50%;display:block;width:auto;height:100%;max-width:none;object-fit:contain;object-position:center bottom;transform:translateX(-50%);filter:none;transition:filter 240ms ease;user-select:none}
-.tp-character.speaking img{filter:drop-shadow(0 0 4px var(--tp-glow)) drop-shadow(0 0 1px var(--tp-glow))}
+.tp-character img{position:absolute;z-index:1;bottom:0;left:50%;display:block;width:auto;height:100%;max-width:none;object-fit:contain;object-position:center bottom;transform:translateX(-50%);filter:none;user-select:none}
+/* Reuse the decoded transparent sprite below the unchanged artwork: only opacity animates. */
+.tp-character::before{content:'';position:absolute;z-index:0;bottom:0;left:50%;width:var(--tp-actor-width,0px);height:100%;transform:translateX(-50%);background:var(--tp-actor-image) center bottom/100% 100% no-repeat;filter:drop-shadow(0 0 5px var(--tp-glow)) drop-shadow(0 0 2px var(--tp-glow));pointer-events:none;opacity:0;transition:opacity 240ms ease}
+.tp-character.speaking::before{opacity:.32}
+.tp-character.speaking.tp-glow-pulse::before{animation:tp-speaking-arrival 2400ms ease-in-out 1}
+@keyframes tp-speaking-arrival{0%{opacity:0}12%{opacity:.68}38%{opacity:.28}65%{opacity:.6}100%{opacity:.32}}
 .tp-character figcaption{display:none}
 #three-person-scene .tp-top{z-index:4;inset:0 0 auto;padding:calc(env(safe-area-inset-top) + 10px) 14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:72px}
 #three-person-scene .tp-top .who{min-width:0}
