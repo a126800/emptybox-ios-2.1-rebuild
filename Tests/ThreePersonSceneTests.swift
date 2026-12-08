@@ -1,5 +1,6 @@
 import XCTest
 import WebKit
+import UIKit
 import AVFoundation
 @testable import EmptyBox
 
@@ -90,6 +91,42 @@ final class ThreePersonSceneTests: XCTestCase {
         let paths=try await controller.webView.evaluateJavaScript("Object.values(ThreePersonActors.catalog).flatMap(list=>list.flatMap(item=>Object.values(item.moods).flatMap(pair=>[item.folder+pair.closed+'.webp',item.folder+pair.open+'.webp'])))") as? [String]
         let root=try XCTUnwrap(Bundle.main.resourceURL?.appendingPathComponent("Web"))
         for path in Set(try XCTUnwrap(paths)) {XCTAssertTrue(FileManager.default.fileExists(atPath:root.appendingPathComponent(path).path),path)}
+    }
+    @MainActor func testMouthPaintAndActualNativeSpeechCallbackInWKWebView() async throws {
+        let controller=WebViewController(ephemeral:true)
+        let scene=try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap{$0 as? UIWindowScene}.first)
+        let previousKey=scene.windows.first(where:{$0.isKeyWindow})
+        let host=UIWindow(windowScene:scene);host.rootViewController=controller;host.makeKeyAndVisible()
+        defer{controller.webView?.evaluateJavaScript("window.ThreePersonServices?.stopSpeech();window.ThreePersonActors?.stop();");host.isHidden=true;host.rootViewController=nil;previousKey?.makeKeyAndVisible()}
+        controller.loadViewIfNeeded()
+        for _ in 0..<100 {
+            if (try? await controller.webView.evaluateJavaScript("typeof ThreePersonActors==='object'")) as? Bool == true {break}
+            try await Task.sleep(nanoseconds:100_000_000)
+        }
+        let url=try XCTUnwrap(Bundle.main.resourceURL?.appendingPathComponent("Web/Companion/bgm/01_infer.mp3"))
+        let bytes=try Data(contentsOf:url).base64EncodedString()
+        let quoted=String(data:try JSONSerialization.data(withJSONObject:[bytes]),encoding:.utf8)!
+        _ = try await controller.webView.evaluateJavaScript("window.__mouthAudio="+quoted+"[0];window.__mouthStart=false;window.__mouthStop=false;Store.saveSettings({minimaxKey:'native-fixture'});UnifiedUI.speechServices.translate=async t=>t;UnifiedUI.speechServices.synthesize=async()=>({data:__mouthAudio});const stage=document.getElementById('three-person-scene');stage.hidden=false;stage.dataset.mode='portrait';stage.style.setProperty('--tp-height',innerHeight+'px');stage.querySelectorAll('.tp-character').forEach((el,i)=>el.dataset.stagePosition=i===1?'front':i===0?'back-left':'back-right');window.__mouthMounted=false;ThreePersonActors.mount(stage).then(()=>window.__mouthMounted=true);void 0;")
+        for _ in 0..<50 {if (try? await controller.webView.evaluateJavaScript("__mouthMounted")) as? Bool == true {break};try await Task.sleep(nanoseconds:50_000_000)}
+        _ = try await controller.webView.evaluateJavaScript("ThreePersonServices.speak({id:'native-mouth',characterId:'load',text:'原生音频验证。'},1,()=>{__mouthStart=true;ThreePersonActors.talking('load');},()=>{__mouthStop=true;ThreePersonActors.talking(null);}).catch(e=>window.__mouthError=e.message);void 0;")
+        for _ in 0..<50 {if (try? await controller.webView.evaluateJavaScript("__mouthStart")) as? Bool == true {break};try await Task.sleep(nanoseconds:50_000_000)}
+        let started=try await controller.webView.evaluateJavaScript("__mouthStart") as? Bool
+        XCTAssertEqual(started,true,"Actual AVAudioPlayer start must drive the production scene speech callback")
+        let data=try await controller.webView.evaluateJavaScript("(()=>{const m=document.querySelector('#three-person-scene [data-character=load] .tp-mouth'),r=m.getBoundingClientRect(),c=m.style.clipPath.match(/[0-9.]+/g).map(Number);return {width:r.width,height:r.height,x:r.x+r.width*c[3]/100-2,y:r.y+r.height*c[0]/100-2,cropWidth:r.width*(100-c[1]-c[3])/100+4,cropHeight:r.height*(100-c[0]-c[2])/100+4};})()") as? [String:Double]
+        let metrics=try XCTUnwrap(data);XCTAssertGreaterThan(metrics["width"] ?? 0,30)
+        let config=WKSnapshotConfiguration();config.rect=CGRect(x:metrics["x"]!,y:metrics["y"]!,width:metrics["cropWidth"]!,height:metrics["cropHeight"]!)
+        _ = try await controller.webView.evaluateJavaScript("document.querySelector('#three-person-scene [data-character=load] .tp-mouth').style.setProperty('opacity','0','important');void 0;")
+        let closedResult=try await controller.webView.takeSnapshot(configuration:config)
+        let closed=try XCTUnwrap(closedResult)
+        _ = try await controller.webView.evaluateJavaScript("document.querySelector('#three-person-scene [data-character=load] .tp-mouth').style.setProperty('opacity','1','important');void 0;")
+        let openResult=try await controller.webView.takeSnapshot(configuration:config)
+        let open=try XCTUnwrap(openResult)
+        XCTAssertNotEqual(closed.pngData(),open.pngData(),"Native WKWebView must paint visibly different closed/open mouth pixels")
+        for (name,image) in [("native-mouth-closed",closed),("native-mouth-open",open)] {let attachment=XCTAttachment(image:image);attachment.name=name;attachment.lifetime = .keepAlways;add(attachment)}
+        _ = try await controller.webView.evaluateJavaScript("document.querySelector('#three-person-scene [data-character=load] .tp-mouth').style.removeProperty('opacity');ThreePersonServices.stopSpeech();ThreePersonActors.stop();void 0;")
+        try await Task.sleep(nanoseconds:100_000_000)
+        let finalMouth=try await controller.webView.evaluateJavaScript("document.querySelector('#three-person-scene [data-character=load]').dataset.mouth") as? String
+        XCTAssertEqual(finalMouth,"closed")
     }
     func testSceneBackgroundsRejectInvalidIdentifiers() {
         XCTAssertThrowsError(try SceneBackgroundStore.image("../../Info.plist"))

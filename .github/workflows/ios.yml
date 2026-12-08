@@ -83,5 +83,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "空盒子.伴侣 2.2.2 build 27 · 三人修罗场" \
-            --notes "2.2.2 build 27: Add the opt-in three-character landscape scene, isolated public session, portrait and landscape speaker-following artwork, cancellable ordered AI replies, existing Japanese voices, seven supplied backgrounds, photo imports and playback-synced lavender indicators. Keeps build20 naming, build19 About and build18 keyboard fixes. Browser and native tests gate publication; physical iPhone/TrollStore and actual external provider calls require separate verification."
+            --title "空盒子.伴侣 2.2.2 build 28 · 三人修罗场" \
+            --notes "2.2.2 build 28: Add the opt-in three-character landscape scene, isolated public session, portrait and landscape speaker-following artwork, cancellable ordered AI replies, existing Japanese voices, seven supplied backgrounds, photo imports and playback-synced lavender indicators. Keeps build20 naming, build19 About and build18 keyboard fixes. Browser and native tests gate publication; physical iPhone/TrollStore and actual external provider calls require separate verification."

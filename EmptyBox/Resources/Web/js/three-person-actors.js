@@ -6,16 +6,20 @@
  function selected(cid){const id=ThreePersonStore.read().outfits[cid];return catalog[cid].find(x=>x.id===id)||catalog[cid][0];}
  function node(cid){return stage?.querySelector('[data-character="'+cid+'"]');}
  function closeMouth(){if(!stage)return;stage.querySelectorAll('.tp-mouth').forEach(x=>x.style.opacity='0');stage.querySelectorAll('.tp-character').forEach(x=>x.dataset.mouth='closed');}
- function tick(){clearTimeout(timer);timer=null;if(!enabled||!speaker||!stage)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){closeMouth();return;}closeMouth();const figure=node(speaker),overlay=figure?.querySelector('.tp-mouth');if(overlay?.dataset.ready==='true'){phase=!phase;overlay.style.opacity=phase?'1':'0';figure.dataset.mouth=phase?'open':'closed';}timer=setTimeout(tick,phase?145:110);}
+ function tick(){clearTimeout(timer);timer=null;if(!enabled||!speaker||!stage)return;const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;closeMouth();const figure=node(speaker),overlay=figure?.querySelector('.tp-mouth');if(overlay?.dataset.ready==='true'){phase=!phase;overlay.style.opacity=phase?'1':'0';figure.dataset.mouth=phase?'open':'closed';}timer=setTimeout(tick,reduced?(phase?360:280):(phase?180:130));}
  function talking(cid){const next=enabled?cid:null;if(next===speaker)return;speaker=next;phase=false;clearTimeout(timer);timer=null;closeMouth();if(speaker)tick();}
  async function apply(cid){
   if(!stage)return;const item=selected(cid),manual=ThreePersonStore.read().expressions?.[cid],mood=manual&&manual!=='auto'?manual:emotions[cid]||'neutral',pair=item.moods[mood]||item.moods.neutral,key=item.id+'|'+mood;
   if(applied[cid]===key)return;const token=(versions[cid]||0)+1;versions[cid]=token;const closed=item.folder+pair.closed+'.webp',open=pair.open?item.folder+pair.open+'.webp':null;
   const [im]=await Promise.all([image(closed),open?image(open):null]);if(versions[cid]!==token||!stage)return;
   const figure=node(cid),base=figure.querySelector('img');let mouth=figure.querySelector('.tp-mouth');if(!mouth){mouth=document.createElement('span');mouth.className='tp-mouth';mouth.setAttribute('aria-hidden','true');figure.append(mouth);}
-  base.src=closed;mouth.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight;mouth.style.backgroundImage=open?'url("'+open+'")':'none';mouth.style.clipPath='inset('+pair.clip.map(x=>x+'%').join(' ')+')';mouth.style.webkitClipPath=mouth.style.clipPath;mouth.dataset.ready=String(!!open);mouth.style.opacity='0';figure.dataset.outfit=item.id;figure.dataset.emotion=mood;applied[cid]=key;
+  base.src=closed;mouth.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight;mouth.dataset.ratio=String(im.naturalWidth/im.naturalHeight);sizeMouth(figure);mouth.style.backgroundImage=open?'url("'+open+'")':'none';mouth.style.clipPath='inset('+pair.clip.map(x=>x+'%').join(' ')+')';mouth.style.webkitClipPath=mouth.style.clipPath;mouth.dataset.ready=String(!!open);mouth.style.opacity='0';figure.dataset.outfit=item.id;figure.dataset.emotion=mood;applied[cid]=key;
  }
- async function mount(element){stage=element;enabled=true;speaker=null;closeMouth();for(const cid of Object.keys(applied))delete applied[cid];await Promise.all(Object.keys(catalog).map(apply));}
+ // Explicit physical layout dimensions avoid intrinsic-size differences in older WebKit.
+ // Read untransformed layout only on image/viewport changes, never on the speaking timer.
+ function sizeMouth(figure){const mouth=figure?.querySelector('.tp-mouth');if(mouth){const height=figure.clientHeight;mouth.style.width=(height*Number(mouth.dataset.ratio||1))+'px';mouth.style.height=height+'px';}}
+ const observer=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{for(const entry of entries)sizeMouth(entry.target);}):null;
+ async function mount(element){stage=element;enabled=true;speaker=null;closeMouth();observer?.disconnect();stage.querySelectorAll('.tp-character').forEach(figure=>observer?.observe(figure));for(const cid of Object.keys(applied))delete applied[cid];await Promise.all(Object.keys(catalog).map(apply));}
  function mood(cid,value){emotions[cid]=ThreePersonContent.emotion(value);return apply(cid);}
  async function outfit(cid,id){const item=catalog[cid]?.find(x=>x.id===id);if(!item)throw Error('服装不存在');await image(item.folder+item.moods.neutral.closed+'.webp');ThreePersonStore.outfit(cid,id);await apply(cid);}
  async function expression(cid,value){if(value!=='auto'&&!catalog[cid][0].moods[value])throw Error('表情不存在');const state=ThreePersonStore.read();state.expressions={...state.expressions,[cid]:value};ThreePersonStore.write(state);await apply(cid);}

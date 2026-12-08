@@ -28,6 +28,33 @@ final class ThreePersonUITests: XCTestCase {
             XCTAssertEqual(XCTWaiter.wait(for:[restored],timeout:10),.completed)
         }
     }
+    func testSceneSettingsSubmenusRemainUsableInBothOrientations() throws {
+        let app=XCUIApplication();app.launchArguments=["--ui-test-character","load"];app.launch();defer{app.terminate()}
+        let web=app.webViews["daily.web"],back=web.buttons["返回"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout:30));back.tap()
+        for portraitMode in [true,false] {
+            let entry=web.buttons[portraitMode ? "三人修罗场 竖屏" : "三人修罗场 横屏"].firstMatch
+            for _ in 0..<6 {if entry.exists && entry.isHittable {break};web.swipeUp()}
+            XCTAssertTrue(entry.waitForExistence(timeout:10));entry.tap()
+            XCTAssertTrue(web.textViews["对场景中的角色说话"].firstMatch.waitForExistence(timeout:15))
+            for (name,control) in [("表情与服装","Load表情"),("分句阅读","分句阅读方式"),("独立公共记忆","修罗场公共记忆")] {
+                web.buttons["场景菜单"].firstMatch.tap()
+                let choice=web.buttons[name].firstMatch;XCTAssertTrue(choice.waitForExistence(timeout:6));choice.tap()
+                let field=web.descendants(matching:.any).matching(NSPredicate(format:"label == %@",control)).firstMatch
+                XCTAssertTrue(field.waitForExistence(timeout:6),"Submenu must contain actual controls rather than an InvalidStateError")
+                XCTAssertFalse(web.staticTexts["The object is in an invalid state."].firstMatch.exists)
+                if name == "分句阅读" {
+                    let save=web.buttons["保存阅读设置"].firstMatch
+                    if !save.isHittable {web.swipeUp()};XCTAssertTrue(save.isHittable);save.tap()
+                }
+                let shot=XCTAttachment(screenshot:XCUIScreen.main.screenshot());shot.name=(portraitMode ? "portrait-" : "landscape-")+name;shot.lifetime = .keepAlways;add(shot)
+                web.buttons["返回场景"].firstMatch.tap()
+            }
+            web.buttons[portraitMode ? "退出修罗场" : "结束修罗场"].firstMatch.tap()
+            let restored=XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in app.frame.height>app.frame.width },object:app)
+            XCTAssertEqual(XCTWaiter.wait(for:[restored],timeout:10),.completed)
+        }
+    }
     private func checkScene(portraitMode:Bool) throws {
         let app=XCUIApplication();app.launchArguments=["--ui-test-character","load"];app.launch()
         defer{app.terminate()}

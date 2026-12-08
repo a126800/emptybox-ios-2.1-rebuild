@@ -8,7 +8,7 @@ def verify(path):
         info=plistlib.loads(z.read('Payload/EmptyBox.app/Info.plist'))
         assert info['CFBundleDisplayName']=='空盒子.伴侣', 'Incorrect app name'
         assert info['CFBundleShortVersionString']=='2.2.2', 'Incorrect patch version'
-        assert info['CFBundleVersion']=='27', 'Incorrect three-person portrait build'
+        assert info['CFBundleVersion']=='28', 'Incorrect three-person portrait build'
         assert info['CFBundleIdentifier']=='com.lily.emptybox.ios21', 'Save-data identity changed'
         assert info.get('CFBundleIcons'), 'Compiled icon missing'
         assert not any('/L188/' in n for n in z.namelist()), 'Removed 2.3 resources are still packaged'
