@@ -1,0 +1,1 @@
+(()=>{const entry=document.createElement('button');entry.type='button';entry.id='ludo-entry';entry.className='persona-home-entry';entry.innerHTML='<span>飞行棋</span><small>和 Load、左见、林创一起掷骰子</small><b aria-hidden="true">›</b>';const anchor=document.getElementById('persona-square-entry');anchor?.before(entry);entry.onclick=()=>window.LudoView?.start();})();

@@ -34,6 +34,13 @@
   const rawText=Array.isArray(content)?content.filter(x=>x.type==='text'||x.type==='output_text').map(x=>x.text||'').join(''):content;
   return ThreePersonContent.parse(rawText,cid);
  }
+ async function generateGameComment(cid,event,game){
+  const settings=Store.settings(),key=ModelAPI.cleanKey(settings.key);if(!key)throw new Error('请先配置模型接口；棋局仍可离线进行。');
+  const c=CAST[cid],p=CHARACTERS[cid],persona=PersonaLibrary.resolve(cid,[p.identity,...(p.personality||[]),...(p.style||[])].join('\n'));
+  const prompt='你只扮演'+c.name+'。根据已经结算的飞行棋事件发表评论，不得改变棋局，不得声称尚未发生的动作。事件：'+JSON.stringify(event)+'。当前棋局：'+JSON.stringify(game.players.map(x=>({id:x.id,tokens:x.tokens})))+'。回复1～2句中文，不要姓名前缀，不要JSON，不要解释规则。当前人设：'+persona;
+  const raw=await NativeHttp.post(ModelAPI.url(settings.base),JSON.stringify({'Content-Type':'application/json',Authorization:'Bearer '+key}),JSON.stringify({model:settings.model,messages:[{role:'system',content:prompt}],temperature:.8,max_tokens:260}),{scope:'ludo'});
+  let body;try{body=JSON.parse(raw);}catch(_){throw Error('角色互动接口返回无效。');}if(body.error)throw Error(String(body.error.message||'角色互动失败'));const text=body.choices?.[0]?.message?.content?.trim();if(!text||text.length>500)throw Error('角色互动没有返回可用内容。');return {characterId:cid,text,emotion:'neutral'};
+ }
  async function summarize(history){
   const run=scope,s=Store.settings(),key=ModelAPI.cleanKey(s.key);if(!key)throw Error('请先在原有模型设置中配置接口。');
   const messages=ThreePersonContent.publicMemoryContext(ThreePersonStore.read().publicMemory?.text,history);
@@ -52,5 +59,5 @@
   preparedMessage={id:message.id,job:pipeline.prepare(message.characterId,lines,JSON.stringify([s.base,s.model,s.key,s.minimaxKey,s.minimaxRegion,s.companionProfile?.voices]))};}
   await preparedMessage.job.play();
  }
- window.ThreePersonServices=Object.freeze({CAST,generate,summarize,speak,cancel,stopSpeech,context,voiceEnabled:()=>Store.settings().voiceEnabled===true});
+ window.ThreePersonServices=Object.freeze({CAST,generate,generateGameComment,summarize,speak,cancel,stopSpeech,context,voiceEnabled:()=>Store.settings().voiceEnabled===true});
 })();
