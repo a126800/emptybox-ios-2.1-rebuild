@@ -8,7 +8,7 @@ def verify(path):
         info=plistlib.loads(z.read('Payload/EmptyBox.app/Info.plist'))
         assert info['CFBundleDisplayName']=='空盒子.伴侣', 'Incorrect app name'
         assert info['CFBundleShortVersionString']=='2.2.2', 'Incorrect patch version'
-        assert info['CFBundleVersion']=='30', 'Incorrect ludo build'
+        assert info['CFBundleVersion']=='31', 'Incorrect ludo build'
         assert 'Payload/EmptyBox.app/durable-storage.js' in z.namelist(), 'Native persistence adapter missing'
         assert info['CFBundleIdentifier']=='com.lily.emptybox.ios21', 'Save-data identity changed'
         assert info.get('CFBundleIcons'), 'Compiled icon missing'
@@ -17,7 +17,7 @@ def verify(path):
             assert 'Payload/EmptyBox.app/'+asset in z.namelist(),asset+' missing'
         for asset in ['Web/js/three-person-content.js','Web/js/three-person-actors.js','Web/js/three-person-panels.js','Web/js/three-person-session.js','Web/js/three-person-store.js','Web/js/three-person-services.js','Web/js/three-person-backgrounds.js','Web/js/three-person-view.js','Web/css/three-person.css']:
             assert 'Payload/EmptyBox.app/'+asset in z.namelist(), asset+' missing'
-        for asset in ['Web/js/ludo-engine.js','Web/js/ludo-store.js','Web/js/ludo-view.js','Web/js/ludo-entry.js','Web/css/ludo.css']:
+        for asset in ['Web/js/ludo-engine.js','Web/js/ludo-store.js','Web/js/ludo-view.js','Web/js/ludo-entry.js','Web/css/ludo.css','Web/css/ludo-responsive.css']:
             assert 'Payload/EmptyBox.app/'+asset in z.namelist(), asset+' missing'
         assert sum('/assets/three-person/' in n and n.endswith('.webp') for n in z.namelist())==14
         companion=z.read('Payload/EmptyBox.app/Web/Companion/index.html').decode('utf-8')

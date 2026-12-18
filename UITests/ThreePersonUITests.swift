@@ -56,6 +56,37 @@ final class ThreePersonUITests: XCTestCase {
             XCTAssertEqual(XCTWaiter.wait(for:[restored],timeout:10),.completed)
         }
     }
+    func testLudoEntryRulesBoardAndSavedProgress() throws {
+        let app=XCUIApplication();app.launchArguments=["--ui-test-character","load"];app.launch();defer{app.terminate()}
+        let web=app.webViews["daily.web"],back=web.buttons["返回"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout:30));back.tap()
+        let entry=web.buttons.matching(NSPredicate(format:"label CONTAINS %@","飞行棋")).firstMatch
+        for _ in 0..<6 {if entry.exists && entry.isHittable {break};web.swipeUp()}
+        XCTAssertTrue(entry.waitForExistence(timeout:10));entry.tap()
+        let roll=web.buttons["掷骰子"].firstMatch;XCTAssertTrue(roll.waitForExistence(timeout:10))
+        web.buttons["规则"].firstMatch.tap();XCTAssertTrue(web.staticTexts.matching(NSPredicate(format:"label CONTAINS %@","终点跑道")).firstMatch.waitForExistence(timeout:5));web.buttons["返回棋局"].tap()
+        let first=web.buttons["掷骰子"].firstMatch;XCTAssertTrue(first.isEnabled);first.tap()
+        let ready=XCTNSPredicateExpectation(predicate:NSPredicate(format:"isEnabled == false"),object:web.buttons["掷骰子"].firstMatch)
+        XCTAssertEqual(XCTWaiter.wait(for:[ready],timeout:5),.completed,"After rolling, choose a legal highlighted token or the turn auto-advances")
+        let shot=XCTAttachment(screenshot:XCUIScreen.main.screenshot());shot.name="ludo-board-initial-turn";shot.lifetime = .keepAlways;add(shot)
+        let exit=web.buttons["返回"].firstMatch;exit.tap()
+        entry.tap();XCTAssertTrue(web.buttons["新局"].waitForExistence(timeout:6));XCTAssertTrue(web.buttons["掷骰子"].waitForExistence(timeout:6))
+    }
+    func testLudoEntryRulesBoardAndSavedProgress() throws {
+        let app=XCUIApplication();app.launchArguments=["--ui-test-character","load"];app.launch();defer{app.terminate()}
+        let web=app.webViews["daily.web"],back=web.buttons["返回"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout:30));back.tap()
+        let entry=web.buttons.matching(NSPredicate(format:"label CONTAINS %@","飞行棋")).firstMatch
+        for _ in 0..<6 {if entry.exists && entry.isHittable {break};web.swipeUp()}
+        XCTAssertTrue(entry.waitForExistence(timeout:10));entry.tap()
+        let roll=web.buttons["掷骰子"].firstMatch;XCTAssertTrue(roll.waitForExistence(timeout:10))
+        web.buttons["规则"].firstMatch.tap();XCTAssertTrue(web.staticTexts.matching(NSPredicate(format:"label CONTAINS %@","终点跑道")).firstMatch.waitForExistence(timeout:5));web.buttons["返回棋局"].tap()
+        let firstRoll=web.buttons["掷骰子"].firstMatch;XCTAssertTrue(firstRoll.isEnabled);firstRoll.tap()
+        XCTAssertTrue(web.staticTexts.matching(NSPredicate(format:"label CONTAINS %@","掷出")).firstMatch.waitForExistence(timeout:5))
+        let shot=XCTAttachment(screenshot:XCUIScreen.main.screenshot());shot.name="ludo-board-after-first-roll";shot.lifetime = .keepAlways;add(shot)
+        web.buttons["返回"].firstMatch.tap();web.buttons["确认"].tap()
+        entry.tap();XCTAssertTrue(web.buttons["新局"].waitForExistence(timeout:8));XCTAssertTrue(web.staticTexts.matching(NSPredicate(format:"label CONTAINS %@","掷出")).firstMatch.exists)
+    }
     private func checkScene(portraitMode:Bool) throws {
         let app=XCUIApplication();app.launchArguments=["--ui-test-character","load"];app.launch()
         defer{app.terminate()}

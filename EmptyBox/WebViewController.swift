@@ -364,7 +364,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         case "minimax.tts":
             do {
                 let req=try MiniMaxSpeech.request(args)
-                let scoped=args["scope"] as? String == "three-person", epoch=self.sceneEpoch
+                let requestScope=args["scope"] as? String
+                let scoped=requestScope == "three-person" || requestScope == "ludo", epoch=self.sceneEpoch
                 let task=URLSession.shared.dataTask(with:req){data,response,error in
                     DispatchQueue.main.async {
                     if scoped { self.sceneTasks.removeValue(forKey:id) }
@@ -454,7 +455,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             reply(id,result:true)
 
         case "http":
-            if args["scope"] as? String == "three-person" {
+            if let requestScope=args["scope"] as? String, requestScope == "three-person" || requestScope == "ludo" {
                 let epoch=sceneEpoch
                 let task=HTTPClient.post(url:args["url"] as? String ?? "",headers:args["headers"] as? [String:String] ?? [:],body:args["body"] as? String ?? "") { result in
                     DispatchQueue.main.async {

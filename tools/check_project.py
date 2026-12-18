@@ -15,6 +15,8 @@ def main():
     index=(web/'index.html').read_text(encoding='utf-8')
     for ref in re.findall(r'(?:src|href)="([^"]+)"',index):
         if not ref.startswith(('http:','https:','#','data:')): assert (web/ref.split('?')[0]).is_file(), ref
+    for asset in ['css/ludo.css','css/ludo-responsive.css','js/ludo-engine.js','js/ludo-store.js','js/ludo-view.js','js/ludo-entry.js']:
+        assert (web/asset).is_file(), 'Missing Ludo asset: '+asset
     scripts=sorted(web.rglob('*.js'))+[root/'EmptyBox/Resources/ios-bridge.js']
     scripts.append(root/'EmptyBox/Resources/companion-adapter.js')
     scripts.append(root/'EmptyBox/Resources/netease-login.js')
