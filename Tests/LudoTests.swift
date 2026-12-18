@@ -45,17 +45,18 @@ final class LudoTests:XCTestCase {
         for _ in 0..<100 {if (try? await controller.webView.evaluateJavaScript("typeof ThreePersonServices==='object'")) as? Bool == true {ready=true;break};try await Task.sleep(nanoseconds:100_000_000)}
         XCTAssertTrue(ready);guard ready else{return}
         _ = try await controller.webView.evaluateJavaScript(#"""
-        (()=>{Store.saveSettings({key:'model-fixture',base:'https://model.fixture.invalid/v1',model:'fixture',profile:{onboarded:true,names:{load:'玩家甲',zuo:'玩家乙',lin:'玩家丙'},prefs:[]},companionProfile:{birthday:'05-16',voices:{load:'voice-load',zj:'voice-zuo',lc:'voice-lin'}}});PersonaLibrary.resolve=()=> 'CURRENT_PERSONA_FIXTURE';Store.state.memories={load:[{t:'LOAD_PRIVATE_FIXTURE'}],zuo:[{t:'ZUO_PRIVATE_FIXTURE'}],lin:[{t:'LIN_PRIVATE_FIXTURE'}]};window.__gameReplies=[];window.fetch=async(url,options)=>{const body=JSON.parse(options.body);__gameReplies.push({url:String(url),body});return new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({characterId:'load',text:'这步很好。',emotion:'smile'})}}]}),{status:200,headers:{'Content-Type':'application/json'}});};void 0;})()
+        (()=>{Store.saveSettings({key:'model-fixture',base:'https://model.fixture.invalid/v1',model:'fixture',minimaxKey:'tts-fixture',voiceEnabled:true,minimaxRegion:'cn',profile:{onboarded:true,names:{load:'玩家甲',zuo:'玩家乙',lin:'玩家丙'},prefs:[]},companionProfile:{birthday:'05-16',voices:{load:'voice-load',zj:'voice-zuo',lc:'voice-lin'}}});PersonaLibrary.resolve=()=> 'CURRENT_PERSONA_FIXTURE';Store.state.memories={load:[{t:'LOAD_PRIVATE_FIXTURE'}],zuo:[{t:'ZUO_PRIVATE_FIXTURE'}],lin:[{t:'LIN_PRIVATE_FIXTURE'}]};window.__gameReplies=[];window.__gameVoices=[];IOSBridge.request=async(action,args)=>{if(action==='http'){const body=JSON.parse(args.body);__gameReplies.push({url:args.url,body});return{status:200,text:JSON.stringify({choices:[{message:{content:JSON.stringify({characterId:body.messages[0].content.includes('稳定角色 ID 为 zuo')?'zuo':body.messages[0].content.includes('稳定角色 ID 为 lin')?'lin':'load',text:'这步很好。',emotion:'smile'})}}]})};if(action==='minimax.tts'){__gameVoices.push(args.voice);return{data:'Zml4dHVyZQ=='};}return true;};void 0;})()
         """#)
         let result=try await controller.webView.evaluateJavaScript("ThreePersonServices.generateGameComment('load',{type:'move',player:'you',from:0,to:2,captured:[]},{players:[]}).then(x=>({id:x.characterId,text:x.text})).catch(e=>({error:e.message}))") as? [String:Any]
         XCTAssertEqual(result?["id"] as? String,"load");XCTAssertEqual(result?["text"] as? String,"这步很好。")
         let captured=try await controller.webView.evaluateJavaScript("__gameReplies[0]") as? [String:Any],body=captured?["body"] as? [String:Any],messages=body?["messages"] as? [[String:Any]],prompt=messages?.first?["content"] as? String
         XCTAssertEqual(captured?["url"] as? String,"https://model.fixture.invalid/v1/chat/completions");XCTAssertTrue(prompt?.contains("CURRENT_PERSONA_FIXTURE") == true);XCTAssertTrue(prompt?.contains("玩家甲") == true);XCTAssertTrue(prompt?.contains("LOAD_PRIVATE_FIXTURE") == true);XCTAssertFalse(prompt?.contains("ZUO_PRIVATE_FIXTURE") == true);XCTAssertFalse(prompt?.contains("LIN_PRIVATE_FIXTURE") == true)
-        for cid in ["zuo","lin"] {
-            _ = try await controller.webView.evaluateJavaScript("window.__gameReplies=[];ThreePersonServices.generateGameComment('(cid)',{type:'move',player:'you',from:0,to:2,captured:[]},{players:[]}).catch(()=>{});void 0;")
-            try await Task.sleep(nanoseconds:100_000_000)
-            let voice=try await controller.webView.evaluateJavaScript("({(cid):Store.settings().companionProfile.voices.(cid==='zuo' ? "zj":"lc"), model:Store.settings().model})") as? [String:Any]
-            XCTAssertEqual(voice?[cid] as? String,cid=="zuo" ? "voice-zuo":"voice-lin");XCTAssertEqual(voice?["model"] as? String,"fixture")
+        for (cid,expectedVoice) in [("load","voice-load"),("zuo","voice-zuo"),("lin","voice-lin")] {
+            let identity=cid
+            let reply=try await controller.webView.evaluateJavaScript("ThreePersonServices.generateGameComment('\(identity)',{type:'move',player:'you',from:0,to:2,captured:[]},{players:[]}).then(x=>x.characterId)") as? String
+            XCTAssertEqual(reply,cid)
+            let actualVoice=try await controller.webView.evaluateJavaScript("UnifiedUI.speechServices.synthesize('\(identity)','テスト',{scope:'ludo',perCharacter:true}).then(x=>__gameVoices.at(-1))") as? String
+            XCTAssertEqual(actualVoice,expectedVoice)
         }
     }
 }
