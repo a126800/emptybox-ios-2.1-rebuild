@@ -29,6 +29,7 @@
 .ludo-log{max-height:72px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px}
 .ludo-actions{display:flex;gap:8px;justify-content:center;margin-top:8px}
 .ludo-actions .ludo-btn{flex:1}
+.ludo-die{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;border-radius:8px;background:linear-gradient(135deg,#fff,#ded8ed);color:#30234e;font-size:25px;line-height:1;vertical-align:middle;text-shadow:0 1px #fff}
 .ludo-rules{font-size:13px;line-height:1.65;color:var(--muted);white-space:pre-wrap}
 .ludo-error{color:#ff9cae;font-size:12px;min-height:18px;text-align:center}@media(min-width:700px){#ludo-screen{padding-left:8vw;padding-right:8vw}
 .ludo-board-wrap{min-height:300px}

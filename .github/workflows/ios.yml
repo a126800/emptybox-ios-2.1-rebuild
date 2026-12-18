@@ -30,6 +30,7 @@ jobs:
           node tools/ludo-tests.cjs
           node tools/ludo-service-tests.cjs
           node tools/ludo-ui-tests.cjs
+          node tools/ludo-portrait-snapshot.cjs
           node tools/durable-storage-tests.cjs
           node tools/three-person-session-tests.cjs
           node tools/three-person-web-tests.cjs
@@ -88,5 +89,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
-            --title "空盒子.伴侣 2.2.2 build 31 · 飞行棋与三人修罗场" \
-            --notes "2.2.2 build 31: Add a persisted four-player Ludo game with visible home/goal lanes, archived match summaries, async AI/audio cancellation, explicit retry and landscape layout. Includes build29 persistence fixes and build28 three-person scene fixes. Browser and native tests gate publication; physical iPhone/TrollStore and actual provider calls remain separate verification."
+            --title "空盒子.伴侣 2.2.2 build 32 · 飞行棋与三人修罗场" \
+            --notes "2.2.2 build 32: Redraw the four-player Ludo board with corner bases, cross-shaped shared track, safe/start spaces, four goal lanes and center finish to match the supplied reference. Includes isolated persistence, AI/event comments, per-character Japanese voice, cancellation and saved match history. Includes build29 persistence and build28 scene fixes. Browser and native tests gate publication; physical iPhone/TrollStore and live provider calls remain separate verification."

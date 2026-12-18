@@ -8,7 +8,7 @@ def verify(path):
         info=plistlib.loads(z.read('Payload/EmptyBox.app/Info.plist'))
         assert info['CFBundleDisplayName']=='空盒子.伴侣', 'Incorrect app name'
         assert info['CFBundleShortVersionString']=='2.2.2', 'Incorrect patch version'
-        assert info['CFBundleVersion']=='31', 'Incorrect ludo build'
+        assert info['CFBundleVersion']=='32', 'Incorrect ludo build'
         assert 'Payload/EmptyBox.app/durable-storage.js' in z.namelist(), 'Native persistence adapter missing'
         assert info['CFBundleIdentifier']=='com.lily.emptybox.ios21', 'Save-data identity changed'
         assert info.get('CFBundleIcons'), 'Compiled icon missing'

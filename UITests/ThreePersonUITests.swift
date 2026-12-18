@@ -82,7 +82,10 @@ final class ThreePersonUITests: XCTestCase {
         let roll=web.buttons["掷骰子"].firstMatch;XCTAssertTrue(roll.waitForExistence(timeout:10))
         web.buttons["规则"].firstMatch.tap();XCTAssertTrue(web.staticTexts.matching(NSPredicate(format:"label CONTAINS %@","终点跑道")).firstMatch.waitForExistence(timeout:5));web.buttons["返回棋局"].tap()
         let firstRoll=web.buttons["掷骰子"].firstMatch;XCTAssertTrue(firstRoll.isEnabled);firstRoll.tap()
-        XCTAssertTrue(web.staticTexts.matching(NSPredicate(format:"label CONTAINS %@","掷出")).firstMatch.waitForExistence(timeout:5))
+        let gameLog=web.descendants(matching:.any).matching(NSPredicate(format:"identifier == %@", "ludo-log")).firstMatch
+        XCTAssertTrue(gameLog.waitForExistence(timeout:5));XCTAssertTrue(gameLog.waitForExistence(timeout:5))
+        let rolled=XCTNSPredicateExpectation(predicate:NSPredicate(format:"label CONTAINS %@", "你掷出"),object:gameLog)
+        XCTAssertEqual(XCTWaiter.wait(for:[rolled],timeout:5),.completed)
         let shot=XCTAttachment(screenshot:XCUIScreen.main.screenshot());shot.name="ludo-board-after-first-roll";shot.lifetime = .keepAlways;add(shot)
         web.buttons["返回"].firstMatch.tap();web.buttons["确认"].tap()
         entry.tap();XCTAssertTrue(web.buttons["新局"].waitForExistence(timeout:8));XCTAssertTrue(web.staticTexts.matching(NSPredicate(format:"label CONTAINS %@","掷出")).firstMatch.exists)

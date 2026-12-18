@@ -1,8 +1,9 @@
-# 空盒子.伴侣 2.2.2 build 31
+# 空盒子.伴侣 2.2.2 build 32
 
 基于 2.2.0 的界面整理和功能修复，保留 UIKit + Swift + WKWebView 架构、原角色/剧情资源、聊天、记忆、CG、存档和 Bundle ID。用户确认目标为 iPhone 11 / iOS 16.6；最低 iOS 16.0，arm64。
 
 ## 本版变化
+- build32：依据参考飞行棋棋盘重绘四角基地、十字共用主路线、安全格、彩色起飞格、四条终点跑道、中心四色三角终点；竖屏棋盘适配保留，横屏改为短边侧栏布局，掷骰子显示骰面。补暂停/离开/新局取消AI与语音、保存失败回滚及本地UI画面回归。规则按本项目明示规则实现，不复制参考图中的广告、在线玩家和联赛系统。
 - build31：飞行棋补齐四条可见终点跑道、横屏棋盘/控制双栏、完成与未完成对局摘要及历次记录；暂停/离开/新局取消异步AI和语音，所有角色请求串行、身份校验并可重试，存档校验独立棋局结构。build30基础功能和现有功能保持。
 - build30：新增独立保存的四人飞行棋：用户与 Load、左见、林创真实轮流掷骰、起飞、移动、吃子、安全格、终点和胜利；三角色按已结算事件调用当前人设并复用现有 MiniMax 日语配音，失败时保留文字棋局。棋局不写入私聊、群聊或三人修罗场。
 - build29：修复网页存储超限导致新聊天未落盘、重开退回旧记录；主存档改为应用持久文件、校验与上一份恢复副本，保留旧存档迁移，错误可见并可重试。取消长期记忆400条和修罗场四场自动淘汰，模型上下文仍有长度预算。保留build28全部嘴型、子面板及横竖屏紫光修复。
@@ -29,7 +30,7 @@
     bash scripts/build-ipa.sh
     bash scripts/test-ios.sh
 
-输出 dist/EmptyBox-2.2.2-build31-iOS16-TrollStore.ipa，ad-hoc 签名，无开发者证书和描述文件；安装由设备上的 TrollStore 完成。Actions 仅在构建、校验和模拟器测试成功后发布 Release。
+输出 dist/EmptyBox-2.2.2-build32-iOS16-TrollStore.ipa，ad-hoc 签名，无开发者证书和描述文件；安装由设备上的 TrollStore 完成。Actions 仅在构建、校验和模拟器测试成功后发布 Release。
 
 网页回归（Node + Playwright，依赖单独安装）：
 
@@ -38,6 +39,7 @@
     node tools/ludo-tests.cjs
     node tools/ludo-service-tests.cjs
     node tools/ludo-ui-tests.cjs
+    node tools/ludo-portrait-snapshot.cjs
     node tools/web-tests.cjs
     node tools/companion-tests.cjs
     node tools/unified-tests.cjs
