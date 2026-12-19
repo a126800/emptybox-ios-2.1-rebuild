@@ -7,7 +7,7 @@ final class ThreePersonUITests: XCTestCase {
     func testRepeatedLandscapeAndPortraitEntryAlwaysFillsScreen() throws {
         let app=XCUIApplication();app.launchArguments=["--ui-test-character","load"];app.launch();defer{app.terminate()}
         let web=app.webViews["daily.web"],back=web.buttons["返回"].firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout:30));back.tap()
+        try returnToHome(web,back:back)
         for portraitMode in [false,true,false,true] {
             let entry=web.buttons[portraitMode ? "三人修罗场 竖屏" : "三人修罗场 横屏"].firstMatch
             for attempt in 0..<12 {if entry.exists && entry.isHittable {break};if attempt.isMultiple(of:2){web.swipeUp()}else{web.swipeDown()}}
@@ -31,7 +31,7 @@ final class ThreePersonUITests: XCTestCase {
     func testSceneSettingsSubmenusRemainUsableInBothOrientations() throws {
         let app=XCUIApplication();app.launchArguments=["--ui-test-character","load"];app.launch();defer{app.terminate()}
         let web=app.webViews["daily.web"],back=web.buttons["返回"].firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout:30));back.tap()
+        try returnToHome(web,back:back)
         for portraitMode in [true,false] {
             let entry=web.buttons[portraitMode ? "三人修罗场 竖屏" : "三人修罗场 横屏"].firstMatch
             for attempt in 0..<12 {if entry.exists && entry.isHittable {break};if attempt.isMultiple(of:2){web.swipeUp()}else{web.swipeDown()}}
@@ -59,7 +59,7 @@ final class ThreePersonUITests: XCTestCase {
     func testLudoSavedGameOpensWithRulesAndCrossBoard() throws {
         let app=XCUIApplication();app.launchArguments=["--ui-test-character","load"];app.launch();defer{app.terminate()}
         let web=app.webViews["daily.web"],back=web.buttons["返回"].firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout:30));back.tap()
+        try returnToHome(web,back:back)
         let entry=web.buttons.matching(NSPredicate(format:"label CONTAINS %@","飞行棋")).firstMatch
         for attempt in 0..<12 {if entry.exists && entry.isHittable {break};if attempt.isMultiple(of:2){web.swipeUp()}else{web.swipeDown()}}
         XCTAssertTrue(entry.waitForExistence(timeout:10));entry.tap()
@@ -68,12 +68,22 @@ final class ThreePersonUITests: XCTestCase {
         XCTAssertTrue(web.buttons["掷骰子"].waitForExistence(timeout:5));let screenshot=XCTAttachment(screenshot:XCUIScreen.main.screenshot());screenshot.name="Ludo-four-corner-cross-board";screenshot.lifetime = .keepAlways;add(screenshot)
         XCTAssertTrue(web.buttons["返回"].firstMatch.isHittable)
     }
+    private func returnToHome(_ web:XCUIElement,back:XCUIElement) throws {
+        XCTAssertTrue(back.waitForExistence(timeout:30))
+        let chat=web.textFields["聊天输入"].firstMatch
+        for _ in 0..<3 {
+            if back.exists && back.isHittable {back.tap()}
+            let returned=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == false"),object:chat)
+            if XCTWaiter.wait(for:[returned],timeout:3) == .completed {return}
+        }
+        XCTFail("Returning from chat did not reveal the home page")
+    }
     private func checkScene(portraitMode:Bool) throws {
         let app=XCUIApplication();app.launchArguments=["--ui-test-character","load"];app.launch()
         defer{app.terminate()}
         let web=app.webViews["daily.web"]
         let back=web.buttons["返回"].firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout:30));back.tap()
+        try returnToHome(web,back:back)
         let entry=web.buttons[portraitMode ? "三人修罗场 竖屏" : "三人修罗场 横屏"].firstMatch
         for attempt in 0..<12 {if entry.exists&&entry.isHittable{break};if attempt.isMultiple(of:2){web.swipeUp()}else{web.swipeDown()}}
         XCTAssertTrue(entry.waitForExistence(timeout:10));entry.tap()
