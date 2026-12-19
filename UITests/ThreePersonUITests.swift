@@ -10,7 +10,7 @@ final class ThreePersonUITests: XCTestCase {
         XCTAssertTrue(back.waitForExistence(timeout:30));back.tap()
         for portraitMode in [false,true,false,true] {
             let entry=web.buttons[portraitMode ? "三人修罗场 竖屏" : "三人修罗场 横屏"].firstMatch
-            for _ in 0..<6 {if entry.exists && entry.isHittable {break};web.swipeUp()}
+            for attempt in 0..<12 {if entry.exists && entry.isHittable {break};if attempt.isMultiple(of:2){web.swipeUp()}else{web.swipeDown()}}
             XCTAssertTrue(entry.waitForExistence(timeout:10));entry.tap()
             let input=web.textViews["对场景中的角色说话"].firstMatch
             XCTAssertTrue(input.waitForExistence(timeout:12))

@@ -85,7 +85,7 @@ jobs:
             build/iOS-Tests.xcresult
           if-no-files-found: warn
       - name: Publish verified build
-        if: success() && github.ref == 'refs/heads/main'
+        if: success() && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/three-person-scene')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
