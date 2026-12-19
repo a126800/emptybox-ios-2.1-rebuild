@@ -1,7 +1,7 @@
 name: Build TrollStore IPA
 on:
   push:
-    branches: [main]
+    branches: [main, feature/three-person-scene]
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,6 +26,7 @@ jobs:
       - name: Run daily, companion and new regression suites
         run: |
           export NODE_PATH="$PWD/.browser-tests/node_modules"
+          export LUDO_TEST_OUT="$PWD/analysis/ludo-build32"
           node tools/three-person-content-tests.cjs
           node tools/ludo-tests.cjs
           node tools/ludo-service-tests.cjs
@@ -59,6 +60,7 @@ jobs:
             analysis/fixes222/bubbles-build16/**
             analysis/fixes222/personas-build17/**
             analysis/fixes222/keyboard-build18/**
+            analysis/ludo-build32/**
   build:
     needs: browser
     runs-on: macos-15

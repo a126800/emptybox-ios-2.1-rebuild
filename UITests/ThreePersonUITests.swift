@@ -65,8 +65,8 @@ final class ThreePersonUITests: XCTestCase {
         XCTAssertTrue(entry.waitForExistence(timeout:10));entry.tap()
         XCTAssertTrue(web.buttons["掷骰子"].waitForExistence(timeout:10));web.buttons["规则"].tap()
         XCTAssertTrue(web.staticTexts.matching(NSPredicate(format:"label CONTAINS %@","终点跑道")).firstMatch.waitForExistence(timeout:5));web.buttons["返回棋局"].tap()
-        let board=web.descendants(matching:.any).matching(NSPredicate(format:"identifier == %@","ludo-board")).firstMatch
-        XCTAssertTrue(board.waitForExistence(timeout:5));let screenshot=XCTAttachment(screenshot:XCUIScreen.main.screenshot());screenshot.name="Ludo-four-corner-cross-board";screenshot.lifetime = .keepAlways;add(screenshot)
+        let board=web.descendants(matching:.any).matching(NSPredicate(format:"label == %@","飞行棋棋盘")).firstMatch
+        XCTAssertTrue(board.waitForExistence(timeout:8),app.debugDescription);let screenshot=XCTAttachment(screenshot:XCUIScreen.main.screenshot());screenshot.name="Ludo-four-corner-cross-board";screenshot.lifetime = .keepAlways;add(screenshot)
         XCTAssertTrue(web.buttons["返回"].firstMatch.isHittable)
     }
     private func checkScene(portraitMode:Bool) throws {
