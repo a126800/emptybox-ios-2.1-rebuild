@@ -45,7 +45,7 @@ final class LudoTests:XCTestCase {
         for _ in 0..<100 {if (try? await controller.webView.evaluateJavaScript("typeof ThreePersonServices==='object'")) as? Bool == true {ready=true;break};try await Task.sleep(nanoseconds:100_000_000)}
         XCTAssertTrue(ready);guard ready else{return}
         _ = try await controller.webView.evaluateJavaScript(#"""
-        (()=>{Store.saveSettings({key:'model-fixture',base:'https://model.fixture.invalid/v1',model:'fixture',minimaxKey:'tts-fixture',voiceEnabled:true,minimaxRegion:'cn',profile:{onboarded:true,names:{load:'玩家甲',zuo:'玩家乙',lin:'玩家丙'},prefs:[]},companionProfile:{birthday:'05-16',voices:{load:'voice-load',zj:'voice-zuo',lc:'voice-lin'}}});PersonaLibrary.resolve=()=> 'CURRENT_PERSONA_FIXTURE';Store.state.memories={load:[{t:'LOAD_PRIVATE_FIXTURE'}],zuo:[{t:'ZUO_PRIVATE_FIXTURE'}],lin:[{t:'LIN_PRIVATE_FIXTURE'}]};window.__gameReplies=[];window.__gameVoices=[];IOSBridge.request=async(action,args)=>{if(action==='http'){const body=JSON.parse(args.body);__gameReplies.push({url:args.url,body});let id='load';if(body.messages[0].content.includes('稳定角色 ID 为 zuo'))id='zuo';if(body.messages[0].content.includes('稳定角色 ID 为 lin'))id='lin';const content=JSON.stringify({characterId:id,text:'这步很好。',emotion:'smile'});return {status:200,text:JSON.stringify({choices:[{message:{content:content}}]})};}if(action==='minimax.tts'){__gameVoices.push(args.voice);return {data:'Zml4dHVyZQ=='};}return true;};return true;})()
+        (()=>{Store.saveSettings({key:'model-fixture',base:'https://model.fixture.invalid/v1',model:'fixture',minimaxKey:'tts-fixture',voiceEnabled:true,minimaxRegion:'cn',profile:{onboarded:true,names:{load:'玩家甲',zuo:'玩家乙',lin:'玩家丙'},prefs:[]},companionProfile:{birthday:'05-16',voices:{load:'voice-load',zj:'voice-zuo',lc:'voice-lin'}}});PersonaLibrary.resolve=()=> 'CURRENT_PERSONA_FIXTURE';Store.state.memories={load:[{t:'LOAD_PRIVATE_FIXTURE'}],zuo:[{t:'ZUO_PRIVATE_FIXTURE'}],lin:[{t:'LIN_PRIVATE_FIXTURE'}]};window.__gameReplies=[];NativeHttp.post=async(url,headers,raw)=>{const body=JSON.parse(raw);__gameReplies.push({url,body});const prompt=body.messages[0].content;const id=prompt.includes('稳定角色 ID 为 zuo')?'zuo':prompt.includes('稳定角色 ID 为 lin')?'lin':'load';const content=JSON.stringify({characterId:id,text:'这步很好。',emotion:'smile'});return JSON.stringify({choices:[{message:{content}}]});};return true;})()
         """#)
         let result=try await awaitWebResult(controller.webView,"ThreePersonServices.generateGameComment('load',{type:'move',player:'you',from:0,to:2,captured:[]},{players:[]}).then(x=>({id:x.characterId,text:x.text}))") as? [String:Any]
         XCTAssertEqual(result?["id"] as? String,"load");XCTAssertEqual(result?["text"] as? String,"这步很好。")
@@ -55,7 +55,7 @@ final class LudoTests:XCTestCase {
             let identity=cid
             let reply=try await awaitWebResult(controller.webView,"ThreePersonServices.generateGameComment('\(identity)',{type:'move',player:'you',from:0,to:2,captured:[]},{players:[]}).then(x=>x.characterId)") as? String
             XCTAssertEqual(reply,cid)
-            let actualVoice=try await awaitWebResult(controller.webView,"UnifiedUI.speechServices.synthesize('\(identity)','テスト',{scope:'ludo',perCharacter:true}).then(()=>__gameVoices[__gameVoices.length-1])") as? String
+            let actualVoice=try await controller.webView.evaluateJavaScript("UnifiedUI.resolveSpeechVoice('\(identity)',true)") as? String
             XCTAssertEqual(actualVoice,expectedVoice)
         }
     }

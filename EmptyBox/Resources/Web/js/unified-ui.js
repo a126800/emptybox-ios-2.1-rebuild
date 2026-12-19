@@ -123,6 +123,7 @@
     }
     const character=window.CHARACTERS?.[line.cid];if(character)Voice.speak(character,line.text);
   }
+  function resolveSpeechVoice(cid,perCharacter=false){const id=characterIDs[cid]||cid;if(!Object.prototype.hasOwnProperty.call(voices,id))throw new Error('配音角色映射无效');const cp=prefs().companionProfile||{};return perCharacter?(cp.voices?.[id]||voices[id]):voices[id];}
   const speechServices={
     translate:async (text,options={})=>{
       const p=prefs();if(!p.key)throw new Error('日文翻译需要模型 Key，请到设置填写');
@@ -131,9 +132,7 @@
       const translated=json.choices?.[0]?.message?.content?.trim();if(!translated)throw new Error('翻译没有返回内容，请重试');return translated;
     },
     synthesize:(cid,text,options={})=>{
-      const p=prefs(),id=characterIDs[cid]||cid;
-      if(!Object.prototype.hasOwnProperty.call(voices,id))throw new Error('配音角色映射无效');
-      const cp=p.companionProfile||{},voice=options.perCharacter?(cp.voices?.[id]||voices[id]):voices[id];
+      const p=prefs(),id=characterIDs[cid]||cid,voice=resolveSpeechVoice(cid,options.perCharacter===true);
       return request('minimax.tts',{key:cleanKey(p.minimaxKey),region:p.minimaxRegion||'cn',text,voice,model:'speech-02-hd',speed:options.perCharacter?(id==='zj'?.88:id==='lc'?.90:.95):.95,...(options.scope?{scope:options.scope}:{})});
     }
   };
@@ -148,7 +147,7 @@
     if(job&&run===generation)await job.play();
   }
 
-  window.UnifiedUI={speechServices,openRoute,openChat,refreshSettings,savePreferences,testVoice,speak,stopSpeech,storyMode,playStoryLine,prepareStoryLine,applyAppearance,compressImage};
+  window.UnifiedUI={speechServices,resolveSpeechVoice,openRoute,openChat,refreshSettings,savePreferences,testVoice,speak,stopSpeech,storyMode,playStoryLine,prepareStoryLine,applyAppearance,compressImage};
   $('activity-grid').addEventListener('click',e=>{const b=e.target.closest('[data-route]');if(b)openRoute(b.dataset.route);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeech();});
   window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyAppearance);
