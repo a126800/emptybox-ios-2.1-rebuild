@@ -107,18 +107,6 @@ dialog h2 { margin: 0 0 12px; color: var(--accent-2); font-size: 17px; }
 .ludo-history-list p { color: var(--muted); font-size: 12px; line-height: 1.5; }
 #ludo-screen.ludo-keyboard .ludo-panel { transform: translateY(calc(-1 * var(--ludo-keyboard-height))); max-height: calc(100dvh - var(--ludo-keyboard-height) - 72px); overflow: auto; }
 
-@media (max-height: 720px) and (orientation: portrait) {
-  #ludo-screen { gap: 1px; }
-  .ludo-head { min-height: 40px; }
-  .ludo-btn { min-height: 38px; }
-  .ludo-board { width: min(92vw, 400px, max(250px, calc(100dvh - 350px))); }
-  .ludo-panel { padding: 6px; }
-  .ludo-log { max-height: 38px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ludo-btn, .ludo-token { transition: none; }
-}
-
 /* Team colors are owned by the rule geometry, not generic character CSS classes. */
 #ludo-screen { justify-content:flex-start; gap:5px; }
 .ludo-board-wrap { flex:1; min-height:0; padding:2px 0; }
@@ -145,20 +133,34 @@ dialog h2 { margin: 0 0 12px; color: var(--accent-2); font-size: 17px; }
 .ludo-panel { padding:7px; }
 .ludo-log { max-height:32px;font-size:10px; }
 
-/* Every caption belongs to one permanent figure; no full-screen subtitle covers the board. */
-.ludo-cast { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:none;height:clamp(158px,22vh,202px); }
-.ludo-actor { position:relative;display:grid;grid-template-rows:minmax(52px,66px) minmax(0,1fr) 16px;gap:3px;min-width:0;min-height:0;margin:0;isolation:isolate; }
-.ludo-actor img { display:block;align-self:end;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom;filter:none; }
-.ludo-actor figcaption { color:var(--muted);font-size:10px;text-align:center;line-height:16px; }
-.ludo-balloon { position:relative;min-height:0;padding:5px 7px;border:1px solid var(--line);border-radius:11px;color:var(--text);background:var(--panel);font-size:10px;line-height:1.4; }
-.ludo-balloon::after { content:"";position:absolute;bottom:-5px;left:calc(50% - 4px);width:8px;height:8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#171326;transform:rotate(45deg); }
-.ludo-balloon b { color:var(--accent-2);font-size:11px; }
-.ludo-actor-status { display:block;color:var(--muted);font-size:9px; }
-.ludo-actor-line { position:absolute;top:31px;bottom:5px;left:7px;right:7px;overflow:auto;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-overflow-scrolling:touch;font-size:11px; }
-.ludo-actor.is-speaking .ludo-balloon { border-color:var(--accent-2);background:rgba(182,166,255,.13); }
-.ludo-actor.is-speaking img { filter:drop-shadow(0 0 3px rgba(182,166,255,.45)); }
-.ludo-actor.is-speaking figcaption { color:var(--accent-2); }
-.ludo-actor.image-failed::after { content:"立绘未能加载";position:absolute;bottom:25px;left:0;right:0;color:#e3a1af;font-size:11px;text-align:center; }
-@media (max-width:350px) { .ludo-head {gap:4px}.ludo-head h1{font-size:13px}.ludo-head .ludo-btn{padding-inline:8px;min-width:36px}.ludo-cast{gap:5px}.ludo-chat select{width:76px}.ludo-chat{gap:4px} }
-@media (max-height:740px) and (orientation:portrait) { .ludo-cast {height:150px}.ludo-board {width:min(92vw,360px,max(210px,calc(100dvh - 420px)))}.ludo-panel{padding:5px}.ludo-players .ludo-player{padding:3px}.ludo-log{max-height:26px}.ludo-cast{height:140px} }
-@media (max-height:620px) and (orientation:portrait) { #ludo-screen{overflow-y:auto}.ludo-board-wrap{flex:none}.ludo-cast{height:120px}.ludo-actor{grid-template-rows:48px minmax(0,1fr) 14px}.ludo-board{width:min(87vw,240px)} }
+/* Each seat owns a foreground caption, never an absolute layer behind a figure. */
+.ludo-cast { display:contents; }
+.ludo-actor { position:relative; display:grid; grid-template-rows:56px minmax(44px,1fr) 14px; gap:3px; min-width:0; min-height:0; margin:0; isolation:isolate; }
+.ludo-actor[data-character="load"] { grid-area:load; }
+.ludo-actor[data-character="lin"] { grid-area:lin; }
+.ludo-actor[data-character="zuo"] { grid-area:zuo; }
+.ludo-actor > img { position:relative; z-index:1; inset:auto; display:block; align-self:end; width:100%; height:100%; min-height:0; max-height:100%; object-fit:contain; object-position:center bottom; transform:none; opacity:1; filter:none; }
+.ludo-actor > figcaption { position:relative; z-index:2; margin:0; color:var(--muted); font-size:10px; text-align:center; line-height:14px; }
+.ludo-balloon { position:relative; z-index:4; isolation:isolate; min-width:0; min-height:0; padding:4px 7px; border:1px solid var(--line); border-radius:11px; color:var(--text); background:var(--panel); font-size:10px; line-height:1.35; box-shadow:0 2px 6px #0001; }
+.ludo-balloon::after { content:""; position:absolute; z-index:-1; bottom:-4px; left:calc(50% - 3px); width:6px; height:6px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--panel); transform:rotate(45deg); }
+.ludo-balloon b { color:var(--accent-2); font-size:11px; }
+.ludo-actor-status { margin-left:5px; color:var(--muted); font-size:9px; }
+.ludo-actor-line { position:absolute; top:22px; bottom:4px; left:7px; right:7px; overflow:auto; margin:0; white-space:pre-wrap; overflow-wrap:anywhere; -webkit-overflow-scrolling:touch; font-size:11px; }
+.ludo-actor.is-speaking .ludo-balloon { border-color:var(--accent-2); }
+.ludo-actor.is-speaking > img { filter:drop-shadow(0 0 3px rgba(182,166,255,.45)); }
+.ludo-actor.is-speaking > figcaption { color:var(--accent-2); }
+.ludo-actor > figcaption::before { content:""; display:inline-block; width:6px; height:6px; margin-right:4px; border-radius:50%; background:var(--team-color); }
+.ludo-actor.image-failed::after { content:"立绘未能加载"; position:absolute; bottom:25px; left:0; right:0; color:#e3a1af; font-size:11px; text-align:center; }
+/* CSS pips do not depend on emoji fonts; results stay visible between turns. */
+.ludo-dice-seat { grid-area:dice; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-width:0; padding:4px; color:var(--text); text-align:center; }
+.ludo-dice-seat > strong { font-size:11px; color:var(--muted); font-weight:500; }
+.ludo-dice-button { flex:none; display:grid; place-items:center; width:60px; height:60px; padding:0; border:2px solid var(--team-color); border-radius:16px; background:var(--panel); box-shadow:0 3px 10px #0002; cursor:pointer; }
+.ludo-dice-button:disabled { opacity:1; cursor:default; }
+.ludo-dice-button:focus-visible { outline:3px solid var(--accent-2); outline-offset:3px; }
+.ludo-dice-face { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:4px; width:46px; height:46px; padding:7px; border-radius:11px; background:linear-gradient(145deg,#fff,#e6e0ef); box-shadow:inset 0 -2px 1px #bcb1ce; }
+.ludo-dice-face i { display:block; width:7px; height:7px; border-radius:50%; background:#47375d; visibility:hidden; }
+.ludo-dice-face i.visible { visibility:visible; }
+#ludo-dice-caption { min-height:16px; font-size:11px; line-height:1.4; overflow-wrap:anywhere; }
+.ludo-dice-seat.is-rolling .ludo-dice-face { animation:ludo-dice-toss .24s ease-in-out infinite alternate; }
+@keyframes ludo-dice-toss { from { transform:rotate(-9deg) scale(.95); } to { transform:rotate(9deg) scale(1.04); } }
+@media (prefers-reduced-motion:reduce) { .ludo-btn,.ludo-token { transition:none; } .ludo-dice-seat.is-rolling .ludo-dice-face { animation:none; } }

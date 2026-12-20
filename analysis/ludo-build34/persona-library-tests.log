@@ -1,0 +1,1 @@
+PASS persona library: independent namespaces, three-role aliasing, CRUD, restore, import/export allowlist, quota rollback, validation and host persistence

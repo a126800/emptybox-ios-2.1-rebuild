@@ -1,0 +1,125 @@
+{
+  "fixture": "UI bridge, AI comments and persistence are deterministic fixtures; production uses native durable store, configured model and MiniMax",
+  "cases": [
+    {
+      "name": "webkit:entry rules and deterministic six launch",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:chat addresses selected target or all three speakers sequentially and uses mapped voices",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:reload restores the same game, pause state and public game chat",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:short landscape keeps the board square and controls separate",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:all figures load and base, token, lane and start colors agree",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:character subtitles remain above the correct figure and survive reload",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:small portrait, landscape and keyboard keep figures and board separate",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:AI network delays never block local dice and move turns",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:actual voice callback owns the caption and pause discards late playback",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:visible dice animates once, then persists its real result",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:pause, background and chat cancel pending human rolls without late writes",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:AI dice is visible before its piece moves and a late cancelled roll is ignored",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:captions are foreground hit targets at every seat in both orientations",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:reduced motion uses static dice but real rule results",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit:no fixture errors",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:entry rules and deterministic six launch",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:chat addresses selected target or all three speakers sequentially and uses mapped voices",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:reload restores the same game, pause state and public game chat",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:short landscape keeps the board square and controls separate",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:all figures load and base, token, lane and start colors agree",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:character subtitles remain above the correct figure and survive reload",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:small portrait, landscape and keyboard keep figures and board separate",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:AI network delays never block local dice and move turns",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:actual voice callback owns the caption and pause discards late playback",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:visible dice animates once, then persists its real result",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:pause, background and chat cancel pending human rolls without late writes",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:AI dice is visible before its piece moves and a late cancelled roll is ignored",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:captions are foreground hit targets at every seat in both orientations",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:reduced motion uses static dice but real rule results",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:no fixture errors",
+      "status": "PASS"
+    }
+  ]
+}

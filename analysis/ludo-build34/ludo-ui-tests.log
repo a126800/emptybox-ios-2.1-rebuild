@@ -1,0 +1,30 @@
+PASS webkit:entry rules and deterministic six launch
+PASS webkit:chat addresses selected target or all three speakers sequentially and uses mapped voices
+PASS webkit:reload restores the same game, pause state and public game chat
+PASS webkit:short landscape keeps the board square and controls separate
+PASS webkit:all figures load and base, token, lane and start colors agree
+PASS webkit:character subtitles remain above the correct figure and survive reload
+PASS webkit:small portrait, landscape and keyboard keep figures and board separate
+PASS webkit:AI network delays never block local dice and move turns
+PASS webkit:actual voice callback owns the caption and pause discards late playback
+PASS webkit:visible dice animates once, then persists its real result
+PASS webkit:pause, background and chat cancel pending human rolls without late writes
+PASS webkit:AI dice is visible before its piece moves and a late cancelled roll is ignored
+PASS webkit:captions are foreground hit targets at every seat in both orientations
+PASS webkit:reduced motion uses static dice but real rule results
+PASS webkit:no fixture errors
+PASS chromium:entry rules and deterministic six launch
+PASS chromium:chat addresses selected target or all three speakers sequentially and uses mapped voices
+PASS chromium:reload restores the same game, pause state and public game chat
+PASS chromium:short landscape keeps the board square and controls separate
+PASS chromium:all figures load and base, token, lane and start colors agree
+PASS chromium:character subtitles remain above the correct figure and survive reload
+PASS chromium:small portrait, landscape and keyboard keep figures and board separate
+PASS chromium:AI network delays never block local dice and move turns
+PASS chromium:actual voice callback owns the caption and pause discards late playback
+PASS chromium:visible dice animates once, then persists its real result
+PASS chromium:pause, background and chat cancel pending human rolls without late writes
+PASS chromium:AI dice is visible before its piece moves and a late cancelled roll is ignored
+PASS chromium:captions are foreground hit targets at every seat in both orientations
+PASS chromium:reduced motion uses static dice but real rule results
+PASS chromium:no fixture errors

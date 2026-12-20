@@ -1,0 +1,50 @@
+PASS webkit:entry native orientation and all transparent cast
+PASS webkit:all actors stay present and bottom-anchored across landscape sizes
+PASS webkit:single selected character responds, actual callback starts glow
+PASS webkit:all target ordered replies and history contains public messages
+PASS webkit:backgrounds seven loaded, persist, no repeated chat or voice
+PASS webkit:keyboard keeps cast fixed; multiline and large text remain scrollable
+PASS webkit:voice failure preserves text, retry does not regenerate
+PASS webkit:wrong character output rejected and no fabricated fallback
+PASS webkit:interjection discards late response; background stops automatic run
+PASS webkit:reduced motion disables animated image effect; leave restores portrait without changing old data
+PASS webkit:portrait matches immersive layout and switches only to actual speaker
+PASS webkit:portrait keyboard stable, small screens and larger text usable
+PASS webkit:scene reuses existing chat UI typography, frame and controls
+PASS webkit:portrait and landscape share one session and the same speaker stage
+PASS webkit:speaker exchanges animate compositor transforms with all actors grounded and no asset reload
+PASS webkit:reference landscape panel shows actual public history and preserves sharp cast
+PASS webkit:plain model reply succeeds in portrait and landscape without losing stable speaker
+PASS webkit:mouth moves only during actual speech and cancels on pause in both modes
+PASS webkit:wardrobe expressions and public memory persist separately with real summary request shape
+PASS webkit:manual sentence controls read saved real text and cancellation closes mouth
+PASS webkit:iOS16 strict modal reuse opens every submenu in portrait and landscape
+PASS webkit:mouth paints different actual pixels without intrinsic aspect ratio in both orientations
+PASS webkit:reduced motion keeps low-frequency speaking mouth while removing actor movement
+PASS webkit:lavender outline pulses once per actual speaking turn in both orientations
+PASS webkit:no JavaScript errors
+PASS chromium:entry native orientation and all transparent cast
+PASS chromium:all actors stay present and bottom-anchored across landscape sizes
+PASS chromium:single selected character responds, actual callback starts glow
+PASS chromium:all target ordered replies and history contains public messages
+PASS chromium:backgrounds seven loaded, persist, no repeated chat or voice
+PASS chromium:keyboard keeps cast fixed; multiline and large text remain scrollable
+PASS chromium:voice failure preserves text, retry does not regenerate
+PASS chromium:wrong character output rejected and no fabricated fallback
+PASS chromium:interjection discards late response; background stops automatic run
+PASS chromium:reduced motion disables animated image effect; leave restores portrait without changing old data
+PASS chromium:portrait matches immersive layout and switches only to actual speaker
+PASS chromium:portrait keyboard stable, small screens and larger text usable
+PASS chromium:scene reuses existing chat UI typography, frame and controls
+PASS chromium:portrait and landscape share one session and the same speaker stage
+PASS chromium:speaker exchanges animate compositor transforms with all actors grounded and no asset reload
+PASS chromium:reference landscape panel shows actual public history and preserves sharp cast
+PASS chromium:plain model reply succeeds in portrait and landscape without losing stable speaker
+PASS chromium:mouth moves only during actual speech and cancels on pause in both modes
+PASS chromium:wardrobe expressions and public memory persist separately with real summary request shape
+PASS chromium:manual sentence controls read saved real text and cancellation closes mouth
+PASS chromium:iOS16 strict modal reuse opens every submenu in portrait and landscape
+PASS chromium:mouth paints different actual pixels without intrinsic aspect ratio in both orientations
+PASS chromium:reduced motion keeps low-frequency speaking mouth while removing actor movement
+PASS chromium:lavender outline pulses once per actual speaking turn in both orientations
+PASS chromium:no JavaScript errors

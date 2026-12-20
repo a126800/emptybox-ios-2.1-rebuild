@@ -1,0 +1,1 @@
+PASS speech pipeline: two-line lookahead, explicit playback, sequential clips, cancellation, deduplication, cache isolation and errors

@@ -1,0 +1,18 @@
+PASS webkit:migrate existing canonical data without deleting original fields
+PASS webkit:critical chat commit is immediate and survives reload above old quota
+PASS webkit:long-term memory over 400 facts does not discard oldest entries
+PASS webkit:failed native commit retains unsaved chat and retries without duplicates
+PASS webkit:unreadable native state blocks default overwrite until successful reload
+PASS webkit:stale writer cannot overwrite another page and import refreshes revision
+PASS webkit:companion keeps failed chat snapshot through later setting writes
+PASS webkit:background flush uses async bridge without unload prompt and preserves latest revision
+PASS webkit:no page exceptions
+PASS chromium:migrate existing canonical data without deleting original fields
+PASS chromium:critical chat commit is immediate and survives reload above old quota
+PASS chromium:long-term memory over 400 facts does not discard oldest entries
+PASS chromium:failed native commit retains unsaved chat and retries without duplicates
+PASS chromium:unreadable native state blocks default overwrite until successful reload
+PASS chromium:stale writer cannot overwrite another page and import refreshes revision
+PASS chromium:companion keeps failed chat snapshot through later setting writes
+PASS chromium:background flush uses async bridge without unload prompt and preserves latest revision
+PASS chromium:no page exceptions

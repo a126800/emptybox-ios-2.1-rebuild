@@ -1,0 +1,92 @@
+[
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/three-person-content-tests.log",
+    "test": "three-person-content-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/ludo-tests.log",
+    "test": "ludo-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/ludo-service-tests.log",
+    "test": "ludo-service-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/ludo-ui-tests.log",
+    "test": "ludo-ui-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/ludo-portrait-snapshot.log",
+    "test": "ludo-portrait-snapshot"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/durable-storage-tests.log",
+    "test": "durable-storage-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/three-person-session-tests.log",
+    "test": "three-person-session-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/three-person-web-tests.log",
+    "test": "three-person-web-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/bgm-lifecycle-tests.log",
+    "test": "bgm-lifecycle-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/speech-latency-tests.log",
+    "test": "speech-latency-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/conversation-clock-tests.log",
+    "test": "conversation-clock-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/message-bubble-tests.log",
+    "test": "message-bubble-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/persona-library-tests.log",
+    "test": "persona-library-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/persona-square-tests.log",
+    "test": "persona-square-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/companion-keyboard-tests.log",
+    "test": "companion-keyboard-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/web-tests.log",
+    "test": "web-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/companion-tests.log",
+    "test": "companion-tests"
+  },
+  {
+    "exit_code": 0,
+    "log": "analysis/ludo-build34/unified-tests.log",
+    "test": "unified-tests"
+  }
+]

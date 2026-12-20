@@ -1,0 +1,13 @@
+PASS valid plain single-character text survives without JSON
+PASS fenced JSON exact stable identity
+PASS one speaker labels removed and emotion retained
+PASS optional unambiguous text-only object accepted
+PASS explicit wrong ID rejected
+PASS multiple character bodies rejected
+PASS truncated JSON is never displayed as dialogue
+PASS thinking block hidden but real response preserved
+PASS multi-object array rejected
+PASS sentence punctuation, newline and quoted ending preserved
+PASS public memory summarizer uses supplied public messages only
+PASS legacy scene and private settings survive isolated writes and failed save
+TOTAL 12 PASS

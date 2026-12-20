@@ -1,0 +1,4 @@
+PASS ludo AI comments use per-role persona/profile and private memory separation
+PASS ludo AI replies reject mismatched character identity
+PASS ludo cancellation discards late AI response
+TOTAL 3 PASS

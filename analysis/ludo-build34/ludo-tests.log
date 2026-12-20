@@ -1,0 +1,17 @@
+PASS new game has four players and four tokens
+PASS six launches a token and grants extra turn
+PASS non-six cannot launch and legal movement is exact
+PASS capture sends opponent home on unsafe shared cell
+PASS safe cell does not capture
+PASS exact finish and win
+PASS goal lane has four visible approach steps before exact center finish
+PASS illegal token selection does not mutate state
+PASS three consecutive extra sixes are capped then turn advances
+PASS capturing a stacked same-color group returns every exposed piece
+PASS game storage survives canonical reload independently from chat history
+PASS failed disk save rolls memory snapshot back to previous committed game
+PASS all sixteen base tokens use row-column coordinates inside their own color base
+PASS shared route is unique and four-color cycle matches all four starts
+PASS every end-of-route joins its own gate and four home steps without diagonal jumps
+PASS each start borders its own corner base, never the opposite player base
+TOTAL 16 PASS
