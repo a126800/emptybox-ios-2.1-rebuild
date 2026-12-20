@@ -28,24 +28,33 @@ final class EmptyBoxTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("js/conversation-clock.js").path))
     }
 
-    @MainActor func testWKWebViewBootsOriginalApplication() throws {
-        let controller = WebViewController(); controller.loadViewIfNeeded()
-        let done = expectation(description: "Original scripts boot in WKWebView")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
-            controller.webView.evaluateJavaScript("({title:document.title,characters:Object.keys(window.CHARACTERS||{}),engine:typeof Engine,store:typeof Store,bridge:typeof window.NativeHttp?.post,error:window.__lastError||'',screen:document.querySelector('.screen.active')?.id})") { value, error in
-                XCTAssertNil(error)
-                let result = value as? [String: Any]
-                XCTAssertEqual(result?["title"] as? String, "空盒子.伴侣")
-                XCTAssertEqual(Set(result?["characters"] as? [String] ?? []), Set(["load", "zuo", "lin"]))
-                XCTAssertEqual(result?["engine"] as? String, "object")
-                XCTAssertEqual(result?["store"] as? String, "object")
-                XCTAssertEqual(result?["bridge"] as? String, "function")
-                XCTAssertEqual(result?["error"] as? String, "")
-                XCTAssertNotNil(result?["screen"] as? String)
-                done.fulfill()
+    @MainActor func testWKWebViewBootsOriginalApplication() async throws {
+        // Host the page visibly: background WKWebView timers can be throttled on CI.
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let previous = scene.windows.first(where: { $0.isKeyWindow })
+        let host = UIWindow(windowScene: scene)
+        let controller = WebViewController(ephemeral: true)
+        defer { host.isHidden = true; host.rootViewController = nil; previous?.makeKeyAndVisible() }
+        host.rootViewController = controller; host.makeKeyAndVisible(); controller.loadViewIfNeeded()
+        var ready = false
+        for _ in 0..<300 {
+            if (try? await controller.webView.evaluateJavaScript("typeof Engine==='object' && typeof Store==='object' && typeof window.NativeHttp?.post==='function' && !!document.querySelector('.screen.active')")) as? Bool == true {
+                ready = true; break
             }
+            try await Task.sleep(nanoseconds: 100_000_000)
         }
-        wait(for: [done], timeout: 25)
+        XCTAssertTrue(ready, "Original scripts must boot in the visible WKWebView")
+        guard ready else { return }
+        // A JSON string cannot fail WebKit bridging because an object contains undefined.
+        let json = try XCTUnwrap(try await controller.webView.evaluateJavaScript("JSON.stringify({title:document.title,characters:Object.keys(window.CHARACTERS||{}),engine:typeof Engine,store:typeof Store,bridge:typeof window.NativeHttp?.post,error:window.__lastError||'',screen:document.querySelector('.screen.active')?.id||''})") as? String)
+        let result = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any])
+        XCTAssertEqual(result["title"] as? String, "空盒子.伴侣")
+        XCTAssertEqual(Set(result["characters"] as? [String] ?? []), Set(["load", "zuo", "lin"]))
+        XCTAssertEqual(result["engine"] as? String, "object")
+        XCTAssertEqual(result["store"] as? String, "object")
+        XCTAssertEqual(result["bridge"] as? String, "function")
+        XCTAssertEqual(result["error"] as? String, "")
+        XCTAssertFalse((result["screen"] as? String ?? "").isEmpty)
     }
 
     func testInvalidHTTPAddressIsRejectedWithoutNetwork() {
