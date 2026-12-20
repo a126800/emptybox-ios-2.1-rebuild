@@ -46,7 +46,8 @@ final class EmptyBoxTests: XCTestCase {
         XCTAssertTrue(ready, "Original scripts must boot in the visible WKWebView")
         guard ready else { return }
         // A JSON string cannot fail WebKit bridging because an object contains undefined.
-        let json = try XCTUnwrap(try await controller.webView.evaluateJavaScript("JSON.stringify({title:document.title,characters:Object.keys(window.CHARACTERS||{}),engine:typeof Engine,store:typeof Store,bridge:typeof window.NativeHttp?.post,error:window.__lastError||'',screen:document.querySelector('.screen.active')?.id||''})") as? String)
+        let rawJSON = try await controller.webView.evaluateJavaScript("JSON.stringify({title:document.title,characters:Object.keys(window.CHARACTERS||{}),engine:typeof Engine,store:typeof Store,bridge:typeof window.NativeHttp?.post,error:window.__lastError||'',screen:document.querySelector('.screen.active')?.id||''})")
+        let json = try XCTUnwrap(rawJSON as? String)
         let result = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any])
         XCTAssertEqual(result["title"] as? String, "空盒子.伴侣")
         XCTAssertEqual(Set(result["characters"] as? [String] ?? []), Set(["load", "zuo", "lin"]))
