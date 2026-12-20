@@ -26,7 +26,7 @@ jobs:
       - name: Run daily, companion and new regression suites
         run: |
           export NODE_PATH="$PWD/.browser-tests/node_modules"
-          export LUDO_TEST_OUT="$PWD/analysis/ludo-build34"
+          export LUDO_TEST_OUT="$PWD/analysis/ludo-build35"
           node tools/three-person-content-tests.cjs
           node tools/ludo-tests.cjs
           node tools/ludo-service-tests.cjs
@@ -61,7 +61,7 @@ jobs:
             analysis/fixes222/bubbles-build16/**
             analysis/fixes222/personas-build17/**
             analysis/fixes222/keyboard-build18/**
-            analysis/ludo-build34/**
+            analysis/ludo-build35/**
   build:
     needs: browser
     runs-on: macos-15
@@ -92,5 +92,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json --target "$GITHUB_SHA" \
-            --title "空盒子.伴侣 2.2.2 build 34 · 飞行棋与三人修罗场" \
-            --notes "2.2.2 build 34: Position Load NE, Lin SW and Zuo SE beside their board seats in portrait and landscape. Add persistent CSS-pip dice, visible human/AI roll animations and result holds, duplicate-click and cancellation guards. Place per-character scrollable captions in the foreground above figures. Keep table stable while keyboard input panel moves. Browser and native simulator gates run before publication. Physical iPhone/TrollStore and live providers remain unverified."
+            --title "空盒子.伴侣 2.2.2 build 35 · 飞行棋与三人修罗场" \
+            --notes "2.2.2 build 35: Position Load NE, Lin SW and Zuo SE beside their board seats in portrait and landscape. Add persistent CSS-pip dice, visible human/AI roll animations and result holds, duplicate-click and cancellation guards. Place per-character scrollable captions in the foreground above figures; move portrait captions down 14px and compact their boxes to 44px; keep landscape unchanged. Keep table stable while keyboard input panel moves. Browser and native simulator gates run before publication. Physical iPhone/TrollStore and live providers remain unverified."

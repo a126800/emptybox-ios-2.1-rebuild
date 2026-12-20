@@ -6,6 +6,11 @@
 .ludo-board { width:min(100%,360px,max(220px,calc(100svh - var(--safe-t,0px) - var(--safe-b,0px) - 550px))); aspect-ratio:1; }
 .ludo-panel { align-self:end; max-height:225px; overflow:auto; }
 @media (max-width:350px) { .ludo-head{gap:4px}.ludo-head h1{font-size:13px}.ludo-head .ludo-btn{padding-inline:8px;min-width:36px}.ludo-chat select{width:76px}.ludo-chat{gap:4px} }
+/* Portrait captions sit just below face height, over the lower torso area. */
+@media (orientation:portrait) {
+ .ludo-actor > .ludo-balloon { align-self:start; top:14px; height:44px; box-sizing:border-box; }
+ .ludo-actor-line { top:19px; bottom:3px; line-height:1.2; }
+}
 /* Short phones scroll instead of clipping dice, figures or controls. */
 @media (max-height:740px) and (orientation:portrait) {
  #ludo-screen { display:flex; justify-content:flex-start; overflow-y:auto; }
@@ -21,6 +26,7 @@
  .ludo-table { grid-column:1; grid-row:3; grid-template-columns:minmax(70px,1fr) auto minmax(70px,1fr); grid-template-rows:repeat(2,minmax(0,1fr)); grid-template-areas:"dice board load" "lin board zuo"; gap:5px; }
  .ludo-board { width:min(39vw,calc(100svh - var(--safe-t,0px) - var(--safe-b,0px) - 76px),420px); }
  .ludo-actor { grid-template-rows:56px minmax(28px,1fr) 12px; gap:2px; }
+ .ludo-actor > .ludo-balloon { top:0; }
  .ludo-actor > figcaption { line-height:12px; }
  .ludo-actor-status { display:block; margin-left:0; font-size:8px; }
  .ludo-actor-line { top:30px; font-size:10px; }
@@ -31,7 +37,7 @@
  .ludo-dice-seat{gap:3px}.ludo-dice-seat > strong{font-size:10px}
 }
 /* Move only the local input panel for the keyboard; table geometry stays stable. */
-#ludo-screen.ludo-keyboard .ludo-panel { position:fixed; z-index:8; left:max(12px,env(safe-area-inset-left)); right:max(12px,env(safe-area-inset-right)); bottom:var(--ludo-keyboard-height); width:auto; max-height:max(100px,calc(100svh - var(--ludo-keyboard-height) - 60px)); transform:none; }
+#ludo-screen.ludo-keyboard .ludo-panel { position:fixed; z-index:8; left:max(12px,env(safe-area-inset-left)); right:max(12px,env(safe-area-inset-right)); bottom:calc(var(--ludo-keyboard-height) + 18px); width:auto; max-height:max(100px,calc(100svh - var(--ludo-keyboard-height) - 60px)); transform:none; }
 #ludo-screen.ludo-keyboard .ludo-players,#ludo-screen.ludo-keyboard .ludo-actions,#ludo-screen.ludo-keyboard .ludo-log { display:none; }
 #ludo-screen.ludo-keyboard .ludo-chat { margin-top:0; }
 @media (orientation:landscape) { #ludo-screen.ludo-keyboard .ludo-panel { left:auto; width:max(210px,calc((100vw - 28px) * .27)); } }
