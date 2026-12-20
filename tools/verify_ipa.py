@@ -8,7 +8,7 @@ def verify(path):
         info=plistlib.loads(z.read('Payload/EmptyBox.app/Info.plist'))
         assert info['CFBundleDisplayName']=='空盒子.伴侣', 'Incorrect app name'
         assert info['CFBundleShortVersionString']=='2.2.2', 'Incorrect patch version'
-        assert info['CFBundleVersion']=='32', 'Incorrect ludo build'
+        assert info['CFBundleVersion']=='33', 'Incorrect ludo build'
         assert 'Payload/EmptyBox.app/durable-storage.js' in z.namelist(), 'Native persistence adapter missing'
         assert info['CFBundleIdentifier']=='com.lily.emptybox.ios21', 'Save-data identity changed'
         assert info.get('CFBundleIcons'), 'Compiled icon missing'
@@ -66,7 +66,7 @@ def verify(path):
         images=sum(n.endswith('.webp') for n in z.namelist()); assert images==543
         assert sum(n.endswith('.webp') and '/Companion/' not in n and '/assets/three-person/' not in n for n in z.namelist())==320
         assert 'Payload/EmptyBox.app/companion-adapter.js' in z.namelist()
-    return {'ipa':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'display_name':info['CFBundleDisplayName'],'version':info['CFBundleShortVersionString'],'architecture':'arm64','platform':'iOS device','minimum_ios':minimum,'bundle_id':info['CFBundleIdentifier'],'webp_images':images,'signature_load_command':signature,'compiled_app_icon':True,'removed_23_resources_absent':True,'moments_ui_absent':True,'trollstore_device_install':'NOT TESTED','iphone11_ios16_6_runtime':'NOT TESTED'}
+    return {'ipa':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'display_name':info['CFBundleDisplayName'],'version':info['CFBundleShortVersionString'],'build':info['CFBundleVersion'],'architecture':'arm64','platform':'iOS device','minimum_ios':minimum,'bundle_id':info['CFBundleIdentifier'],'webp_images':images,'signature_load_command':signature,'compiled_app_icon':True,'removed_23_resources_absent':True,'moments_ui_absent':True,'trollstore_device_install':'NOT TESTED','iphone11_ios16_6_runtime':'NOT TESTED'}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('ipa',type=Path); p.add_argument('--out',type=Path); a=p.parse_args()

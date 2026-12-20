@@ -26,7 +26,7 @@ jobs:
       - name: Run daily, companion and new regression suites
         run: |
           export NODE_PATH="$PWD/.browser-tests/node_modules"
-          export LUDO_TEST_OUT="$PWD/analysis/ludo-build32"
+          export LUDO_TEST_OUT="$PWD/analysis/ludo-build33"
           node tools/three-person-content-tests.cjs
           node tools/ludo-tests.cjs
           node tools/ludo-service-tests.cjs
@@ -60,7 +60,7 @@ jobs:
             analysis/fixes222/bubbles-build16/**
             analysis/fixes222/personas-build17/**
             analysis/fixes222/keyboard-build18/**
-            analysis/ludo-build32/**
+            analysis/ludo-build33/**
   build:
     needs: browser
     runs-on: macos-15
@@ -91,5 +91,5 @@ jobs:
         run: |
           TAG="ios-build-$GITHUB_RUN_NUMBER"
           gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json --target "$GITHUB_SHA" \
-            --title "空盒子.伴侣 2.2.2 build 32 · 飞行棋与三人修罗场" \
-            --notes "2.2.2 build 32: Redraw the four-player Ludo board with corner bases, cross-shaped shared track, safe/start spaces, four goal lanes and center finish to match the supplied reference. Includes isolated persistence, AI/event comments, per-character Japanese voice, cancellation and saved match history. Includes build29 persistence and build28 scene fixes. Browser and native tests gate publication; physical iPhone/TrollStore and live provider calls remain separate verification."
+            --title "空盒子.伴侣 2.2.2 build 33 · 飞行棋与三人修罗场" \
+            --notes "2.2.2 build 33: Fix team base coordinates, unified board colors, safe/start markers and visible stacked tokens. Local AI moves never wait for model comments. Add three character figures with per-character overhead captions and actual playback-synced status, restore saved captions, and cancel stale speech. Browser and native simulator gates run before publication. Physical iPhone/TrollStore and live providers remain unverified."
