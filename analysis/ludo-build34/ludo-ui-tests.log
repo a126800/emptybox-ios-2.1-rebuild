@@ -12,6 +12,7 @@ PASS webkit:pause, background and chat cancel pending human rolls without late w
 PASS webkit:AI dice is visible before its piece moves and a late cancelled roll is ignored
 PASS webkit:captions are foreground hit targets at every seat in both orientations
 PASS webkit:reduced motion uses static dice but real rule results
+PASS webkit:manual selection and a quick extra roll invalidate the older auto-move timer
 PASS webkit:no fixture errors
 PASS chromium:entry rules and deterministic six launch
 PASS chromium:chat addresses selected target or all three speakers sequentially and uses mapped voices
@@ -27,4 +28,5 @@ PASS chromium:pause, background and chat cancel pending human rolls without late
 PASS chromium:AI dice is visible before its piece moves and a late cancelled roll is ignored
 PASS chromium:captions are foreground hit targets at every seat in both orientations
 PASS chromium:reduced motion uses static dice but real rule results
+PASS chromium:manual selection and a quick extra roll invalidate the older auto-move timer
 PASS chromium:no fixture errors

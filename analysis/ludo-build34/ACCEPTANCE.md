@@ -12,7 +12,7 @@
 - python tools/check_project.py：通过，42 JS语法检查、5内联脚本、资源引用、plist/entitlements及凭据字面量扫描。
 - node tools/ludo-tests.cjs：16项规则/存档检查通过。
 - node tools/ludo-service-tests.cjs：3项人设隔离、身份校验、取消通过（夹具）。
-- node tools/ludo-ui-tests.cjs：WebKit/Chromium共30项通过；含重复掷骰、取消、电脑点数停留、字幕前景命中、横竖座位、减少动态效果。
+- node tools/ludo-ui-tests.cjs：WebKit/Chromium共32项通过；含重复掷骰、取消、电脑点数停留、字幕前景命中、横竖座位、减少动态效果；手动走棋后快速连掷不会被上一回合自动走棋定时器提前推进。
 - node tools/ludo-app-tests.cjs：真实index及全量样式双浏览器横竖检查通过；含键盘前后桌面几何一致、字幕不被输入面板遮挡。原生I/O为夹具，不代表真机。
 - node tools/ludo-portrait-snapshot.cjs：四基地/52格主路/16格终点路线及正方棋盘通过。
 - 原有18组本地检查全部退出0，见local-suite-results.json及日志：私聊、修罗场、配音队列、音乐、存储、人设、键盘、主页等。

@@ -58,6 +58,10 @@
       "status": "PASS"
     },
     {
+      "name": "webkit:manual selection and a quick extra roll invalidate the older auto-move timer",
+      "status": "PASS"
+    },
+    {
       "name": "webkit:no fixture errors",
       "status": "PASS"
     },
@@ -115,6 +119,10 @@
     },
     {
       "name": "chromium:reduced motion uses static dice but real rule results",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:manual selection and a quick extra roll invalidate the older auto-move timer",
       "status": "PASS"
     },
     {
